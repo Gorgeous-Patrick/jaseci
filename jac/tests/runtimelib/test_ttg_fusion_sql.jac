@@ -1,8 +1,10 @@
 """DB-free fused SQL shape and semantic certificate regressions."""
 import from uuid { UUID }
 import jaclang.sql as q;
+import sqlite3;
 import from jaclang.runtime.ttg_fusion { certify_fused_region }
-import from jaclang.runtime.ttg_fusion_sql { compile_fused_region }
+import from jaclang.runtime.ttg_fusion_sql { compile_fused_region, _fusion_match }
+import from jaclang.runtime.ttg_sql { _BuildColumns, _select, _match, _expected }
 import from jaclang.runtime.ttg_dependencies { analyze_walker_dependencies, TraceEvent }
 import from .fixtures.ttg_continuation_walkers { AnalyzeItem, AnalyzeTraverse }
 
@@ -76,4 +78,59 @@ test "JSON operators reject incorrectly typed SQL expressions" {
         caught = True;
     }
     assert caught;
+}
+
+test "Static type pruning preserves wildcard exact and inherited matches" {
+    db = sqlite3.connect(':memory:');
+    try {
+        db.executescript(
+            'CREATE TABLE anchors(arch_type TEXT NOT NULL);'
+            'CREATE TABLE graph_types(type_name TEXT NOT NULL, ancestor TEXT NOT NULL);'
+            "INSERT INTO anchors VALUES('Base'),('Child'),('Grandchild'),('Other');"
+        );
+        for populated in [False, True] {
+            if populated {
+                db.executescript(
+                    "INSERT INTO graph_types VALUES('Child','Base'),('Child','Base'),"
+                    "('Grandchild','Base'),('Grandchild','Child');"
+                );
+            }
+            for expected in [None, 'Base', 'Child', 'Other', 'Missing'] {
+                for template in [False, True] {
+                    cols = _BuildColumns();
+                    source = q.table('anchors', [q.field('arch_type', q.text_type())]);
+                    arch_type = cols.col(source, 'arch_type');
+                    reference = q.compile_sql(
+                        _select(
+                            source,
+                            [('arch_type', arch_type)],
+                            predicate=_match(cols, arch_type, _expected(expected))
+                        )
+                    );
+                    compiled = q.compile_sql(
+                        _select(
+                            source,
+                            [('arch_type', arch_type)],
+                            predicate=_fusion_match(cols, arch_type, expected, template)
+                        )
+                    );
+                    actual = db.execute(compiled.sql, compiled.params).fetchall();
+                    assert actual
+                        == db.execute(reference.sql, reference.params).fetchall();
+                    assert 'IS NULL' not in compiled.sql;
+                    if expected is None {
+                        assert len(actual) == 4;
+                        assert 'graph_types' not in compiled.sql;
+                    } else {
+                        assert 'graph_types' in compiled.sql;
+                        if expected == 'Base' {
+                            assert len(actual) == (3 if populated else 1);
+                        }
+                    }
+                }
+            }
+        }
+    } finally {
+        db.close();
+    }
 }

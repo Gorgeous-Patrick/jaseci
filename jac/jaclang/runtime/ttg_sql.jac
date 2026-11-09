@@ -135,8 +135,11 @@ def _match(cols: _BuildColumns, arch_type: any, expected: any) -> any {
             ]
         )
     );
-    missing = q.is_null(expected) if expected.ast.dtype.nullable else q.boolean(False);
-    return _either([missing, _cmp(arch_type, expected), q.exists(inherited)]);
+    terms = [_cmp(arch_type, expected), q.exists(inherited)];
+    if expected.ast.dtype.nullable {
+        terms.insert(0, q.is_null(expected));
+    }
+    return _either(terms);
 }
 
 def _owner(cols: _BuildColumns, anchor: any) -> any {

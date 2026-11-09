@@ -7,7 +7,6 @@ import from jaclang.runtime.ttg_sql {
     _either,
     _cmp,
     _match,
-    _expected,
     _union
 }
 
@@ -76,10 +75,15 @@ def _visibility(cols: _BuildColumns, node_source: any, actor: any) -> any {
 def _fusion_match(
     cols: _BuildColumns, arch_type: any, expected: any, template: bool
 ) -> any {
-    if not template {
-        return _match(cols, arch_type, _expected(expected));
+    # Hop types are compilation inputs, not nullable runtime bind slots.
+    # A wildcard requires no type test or ancestry lookup.
+    if expected is None {
+        return q.boolean(True);
     }
-    expected_expr = _expected(expected);
+    expected_expr = q.param(q.text_type(), expected);
+    if not template {
+        return _match(cols, arch_type, expected_expr);
+    }
     ancestry = q.table(
         'graph_types',
         [q.field('type_name', q.text_type()), q.field('ancestor', q.text_type())]
@@ -91,7 +95,6 @@ def _fusion_match(
     );
     return _either(
         [
-            q.is_null(expected_expr),
             _cmp(arch_type, expected_expr),
             q.in_query(arch_type, inherited, q.field('type_name', q.text_type()))
         ]
