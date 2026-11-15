@@ -471,6 +471,81 @@ def compile_tree_templates(certificate):
     return cert
 
 
+def validate_cached_tree_sources(mem, source, field_types, identities):
+    """Owner-only guard shared with the preexisting output-tree resolver."""
+    from jaclang.runtime.archetype import NodeAnchor
+    expected_types = {'str': str, 'int': int, 'bool': bool}
+    for uid in identities:
+        cached = mem.__mem__.get(uid)
+        if cached is not None and cached.is_populated():
+            if (type(cached) is not NodeAnchor or type(cached.archetype) is not source
+                    or vars(cached.archetype).get('__jac__') is not cached):
+                raise ValueError('Cached source storage mismatch')
+            if any(type(vars(cached.archetype).get(name)) is not expected_types[typ]
+                   for name,typ in field_types.items()):
+                raise ValueError('Cached node field differs from declaration')
+
+
+def validate_tree_rows(cert, rows, source_name, source_module, field_types, origin,
+                       max_rows, cached_check=None):
+    """Pure complete-result proof; no Session, walker, dispatch or SQL builder.
+
+    Native pair multiplicity/order is retained. Recursive UNION deduplicates
+    fetch origins only. Optional owner callback preserves old resolver ordering.
+    """
+    if not rows or len(rows) > max_rows:
+        raise ValueError('Output tree row budget/origin missing')
+    expected_types = {'str': str, 'int': int, 'bool': bool}
+    def properties(raw):
+        value = json.loads(raw) if type(raw) is str else raw
+        props = value['archetype']
+        if type(props) is not dict or any(type(props.get(name)) is not expected_types[typ]
+                                        for name,typ in field_types.items()):
+            raise ValueError('Malformed ordinary node property')
+        return props
+    groups, arities, unfiltered = {}, {}, {}
+    for row in rows:
+        uid = UUID(str(row[0])); pairs = groups.setdefault(uid, [])
+        if row[9] != source_name or row[10] != source_module:
+            raise ValueError('Source dispatch mismatch')
+        properties(row[7])
+        if cached_check is not None:
+            cached_check(uid)
+        if row[1] is None:
+            if uid in arities or any(v is not None for v in row[2:7]):
+                raise ValueError('Invalid empty marker')
+            arities[uid] = 0; unfiltered[uid] = 0
+            continue
+        count = int(row[6]); order = unfiltered.get(uid, 0) + 1
+        if count <= 0 or int(row[5]) != order or arities.get(uid, count) != count:
+            raise ValueError('Incomplete path order')
+        arities[uid] = count; unfiltered[uid] = order
+        if row[3] != source_name or row[4] != source_module:
+            raise ValueError('Target dispatch mismatch')
+        props = properties(row[8])
+        if all(props[f] is v for f,o,v in cert['predicates']):
+            pairs.append((UUID(str(row[1])), UUID(str(row[2])), row[3], row[4]))
+    if any(unfiltered[k] != arities[k] for k in groups):
+        raise ValueError('Truncated output path')
+    expected = {origin} | {p[0] for pairs in groups.values() for p in pairs}
+    if set(groups) != expected:
+        raise ValueError('Tree closure missing or foreign origins')
+    grey, black, stack = set(), set(), [(origin, False)]
+    while stack:
+        uid,leaving = stack.pop()
+        if leaving:
+            grey.remove(uid); black.add(uid); continue
+        if uid in grey:
+            raise ValueError('Output tree cycle')
+        if uid in black:
+            continue
+        grey.add(uid); stack.append((uid, True))
+        stack.extend((p[0],False) for p in reversed(groups[uid]))
+    if black != set(groups):
+        raise ValueError('Disconnected tree origins')
+    return groups
+
+
 def resolve_output_tree(mem, graph, wlk, scope, point, current, pending, user_root, max_rows, metrics, cache_token, cert):
     from jaclang.runtime.ttg_regions import region_coverage_key
     from jaclang.runtime.ttg_continuation import continuation_type
@@ -519,50 +594,10 @@ def resolve_output_tree(mem, graph, wlk, scope, point, current, pending, user_ro
         rows=mem.store.rows(compiled.sql,compiled.params)
         metrics['queries']+=1;metrics['region_queries']=metrics.get('region_queries',0)+1
         if not rows or len(rows)>max_rows:return decline('Output tree row budget/origin missing')
-        expected_types={'str':str,'int':int,'bool':bool}
-        def properties(raw):
-            value=json.loads(raw) if type(raw) is str else raw
-            props=value['archetype']
-            if type(props) is not dict or any(type(props.get(name)) is not expected_types[typ] for name,typ in field_types.items()):
-                raise ValueError('Malformed ordinary node property')
-            return props
-        groups={};arities={};unfiltered={}
         try:
-            for row in rows:
-                uid=UUID(str(row[0]));pairs=groups.setdefault(uid,[])
-                if row[9]!=source.__name__ or row[10]!=source.__module__:raise ValueError('Source dispatch mismatch')
-                properties(row[7])
-                cached=mem.__mem__.get(uid)
-                if cached is not None and cached.is_populated():
-                    if type(cached) is not NodeAnchor or type(cached.archetype) is not source or vars(cached.archetype).get('__jac__') is not cached:
-                        raise ValueError('Cached source storage mismatch')
-                    if any(type(vars(cached.archetype).get(name)) is not expected_types[typ] for name,typ in field_types.items()):
-                        raise ValueError('Cached node field differs from declaration')
-                if row[1] is None:
-                    if uid in arities or any(v is not None for v in row[2:7]):raise ValueError('Invalid empty marker')
-                    arities[uid]=0;unfiltered[uid]=0
-                    continue
-                count=int(row[6]);order=unfiltered.get(uid,0)+1
-                if count<=0 or int(row[5])!=order or arities.get(uid,count)!=count:raise ValueError('Incomplete path order')
-                arities[uid]=count;unfiltered[uid]=order
-                if row[3]!=source.__name__ or row[4]!=source.__module__:raise ValueError('Target dispatch mismatch')
-                props=properties(row[8])
-                if all(props[f] is v for f,o,v in cert['predicates']):
-                    pairs.append((UUID(str(row[1])),UUID(str(row[2])),row[3],row[4]))
-            if any(unfiltered[k]!=arities[k] for k in groups):raise ValueError('Truncated output path')
-            origin=UUID(str(current['id']))
-            expected={origin}|{p[0] for pairs in groups.values() for p in pairs}
-            if set(groups)!=expected:raise ValueError('Tree closure missing or foreign origins')
-            # Reject cycles without assuming depth == total visited count.
-            grey=set();black=set();stack=[(origin,False)]
-            while stack:
-                uid,leaving=stack.pop()
-                if leaving:grey.remove(uid);black.add(uid);continue
-                if uid in grey:raise ValueError('Output tree cycle')
-                if uid in black:continue
-                grey.add(uid);stack.append((uid,True))
-                stack.extend((p[0],False) for p in reversed(groups[uid]))
-            if black != set(groups):raise ValueError('Disconnected tree origins')
+            groups = validate_tree_rows(cert, rows, source.__name__, source.__module__,
+                field_types, UUID(str(current['id'])), max_rows,
+                cached_check=lambda uid: validate_cached_tree_sources(mem, source, field_types, [uid]))
         except (ValueError,TypeError,KeyError,IndexError) as error:
             return decline('Output tree row proof: '+str(error))
         staged=[(query,uid,pairs,cert['native'][mode]) for uid,pairs in groups.items()]

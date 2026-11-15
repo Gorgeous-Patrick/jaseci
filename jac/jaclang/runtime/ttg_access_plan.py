@@ -939,6 +939,45 @@ def _background_submit(pool, job):
     return Context().run(pool.submit, Context().run, _background_work, job)
 
 
+def _background_tree_paths(reader, job):
+    """Bind the existing output-tree artifact and prove the complete SQL result."""
+    from jaclang.runtime.ttg_templates import bind_template
+    from jaclang.runtime.ttg_output_tree import validate_tree_rows
+    from jaclang.data.query_planner import _query_cache_key
+    cert = job['tree']
+    mode = 'gated' if job['actor'] else 'open'
+    values = dict(origin=UUID(job['origin']), node_module=job['source_module'],
+                  row_limit=job['limit'] + 1)
+    if job['actor']:
+        values.update(actor_uuid=UUID(job['actor']), actor_text=job['actor'])
+    compiled = bind_template(cert['templates'][mode], values)
+    rows = reader.rows(compiled.sql, compiled.params)
+    try:
+        groups = validate_tree_rows(cert, rows, job['source_type'], job['source_module'],
+            job['tree_fields'], UUID(job['origin']), job['limit'])
+    except (ValueError, TypeError, KeyError, IndexError) as exc:
+        return dict(declined='Output tree row proof: ' + str(exc))
+    puts, ids, seen = [], [], set(job['excluded'])
+    for source, typed_pairs in groups.items():
+        pairs = tuple((p[0], p[1]) for p in typed_pairs)
+        descriptors = cert['native'][mode]
+        for name in ('typed', 'pairs'):
+            descriptor = descriptors[name]
+            binds = {'origin': (str(source),)}
+            for slot,dtype,nullable in descriptor['slots']:
+                if slot != 'origin':
+                    binds[slot] = job['actor']
+            native = bind_template(descriptor, binds)
+            key = _query_cache_key('ttg_path' if name == 'typed' else 'pairs',
+                                   native.sql, native.params, 1)
+            puts.append((key, tuple(typed_pairs) if name == 'typed' else (pairs, ())))
+        puts.append((('ttg_compiled_pairs_v1', (source,), job['tree_shape'], job['actor']), (pairs, ())))
+        for uid,_ in pairs:
+            if uid not in seen and len(ids) < job['limit']:
+                ids.append(uid); seen.add(uid)
+    return dict(puts=puts, ids=ids, coverage=list(groups))
+
+
 def _background_work(job):
     """Only immutable capture and a private store cross the worker boundary."""
     from threading import get_ident
@@ -983,7 +1022,14 @@ def _background_work(job):
         seen = set(job['excluded'])
         root = SimpleNamespace(id=UUID(job['root'])) if job['root'] else None
         anchor = SimpleNamespace(id=UUID(job['origin']))
-        for demand in job['program']['demands']:
+        if job.get('tree') is not None:
+            tree_result = _background_tree_paths(reader, job)
+            if 'declined' in tree_result:
+                background_job_event(dict(event, phase='declined', kind='output_tree',
+                                          reason=tree_result['declined']))
+                return tree_result
+            puts, ids, coverage = (tree_result[k] for k in ('puts', 'ids', 'coverage'))
+        for demand in (() if job.get('tree') is not None else job['program']['demands']):
             if job['cancel'].is_set():
                 return dict(cancelled=True)
             try:
@@ -1065,9 +1111,11 @@ def _background_work(job):
         if job['cancel'].is_set():
             return dict(cancelled=True)
         background_job_event(dict(event, phase='completed', backend_pid=int(backend),
-                                 paths=len(coverage), payloads=len(loaded)))
+                                 paths=len(coverage), payloads=len(loaded),
+                                 kind='output_tree' if job.get('tree') is not None else 'finite'))
         return dict(puts=puts, loaded=loaded, coverage=coverage,
                     path_count=len(coverage),
+                    tree=job.get('tree') is not None,
                     thread=get_ident(), backend_pid=int(backend))
     except Exception as exc:
         # An expired exporter or worker failure must never fail native business.
@@ -1100,9 +1148,12 @@ class BackgroundSQLRun:
         self.closed, self.exporting, self.draining = False, False, False
         self.snapshot, self.epoch, self.isolation = None, None, None
         self.pending, self.covered, self.raw_ids = {}, set(), set()
+        self.tree_attempts = {}
         self.counts = dict(enqueued=0, duplicate_skips=0, queue_full=0, stale=0,
                            completed=0, published_paths=0, published_payloads=0,
-                           snapshot_exports=0, native_declines=0, worker_errors=0)
+                           snapshot_exports=0, native_declines=0, worker_errors=0,
+                           tree_proofs=0, tree_publications=0, tree_cache_paths=0,
+                           tree_declines=0)
         self.state.fusion['background_sql'] = self.counts
         self.mem._ttg_background_sql = self
 
@@ -1117,6 +1168,7 @@ class BackgroundSQLRun:
                 self.mem.__raw_mem__.pop(uid, None)
         self.raw_ids.clear()
         self.covered.clear()
+        self.tree_attempts.clear()
         self.snapshot, self.epoch = None, None
 
     def _snapshot(self):
@@ -1169,7 +1221,13 @@ class BackgroundSQLRun:
             region_id = -1  # Same static recurrence at entry and native visit.
         identity = (getattr(graph, '_model_prefix', graph.walker_name), ability, region_id)
         program = graph.access_plan.get('background_sql', {}).get('programs', {}).get(ability + ':' + str(region_id))
-        if not program or not program['demands']:
+        tree = graph.interability_regions.get('regions', {}).get(str(graph.entries.get(ability)))
+        if tree is not None and tree.get('kind') != 'output_tree':
+            tree = None
+        if tree is not None:
+            identity = (identity[0], ability, 'output_tree', id(scope))
+            program = dict(trigger=tree['source_type'], demands=[])
+        if not program or (not program['demands'] and tree is None):
             self.counts['native_declines'] += 1
             return
         anchor = scope.path[-1]
@@ -1181,6 +1239,16 @@ class BackgroundSQLRun:
         if key in self.covered or any(r['region'] == identity for r in self.pending.values()):
             self.counts['duplicate_skips'] += 1
             return
+        if tree is not None:
+            if self.tree_attempts.get(identity) is self.mem._query_cache:
+                self.counts['duplicate_skips'] += 1
+                return
+            if kind != 'entry' or point != tree['entry'] or region is not None:
+                return
+            self.tree_attempts[identity] = self.mem._query_cache
+            if scope.ignores or scope.next_head < len(scope.next):
+                self.counts['tree_declines'] += 1
+                return
         try:
             facts = _background_plain_fields(anchor.archetype)
             walker = _background_plain_fields(scope.wlk)
@@ -1204,6 +1272,31 @@ class BackgroundSQLRun:
                 raise Unresolved('Nonstandard node access')
             from jaclang.runtime.ttg_frontier import template_type_matches
             shapes = {}
+            tree_fields, tree_shape = None, None
+            if tree is not None:
+                from jaclang.runtime.ttg_dependencies import (
+                    _trace_entry_handlers, _trace_node_effects, TraceEffects)
+                from jaclang.runtime.ttg_output_tree import validate_effects
+                edge = continuation_type(scope.wlk, tree['hops'][0][0])
+                if (not template_type_matches(edge, tree['hops'][0][0])
+                        or not template_type_matches(expected, tree['hops'][0][1])):
+                    raise Unresolved('Output tree type binding is unresolved')
+                effects = TraceEffects()
+                handlers = _trace_entry_handlers(graph, expected, effects)
+                _trace_node_effects(graph, expected, effects)
+                if effects.unknown or handlers != [tree['ability']]:
+                    raise Unresolved('Output tree entry effects differ')
+                if sorted(cb.name for cb in type(scope.wlk)._jac_exit_funcs_) != sorted(tree.get('exit_abilities', [])):
+                    raise Unresolved('Output tree exit dispatch differs')
+                if self.mem._dirty or self.mem._deleted or self.mem._txn_changed:
+                    raise Unresolved('Output tree snapshot has native writes')
+                self.counts['tree_proofs'] += 1
+                try:
+                    tree_fields = validate_effects(tree, scope.wlk, expected, self.mem, scope, [root])
+                except (ValueError, KeyError, TypeError, AttributeError) as exc:
+                    raise Unresolved('Output tree effect proof: ' + str(exc)) from exc
+                tree_shape = ((edge, expected, tree['hops'][0][2],
+                               tuple(tuple(p) for p in tree['predicates'])),)
             for demand in program['demands']:
                 shape = []
                 cacheable = True
@@ -1222,6 +1315,8 @@ class BackgroundSQLRun:
                 shapes[demand['id']] = tuple(shape) if shape and cacheable else None
         except (Unresolved, ValueError, TypeError):
             self.counts['native_declines'] += 1
+            if tree is not None:
+                self.counts['tree_declines'] += 1
             return
         pool, slots = _background_pool(self.state.workers)
         if not slots.acquire(blocking=False):
@@ -1231,6 +1326,8 @@ class BackgroundSQLRun:
             slots.release()
             self.counts['native_declines'] += 1
             return
+        if tree is not None:
+            self.tree_attempts[identity] = self.epoch
         info = self.mem.store.conninfo
         with self.mem._raw_lock:
             excluded = tuple(set(self.mem.__mem__) | set(self.mem.__raw_mem__) | self.state.submitted)
@@ -1247,6 +1344,7 @@ class BackgroundSQLRun:
             source_type=expected.__name__, source_module=expected.__module__,
             program=program, excluded=excluded, limit=limit, cancel=cancel,
             shapes=shapes,
+            tree=tree, tree_fields=tree_fields, tree_shape=tree_shape,
             connection={n:getattr(info,n) for n in ('host','port','user','password','database','unix_socket_dir')})
         event = dict(phase='submitting', job_id=job_id,
             request_id=self.state.cache_token, region=identity, actor=actor,
@@ -1259,7 +1357,8 @@ class BackgroundSQLRun:
             return
         future.add_done_callback(lambda _: slots.release())
         self.pending[future] = dict(key=key, region=identity, cancel=cancel,
-                                    epoch=self.epoch, snapshot=self.snapshot, job_id=job_id)
+                                    epoch=self.epoch, snapshot=self.snapshot, job_id=job_id,
+                                    tree_binding=(expected, tree_fields) if tree is not None else None)
         self.counts['enqueued'] += 1
         event = dict(event, phase='submitted')
         background_job_event(event)
@@ -1291,12 +1390,25 @@ class BackgroundSQLRun:
                     self.counts['worker_errors'] += 1
                     self.state.errors.append(result['error'])
                     continue
-                if result.get('cancelled') or result.get('overflow'):
+                if result.get('cancelled') or result.get('overflow') or result.get('declined'):
                     self.counts['native_declines'] += 1
+                    if result.get('declined'):
+                        self.counts['tree_declines'] += 1
                     continue
                 # Publication is owner-only and all-or-nothing after complete
                 # SQL validation. The worker never holds a Session reference.
                 with self.mem._lock:
+                    if result.get('tree'):
+                        from jaclang.runtime.ttg_output_tree import validate_cached_tree_sources
+                        source, fields = record['tree_binding']
+                        try:
+                            validate_cached_tree_sources(self.mem, source, fields, result['coverage'])
+                        except (ValueError, TypeError, KeyError, AttributeError):
+                            self.counts['tree_declines'] += 1
+                            continue
+                        if len(self.mem._query_cache) + len(result['puts']) > 4096:
+                            self.counts['tree_declines'] += 1
+                            continue  # No partial publication/cache eviction.
                     for key,value in result['puts']:
                         self.mem.query_cache_put(key, value)
                     remaining = self.state.max_length - len(self.state.submitted)
@@ -1310,6 +1422,9 @@ class BackgroundSQLRun:
                 self.counts['completed'] += 1
                 self.counts['published_paths'] += result.get('path_count', len(result['puts']))
                 self.counts['published_payloads'] += min(len(result['loaded']), max(0,remaining))
+                if result.get('tree'):
+                    self.counts['tree_publications'] += 1
+                    self.counts['tree_cache_paths'] += result['path_count']
         finally:
             self.draining = False
 
