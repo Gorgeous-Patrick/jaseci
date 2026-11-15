@@ -39,6 +39,8 @@ obj DependencyPrefetchRun {
         continuations: list[dict] = [],
         cache_token: str = '',
         fused_sql: bool = False,
+        background_sql: bool = False,
+        background_run: any = None,
         fusion: dict = {},
         scope_snapshots: dict[int, dict] = {};
 
@@ -78,7 +80,8 @@ def dependency_prefetch(
     workers: int = 1,
     model: PrefetchDecisionModel | None = None,
     provider: PrefetchFeatureProvider | None = None,
-    fused_sql: bool = False
+    fused_sql: bool = False,
+    background_sql: bool = False
 ) -> any {
     import from jaclang.runtime.ttg_checkpoints {
         _capture,
@@ -95,6 +98,7 @@ def dependency_prefetch(
     );
     state.cache_token = str(uuid4());
     state.fused_sql = fused_sql and type(state.model) is AlwaysPrefetch;
+    state.background_sql = background_sql;
     state.fusion = {
         'enabled': state.fused_sql,
         'requested': fused_sql,
@@ -104,6 +108,15 @@ def dependency_prefetch(
             else '',
         'admission': 'AlwaysPrefetch only; shared batch costs are diagnostic and excluded from training',
         'queries': 0,
+        'access_queries': 0,
+        'access_lookup_ids': 0,
+        'access_lookup_skips': 0,
+        'access_cache_complete_skips': 0,
+        'access_resolved_nodes': 0,
+        'access_payload_ids': 0,
+        'access_guard_skips': 0,
+        'access_declines': 0,
+        'access_last_decline': '',
         'template_queries': 0,
         'region_queries': 0,
         'region_cache_paths': 0,
@@ -122,6 +135,16 @@ def dependency_prefetch(
         'payload_dispatches': 0,
         'regions': []
     };
+    if background_sql {
+        state.fusion['effective_mode'] = 'background_sql';
+        if mode == 'thread' and type(state.model) is AlwaysPrefetch {
+            import from jaclang.runtime.ttg_access_plan { BackgroundSQLRun }
+            state.background_run = BackgroundSQLRun(state);
+        } else {
+            state.fusion['effective_mode'] = 'native';
+            state.fusion['fallback_reason'] = 'Background SQL requires exact AlwaysPrefetch and thread execution';
+        }
+    }
     existing = _capture.get();
     observer = nullcontext(existing)
         if existing is not None
@@ -132,6 +155,9 @@ def dependency_prefetch(
             yield state;
         } finally {
             try {
+                if state.background_run is not None {
+                    state.background_run.close();
+                }
                 for thread in list(getattr(ctx.mem, '_prefetch_threads', [])) {
                     thread.join();
                 }
@@ -161,6 +187,7 @@ def configured_dependency_prefetch(ctx: any, cfg: any) -> any {
         mode=str(getattr(run_cfg, 'async_prefetch', '')),
         workers=int(getattr(run_cfg, 'prefetch_workers', 1) or 1),
         fused_sql=bool(getattr(run_cfg, 'ttg_fused_sql', False)),
+        background_sql=bool(getattr(run_cfg, 'ttg_background_sql', False)),
         model=_model_override.get()
             or create_prefetch_model(
                 str(getattr(run_cfg, 'ttg_prefetch_model', 'always'))
@@ -190,6 +217,12 @@ def record_dependency_promotion(mem: any, uid: UUID) {
 def prefetch_continuation(graph: any, scope: any, point: int) {
     state = _active.get();
     if state is None or state.owner_thread != get_ident() or scope.disengaged {
+        return;
+    }
+    if state.background_sql {
+        if state.background_run is not None {
+            state.background_run.enqueue(graph, scope, point);
+        }
         return;
     }
     mem = state.ctx.mem;
@@ -243,6 +276,12 @@ def prefetch_continuation(graph: any, scope: any, point: int) {
     current_facts = known_node_fields(anchor.archetype);
     for (name, value) in current_facts.items() {
         values[ability + '::here.' + name] = value;
+    }
+    import from jaclang.runtime.ttg_access_plan { prefetch_accesses }
+    prefetch_accesses(state, graph, scope, point);
+    remaining = state.max_length - len(state.submitted);
+    if remaining <= 0 {
+        return;
     }
     ignored = {item.id for item in scope.ignores};
     pending: list[dict] = [];

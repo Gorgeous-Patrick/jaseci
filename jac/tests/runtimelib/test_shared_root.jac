@@ -117,7 +117,7 @@ test "guest and logged-in users share the shared-root graph" {
 
 
 test "deleting a commons node takes cross-owner edges with it" {
-    # The Bin archetype opens WRITE to all via __jac_access__, so bob may
+    # The creator opens WRITE to all with a standard grant, so bob may
     # delete alice's bin - and the connecting edge alice owns must die with
     # it rather than dangle off the shared root.
     with TemporaryDirectory() as tmpdir {

@@ -879,44 +879,32 @@ walker:pub read_feed {
 
 Outside a server (CLI runs, scripts, tests without a server) there are no separate users, so `root.shared` is the current root itself: `jid(root.shared) == jid(root)`.
 
-### 7 Archetype-Level Access Policy (`__jac_access__`)
+### 7 Standard-Only Access Policy
 
-`grant` opens one node its owner chose to share. When openness is an invariant of the *type* - every instance of a machine-generated cache, commons state anyone may rebuild - encode it once on the archetype instead of remembering a `grant()` at every creation site:
-
-```jac
-node PublicNode {
-    def __jac_access__ -> AccessLevel {
-        return AccessLevel.WRITE;   # every instance opens WRITE to every user
-    }
-}
-
-edge PublicEdge {
-    def __jac_access__ -> AccessLevel {
-        return AccessLevel.WRITE;
-    }
-}
-
-node CatalogEntry(PublicNode) {}   # subtypes inherit the policy
-edge Lists(PublicEdge) {}
-```
-
-Whenever a user who does not own the anchor touches it, the runtime consults the hook *before* per-instance grants. Return a member of the ambient `AccessLevel` enum - `NO_ACCESS`, `READ`, `CONNECT`, `WRITE`, no import needed - and that level is final: stored grants are not consulted. Return `None` to fall through to normal grant checking, which makes conditional policies cheap:
+This experimental runtime supports standard anchor permissions only. A class
+that defines or inherits a custom `__jac_access__` method is rejected when it is
+registered, including node and edge classes. There is no compatibility mode.
+Use explicit grants when creating shared objects:
 
 ```jac
-node Report {
-    has published: bool = False;
-
-    def __jac_access__ -> AccessLevel | None {
-        return AccessLevel.READ if self.published else None;   # unpublished: grants decide
+node CatalogEntry { has title: str = ""; }
+walker create_entry {
+    can run with Root entry {
+        fresh = root ++> CatalogEntry(title="Shared entry");
+        grant(fresh, level=AccessLevel.READ);
     }
 }
 ```
 
-Always return `AccessLevel` members. String (`"WRITE"`) and int (`2`) spellings are accepted for compatibility, but a typo'd string raises `KeyError` at access-check time - in production, on the first cross-user request - while a misspelled member fails at check time, and the int mapping may change.
+Owner, public, per-root and group grants remain supported. Persisted graph-query
+SQL checks standard read permissions at every hop, including intermediate nodes.
+TTG uses the same rule and no longer scans all persisted node types to search for
+custom permission implementations. Direct access to an edge still checks its own
+permissions; a node deletion authorized by standard permissions removes its
+incident edges as before.
 
-**Grant or hook?** `grant`/`allow_root` are per-instance policy the *owner* decides at runtime - right for user-owned contributions (posts, profiles). `__jac_access__` is a per-archetype invariant the *author* decides - right for app-owned public structure (docs caches, catalogs, commons state), where a forgotten grant on one creation path only surfaces when a *second* user hits it. The owner and the system root always have `WRITE` regardless of the hook.
-
-Traversal authorizes the *node* being reached, and deleting an authorized node detaches its incident edges with it - but a non-owner reading, mutating, or deleting an edge object directly is checked against the *edge's* own level, so a fully open structure pairs a `PublicNode` base with a `PublicEdge` base as above.
+Recompile application artifacts after upgrading. Previously emitted TTG templates
+containing a type-catalog proof branch are not supported by the new runtime.
 
 ---
 

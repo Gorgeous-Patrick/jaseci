@@ -136,12 +136,6 @@ node DagTweet {
     has value: int = 0;
 }
 
-node DagCustomTweet(DagTweet) {
-    def __jac_access__ -> any {
-        raise AssertionError('Access hook must not run during certification');
-    }
-}
-
 edge DagPost {}
 edge DagFollow {}
 walker DagFeed {

@@ -504,6 +504,10 @@ impl Session.is_available -> bool {
 
 
 impl Session.get(id: UUID) -> (Anchor | None) {
+    background = getattr(self, '_ttg_background_sql', None);
+    if background is not None {
+        background.drain();
+    }
     if id in self._deleted {
         _tiered_access_log(id, "MISS");
         return None;
@@ -748,6 +752,11 @@ impl Session.batch_get(ids: list[UUID]) -> dict[UUID, Anchor] {
 
 impl Session.commit(anchor: (Anchor | None) = None) -> None {
     with self._lock {
+        background = getattr(self, '_ttg_background_sql', None);
+        if background is not None {
+            # Revoke the lease BEFORE the exporting transaction can end.
+            background.invalidate();
+        }
         if self.store is not None {
             attempt = 0;
             while True {
@@ -820,6 +829,10 @@ impl Session.get_mem -> dict[UUID, Anchor] {
 
 
 impl Session.invalidate_query_cache -> None {
+    background = getattr(self, '_ttg_background_sql', None);
+    if background is not None {
+        background.invalidate();
+    }
     lock = self?._query_cache_lock;
     if lock is not None {
         lock.acquire();
@@ -1297,6 +1310,10 @@ impl Session.read_barrier -> None {
         self._ensure_txn();
         self.flush();
     }
+    background = getattr(self, '_ttg_background_sql', None);
+    if background is not None {
+        background.drain();
+    }
 }
 
 
@@ -1508,6 +1525,10 @@ impl Session.run_request(body: Callable) -> any {
 
 
 impl Session.close -> None {
+    background = getattr(self, '_ttg_background_sql', None);
+    if background is not None {
+        background.close();
+    }
     if getattr(self, '_prefetch_process_readers', []) {
         for thread in getattr(self, '_prefetch_threads', []) {
             thread.join();

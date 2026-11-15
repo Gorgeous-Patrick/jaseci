@@ -224,7 +224,7 @@ class JacAccessValidation {
     static def check_read_access(to: Anchor) -> bool;
     static def check_connect_access(to: Anchor, op_hint: str = "connect") -> bool;
     static def check_write_access(to: Anchor, op_hint: str = "write") -> bool;
-    static def check_access_level(to: Anchor, no_custom: bool = False) -> AccessLevel;
+    static def check_access_level(to: Anchor) -> AccessLevel;
 }
 
 class JacGraph {

@@ -153,6 +153,7 @@ obj Archetype {
     def __jac__ -> Anchor;
 
     def __init_subclass__(cls: any, **kwargs: object) -> None;
+    static def require_standard_access(cls: any) -> None;
     static def install_subclass_hook(hook: Callable[[type], None]) -> None;
     static def uninstall_subclass_hook(hook: Callable[[type], None]) -> None;
     static def _subclass_tree -> list[type];

@@ -318,7 +318,7 @@ impl PgStore._connect -> any {
     import from jaclang.data.pgload { connect as pg_connect }
     import from jaclang.data.pgpool { checkout }
     info = self.conninfo;
-    pooled = checkout(info);
+    pooled = checkout(info) if self.use_pool else None;
     if pooled is not None {
         return pooled;
     }
@@ -334,9 +334,13 @@ impl PgStore._connect -> any {
 }
 
 
-def _park_conn(info: any, conn: any, in_txn: bool, listened: bool) -> None {
+def _park_conn(info: any, conn: any, in_txn: bool, listened: bool, use_pool: bool = True) -> None {
     import from jaclang.data.pgpool { pool_enabled, release }
     if conn is None {
+        return;
+    }
+    if not use_pool {
+        conn.close();
         return;
     }
     if not pool_enabled() or getattr(conn, '_closed', False) {
@@ -1403,6 +1407,6 @@ impl PgStore.close -> None {
         self._side_listened = False;
     }
     self._join_listen_thread(parked);
-    _park_conn(self.conninfo, main_conn, was_txn, False);
-    _park_conn(self.conninfo, side_conn, False, listened);
+    _park_conn(self.conninfo, main_conn, was_txn, False, self.use_pool);
+    _park_conn(self.conninfo, side_conn, False, listened, self.use_pool);
 }

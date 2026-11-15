@@ -868,186 +868,22 @@ test "traversing save" {
     }
 }
 
-test "custom access validation" {
+test "custom access fixture fails during class loading" {
     _tmpdir = mkdtemp();
     _orig_base = Jac.get_base_path_dir();
     Jac.set_base_path(_tmpdir);
     try {
-        ##############################################
-        #              CREATE OTHER ROOT             #
-        ##############################################
-        captured = capture_start();
-        execution.run(
-            filename=os.path.join(FIXTURES, "custom_access_validation.jac"),
-            entry_name="create_other_root",
-            args=[]
-        );
-
-        other_root = capture_get(captured).strip();
-
-        ##############################################
-        #                 CREATE NODE                #
-        ##############################################
-        captured = capture_start();
-        execution.run(
-            filename=os.path.join(FIXTURES, "custom_access_validation.jac"),
-            entry_name="create",
-            args=[]
-        );
-        nd_str = capture_get(captured).strip();
-
-        ##############################################
-        #                 CHECK NODE                 #
-        ##############################################
-
-        # BY OWNER
-        captured = capture_start();
-        execution.run(
-            filename=os.path.join(FIXTURES, "custom_access_validation.jac"),
-            entry_name="check",
-            args=[],
-            nd=nd_str
-        );
-
-        assert capture_get(captured).strip() == "A(val1='NO_ACCESS', val2=0)";
-
-        # BY OTHER
-        captured = capture_start();
-        execution.run(
-            filename=os.path.join(FIXTURES, "custom_access_validation.jac"),
-            entry_name="check",
-            args=[],
-            root_id=other_root,
-            nd=nd_str
-        );
-
-        assert capture_get(captured).strip() == "";
-
-        ##############################################
-        #       UPDATE NODE (GIVE READ ACCESS)       #
-        ##############################################
-
-        # UPDATE BY OWNER
-        execution.run(
-            filename=os.path.join(FIXTURES, "custom_access_validation.jac"),
-            entry_name="update",
-            args=_as_any(["READ", None]),
-            nd=nd_str
-        );
-
-        # CHECK BY OTHER
-        captured = capture_start();
-        execution.run(
-            filename=os.path.join(FIXTURES, "custom_access_validation.jac"),
-            entry_name="check",
-            args=[],
-            root_id=other_root,
-            nd=nd_str
-        );
-
-        assert capture_get(captured).strip() == "A(val1='READ', val2=0)";
-
-        ##############################################
-        #     UPDATE NODE (BUT STILL READ ACCESS)    #
-        ##############################################
-
-        # UPDATE BY OTHER
-        execution.run(
-            filename=os.path.join(FIXTURES, "custom_access_validation.jac"),
-            entry_name="update",
-            args=_as_any([None, 1]),
-            root_id=other_root,
-            nd=nd_str
-        );
-
-        # CHECK BY OTHER
-        captured = capture_start();
-        execution.run(
-            filename=os.path.join(FIXTURES, "custom_access_validation.jac"),
-            entry_name="check",
-            args=[],
-            root_id=other_root,
-            nd=nd_str
-        );
-
-        assert capture_get(captured).strip() == "A(val1='READ', val2=0)";
-
-        ##############################################
-        #       UPDATE NODE (GIVE WRITE ACCESS)      #
-        ##############################################
-
-        # UPDATE BY OWNER
-        execution.run(
-            filename=os.path.join(FIXTURES, "custom_access_validation.jac"),
-            entry_name="update",
-            args=_as_any(["WRITE", None]),
-            nd=nd_str
-        );
-
-        # UPDATE BY OTHER
-        execution.run(
-            filename=os.path.join(FIXTURES, "custom_access_validation.jac"),
-            entry_name="update",
-            args=_as_any([None, 2]),
-            root_id=other_root,
-            nd=nd_str
-        );
-
-        # CHECK BY OTHER
-        captured = capture_start();
-        execution.run(
-            filename=os.path.join(FIXTURES, "custom_access_validation.jac"),
-            entry_name="check",
-            args=[],
-            root_id=other_root,
-            nd=nd_str
-        );
-
-        assert capture_get(captured).strip() == "A(val1='WRITE', val2=2)";
-
-        ##############################################
-        #         UPDATE NODE (REMOVE ACCESS)        #
-        ##############################################
-
-        # UPDATE BY OWNER
-        execution.run(
-            filename=os.path.join(FIXTURES, "custom_access_validation.jac"),
-            entry_name="update",
-            args=_as_any(["NO_ACCESS", None]),
-            nd=nd_str
-        );
-
-        # UPDATE BY OTHER
-        execution.run(
-            filename=os.path.join(FIXTURES, "custom_access_validation.jac"),
-            entry_name="update",
-            args=_as_any([None, 5]),
-            root_id=other_root,
-            nd=nd_str
-        );
-
-        # CHECK BY OTHER
-        captured = capture_start();
-        execution.run(
-            filename=os.path.join(FIXTURES, "custom_access_validation.jac"),
-            entry_name="check",
-            args=[],
-            root_id=other_root,
-            nd=nd_str
-        );
-
-        assert capture_get(captured).strip() == "";
-
-        # CHECK BY OWNER
-        captured = capture_start();
-        execution.run(
-            filename=os.path.join(FIXTURES, "custom_access_validation.jac"),
-            entry_name="check",
-            args=[],
-            nd=nd_str
-        );
-
-        assert capture_get(captured).strip() == "A(val1='NO_ACCESS', val2=2)";
+        rejected = False;
+        try {
+            execution.run(
+                filename=os.path.join(FIXTURES, "custom_access_validation.jac"),
+                entry_name="create_other_root",
+                args=[]
+            );
+        } except Exception as error {
+            rejected = 'custom __jac_access__' in str(error);
+        }
+        assert rejected;
     } finally {
         Jac.set_base_path(_orig_base);
         shutil.rmtree(_tmpdir, ignore_errors=True);

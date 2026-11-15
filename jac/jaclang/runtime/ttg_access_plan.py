@@ -1,0 +1,1321 @@
+"""Compile ordinary graph Access demands independently of Visit scheduling.
+
+The existing continuation/region plan remains the Visit scheduling projection.
+This projection adds graph reads in the current ability and statically resolved
+ordinary calls. It never executes a user function, modifies a queue, or infers
+a callee from its name alone. Unknown calls/effects end an admitted region,
+not analysis of the rest of the ability. Resumed regions bind live locals at
+compiler-inserted statement hooks reached by native control flow.
+"""
+import ast
+import copy
+import json
+import operator
+from time import perf_counter
+from uuid import UUID
+
+from jaclang.compiler.frontend import unitree as u
+from jaclang.runtime.ttg_access_graph import text, children, builtin_jobj_available, builtin_available
+
+
+class Unresolved(ValueError):
+    pass
+
+
+class DeferredGuard(Unresolved):
+    """A safe condition needs a native value that is not available yet."""
+
+
+def path(origin, node_type=None, hops=()):
+    return dict(origin=origin, node_type=node_type, hops=list(hops))
+
+
+class AccessCompiler:
+    def __init__(self, arch):
+        self.arch = arch
+        self.module = arch.find_parent_of_type(u.Module)
+        self.types = {}
+        self.functions = {}
+        self.methods = {}
+        for item in self.module.body:
+            if isinstance(item, u.Archetype):
+                self.types[item.name.value] = item
+                for method in item.get_methods():
+                    self.methods[(item.name.value, method.py_resolve_name())] = method
+            elif isinstance(item, u.Ability):
+                self.functions[item.py_resolve_name()] = item
+        self.demands = []
+        self.rejections = []
+        self.stack = []
+        self.guards = []
+        self.visit = False
+        self.builtin_jobj = builtin_jobj_available(self.module)
+        self.blocked = []
+        self.guard_wait_sites = []
+        self.builtin_isinstance = builtin_available(self.module, 'isinstance')
+
+    def reject(self, node, reason):
+        self.rejections.append(dict(file=node.loc.mod_path, line=node.loc.first_line,
+                                    reason=reason, calls=list(self.stack)))
+
+    def scalar(self, node, env=None):
+        """Serializable closed scalar grammar; evaluated only from safe facts."""
+        try:
+            value = ast.parse(text(node), mode='eval').body
+        except SyntaxError as exc:
+            raise Unresolved('Unsupported scalar syntax') from exc
+        def lower(n):
+            if isinstance(n, ast.Name) and env is not None:
+                binding = env.get(n.id)
+                if binding and 'scalar' in binding:
+                    return copy.deepcopy(binding['scalar'])
+            if isinstance(n, ast.Constant) and type(n.value) in (str, int, float, bool, type(None)):
+                return ['constant', n.value]
+            if isinstance(n, ast.Call) and isinstance(n.func, ast.Name) and n.func.id == 'isinstance' and self.builtin_isinstance and len(n.args) == 2 and not n.keywords:
+                value, kind = n.args
+                binding = (env or {}).get(value.id) if isinstance(value, ast.Name) else None
+                type_binding = (env or {}).get(kind.id) if isinstance(kind, ast.Name) else None
+                name = type_binding.get('type_name') if type_binding else kind.id if isinstance(kind, ast.Name) and kind.id not in (env or {}) else None
+                declared = self.types.get(name)
+                if binding and 'hops' in binding and not binding['hops'] and declared is not None and declared.arch_type.value == 'node':
+                    return ['node_isinstance', copy.deepcopy(binding), name]
+                raise Unresolved('isinstance requires a bound object and exact declared node class')
+            if isinstance(n, ast.Attribute) and isinstance(n.value, ast.Name) and n.value.id in ('self', 'here'):
+                receiver = (env or {}).get(n.value.id)
+                if receiver and 'hops' in receiver and (n.value.id == 'self' or receiver['origin'] != 'here' or receiver['hops']):
+                    raise Unresolved('Callee receiver field predicate requires live binding')
+                return ['field', n.value.id, n.attr]
+            if isinstance(n, ast.Call) and isinstance(n.func, ast.Name) and n.func.id == 'jid' and not n.keywords and len(n.args) == 1 and isinstance(n.args[0], ast.Name) and n.args[0].id in ('here', 'root') and 'jid' not in self.functions:
+                return ['identity', n.args[0].id]
+            if isinstance(n, ast.UnaryOp) and isinstance(n.op, ast.Not):
+                return ['not', lower(n.operand)]
+            if isinstance(n, ast.BoolOp):
+                return ['and' if isinstance(n.op, ast.And) else 'or', *[lower(v) for v in n.values]]
+            if isinstance(n, ast.Compare) and len(n.ops) == 1 and type(n.ops[0]) in (ast.Eq, ast.NotEq, ast.Lt, ast.LtE, ast.Gt, ast.GtE):
+                return ['compare', type(n.ops[0]).__name__, lower(n.left), lower(n.comparators[0])]
+            raise Unresolved('Scalar depends on unresolved local/call/effect')
+        return lower(value)
+
+    def query(self, node, env):
+        if node.edges_only or node.is_async:
+            raise Unresolved('Edge-only/asynchronous Access not admitted')
+        items = node.chain
+        explicit = items and not isinstance(items[0], (u.EdgeOpRef, u.FilterCompr))
+        base = self.expr(items[0], env) if explicit else env.get('here')
+        if not base or 'hops' not in base:
+            raise Unresolved('Graph Access origin is unresolved')
+        hops = copy.deepcopy(base['hops'])
+        added = 0
+        for item in items[1:] if explicit else items:
+            if isinstance(item, u.EdgeOpRef):
+                edge = None
+                if item.filter_cond is not None:
+                    if item.filter_cond.compares:
+                        raise Unresolved('Edge predicates not admitted in Access v1')
+                    if item.filter_cond.f_type is not None:
+                        if not isinstance(item.filter_cond.f_type, u.Name):
+                            raise Unresolved('Dynamic edge type')
+                        edge = item.filter_cond.f_type.value
+                # The enum's numeric values are the graph-query ABI.
+                direction = int(item.edge_dir.value)
+                hops.append(dict(edge=edge, node=None, direction=direction, predicates=[]))
+                added += 1
+            elif isinstance(item, u.FilterCompr) and added:
+                if item.f_type is not None:
+                    if not isinstance(item.f_type, u.Name):
+                        raise Unresolved('Dynamic node type')
+                    hops[-1]['node'] = item.f_type.value
+                for predicate in item.compares:
+                    if not isinstance(predicate, u.CompareExpr) or not isinstance(predicate.left, u.Name) or len(predicate.rights) != 1:
+                        raise Unresolved('Unsupported graph predicate')
+                    expr = self.scalar(predicate.rights[0])
+                    if expr[0] != 'constant':
+                        raise Unresolved('Only constant query predicates admitted initially')
+                    op = predicate.ops[0].value
+                    if op not in ('==', '!=', '<', '<=', '>', '>='):
+                        raise Unresolved('Unsupported predicate operator')
+                    hops[-1]['predicates'].append([predicate.left.value, op, expr[1]])
+            else:
+                raise Unresolved('Graph query target constraint is unresolved')
+        if not added:
+            raise Unresolved('Graph query has no supported hop')
+        result = path(base['origin'], hops[-1]['node'], hops)
+        if 'lookup_id' in base:
+            result['lookup_id'] = copy.deepcopy(base['lookup_id'])
+        if 'local_name' in base:
+            result['local_name'] = base['local_name']
+        if base.get('singletons'):
+            result['singletons'] = list(base['singletons'])
+        demand = dict(kind='Access', access_kind='graph_query', id=len(self.demands), path=result,
+                      guards=copy.deepcopy(self.guards), calls=list(self.stack),
+                      file=node.loc.mod_path, line=node.loc.first_line,
+                      column=node.loc.col_start,
+                      scheduling='visit_projection' if self.visit else 'ordinary_access')
+        self.demands.append(demand)
+        return result
+
+    def expr(self, node, env):
+        if node is None:
+            return None
+        if isinstance(node, (u.Name, u.SpecialVarRef)):
+            name = text(node)
+            if name in env:
+                return env[name]
+            if name in self.types:
+                return {'type_name': name}
+            return None
+        if isinstance(node, u.AtomUnit):
+            return self.expr(node.value, env)
+        if isinstance(node, u.EdgeRefTrailer):
+            return self.query(node, env)
+        if isinstance(node, u.AtomTrailer):
+            base = self.expr(node.target, env)
+            if not node.is_attr:
+                # Choosing index zero is only projected when the full path is
+                # singleton at runtime. Never substitute all rows for [0].
+                if base and text(node.right).replace(' ', '') == '[0]':
+                    base = copy.deepcopy(base)
+                    base.setdefault('singletons', []).append(len(base['hops']))
+                    return base
+                self.expr(node.right, env)
+            return None
+        if isinstance(node, u.ListCompr):
+            local = dict(env)
+            for clause in node.compr:
+                value = self.expr(clause.collection, local)
+                if not isinstance(clause.target, u.Name) or clause.conditional:
+                    raise Unresolved('Conditional/destructuring comprehension')
+                local[clause.target.value] = value
+            self.expr(node.out_expr, local)
+            return None
+        if isinstance(node, u.FuncCall):
+            return self.call(node, env)
+        if isinstance(node, u.BoolExpr):
+            # Reads of the condition are dependencies in every expression
+            # context. Never eagerly walk a short-circuited right operand.
+            old = self.guards
+            try:
+                for index, value in enumerate(node.values):
+                    self.expr(value, env)
+                    if index + 1 < len(node.values):
+                        condition = self.scalar(value, env)
+                        self.guards = self.guards + [[condition, node.op.value == 'and']]
+            finally:
+                self.guards = old
+            return None
+        if isinstance(node, u.IfElseExpr):
+            # No unconditional descent into both alternatives.
+            raise Unresolved('Conditional expression requires selected-branch binding')
+        if isinstance(node, u.CompareExpr) and len(node.rights) > 1:
+            raise Unresolved('Chained comparison requires short-circuit binding')
+        # Connections/deletions are graph effects, not ordinary expressions.
+        if isinstance(node, (u.ConnectOp, u.DisconnectOp)):
+            raise Unresolved('Graph mutation boundary')
+        for child in children(node):
+            self.expr(child, env)
+        return None
+
+    def argument(self, node, env):
+        value = self.expr(node, env)
+        if value is None:
+            try:
+                return {'scalar': self.scalar(node, env)}
+            except Unresolved:
+                pass
+        return value
+
+    def call(self, call, env):
+        target = call.target
+        callee = None
+        receiver = None
+        name = text(target)
+        if isinstance(target, u.Name):
+            if target.value == 'jobj' and self.builtin_jobj:
+                args = list(call.params or [])
+                if len(args) != 1 or isinstance(args[0], u.KWPair) and args[0].key.value != 'id':
+                    raise Unresolved('Unsupported jobj argument binding')
+                arg = args[0].value if isinstance(args[0], u.KWPair) else args[0]
+                identity = self.scalar(arg, env)
+                result = path('lookup')
+                result['lookup_id'] = identity
+                self.demands.append(dict(kind='Access', access_kind='lookup_by_id',
+                    id=len(self.demands), path=copy.deepcopy(result), guards=copy.deepcopy(self.guards),
+                    calls=list(self.stack), file=call.loc.mod_path, line=call.loc.first_line,
+                    column=call.loc.col_start, scheduling='ordinary_access'))
+                return result
+            callee = self.functions.get(target.value)
+            # Arguments are evaluated before the call, even at an unknown call.
+            arguments = [self.argument(p.value if isinstance(p, u.KWPair) else p, env) for p in call.params or []]
+            if callee is None:
+                if target.value == 'cast' and len(arguments) == 2:
+                    # typing.cast does not validate its type. Preserve identity
+                    # but never infer a runtime receiver class from the cast.
+                    return arguments[1]
+                declared = self.types.get(target.value)
+                data_constructor = declared is not None and declared.arch_type.value == 'obj' and not declared.get_methods() and not declared.base_classes
+                if target.value in ('jid', 'len', 'sum', 'max', 'min', 'sorted', 'isinstance', 'cast') or data_constructor:
+                    return None
+                raise Unresolved('Unresolved call: ' + name)
+        elif isinstance(target, u.AtomTrailer) and target.is_attr and isinstance(target.right, u.Name):
+            receiver = self.expr(target.target, env)
+            arguments = [self.argument(p.value if isinstance(p, u.KWPair) else p, env) for p in call.params or []]
+            if receiver and receiver.get('node_type'):
+                callee = self.methods.get((receiver['node_type'], target.right.value))
+            if callee is None:
+                raise Unresolved('Unresolved receiver/method: ' + name)
+        else:
+            raise Unresolved('Dynamic callee')
+        if not isinstance(callee.signature, u.FuncSignature) or any(isinstance(p, u.KWPair) for p in call.params or []):
+            raise Unresolved('Callee signature/keyword binding not supported')
+        params = list(callee.signature.get_parameters())
+        if len(params) != len(arguments):
+            raise Unresolved('Argument binding does not match declaration')
+        if id(callee) in [item[0] for item in getattr(self, '_active_calls', [])]:
+            raise Unresolved('Recursive ordinary call')
+        local = {'root': env['root']}
+        if receiver:
+            local['self'] = receiver
+            # Implicit graph origins inside a node method refer to its node.
+            local['here'] = receiver
+        for param, value in zip(params, arguments):
+            local[param.name.value] = value
+        previous = getattr(self, '_active_calls', [])
+        self._active_calls = previous + [(id(callee), name)]
+        self.stack.append(name)
+        try:
+            before = len(self.rejections)
+            result = self.block(self.body(callee), local)
+            if len(self.rejections) != before:
+                raise Unresolved('Callee prefix ended at an unresolved effect: ' + name)
+            return result
+        finally:
+            self.stack.pop()
+            self._active_calls = previous
+
+    @staticmethod
+    def body(ability):
+        body = ability.body
+        if isinstance(body, u.ImplDef):
+            body = body.body
+        if not isinstance(body, list):
+            raise Unresolved('Missing function body')
+        return body
+
+    def block(self, statements, env):
+        for stmt in statements:
+            first_demand = len(self.demands)
+            try:
+                if isinstance(stmt, u.Assignment):
+                    value = self.expr(stmt.value, env)
+                    if len(stmt.target) != 1 or not isinstance(stmt.target[0], u.Name) or stmt.aug_op:
+                        raise Unresolved('Nonlocal/augmented write boundary')
+                    if value is None:
+                        try:
+                            value = {'scalar': self.scalar(stmt.value, env)}
+                        except Unresolved:
+                            pass
+                    env[stmt.target[0].value] = value
+                elif isinstance(stmt, u.VisitStmt):
+                    old = self.visit
+                    self.visit = True
+                    try:
+                        self.expr(stmt.target, env)
+                    finally:
+                        self.visit = old
+                    # Enqueue is represented separately; no simulated method
+                    # call or invented Access for visit xs.
+                elif isinstance(stmt, u.IfStmt):
+                    # Same Access/call traversal as assignments and returns.
+                    # Extracting reads does not imply knowing the return value.
+                    self.expr(stmt.condition, env)
+                    if self.stack:
+                        raise Unresolved('Callee guard receiver binding is not admitted yet')
+                    condition = self.scalar(stmt.condition, env)
+                    old = self.guards
+                    self.guards = old + [[condition, True]]
+                    self.block(stmt.body, dict(env))
+                    self.guards = old + [[condition, False]]
+                    other = stmt.else_body
+                    if other is not None:
+                        self.block([other] if isinstance(other, u.IfStmt) else other.body, dict(env))
+                    self.guards = old
+                    # No unproven reaching values after a branch merge.
+                    raise Unresolved('Branch continuation requires a merged state')
+                elif isinstance(stmt, (u.ReportStmt, u.ReturnStmt)):
+                    value = self.expr(stmt.expr, env)
+                    if isinstance(stmt, u.ReturnStmt):
+                        return value
+                elif isinstance(stmt, u.InForStmt):
+                    value = self.expr(stmt.collection, env)
+                    if not isinstance(stmt.target, u.Name) or stmt.else_body:
+                        raise Unresolved('Destructured/else loop')
+                    local = dict(env)
+                    local[stmt.target.value] = value
+                    self.block(stmt.body, local)
+                    raise Unresolved('Loop continuation requires effect summary')
+                elif isinstance(stmt, u.ExprStmt):
+                    self.expr(stmt.expr, env)
+                else:
+                    raise Unresolved('Unsupported statement: ' + type(stmt).__name__)
+            except Unresolved as exc:
+                self.reject(stmt, str(exc))
+                if not self.stack:
+                    self.blocked.append(stmt)
+                return None
+            finally:
+                if not self.stack and any(self.needs_live_guard(d['guards']) for d in self.demands[first_demand:]):
+                    self.guard_wait_sites.append(stmt)
+        return None
+
+    @staticmethod
+    def needs_live_guard(value):
+        if not isinstance(value, list):
+            return False
+        if value and value[0] == 'node_isinstance':
+            return value[1]['origin'] in ('lookup', 'local')
+        return any(AccessCompiler.needs_live_guard(v) for v in value)
+
+    def resumed_regions(self, ability, trigger, blocked):
+        """Analyze suffixes using live bindings, never guessing branch outcomes.
+
+        Hook coordinates name a statement BEFORE which the hook executes.
+        Branch bodies and joins are distinct native control-flow locations.
+        No loop/exception/function bodies are speculatively traversed here.
+        """
+        body = self.body(ability)
+        sites, successors, unknown_branches = {}, {}, []
+        names = set()
+        for node in ability.flatten():
+            if isinstance(node, u.Assignment):
+                names.update(t.value for t in node.target if isinstance(t, u.Name))
+        def scan(statements):
+            for i, stmt in enumerate(statements):
+                sites[id(stmt)] = (stmt, statements[i:])
+                if i + 1 < len(statements):
+                    successors[id(stmt)] = statements[i + 1]
+                if isinstance(stmt, u.IfStmt):
+                    try:
+                        self.scalar(stmt.condition, {})
+                    except Unresolved:
+                        if stmt.body:
+                            unknown_branches.append(stmt.body[0])
+                        other = stmt.else_body
+                        if isinstance(other, u.IfStmt):
+                            unknown_branches.append(other)
+                        elif other is not None and other.body:
+                            unknown_branches.append(other.body[0])
+                    scan(stmt.body)
+                    other = stmt.else_body
+                    if other is not None:
+                        scan([other] if isinstance(other, u.IfStmt) else other.body)
+        scan(body)
+        # Retry type-dependent accesses at the native statement, after earlier
+        # jobj/assignments have actually bound the object. No native fetch here.
+        pending = list(unknown_branches) + list(self.guard_wait_sites)
+        pending.extend(successors[id(s)] for s in blocked if id(s) in successors)
+        seen, regions = set(), []
+        while pending:
+            start = pending.pop(0)
+            if id(start) in seen or id(start) not in sites:
+                continue
+            seen.add(id(start))
+            compiler = AccessCompiler(self.arch)
+            env = {n: dict(path('local'), local_name=n, scalar=['local', n]) for n in names}
+            env.update(here=path('here', trigger), root=path('root', 'Root'))
+            compiler.block(sites[id(start)][1], env)
+            pending.extend(successors[id(s)] for s in compiler.blocked if id(s) in successors)
+            pending.extend(compiler.guard_wait_sites)
+            demands = [d for d in compiler.demands if d['scheduling'] == 'ordinary_access']
+            if not demands:
+                continue
+            regions.append(dict(id=len(regions), ability=ability.py_resolve_name(),
+                trigger=trigger, file=start.loc.mod_path, line=start.loc.first_line,
+                column=start.loc.col_start, placement='before_statement',
+                binding='live_locals_after_native_control', demands=demands,
+                rejections=compiler.rejections))
+        return regions
+
+    def compile(self):
+        abilities = {}
+        for ability in self.arch.get_methods():
+            if not isinstance(ability.signature, u.EventSignature):
+                continue
+            names = ability.event_trigger_type_names() or []
+            if not names and isinstance(ability.signature.arch_tag_info, u.Name):
+                names = [ability.signature.arch_tag_info.value]
+            if len(names) != 1:
+                continue
+            self.demands, self.rejections, self.stack, self.guards = [], [], [], []
+            self.blocked = []
+            self.guard_wait_sites = []
+            name = ability.py_resolve_name()
+            env = {'here': path('here', names[0]), 'root': path('root', 'Root')}
+            try:
+                self.block(self.body(ability), env)
+            except Unresolved as exc:
+                self.reject(ability, str(exc))
+            abilities[name] = dict(trigger=names[0], demands=self.demands,
+                                   rejections=self.rejections,
+                                   resumed_regions=self.resumed_regions(ability, names[0], self.blocked))
+        return dict(version=4, abilities=abilities,
+                    contract='Access decides payload demand; Visit scheduling is separate. Unknown effects terminate speculative regions. Later native branch/body/join hooks bind live locals, without evaluating unknown conditions or reusing stale pre-call bindings. Loops and exception regions are not resumed yet.')
+
+
+def compile_access_plan(arch, graph=None):
+    plan = AccessCompiler(arch).compile()
+    plan['background_sql'] = compile_background_sql(plan, arch, graph)
+    return plan
+
+
+def scalar_value(spec, walker_facts, node_facts, origin, root, local_values=None, node_predicate=None):
+    kind = spec[0]
+    if kind == 'constant':
+        return spec[1]
+    if kind == 'node_isinstance':
+        if node_predicate is None:
+            raise Unresolved('Node type predicate requires a live binding')
+        return node_predicate(spec[1], spec[2])
+    if kind == 'local':
+        value = (local_values or {}).get(spec[1])
+        if local_values is None or spec[1] not in local_values or type(value) not in (bool, int, float, str, type(None)):
+            raise Unresolved('Unavailable/nonprimitive live local scalar')
+        return value
+    if kind == 'field':
+        facts = walker_facts if spec[1] == 'self' else node_facts
+        if facts.get(spec[2] + '::unsafe') or spec[2] not in facts:
+            raise Unresolved('Unavailable/unsafe scalar')
+        value = facts[spec[2]]
+        if type(value) not in (bool, int, float, str, type(None)):
+            raise Unresolved('Nonprimitive scalar')
+        return value
+    if kind == 'identity':
+        anchor = origin if spec[1] == 'here' else root
+        if anchor is None:
+            raise Unresolved('Missing identity')
+        return anchor.id.hex
+    if kind == 'not':
+        return not scalar_value(spec[1], walker_facts, node_facts, origin, root, local_values, node_predicate)
+    if kind in ('and', 'or'):
+        for child in spec[1:]:
+            value = scalar_value(child, walker_facts, node_facts, origin, root, local_values, node_predicate)
+            if kind == 'and' and not value or kind == 'or' and value:
+                return value
+        return value
+    if kind == 'compare':
+        ops = {'Eq': operator.eq, 'NotEq': operator.ne, 'Lt': operator.lt,
+               'LtE': operator.le, 'Gt': operator.gt, 'GtE': operator.ge}
+        return ops[spec[1]](scalar_value(spec[2], walker_facts, node_facts, origin, root, local_values, node_predicate),
+                            scalar_value(spec[3], walker_facts, node_facts, origin, root, local_values, node_predicate))
+    raise Unresolved('Unknown scalar instruction')
+
+
+def lookup_identity(spec, walker_facts, node_facts, origin, root, local_values=None):
+    """Bind builtin jobj without invoking it or a user conversion method."""
+    value = scalar_value(spec, walker_facts, node_facts, origin, root, local_values)
+    if type(value) is not str:
+        raise Unresolved('jobj ID is not an exact string')
+    if value == 'root':
+        if root is None:
+            raise Unresolved('Missing user root')
+        return root.id
+    return UUID(value)
+
+
+def prefetch_accesses(state, graph, scope, point, region=None, local_values=None):
+    """Resolve ordinary Access paths and dispatch payload; never enqueue nodes."""
+    from jaclang.runtime.ttg_continuation import continuation_type, known_node_fields
+    from jaclang.runtime.ttg_dependencies import _trace_safe_storage
+    from jaclang.runtime.archetype import Archetype, NodeArchetype
+    from jaclang.runtime.graph_query import GraphQuery, QHop, QPred
+    from jaclang.data.query_planner import resolve_ttg_path, _topology_node_ids
+    from jaclang.runtime.ttg_dependency_prefetch import dispatch_fused_payload, model_ability_key
+    if not state.fused_sql or graph.events[point].kind != 'entry' or scope.disengaged:
+        return
+    ability = graph.events[point].ability
+    program = region if region is not None else graph.access_plan.get('abilities', {}).get(ability)
+    if not program or not scope.path:
+        return
+    anchor = scope.path[-1]
+    expected = continuation_type(scope.wlk, program['trigger'])
+    if expected is None or type(anchor.archetype) is not expected:
+        return
+    if not _trace_safe_storage(type(scope.wlk)) or type(scope.wlk).__getattribute__ is not Archetype.__getattribute__:
+        return
+    if not _trace_safe_storage(expected) or expected.__getattribute__ is not NodeArchetype.__getattribute__:
+        return
+    mem = state.ctx.mem
+    facts = known_node_fields(anchor.archetype)
+    walker_facts = known_node_fields(scope.wlk)
+    root = state.ctx.user_root
+    def node_predicate(binding, type_name):
+        """Prove builtin isinstance from existing objects; never materialize one."""
+        wanted = continuation_type(scope.wlk, type_name)
+        if type(wanted) is not type or not issubclass(wanted, NodeArchetype):
+            raise Unresolved('Unsupported isinstance target')
+        if binding['origin'] == 'local':
+            if local_values is None or binding['local_name'] not in local_values:
+                raise Unresolved('Unbound isinstance operand')
+            value = local_values[binding['local_name']]
+        elif binding['origin'] == 'lookup':
+            uid = lookup_identity(binding['lookup_id'], walker_facts, facts, anchor, root, local_values)
+            bound = mem.__mem__.get(uid)
+            if bound is None or not bound.is_populated():
+                raise DeferredGuard('isinstance awaits native object materialization')
+            value = bound.archetype
+        elif binding['origin'] in ('root', 'here'):
+            bound = root if binding['origin'] == 'root' else anchor
+            if bound is None:
+                raise Unresolved('Missing instanceof origin')
+            value = bound.archetype
+        else:
+            raise Unresolved('Unresolved isinstance operand')
+        actual = type(value)
+        if value is None or actual in (bool, int, float, str):
+            return False
+        if type(actual) is not type or not issubclass(actual, NodeArchetype) or not _trace_safe_storage(actual) or actual.__getattribute__ is not NodeArchetype.__getattribute__:
+            raise Unresolved('Unsafe isinstance operand')
+        return wanted in type.__getattribute__(actual, '__mro__')
+    ids = []
+    seen_paths = set()
+    with mem._raw_lock:
+        excluded = set(mem.__mem__) | set(mem.__raw_mem__) | state.submitted | set(mem._deleted)
+    limit = state.max_length - len(state.submitted)
+    if limit <= 0:
+        return
+    for demand in program['demands']:
+        if demand['scheduling'] != 'ordinary_access':
+            continue
+        try:
+            if any(bool(scalar_value(g, walker_facts, facts, anchor, root, local_values, node_predicate)) != wanted for g, wanted in demand['guards']):
+                state.fusion['access_guard_skips'] += 1
+                continue
+            spec = demand['path']
+            if spec['origin'] == 'lookup':
+                origin_id = lookup_identity(spec['lookup_id'], walker_facts, facts, anchor, root, local_values)
+            elif spec['origin'] == 'local':
+                value = (local_values or {}).get(spec['local_name'])
+                if not isinstance(value, NodeArchetype) or type(value).__getattribute__ is not NodeArchetype.__getattribute__ or not _trace_safe_storage(type(value)):
+                    raise Unresolved('Live Access origin is not an ordinary node')
+                # Only an already materialized object's existing native anchor.
+                # Do not invoke a descriptor, fetch a node, or trust cast/type hints.
+                bound = object.__getattribute__(value, '__dict__').get('__jac__')
+                if bound is None or bound.archetype is not value or type(bound.id) is not UUID:
+                    raise Unresolved('Live Access origin has no cached anchor')
+                origin_id = bound.id
+            else:
+                origin = root if spec['origin'] == 'root' else anchor
+                if origin is None:
+                    continue
+                origin_id = origin.id
+            if demand.get('access_kind') == 'lookup_by_id':
+                if origin_id not in excluded and len(ids) < limit:
+                    ids.append(origin_id)
+                    excluded.add(origin_id)
+                    state.fusion['access_lookup_ids'] += 1
+                else:
+                    state.fusion['access_lookup_skips'] += 1
+                continue
+            if not spec['hops']:
+                continue
+            key = (origin_id, json.dumps(spec, sort_keys=True))
+            if key in seen_paths:
+                continue
+            seen_paths.add(key)
+            hops = []
+            for hop in spec['hops']:
+                edge = continuation_type(scope.wlk, hop['edge']) if hop['edge'] else None
+                node = continuation_type(scope.wlk, hop['node']) if hop['node'] else None
+                if hop['edge'] and edge is None or hop['node'] and node is None:
+                    raise Unresolved('Unresolved Access type')
+                hops.append(QHop(dir=hop['direction'], edge=edge, nd=node,
+                                 preds=[QPred(field=f, op=o, value=v) for f, o, v in hop['predicates']]))
+            query = GraphQuery([], hops=hops)
+            # A static region may already have published this exact filtered
+            # native path. Reuse its actor-bound, transaction-epoch cache before
+            # constructing any SQL. Only skip if every payload is also covered.
+            from jaclang.runtime.ttg_templates import cache_key
+            from jaclang.data.query_planner import _acl_pushdown_root
+            from jaclang.runtime.graph_walk import access_gated
+            with mem._lock:
+                mem.read_barrier()
+                actor = _acl_pushdown_root(query, len(hops), mem)
+                key_native = cache_key(query, [origin_id], actor)
+                cached = mem.query_cache_get(key_native) if key_native is not None and (not access_gated() or actor is not None) else None
+                if cached is not None and not cached[1] and all(pair[0] in excluded for pair in cached[0]):
+                    state.fusion['access_cache_complete_skips'] += 1
+                    continue
+            if not any(hop['predicates'] for hop in spec['hops']):
+                # Topology-only resolution does not materialize payload. Avoid
+                # resolving already covered root/helper reads at every entry.
+                cached_ids = _topology_node_ids(mem, [origin_id], query, len(hops))
+                if cached_ids is not None and all(uid in excluded for uid in cached_ids):
+                    state.fusion['access_cache_complete_skips'] += 1
+                    continue
+            for length in spec.get('singletons', []):
+                rows = resolve_ttg_path(mem, GraphQuery([], hops=hops[:length]), origin_id, 1)
+                if rows is None or len(rows) != 1:
+                    raise Unresolved('Indexed Access prefix is not singleton')
+            state.fusion['access_queries'] += 1
+            rows = resolve_ttg_path(mem, query, origin_id, state.max_length)
+            if rows is None:
+                raise Unresolved('Access resolution declined')
+            state.fusion['access_resolved_nodes'] += len(rows)
+            for row in rows:
+                uid = UUID(str(row[0]))
+                if uid not in excluded and len(ids) < limit:
+                    ids.append(uid)
+                    excluded.add(uid)
+        except DeferredGuard:
+            state.fusion['access_guard_waits'] = state.fusion.get('access_guard_waits', 0) + 1
+        except (Unresolved, ValueError, TypeError, KeyError) as exc:
+            state.fusion['access_declines'] += 1
+            state.fusion['access_last_decline'] = str(exc)
+    if not ids:
+        return
+    plan = dict(origin=str(anchor.id), ability=ability, visit_event=point,
+                demand_kind='Access', hops=[], ids=[], status='resolved',
+                decisions=[], demanded=False, decision_ms=0.0, queue_position=0,
+                candidate_at=perf_counter(), resolved_nodes=len(ids),
+                site_key=model_ability_key(state, graph, ability) + ':access',
+                ability_key=model_ability_key(state, graph, ability))
+    state.plans.append(plan)
+    dispatch_fused_payload(state, {len(state.plans) - 1: ids})
+    state.fusion['access_payload_ids'] += len(ids)
+
+
+def access_checkpoint(wlk, serialized, ability, region_id, owner):
+    """A native-control-flow hook; never interprets or replays the condition."""
+    from threading import get_ident
+    from jaclang.runtime.ttg_dependency_prefetch import _active
+    state = _active.get()
+    if state is None or not (state.fused_sql or state.background_sql) or type(wlk) is not owner or state.owner_thread != get_ident():
+        return
+    from jaclang.runtime.osp_kernel import _current_scope
+    from jaclang.runtime.ttg_checkpoints import _capture, cached_checkpoint_plan
+    scope, capture = _current_scope(), _capture.get()
+    if scope is None or capture is None or scope.wlk is not wlk or scope.disengaged or not scope.path:
+        return
+    graph, _ = cached_checkpoint_plan(capture, wlk, serialized)
+    region = graph.access_plan['abilities'][ability]['resumed_regions'][region_id]
+    # Read the original ability frame only after execution actually reaches
+    # this location. No eager Name evaluation or getter calls in generated code.
+    import sys
+    local_values = sys._getframe(1).f_locals
+    if state.background_sql:
+        if state.background_run is not None:
+            state.background_run.enqueue(graph, scope, graph.entries[ability], region, local_values)
+        return
+    state.fusion['access_resume_hooks'] = state.fusion.get('access_resume_hooks', 0) + 1
+    prefetch_accesses(state, graph, scope, graph.entries[ability], region, local_values)
+
+
+def with_access_checkpoint(emitter, statement, emitted) -> list:
+    """Place hooks before exact source statements in their native CG block."""
+    ability = statement.find_parent_of_type(u.Ability)
+    if ability is None:
+        implementation = statement.find_parent_of_type(u.ImplDef)
+        if implementation is not None and isinstance(implementation.decl_link, u.Ability):
+            ability = implementation.decl_link
+    arch = ability.find_parent_of_type(u.Archetype) if ability is not None else None
+    if ability is None or not isinstance(ability.signature, u.EventSignature) or arch is None or arch.arch_type.value != 'walker' or ability.signature.event.value != 'entry':
+        return emitted
+    key = id(arch)
+    if key not in emitter._ttg_plans:
+        from jaclang.runtime.ttg_dependencies import compile_checkpoint_plan
+        plan = compile_checkpoint_plan(arch)
+        emitter._ttg_plans[key] = (plan, json.dumps(plan, separators=(',', ':')))
+    plan, serialized = emitter._ttg_plans[key]
+    regions = plan['access_plan']['abilities'].get(ability.py_resolve_name(), {}).get('resumed_regions', [])
+    matching = [r for r in regions if r['line'] == statement.loc.first_line and r['column'] == statement.loc.col_start and r['file'] == statement.loc.mod_path]
+    if not matching:
+        return emitted
+    assert len(matching) == 1
+    r = matching[0]
+    n = emitter.nod
+    module = n('Call', ['func', 'args', 'keywords'], [emitter.name_load('__import__'),
+        [emitter.const_of('jaclang.runtime.ttg_access_plan')],
+        [n('keyword', ['arg', 'value'], ['fromlist', n('List', ['elts', 'ctx'], [[emitter.const_of('access_checkpoint')], n('Load', [], [])])])]])
+    function = n('Attribute', ['value', 'attr', 'ctx'], [module, 'access_checkpoint', n('Load', [], [])])
+    call = n('Call', ['func', 'args', 'keywords'], [function,
+        [emitter.name_load('self'), emitter.const_of(serialized), emitter.const_of(ability.py_resolve_name()), emitter.const_of(r['id']), emitter.name_load('__class__')], []])
+    hook = n('Expr', ['value'], [call], jac_node=statement)
+    return [hook, *emitted]
+
+
+# Background SQL is a separate opt-in executor. Compiler work is performed only
+# while emitting the checkpoint artifact; native statement execution is retained.
+def _background_chain(ability, compiler, trigger):
+    """One fixed hop; scalar output/cancellation never changes its target.
+
+    This is a syntax certificate for speculative reads, not a walker interpreter.
+    Counter cutoffs and early cancellation deliberately permit bounded overfetch.
+    Unknown calls, mutation and additional visit sites reject the certificate.
+    """
+    visits = []
+    def scalar(node):
+        expression = ast.parse(text(node), mode='eval').body
+        for item in ast.walk(expression):
+            if not isinstance(item, (ast.Expression, ast.Constant, ast.Name, ast.Load,
+                    ast.Attribute, ast.BinOp, ast.UnaryOp, ast.BoolOp, ast.Compare,
+                    ast.Add, ast.Sub, ast.Mult, ast.USub, ast.UAdd, ast.Not, ast.And,
+                    ast.Or, ast.Eq, ast.NotEq, ast.Lt, ast.LtE, ast.Gt, ast.GtE)):
+                raise Unresolved('Unknown recurrence scalar/effect')
+            if isinstance(item, ast.Name) and item.id not in ('self', 'here'):
+                raise Unresolved('Unbound recurrence name')
+    def walk(items):
+        for stmt in items:
+            if isinstance(stmt, u.VisitStmt):
+                if stmt.else_body is not None or stmt.insert_loc is not None:
+                    raise Unresolved('Non-tail queue insertion')
+                visits.append(stmt)
+            elif isinstance(stmt, u.Assignment):
+                if len(stmt.target) != 1:
+                    raise Unresolved('Unknown recurrence assignment')
+                target = ast.parse(text(stmt.target[0]), mode='eval').body
+                if not (isinstance(target, ast.Attribute) and isinstance(target.value, ast.Name) and target.value.id == 'self'):
+                    raise Unresolved('Non-private recurrence write')
+                scalar(stmt.value)
+            elif isinstance(stmt, u.IfStmt):
+                scalar(stmt.condition); walk(stmt.body)
+                if stmt.else_body is not None:
+                    walk([stmt.else_body] if isinstance(stmt.else_body, u.IfStmt) else stmt.else_body.body)
+            elif isinstance(stmt, u.ReportStmt):
+                scalar(stmt.expr)
+            elif isinstance(stmt, u.DisengageStmt):
+                pass
+            else:
+                raise Unresolved('Unknown recurrence statement')
+    try:
+        walk(compiler.body(ability))
+        if len(visits) != 1:
+            return None
+        c = AccessCompiler(compiler.arch)
+        c.visit = True
+        c.query(visits[0].target, {'here':path('here',trigger), 'root':path('root','Root')})
+        demand = c.demands[0]
+        spec = demand['path']
+        if spec['origin'] != 'here' or len(spec['hops']) != 1 or spec['hops'][0]['predicates']:
+            return None
+        if spec['hops'][0]['node'] not in (None, trigger):
+            return None
+        demand['recurrence'] = True
+        demand['certificate'] = 'One fixed here-hop; ordinary scalar output/branch/cancel only. Native cutoff and disengage retained; bounded overfetch permitted. SQL continues only with one exact homogeneous successor.'
+        return demand
+    except (Unresolved, SyntaxError, AttributeError, TypeError):
+        return None
+
+
+def compile_background_sql(plan, arch=None, graph=None):
+    from jaclang.data.sqlcompile import compile_query
+    from jaclang.runtime.graph_query import GraphQuery, QHop, QPred
+    from jaclang.runtime.ttg_templates import sql_descriptor
+    import jaclang.sql as q
+    programs = {}
+    for ability, initial in plan['abilities'].items():
+        regions = [copy.deepcopy(initial), *initial['resumed_regions']]
+        declaration = next((a for a in arch.get_methods() if a.py_resolve_name() == ability), None) if arch is not None else None
+        if declaration is not None:
+            chain = _background_chain(declaration, AccessCompiler(arch), initial['trigger'])
+            if chain is not None:
+                regions[0]['demands'] = [chain]
+        if graph is not None and declaration is not None:
+            # Exact native visit hooks do not speculate across preceding output
+            # or opaque helpers. Their path is reached by native control flow.
+            for visit in declaration.get_all_sub_nodes(u.VisitStmt):
+                event = next((e for e in graph.events if e.kind == 'visit' and e.ability == ability
+                    and e.line == visit.loc.first_line and e.column == visit.loc.col_start), None)
+                if event is None:
+                    continue
+                compiler = AccessCompiler(arch); compiler.visit = True
+                try:
+                    compiler.query(visit.target, {'here':path('here',initial['trigger']), 'root':path('root','Root')})
+                except Unresolved:
+                    continue
+                regions.append(dict(id='visit:' + str(event.id), demands=compiler.demands))
+        for region in regions:
+            key = ability + ':' + str(region.get('id', -1))
+            demands = []
+            for demand in region['demands']:
+                item = copy.deepcopy(demand)
+                spec = item['path']
+                if item['access_kind'] == 'lookup_by_id':
+                    demands.append(item)
+                    continue
+                if not spec['hops'] or spec.get('singletons'):
+                    continue  # Indexed prefixes require native singleton proof.
+                hops = [QHop(dir=h['direction'],
+                    edge=type(h['edge'], (), {}) if h['edge'] else None,
+                    nd=type(h['node'], (), {}) if h['node'] else None,
+                    preds=[QPred(field=f, op=o, value=v) for f,o,v in h['predicates']])
+                    for h in spec['hops']]
+                item['templates'] = {}
+                for gated in (False, True):
+                    compiled = compile_query(GraphQuery([], hops=hops), len(hops),
+                        acl_root=str(UUID(int=1)) if gated else None)
+                    if compiled.residual:
+                        break
+                    params = dict(compiled.params)
+                    params.pop('origin')
+                    slots = [('origin', q.DataType('text[]', False))]
+                    for name in list(params):
+                        if name.endswith('amu') or name.endswith('amt'):
+                            params.pop(name)
+                            slots.append((name, q.DataType('text', False)))
+                    # The unbounded statement defines the exact native cache
+                    # key; the emitted execution statement has a sentinel row.
+                    native = q.CompiledSQL(sql=compiled.sql, params=params, slots=tuple(slots))
+                    bounded = q.CompiledSQL(sql=compiled.sql + ' LIMIT 2049', params=params, slots=tuple(slots))
+                    item['templates']['gated' if gated else 'open'] = {
+                        'native': sql_descriptor(native), 'execute': sql_descriptor(bounded)}
+                if len(item['templates']) == 2:
+                    if item.get('recurrence'):
+                        from jaclang.runtime.ttg_fusion_sql import compile_fused_region
+                        rule = dict(event=0, origin='here', hops=[(h['edge'],h['node'],h['direction']) for h in spec['hops']])
+                        item['linear'] = {}
+                        for gated in (False, True):
+                            actor = dict(uuid=q.slot('actor_uuid',q.uuid_type()),text=q.slot('actor_text',q.text_type())) if gated else None
+                            item['linear']['gated' if gated else 'open'] = sql_descriptor(compile_fused_region(
+                                dict(kind='linear', rules=[rule]), [], actor, 2048, template=True))
+                    demands.append(item)
+            programs[key] = dict(trigger=initial['trigger'], demands=demands)
+    return dict(version=1, max_rows=2048, programs=programs,
+                contract='Finite emitted demands only; unsupported is native, never continuation interpretation')
+
+
+def _background_plain_fields(value):
+    """Capture exact primitives without invoking descriptors or user getters."""
+    from jaclang.runtime.ttg_dependencies import _trace_safe_storage
+    from jaclang.runtime.archetype import Archetype
+    cls = type(value)
+    if not _trace_safe_storage(cls) or cls.__getattribute__ is not Archetype.__getattribute__:
+        raise Unresolved('Unsafe background capture receiver')
+    result = {}
+    for name, item in object.__getattribute__(value, '__dict__').items():
+        if any(name in vars(base) and any('__get__' in vars(t) for t in type(vars(base)[name]).__mro__)
+               for base in cls.__mro__):
+            continue
+        if type(item) in (str, int, float, bool, type(None)):
+            result[name] = item
+    return result
+
+
+_background_pools = {}
+_background_pool_lock = __import__('threading').Lock()
+
+
+def background_job_event(event):
+    """Observer seam: primitive per-job events, never a pool-thread join handle."""
+    pass
+
+
+def background_job_submitted(future, event):
+    """Observation-only Future binding; never join the persistent pool thread."""
+    pass
+
+
+def background_pool_state():
+    """Noncreating inspection for cold/warm experiment labels."""
+    with _background_pool_lock:
+        return {workers: dict(capacity=workers * 2, threads=len(pool._threads))
+                for workers,(pool,gate) in _background_pools.items()}
+
+
+def _background_pool(workers):
+    from concurrent.futures import ThreadPoolExecutor
+    from threading import BoundedSemaphore
+    workers = max(1, min(4, workers))
+    with _background_pool_lock:
+        if workers not in _background_pools:
+            _background_pools[workers] = (
+                ThreadPoolExecutor(max_workers=workers, thread_name_prefix='jac-sql'),
+                BoundedSemaphore(workers * 2))
+        return _background_pools[workers]
+
+
+def _background_submit(pool, job):
+    from contextvars import Context
+    # Free-threaded Python may inherit Context at Thread creation. Enter an
+    # empty Context for submit itself as well as each reused worker execution.
+    return Context().run(pool.submit, Context().run, _background_work, job)
+
+
+def _background_work(job):
+    """Only immutable capture and a private store cross the worker boundary."""
+    from threading import get_ident
+    from types import SimpleNamespace
+    from jaclang.data.store import PgStore, ConnInfo, TxnIsolation
+    from jaclang.data.pgwire import PgWireError
+    from jaclang.runtime.ttg_templates import bind_template
+    from jaclang.data.query_planner import _query_cache_key
+    reader = None
+    event = dict(job_id=job['job_id'], request_id=job['request_id'],
+                 region=job['region'], actor=job['actor'], snapshot=job['snapshot'],
+                 worker_thread=get_ident(), isolation=job['isolation'])
+    try:
+        background_job_event(dict(event, phase='started'))
+        if job['cancel'].is_set():
+            return dict(cancelled=True)
+        # No foreground Store/Session or inherited ExecutionContext is used.
+        reader = PgStore(conninfo=ConnInfo(**job['connection']), use_pool=False)
+        isolation = TxnIsolation.SERIALIZABLE if job['isolation'] == 'serializable' else TxnIsolation.SNAPSHOT_READ_ONLY
+        reader.begin(isolation)
+        if job['isolation'] == 'serializable':
+            reader.rows('SET TRANSACTION READ ONLY', {})
+        import re
+        if re.fullmatch(r'[0-9A-Fa-f]+-[0-9A-Fa-f]+-[0-9]+', job['snapshot']) is None:
+            raise Unresolved('Invalid exported snapshot token')
+        try:
+            reader.rows("SET TRANSACTION SNAPSHOT '" + job['snapshot'] + "'", {})
+        except PgWireError as exc:
+            fields = next((a for a in exc.args if type(a) is dict), {})
+            expired = (fields.get('C') == '42704' and fields.get('M') ==
+                       'snapshot "' + job['snapshot'] + '" does not exist')
+            source_exited = (fields.get('C') == '55000'
+                and fields.get('M') == 'could not import the requested snapshot'
+                and re.fullmatch(r'The source process with PID [1-9][0-9]* is not running anymore\.', fields.get('D', '')) is not None)
+            if job['cancel'].is_set() and (expired or source_exited):
+                background_job_event(dict(event, phase='cancelled', reason='expired_snapshot'))
+                return dict(cancelled=True, reason='expired_snapshot_after_owner_cancel')
+            raise
+        backend = reader.rows('SELECT pg_backend_pid()', {})[0][0]
+        background_job_event(dict(event, phase='imported', backend_pid=int(backend)))
+        puts, ids, coverage = [], [], []
+        seen = set(job['excluded'])
+        root = SimpleNamespace(id=UUID(job['root'])) if job['root'] else None
+        anchor = SimpleNamespace(id=UUID(job['origin']))
+        for demand in job['program']['demands']:
+            if job['cancel'].is_set():
+                return dict(cancelled=True)
+            try:
+                # Scalar evaluation is a bounded expression over frozen facts,
+                # not ability execution or continuation/queue interpretation.
+                if any(bool(scalar_value(g, job['walker'], job['node'], anchor, root,
+                                         job['locals'])) != wanted for g,wanted in demand['guards']):
+                    continue
+                spec = demand['path']
+                if spec['origin'] == 'lookup':
+                    origin = lookup_identity(spec['lookup_id'], job['walker'], job['node'], anchor, root, job['locals'])
+                elif spec['origin'] == 'local':
+                    origin = job['local_origins'][spec['local_name']]
+                elif spec['origin'] == 'root':
+                    if root is None:
+                        continue
+                    origin = root.id
+                else:
+                    origin = anchor.id
+                if demand['access_kind'] == 'lookup_by_id':
+                    if origin not in seen and len(ids) < job['limit']:
+                        ids.append(origin); seen.add(origin)
+                    continue
+                descriptors = demand['templates']['gated' if job['actor'] else 'open']
+                values = {'origin': (str(origin),)}
+                for name,dtype,nullable in descriptors['execute']['slots']:
+                    if name != 'origin':
+                        values[name] = job['actor']
+                if demand.get('linear'):
+                    linear = demand['linear']['gated' if job['actor'] else 'open']
+                    bindings = dict(origin=UUID(str(origin)), source_type=job['source_type'],
+                        source_module=job['source_module'], max_depth=job['limit'] - 1,
+                        row_limit=2049)
+                    if job['actor']:
+                        bindings.update(actor_uuid=UUID(job['actor']), actor_text=job['actor'])
+                    compiled = bind_template(linear, bindings)
+                    rows = reader.rows(compiled.sql, compiled.params)
+                    if len(rows) > 2048:
+                        return dict(overflow=True)
+                    groups, arities = {}, {}
+                    for row in rows:
+                        source = UUID(str(row[2]))
+                        group = groups.setdefault((int(row[1]), source), [])
+                        if row[3] is None:
+                            if any(v is not None for v in row[4:]):
+                                raise Unresolved('Invalid empty background path')
+                        else:
+                            count = int(row[8])
+                            if int(row[7]) != len(group) + 1 or count <= 0 or arities.get((int(row[1]), source), count) != count:
+                                raise Unresolved('Invalid background path order/cardinality')
+                            arities[(int(row[1]), source)] = count
+                            group.append((UUID(str(row[3])), UUID(str(row[4]))))
+                    paths = []
+                    for key,pairs in groups.items():
+                        if len(pairs) != arities.get(key, 0):
+                            raise Unresolved('Incomplete background path')
+                        paths.append((key[1], tuple(pairs)))
+                else:
+                    compiled = bind_template(descriptors['execute'], values)
+                    rows = reader.rows(compiled.sql, compiled.params)
+                    if len(rows) > 2048:
+                        return dict(overflow=True)  # Never publish partial paths.
+                    paths = [(origin, tuple((UUID(str(r[0])), UUID(str(r[1])) if r[1] else None) for r in rows))]
+                for source,pairs in paths:
+                    native_values = dict(values, origin=(str(source),))
+                    native = bind_template(descriptors['native'], native_values)
+                    key = _query_cache_key('pairs', native.sql, native.params, len(spec['hops']))
+                    puts.append((key, (pairs, ())))
+                    shape = job['shapes'].get(demand['id'])
+                    if shape is not None:
+                        puts.append((('ttg_compiled_pairs_v1', (source,), shape, job['actor']), (pairs, ())))
+                    coverage.append(source)
+                    for uid,_ in pairs:
+                        if uid not in seen and len(ids) < job['limit']:
+                            ids.append(uid); seen.add(uid)
+            except (Unresolved, ValueError, TypeError, KeyError):
+                continue  # Unsupported demand is a native miss.
+        loaded = reader.load_full(ids) if ids else {}
+        if job['cancel'].is_set():
+            return dict(cancelled=True)
+        background_job_event(dict(event, phase='completed', backend_pid=int(backend),
+                                 paths=len(coverage), payloads=len(loaded)))
+        return dict(puts=puts, loaded=loaded, coverage=coverage,
+                    path_count=len(coverage),
+                    thread=get_ident(), backend_pid=int(backend))
+    except Exception as exc:
+        # An expired exporter or worker failure must never fail native business.
+        background_job_event(dict(event, phase='failed', error=type(exc).__name__))
+        return dict(error=type(exc).__name__ + ': ' + str(exc))
+    finally:
+        cleanup_errors = []
+        if reader is not None:
+            try:
+                reader.rollback()
+            except Exception as exc:
+                cleanup_errors.append('rollback: ' + str(exc))
+                background_job_event(dict(event, phase='cleanup_failed', error=type(exc).__name__))
+            try:
+                reader.close()
+            except Exception as exc:
+                cleanup_errors.append('close: ' + str(exc))
+                background_job_event(dict(event, phase='cleanup_failed', error=type(exc).__name__))
+        if cleanup_errors:
+            background_job_event(dict(event, phase='finished', cleanup_ok=False))
+            return dict(error='Worker cleanup failed; result discarded: ' + '; '.join(cleanup_errors))
+        background_job_event(dict(event, phase='finished', cleanup_ok=True))
+
+
+class BackgroundSQLRun:
+    """Owner-thread mailbox and snapshot lifetime; workers never access self."""
+    def __init__(self, state):
+        from threading import get_ident
+        self.state, self.mem, self.owner = state, state.ctx.mem, get_ident()
+        self.closed, self.exporting, self.draining = False, False, False
+        self.snapshot, self.epoch, self.isolation = None, None, None
+        self.pending, self.covered, self.raw_ids = {}, set(), set()
+        self.counts = dict(enqueued=0, duplicate_skips=0, queue_full=0, stale=0,
+                           completed=0, published_paths=0, published_payloads=0,
+                           snapshot_exports=0, native_declines=0, worker_errors=0)
+        self.state.fusion['background_sql'] = self.counts
+        self.mem._ttg_background_sql = self
+
+    def invalidate(self):
+        # Called by native Session invalidation; no worker is allowed to mutate
+        # the mailbox, raw memory, query cache, actor or exporting transaction.
+        for future, record in list(self.pending.items()):
+            record['cancel'].set()
+            future.cancel()
+        with self.mem._raw_lock:
+            for uid in self.raw_ids:
+                self.mem.__raw_mem__.pop(uid, None)
+        self.raw_ids.clear()
+        self.covered.clear()
+        self.snapshot, self.epoch = None, None
+
+    def _snapshot(self):
+        import re
+        from jaclang.data.store import PgStore, TxnIsolation
+        mem = self.mem
+        if self.closed or type(mem.store) is not PgStore or mem._dirty or mem._deleted or mem._txn_changed:
+            return False
+        if self.snapshot is not None and self.epoch is mem._query_cache and mem.store.in_txn():
+            return True
+        self.exporting = True
+        try:
+            with mem._lock:
+                mem.read_barrier()  # Native owner only, before the export.
+                if mem._dirty or mem._deleted or mem._txn_changed:
+                    return False
+                isolation = mem.store.txn_isolation()
+                if isolation not in (TxnIsolation.SERIALIZABLE, TxnIsolation.SNAPSHOT_READ_ONLY):
+                    return False
+                token = mem.store.rows('SELECT pg_export_snapshot()', {})[0][0]
+                if type(token) is not str or re.fullmatch(r'[0-9A-Fa-f]+-[0-9A-Fa-f]+-[0-9]+', token) is None:
+                    return False
+                self.snapshot, self.epoch = token, mem._query_cache
+                self.isolation = 'serializable' if isolation is TxnIsolation.SERIALIZABLE else 'repeatable_read'
+                self.counts['snapshot_exports'] += 1
+                return True
+        except Exception as exc:
+            self.state.errors.append('Snapshot exporter failed: ' + type(exc).__name__ + ': ' + str(exc))
+            self.counts['worker_errors'] += 1
+            background_job_event(dict(phase='export_failed', request_id=self.state.cache_token,
+                owner_thread=self.owner, error=type(exc).__name__))
+            return False
+        finally:
+            self.exporting = False
+
+    def enqueue(self, graph, scope, point, region=None, local_values=None):
+        from contextvars import Context
+        from threading import Event, get_ident
+        from jaclang.runtime.ttg_continuation import continuation_type
+        if self.closed or get_ident() != self.owner or scope.disengaged or not scope.path:
+            return
+        self.drain()
+        ability = graph.events[point].ability
+        kind = graph.events[point].kind
+        if kind not in ('entry', 'visit'):
+            return
+        region_id = region.get('id', -1) if region is not None else ('visit:' + str(point) if kind == 'visit' else -1)
+        initial = graph.access_plan.get('background_sql', {}).get('programs', {}).get(ability + ':-1', {})
+        if any(d.get('recurrence') for d in initial.get('demands', [])):
+            region_id = -1  # Same static recurrence at entry and native visit.
+        identity = (getattr(graph, '_model_prefix', graph.walker_name), ability, region_id)
+        program = graph.access_plan.get('background_sql', {}).get('programs', {}).get(ability + ':' + str(region_id))
+        if not program or not program['demands']:
+            self.counts['native_declines'] += 1
+            return
+        anchor = scope.path[-1]
+        expected = continuation_type(scope.wlk, program['trigger'])
+        if expected is None or type(anchor.archetype) is not expected:
+            self.counts['native_declines'] += 1
+            return
+        key = identity + (anchor.id,)
+        if key in self.covered or any(r['region'] == identity for r in self.pending.values()):
+            self.counts['duplicate_skips'] += 1
+            return
+        try:
+            facts = _background_plain_fields(anchor.archetype)
+            walker = _background_plain_fields(scope.wlk)
+            locals_, origins = {}, {}
+            from jaclang.runtime.archetype import NodeArchetype
+            from jaclang.runtime.ttg_dependencies import _trace_safe_storage
+            for name,value in (local_values or {}).items():
+                if type(value) in (str,int,float,bool,type(None)):
+                    locals_[name] = value
+                elif isinstance(value, NodeArchetype) and _trace_safe_storage(type(value)):
+                    bound = object.__getattribute__(value, '__dict__').get('__jac__')
+                    if bound is not None and bound.archetype is value and type(bound.id) is UUID:
+                        origins[name] = bound.id
+            from jaclang.runtime.graph_walk import access_gated
+            root = self.state.ctx.user_root
+            actor = str(root.id) if access_gated() else None
+            # Standard access is a runtime-wide enforced contract in this
+            # baseline. No custom-access implementation is eligible.
+            from jaclang.data.ttg_acl import standard_node_access
+            if not standard_node_access(expected):
+                raise Unresolved('Nonstandard node access')
+            from jaclang.runtime.ttg_frontier import template_type_matches
+            shapes = {}
+            for demand in program['demands']:
+                shape = []
+                cacheable = True
+                for hop in demand['path']['hops']:
+                    types = []
+                    for token in (hop['edge'], hop['node']):
+                        actual = continuation_type(scope.wlk, token) if token else None
+                        if not template_type_matches(actual, token):
+                            raise Unresolved('Unresolved or aliased background path type')
+                        types.append(actual)
+                    predicates = hop['predicates']
+                    if predicates and not all(op == '==' and type(value) is bool for field,op,value in predicates):
+                        cacheable = False
+                    part = (*types, hop['direction'])
+                    shape.append(part + (tuple(tuple(p) for p in predicates),) if predicates else part)
+                shapes[demand['id']] = tuple(shape) if shape and cacheable else None
+        except (Unresolved, ValueError, TypeError):
+            self.counts['native_declines'] += 1
+            return
+        pool, slots = _background_pool(self.state.workers)
+        if not slots.acquire(blocking=False):
+            self.counts['queue_full'] += 1
+            return
+        if not self._snapshot():
+            slots.release()
+            self.counts['native_declines'] += 1
+            return
+        info = self.mem.store.conninfo
+        with self.mem._raw_lock:
+            excluded = tuple(set(self.mem.__mem__) | set(self.mem.__raw_mem__) | self.state.submitted)
+        limit = min(2048, self.state.max_length - len(self.state.submitted))
+        if limit <= 0:
+            slots.release()
+            return
+        job_id = self.state.cache_token + ':' + str(self.counts['enqueued'])
+        cancel = Event()
+        job = dict(job_id=job_id, request_id=self.state.cache_token, region=identity,
+            actor=actor, snapshot=self.snapshot, isolation=self.isolation,
+            origin=str(anchor.id), root=str(root.id) if root else None,
+            walker=walker, node=facts, locals=locals_, local_origins=origins,
+            source_type=expected.__name__, source_module=expected.__module__,
+            program=program, excluded=excluded, limit=limit, cancel=cancel,
+            shapes=shapes,
+            connection={n:getattr(info,n) for n in ('host','port','user','password','database','unix_socket_dir')})
+        event = dict(phase='submitting', job_id=job_id,
+            request_id=self.state.cache_token, region=identity, actor=actor,
+            snapshot=self.snapshot, owner_thread=self.owner)
+        background_job_event(event)  # Bind origin before a pool thread can run.
+        try:
+            future = _background_submit(pool, job)
+        except Exception:
+            slots.release()
+            return
+        future.add_done_callback(lambda _: slots.release())
+        self.pending[future] = dict(key=key, region=identity, cancel=cancel,
+                                    epoch=self.epoch, snapshot=self.snapshot, job_id=job_id)
+        self.counts['enqueued'] += 1
+        event = dict(event, phase='submitted')
+        background_job_event(event)
+        background_job_submitted(future, event)
+
+    def drain(self):
+        from threading import get_ident
+        if self.exporting or self.draining or self.closed or get_ident() != self.owner:
+            return
+        self.draining = True
+        try:
+            for future, record in list(self.pending.items()):
+                if not future.done():
+                    continue  # No foreground wait, including demand paths.
+                del self.pending[future]
+                if future.cancelled():
+                    self.counts['stale'] += 1
+                    continue
+                try:
+                    result = future.result()
+                except Exception as exc:
+                    self.counts['worker_errors'] += 1
+                    self.state.errors.append(type(exc).__name__ + ': ' + str(exc))
+                    continue
+                if record['cancel'].is_set() or record['epoch'] is not self.mem._query_cache or not self.mem.store.in_txn():
+                    self.counts['stale'] += 1
+                    continue
+                if 'error' in result:
+                    self.counts['worker_errors'] += 1
+                    self.state.errors.append(result['error'])
+                    continue
+                if result.get('cancelled') or result.get('overflow'):
+                    self.counts['native_declines'] += 1
+                    continue
+                # Publication is owner-only and all-or-nothing after complete
+                # SQL validation. The worker never holds a Session reference.
+                with self.mem._lock:
+                    for key,value in result['puts']:
+                        self.mem.query_cache_put(key, value)
+                    remaining = self.state.max_length - len(self.state.submitted)
+                    for uid,row in list(result['loaded'].items())[:max(0,remaining)]:
+                        self.mem.store_raw(uid, row)
+                        self.raw_ids.add(uid)
+                        self.state.submitted.add(uid)
+                self.covered.add(record['key'])
+                for uid in result.get('coverage', []):
+                    self.covered.add(record['region'] + (uid,))
+                self.counts['completed'] += 1
+                self.counts['published_paths'] += result.get('path_count', len(result['puts']))
+                self.counts['published_payloads'] += min(len(result['loaded']), max(0,remaining))
+        finally:
+            self.draining = False
+
+    def close(self):
+        self.drain()
+        self.closed = True
+        self.invalidate()
+        if getattr(self.mem, '_ttg_background_sql', None) is self:
+            self.mem._ttg_background_sql = None

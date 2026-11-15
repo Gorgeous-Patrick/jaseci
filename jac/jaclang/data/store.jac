@@ -120,6 +120,7 @@ obj PgStore(Store) {
         promotions: dict[str, list[str]] = {},
         auto_schema: bool = False,
         pending_reset: bool = False,
+        use_pool: bool = True,
         _conn: (any | None) postinit,
         _side_conn: (any | None) postinit,
         _lock: threading.RLock postinit,

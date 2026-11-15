@@ -1,4 +1,4 @@
-"""Authenticated untyped paths use one shared, snapshot-scoped ACL proof."""
+"""Authenticated untyped paths use standard ACLs without a type census."""
 import from pathlib { Path }
 import from contextlib { ExitStack }
 import jaclang.data.query_planner as planner;
@@ -15,18 +15,12 @@ import from jaclang.runtime.archetype { Root, EdgeAnchor, AccessLevel }
 import from jaclang.runtime.graph_walk { access_gated }
 import from jaclang.runtime.graph_query { GraphQuery, QHop }
 import from jaclang.runtime.ttg_dependency_prefetch { dependency_prefetch }
-import from jaclang.runtime.ttg_sql { compile_acl_type_catalog }
 import from jaclang.data.query_planner {
     _acl_pushdown_root,
     resolve_query_prefix,
     resolve_ttg_path
 }
 import from .fixtures.ttg_fusion_walkers { FusedItem, FusedNext, FusedWalk }
-import from .fixtures.ttg_acl_walkers {
-    CatalogGrant,
-    reset_access_calls,
-    access_call_count
-}
 
 
 def acl_context(project: str) -> ExecutionContext {
@@ -63,16 +57,10 @@ def acl_seed(kind: str = 'standard') -> tuple {
         ctx.mem.put(owner);
         items: list = [];
         for index in range(6) {
-            arch = CatalogGrant(value=index)
-                if kind == 'custom' and index == 2
-                else FusedItem(value=index);
+            arch = FusedItem(value=index);
             anchor = arch.__jac__;
             anchor.persistent = True;
-            setattr(
-                anchor,
-                'root',
-                owner.id if kind == 'custom' and index == 2 else reader.id
-            );
+            setattr(anchor, 'root', reader.id);
             anchor.own_access().all = AccessLevel.NO_ACCESS;
             ctx.mem.put(anchor);
             items.append(anchor);
@@ -156,15 +144,6 @@ test "Authenticated heterogeneous untyped paths activate both modes with shared 
                                     )
                                 )
                             );
-                            install_guard(
-                                patch.object(
-                                    ttg_sql,
-                                    'compile_acl_type_catalog',
-                                    side_effect=AssertionError(
-                                        'runtime ACL catalog AST builder'
-                                    )
-                                )
-                            );
                         }
                         with dependency_prefetch(
                             ctx, max_length=2048, mode='process', fused_sql=enabled
@@ -178,9 +157,10 @@ test "Authenticated heterogeneous untyped paths activate both modes with shared 
                     catalog_calls = [
                         c
                         for c in rows.call_args_list
-                        if c[0][0] == compile_acl_type_catalog().sql
+                        if c[0][0].startswith('SELECT DISTINCT')
+                            and 'arch_module' in c[0][0]
                     ];
-                    assert len(catalog_calls) == 1 , str(rows.call_args_list);
+                    assert len(catalog_calls) == 0 , str(rows.call_args_list);
                     assert not any(
                         c[0][0].startswith('SELECT n1.id, e1.id FROM')
                         for c in rows.call_args_list
@@ -243,45 +223,7 @@ test "Authenticated heterogeneous untyped paths activate both modes with shared 
 }
 
 
-test "Custom access grant remains native and untyped prefetch declines in both modes without invoking hook" {
-    old = JacRuntime.exec_ctx;
-    try {
-        (project, reader, ids) = acl_seed('custom');
-        for enabled in [False, True] {
-            ctx = acl_context(project);
-            try {
-                ctx.set_user_root(str(reader));
-                assert access_gated();
-                query = GraphQuery([], hops=[QHop(dir=2, `edge=FusedNext)]).`visit();
-                reset_access_calls();
-                assert _acl_pushdown_root(query, 1, ctx.mem) is None;
-                assert access_call_count() == 0;
-                anchor = ctx.mem.get(ids[0]);
-                assert anchor is not None;
-                origin = anchor.archetype;
-                assert isinstance(origin, FusedItem);
-                wlk = FusedWalk(limit=6);
-                with dependency_prefetch(
-                    ctx, max_length=2048, mode='process', fused_sql=enabled
-                ) as run {
-                    origin spawn wlk;
-                }
-                assert wlk.reports == [0, 1, 2, 3, 4, 5];
-                assert access_call_count() > 0;
-                assert not run.submitted;
-                assert any(p['status'] == 'acl_unproved' for p in run.plans);
-                assert run.fusion['queries'] == 0;
-            } finally {
-                ctx.close();
-            }
-        }
-    } finally {
-        JacRuntime.exec_ctx = old;
-    }
-}
-
-
-test "Unknown persisted type conservatively declines both modes without narrowing ordinary successors" {
+test "Unrelated unknown persisted type does not force a whole-graph census" {
     old = JacRuntime.exec_ctx;
     try {
         (project, reader, ids) = acl_seed('unknown');
@@ -300,9 +242,8 @@ test "Unknown persisted type conservatively declines both modes without narrowin
                     origin spawn wlk;
                 }
                 assert wlk.reports == [0, 1, 2, 3, 4, 5];
-                assert not run.submitted;
-                assert any(p['status'] == 'acl_unproved' for p in run.plans);
-                assert run.fusion['queries'] == 0;
+                assert len(run.submitted) == 5;
+                assert not run.errors;
             } finally {
                 ctx.close();
             }
@@ -313,47 +254,29 @@ test "Unknown persisted type conservatively declines both modes without narrowin
 }
 
 
-test "Catalog proof refreshes on transaction and writes and rechecks raw hook identity" {
+test "Untyped ACL decision performs no SQL before or after transaction changes" {
     old = JacRuntime.exec_ctx;
     try {
         (project, reader, ids) = acl_seed();
         ctx = acl_context(project);
         try {
             ctx.set_user_root(str(reader));
-            query = GraphQuery([], hops=[QHop(dir=2, `edge=FusedNext)]).`visit();
+            query = GraphQuery(
+                [], hops=[QHop(dir=2, `edge=FusedNext), QHop(dir=2, `edge=FusedNext)]
+            ).`visit();
             store: any = ctx.mem.store;
-            with patch.object(store, 'rows', wraps=store.rows) as rows {
-                assert _acl_pushdown_root(query, 1, ctx.mem) == str(reader);
-                assert _acl_pushdown_root(query, 1, ctx.mem) == str(reader);
-                assert sum(
-                    c[0][0] == compile_acl_type_catalog().sql
-                    for c in rows.call_args_list
-                )
-                    == 1;
-                def changed_access(self: any) -> any {
-                    raise RuntimeError('Guard executed an access hook');
-                }
-                with patch.object(FusedItem, '__jac_access__', changed_access) {
-                    assert _acl_pushdown_root(query, 1, ctx.mem) is None;
-                }
-                assert _acl_pushdown_root(query, 1, ctx.mem) == str(reader);
-                ctx.mem.commit();
-                assert _acl_pushdown_root(query, 1, ctx.mem) == str(reader);
-                assert sum(
-                    c[0][0] == compile_acl_type_catalog().sql
-                    for c in rows.call_args_list
-                )
-                    == 2;
-                extra = CatalogGrant(value=55).__jac__;
-                extra.persistent = True;
-                setattr(extra, 'root', reader);
-                ctx.mem.put(extra);
-                assert _acl_pushdown_root(query, 1, ctx.mem) is None;
-                assert sum(
-                    c[0][0] == compile_acl_type_catalog().sql
-                    for c in rows.call_args_list
-                )
-                    == 3;
+            with patch.object(
+                store, 'rows', side_effect=AssertionError('ACL type census')
+            ) {
+                assert _acl_pushdown_root(query, 2, ctx.mem) == str(reader);
+                ctx.mem.invalidate_query_cache();
+                assert _acl_pushdown_root(query, 2, ctx.mem) == str(reader);
+            }
+            ctx.mem.commit();
+            with patch.object(
+                store, 'rows', side_effect=AssertionError('ACL type census')
+            ) {
+                assert _acl_pushdown_root(query, 2, ctx.mem) == str(reader);
             }
         } finally {
             ctx.close();

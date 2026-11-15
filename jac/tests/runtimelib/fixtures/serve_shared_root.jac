@@ -51,14 +51,10 @@ walker:pub make_readonly {
     }
 }
 
-# Commons state deletable by anyone: the archetype opens WRITE to all, so
+# Commons state deletable by anyone: the creator grants WRITE to all, so
 # any identity can clear stale generations regardless of who created them.
 node Bin {
     has tag: str = "";
-
-    def __jac_access__ -> any {
-        return AccessLevel.WRITE;
-    }
 }
 
 edge HasBin {}
@@ -68,6 +64,9 @@ walker:pub leave_bin {
 
     can run with Root entry {
         fresh = root.shared +>:HasBin():+> Bin(tag=self.tag);
+        if fresh {
+            grant(fresh, level=AccessLevel.WRITE);
+        }
         report 1 if fresh is not None else 0;
     }
 }

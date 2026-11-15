@@ -226,6 +226,7 @@ impl Archetype.__jac__ -> Anchor {
 }
 
 impl Archetype.__init_subclass__(cls: any, **kwargs: object) -> None {
+    Archetype.require_standard_access(cls);
     super.__init_subclass__(**kwargs);
     if not cls.__dict__.get('__jac_base__', False) {
         import from jaclang { JacRuntimeInterface as _ }
@@ -236,6 +237,17 @@ impl Archetype.__init_subclass__(cls: any, **kwargs: object) -> None {
         }
         for hook in Archetype._subclass_hooks {
             hook(cls);
+        }
+    }
+}
+
+impl Archetype.require_standard_access(cls: any) -> None {
+    # Inspect raw dictionaries: a descriptor must never execute during validation.
+    for base in cls.__mro__ {
+        if base is not Archetype and '__jac_access__' in vars(base) {
+            raise TypeError(
+                f"{cls.__name__}: custom __jac_access__ is unsupported; use standard anchor permissions"
+            );
         }
     }
 }
@@ -290,6 +302,11 @@ impl Archetype.uninstall_subclass_hook(hook: Callable[[type], None]) -> None {
 impl Archetype.postinit -> None { }
 
 impl Archetype.__setattr__(name: str, value: any) -> None {
+    if name == '__jac_access__' {
+        raise TypeError(
+            'Custom __jac_access__ is unsupported; use standard anchor permissions'
+        );
+    }
     object.__setattr__(self, name, value);
     an = self.__dict__.get('__jac__');
     if an is None or not an.persistent {

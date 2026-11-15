@@ -190,40 +190,7 @@ def compile_dag_sql(rules: list, gated: bool) -> any {
         ],
         limit=q.slot('row_limit', q.int64_type())
     );
-    if not gated {
-        return q.compile_sql(paths);
-    }
-    # The same statement proves all persisted subtype access implementations.
-    # Limit path rows independently: catalog rows must never be truncated.
-    catalog = _native_anchors();
-    proof = _select(
-        catalog,
-        [
-            ('slot', q.int64(-1)),
-            ('origin_id', q.slot('origin', q.uuid_type())),
-            ('target_id', q.null(q.uuid_type())),
-            ('edge_id', q.null(q.uuid_type())),
-            (
-                'arch_type',
-                q.cast(cols.col(catalog, 'arch_type'), q.nullable(q.text_type()))
-            ),
-            ('arch_module', cols.col(catalog, 'arch_module')),
-            ('ord', q.null(q.int64_type())),
-            ('arity', q.null(q.int64_type()))
-        ],
-        predicate=_cmp(cols.col(catalog, 'kind'), q.text('NodeAnchor')),
-        distinct=True
-    );
-    return q.compile_sql(
-        q.ordered(
-            _union([paths, proof]),
-            [
-                q.asc(q.output(q.field('slot', q.int64_type()))),
-                q.asc(q.output(q.field('origin_id', q.uuid_type()))),
-                q.asc(q.output(q.field('ord', q.nullable(q.int64_type()))))
-            ]
-        )
-    );
+    return q.compile_sql(paths);
 }
 
 
@@ -298,16 +265,6 @@ def resolve_dag_region(
     }
     with mem._lock {
         mem.read_barrier();
-        if 'catalog' in graph.sql_templates {
-            mem.query_cache_put(
-                ('ttg_compiled_catalog_v1', ), graph.sql_templates['catalog']
-            );
-        }
-        import from jaclang.data.ttg_acl {
-            standard_catalog_access,
-            standard_node_access,
-            catalog_node_type
-        }
         import from jaclang.data.store { TxnIsolation }
         if access_gated()
             and mem.store.txn_isolation()
@@ -323,14 +280,7 @@ def resolve_dag_region(
             user_root,
             cache_token
         );
-        if mem.query_cache_get(coverage) is not None
-            and (
-                not access_gated()
-                or (
-                    mem.query_cache_get(('ttg_standard_acl_catalog', 1)) is not None
-                    and standard_catalog_access(mem)
-                )
-            ) {
+        if mem.query_cache_get(coverage) is not None {
             metrics['region_reuses'] = metrics.get('region_reuses', 0) + 1;
             return {'paths': [], 'payload': [], 'reused': True, 'kind': 'finite_dag'};
         }
@@ -358,32 +308,6 @@ def resolve_dag_region(
         rows = mem.store.rows(compiled.sql, compiled.params);
         metrics['region_queries'] = metrics.get('region_queries', 0) + 1;
         metrics['queries'] += 1;
-        catalog_types: list = [];
-        if actor is not None {
-            proof_rows = [
-                row
-                for row in rows
-                if int(row[0]) == -1
-            ];
-            if not proof_rows {
-                return decline('DAG persisted ACL catalog is missing');
-            }
-            for row in proof_rows {
-                resolved = catalog_node_type(row[4], row[5]);
-                if UUID(str(row[1])) != UUID(str(current['id']))
-                    or any(row[i] is not None for i in (2, 3, 6, 7))
-                    or resolved is None
-                    or not standard_node_access(resolved) {
-                    return decline('DAG persisted ACL catalog is unproved');
-                }
-                catalog_types.append((row[4], row[5], resolved));
-            }
-            rows = [
-                row
-                for row in rows
-                if int(row[0]) != -1
-            ];
-        }
         if len(rows) > max_rows {
             return decline('DAG row budget exceeded; no partial publication');
         }
@@ -467,12 +391,6 @@ def resolve_dag_region(
         }
         if not publish_paths(mem, staged) {
             return decline('DAG atomic native publication failed');
-        }
-        if actor is not None {
-            mem.query_cache_put(
-                ('ttg_standard_acl_catalog', 1),
-                {'approved': True, 'types': catalog_types}
-            );
         }
         for (uid, ability) in covered {
             mem.query_cache_put(

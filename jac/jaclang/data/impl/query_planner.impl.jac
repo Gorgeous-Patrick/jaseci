@@ -26,14 +26,10 @@ def _acl_pushdown_root(q: GraphQuery, upto: int, mem: any = None) -> (str | None
         return None;
     }
     import from jaclang.runtime.runtime { JacRuntimeInterface }
-    import from jaclang.data.ttg_acl { standard_node_access, standard_catalog_access }
+    import from jaclang.data.ttg_acl { standard_node_access }
     for hop in q.hops[:upto] {
         nd = hop.nd;
-        if nd is None {
-            if upto != 1 or not standard_catalog_access(mem) {
-                return None;
-            }
-        } else {
+        if nd is not None {
             types = nd if isinstance(nd, tuple) else (nd, );
             if not all(standard_node_access(nt) for nt in types) {
                 return None;
@@ -259,8 +255,8 @@ impl _sql_pairs(
     }
     mem.read_barrier();
     acl_root = _acl_pushdown_root(q, upto, mem);
-    import from jaclang.runtime.ttg_templates { cache_key }
-    emitted_key = cache_key(q, origin_ids, acl_root);
+    import from jaclang.runtime.ttg_templates { cache_key as emitted_cache_key }
+    emitted_key = emitted_cache_key(q, origin_ids, acl_root);
     if upto == len(q.hops)
         and emitted_key is not None
         and (not access_gated() or acl_root is not None) {

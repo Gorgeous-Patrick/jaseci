@@ -70,6 +70,7 @@ obj WalkerDependencyGraph {
         handlers: dict[str, list[str]] = {},
         dispatch: dict[int, list[str]] = {},
         sql_templates: dict = {},
+        access_plan: dict = {},
         interability_regions: dict = {};
 
     def dependencies(event_id: int) -> list[TraceDependency] {
@@ -1180,6 +1181,7 @@ def _trace_field_effects(
 
 def compile_checkpoint_plan(arch: uni.Archetype) -> dict {
     import from jaclang.runtime.ttg_templates { compile_templates }
+    import from jaclang.runtime.ttg_access_plan { compile_access_plan }
     graph = analyze_walker_ast(arch);
     import from jaclang.runtime.ttg_regions { compile_interability_regions }
     candidates = [
@@ -1217,6 +1219,7 @@ def compile_checkpoint_plan(arch: uni.Archetype) -> dict {
     }
     return {
         'version': 2,
+        'access_plan': compile_access_plan(arch, graph),
         'sql_templates': compile_templates(graph.events),
         'interability_regions': regions,
         'walker_name': graph.walker_name,
@@ -1264,6 +1267,7 @@ def checkpoint_graph(spec: dict, walker_type: type) -> WalkerDependencyGraph {
     graph = WalkerDependencyGraph(
         walker_name=spec['walker_name'], runtime_walker=walker_type
     );
+    graph.access_plan = spec.get('access_plan', {});
     for item in spec['events'] {
         fields = dict(item);
         fields['reads'] = tuple(fields['reads']);

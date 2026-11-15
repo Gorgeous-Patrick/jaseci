@@ -37,7 +37,6 @@ import from .fixtures.ttg_region_walkers {
     RegionFrontRight,
     RegionFrontier,
     DagFeed,
-    DagCustomTweet,
     DagProfile,
     DagTweet,
     DagPost,
@@ -722,70 +721,19 @@ test "DAG overflow and altered entry dispatch never publish partial native paths
     }
 }
 
-test "DAG inline descendant ACL proof rejects before publication without invoking hooks" {
-    import from types { SimpleNamespace }
-    import from jaclang.runtime.archetype { Root }
-    old = JacRuntime.exec_ctx;
+test "DAG custom descendant is rejected at class creation before any query" {
+    rejected = False;
     try {
-        project = region_project();
-        ctx = region_context(project);
-        try {
-            actor: any = Root().__jac__;
-            actor.persistent = True;
-            setattr(actor, 'root', actor.id);
-            ctx.mem.put(actor);
-            custom: any = DagCustomTweet().__jac__;
-            custom.persistent = True;
-            setattr(custom, 'root', actor.id);
-            ctx.mem.put(custom);
-            uid = actor.id;
-        } finally {
-            ctx.close();
-        }
-        ctx = region_context(project);
-        try {
-            ctx.set_user_root(str(uid));
-            wlk = DagFeed();
-            arch = JacTTGGenerator._find_walker_ast_node(DagFeed);
-            assert arch is not None;
-            spec = compile_checkpoint_plan(arch);
-            graph = checkpoint_graph(spec, DagFeed);
-            scope = SimpleNamespace(path=[ctx.mem.get(uid)], ignores=[]);
-            metrics: dict = {
-                'queries': 0,
-                'cache_paths': 0,
-                'cache_empty_paths': 0,
-                'regions': []
-            };
-            with patch(
-                'jaclang.runtime.ttg_region_dag.publish_paths',
-                side_effect=AssertionError('publication')
-            ) {
-                result = resolve_interability_region(
-                    ctx.mem,
-                    graph,
-                    wlk,
-                    scope,
-                    spec['entries']['run'],
-                    {'id': uid, 'node_type': Root},
-                    [],
-                    ctx.user_root,
-                    20,
-                    metrics
-                );
-            }
-            assert result is None
-                and metrics['queries'] == 1
-                and metrics['cache_paths'] == 0;
-            assert 'ACL catalog' in metrics['region_fallback_reason'];
-        } finally {
-            ctx.close();
-        }
-    } finally {
-        JacRuntime.exec_ctx = old;
+        type(
+            'ForbiddenTweet',
+            (DagTweet, ),
+            {'__jac_access__': lambda (self: any) { 0; }}
+        );
+    } except TypeError as error {
+        rejected = 'custom __jac_access__' in str(error);
     }
+    assert rejected;
 }
-
 
 test "Access slice native thread preserves output branches identities and rejects borrowed maps" {
     import sys;
@@ -929,7 +877,13 @@ test "Output tree refuses cycle row overflow and malformed predicate atomically"
                 'cache_paths': 0,
                 'cache_empty_paths': 0
             };
-            extra_exit = patch.object(OutputTree, '_jac_exit_funcs_', [SimpleNamespace(name='foreign', trigger=OutputFolder)]) if variant == 'foreign_exit' else nullcontext();
+            extra_exit = patch.object(
+                OutputTree,
+                '_jac_exit_funcs_',
+                [SimpleNamespace(name='foreign', trigger=OutputFolder)]
+            )
+                if variant == 'foreign_exit'
+                else nullcontext();
             with extra_exit, patch(
                 'jaclang.runtime.ttg_templates.publish_paths',
                 side_effect=AssertionError('partial publication')
@@ -955,7 +909,11 @@ test "Output tree refuses cycle row overflow and malformed predicate atomically"
                     else (
                         'budget' in reason
                             if variant == 'overflow'
-                            else ('exit dispatch' in reason if variant == 'foreign_exit' else 'Malformed' in reason)
+                            else (
+                                'exit dispatch' in reason
+                                    if variant == 'foreign_exit'
+                                    else 'Malformed' in reason
+                            )
                     )
             ) , reason;
             assert metrics['cache_paths'] == 0;

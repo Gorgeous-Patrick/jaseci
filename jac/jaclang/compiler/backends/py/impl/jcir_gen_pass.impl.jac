@@ -1271,6 +1271,7 @@ impl JcirGenPass.resolve_stmt_block(
     nd: Sequence[CodeBlockStmt] | Sequence[EnumBlockStmt] | None,
     doc: (String | None) = None
 ) -> list[CgItem] {
+    import from jaclang.runtime.ttg_access_plan { with_access_checkpoint }
     items = list(nd) if nd else [];
     valid_stmts = [
         i
@@ -1281,7 +1282,7 @@ impl JcirGenPass.resolve_stmt_block(
         if (isinstance(nd, Sequence) and not valid_stmts)
         else self._flatten_ast_list(
             [
-                self.outs(x)
+                with_access_checkpoint(self, x, self.outs(x))
                     if not isinstance(x, SwitchStmt)
                     else self.resolve_switch_stmt(x)
                 for x in valid_stmts

@@ -930,11 +930,6 @@ def resolve_interability_region(
     }
     with mem._lock {
         mem.read_barrier();
-        if 'catalog' in graph.sql_templates {
-            mem.query_cache_put(
-                ('ttg_compiled_catalog_v1', ), graph.sql_templates['catalog']
-            );
-        }
         for query in queries {
             visibility = _acl_pushdown_root(query, 1, mem);
             if access_gated() and visibility is None {

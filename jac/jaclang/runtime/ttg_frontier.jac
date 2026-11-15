@@ -102,9 +102,6 @@ def resolve_frontier(
     actor: any = None;
     with mem._lock {
         mem.read_barrier();
-        if 'catalog' in bundle {
-            mem.query_cache_put(('ttg_compiled_catalog_v1', ), bundle['catalog']);
-        }
         for site in sites {
             hops: list = [];
             for (edge, node, direction) in site['hops'] {

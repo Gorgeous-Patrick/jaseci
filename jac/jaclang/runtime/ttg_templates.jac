@@ -108,7 +108,6 @@ def compile_templates(events: list) -> dict {
     # Called by compile_checkpoint_plan, before serialized checkpoint emission.
     import json;
     import from jaclang.runtime.ttg_fusion_sql { compile_fused_region }
-    import from jaclang.runtime.ttg_sql { compile_acl_type_catalog }
     import from jaclang.runtime.graph_query { GraphQuery, QHop }
     import from jaclang.data.sqlcompile { compile_query }
     wall = perf_counter_ns() if _profile['enabled'] else 0;
@@ -132,7 +131,6 @@ def compile_templates(events: list) -> dict {
         if not sites {
             return bundle;
         }
-        bundle['catalog'] = sql_descriptor(compile_acl_type_catalog());
         for gated in (False, True) {
             mode = 'gated' if gated else 'open';
             actor = {
@@ -201,8 +199,7 @@ def compile_templates(events: list) -> dict {
             + sum(
                 len(d['sql'].encode()) for modes in bundle['native'].values()
                 for pair in modes.values() for d in pair.values()
-            )
-            + len(bundle['catalog']['sql'].encode());
+            );
         return bundle;
     } finally {
         _record('generation', wall, cpu);
@@ -313,9 +310,6 @@ def cached_emitted_path(
     import from jaclang.runtime.graph_walk { access_gated }
     with mem._lock {
         mem.read_barrier();
-        if 'catalog' in bundle {
-            mem.query_cache_put(('ttg_compiled_catalog_v1', ), bundle['catalog']);
-        }
         actor = _acl_pushdown_root(query, len(query.hops), mem);
         if access_gated() and actor is None {
             return None;

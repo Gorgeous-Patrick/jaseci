@@ -12,10 +12,8 @@ per-root grant does not scale to a large audience, so a grant may also name a
 *group*, and membership is an edge -- one grant, one membership per member,
 instead of one dict entry per member on every object.
 
-An archetype that overrides `__jac_access__` runs arbitrary Jac, which has no
-SQL form, so those must decline any pushdown and keep the object-space filter.
-The decline is the point: correctness never depends on whether a query could be
-compiled.
+Custom access hooks are rejected at class registration. Every supported node
+uses standard permissions, including untyped intermediate query hops.
 
 """
 
@@ -36,14 +34,6 @@ node Team {
 }
 
 edge MemberOf {}
-
-node CustomDoc {
-    has label: str = "";
-
-    def __jac_access__ -> AccessLevel {
-        return AccessLevel.READ;
-    }
-}
 
 
 def _as_any(v: any) -> any {
@@ -150,7 +140,6 @@ test "public read acl does not fetch owner root" {
             JacRuntime.exec_ctx = old;
             ctx1.close();
         }
-
         ctx2 = _ctx(td);
         JacRuntime.exec_ctx = ctx2;
         try {
@@ -263,37 +252,95 @@ test "a grant to a group reaches every member without a per-root entry" {
 }
 
 
-test "a custom __jac_access__ declines the pushdown and still filters" {
+test "custom access is rejected before a class can be used" {
+    rejected = False;
+    try {
+        type(
+            'ForbiddenDoc',
+            (Doc, ),
+            {'__jac_access__': lambda (self: any) { AccessLevel.READ; }}
+        );
+    } except TypeError as error {
+        rejected = 'custom __jac_access__' in str(error);
+    }
+    assert rejected;
+}
+
+test "Persisted typed and untyped paths cannot traverse a private intermediate node" {
+    import from jaclang.runtime.graph_query { GraphQuery, QHop }
+    import from jaclang.data.query_planner { resolve_query }
+    import from unittest.mock { patch }
     with TemporaryDirectory() as td {
         old = JacRuntime.exec_ctx;
         ctx = _ctx(td);
         JacRuntime.exec_ctx = ctx;
         try {
+            reader = _mk_root(ctx.mem);
             owner = _mk_root(ctx.mem);
-            other = _mk_root(ctx.mem);
-            c = CustomDoc(label="custom").__jac__;
-            c.persistent = True;
-            setattr(c, "root", owner.id);
-            ctx.mem.put(c);
-            e = EdgeAnchor(
-                archetype=GenericEdge(), source=other, target=c, is_undirected=False
-            );
-            e.persistent = True;
-            other.edges.append(e);
-            c.edges.append(e);
-            ctx.mem.put(e);
+            middle: any = Doc(label='private-middle').__jac__;
+            leaf: any = Doc(label='public-leaf').__jac__;
+            for a in [middle, leaf] {
+                a.persistent = True;
+                setattr(a, 'root', owner.id);
+                ctx.mem.put(a);
+            }
+            leaf.own_access().all = AccessLevel.READ;
+            ctx.mem.put(leaf);
+            for (src, dst) in [(reader, middle), (middle, leaf)] {
+                link = EdgeAnchor(
+                    archetype=GenericEdge(), source=src, target=dst, is_undirected=False
+                );
+                link.persistent = True;
+                src.edges.append(link);
+                dst.edges.append(link);
+                ctx.mem.put(link);
+            }
             ctx.mem.commit();
-
-            ctx.set_user_root(str(other.id));
-            seen = [
-                _as_any(x).label for x in [_as_any(other.archetype)-->[?:CustomDoc]]
-            ];
-            assert seen == ["custom"] , (
-                f"__jac_access__ grants READ, so it must still be visible: {seen}"
-            );
+            reader_id = reader.id;
+            middle_id = middle.id;
+            leaf_id = leaf.id;
         } finally {
-            JacRuntime.exec_ctx = old;
             ctx.close();
+            JacRuntime.exec_ctx = old;
+        }
+        ctx = _ctx(td);
+        JacRuntime.exec_ctx = ctx;
+        try {
+            ctx.set_user_root(str(reader_id));
+            reader = ctx.mem.get(reader_id);
+            assert reader is not None;
+            store: any = ctx.mem.store;
+            for target in [None, Doc] {
+                query = GraphQuery(
+                    [reader.archetype],
+                    hops=[QHop(dir=2, nd=target), QHop(dir=2, nd=target)]
+                );
+                with patch.object(store, 'rows', wraps=store.rows) as rows {
+                    assert resolve_query(ctx.mem, query) == [];
+                    assert any(
+                        'n1.root_id' in c[0][0] and 'n2.root_id' in c[0][0]
+                        for c in rows.call_args_list
+                    );
+                }
+            }
+            # Make only the intermediate node public; the very same path now succeeds.
+            ctx.set_user_root(str(owner.id));
+            middle = ctx.mem.get(middle_id);
+            assert middle is not None;
+            middle.own_access().all = AccessLevel.READ;
+            ctx.mem.put(middle);
+            ctx.mem.commit();
+            ctx.set_user_root(str(reader_id));
+            for target in [None, Doc] {
+                query = GraphQuery(
+                    [reader.archetype],
+                    hops=[QHop(dir=2, nd=target), QHop(dir=2, nd=target)]
+                );
+                assert [a.id for a in resolve_query(ctx.mem, query)] == [leaf_id];
+            }
+        } finally {
+            ctx.close();
+            JacRuntime.exec_ctx = old;
         }
     }
 }

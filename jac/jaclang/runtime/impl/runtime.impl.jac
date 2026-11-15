@@ -143,9 +143,8 @@ impl JacAccessValidation.check_write_access(
     return JacAccessValidation._check_access(to, AccessLevel.CONNECT, op_hint);
 }
 
-impl JacAccessValidation.check_access_level(
-    to: Anchor, no_custom: bool = False
-) -> AccessLevel {
+impl JacAccessValidation.check_access_level(to: Anchor) -> AccessLevel {
+    Archetype.require_standard_access(type(to.archetype));
     if (not to.persistent or (to.hash == 0)) {
         return AccessLevel.WRITE;
     }
@@ -157,11 +156,6 @@ impl JacAccessValidation.check_access_level(
     jroot: NodeAnchor = _jroot;
     if ((jroot == jctx.system_root) or (jroot.id == to.root) or (jroot == to)) {
         return AccessLevel.WRITE;
-    }
-    if (
-        not no_custom and ((custom_level := to.archetype.__jac_access__()) is not None)
-    ) {
-        return access_level_cast(custom_level);
     }
     access_level: AccessLevel = AccessLevel.NO_ACCESS;
 
@@ -816,6 +810,7 @@ impl JacPersistence.object_ref(`obj: Archetype) -> str {
 }
 
 impl JacArchetype.make_archetype(cls: type[Archetype]) -> type[Archetype] {
+    Archetype.require_standard_access(cls);
     entries: OrderedDict[(str, ObjectSpatialFunction)] = OrderedDict(
         (fn.name, fn) for fn in cls._jac_entry_funcs_
     );

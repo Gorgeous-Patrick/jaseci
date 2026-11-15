@@ -439,7 +439,7 @@ visit(
 | `check_read_access(anchor)` | Check read permission | `anchor`: Target anchor |
 | `check_write_access(anchor)` | Check write permission | `anchor`: Target anchor |
 | `check_connect_access(anchor)` | Check connect permission | `anchor`: Target anchor |
-| `check_access_level(anchor, no_custom)` | Get access level for anchor | `anchor`: Target<br>`no_custom`: skip custom check |
+| `check_access_level(anchor)` | Get standard access level for anchor | `anchor`: Target |
 
 ### **Module Management & Archetypes**
 
@@ -538,3 +538,15 @@ Library mode provides a pure Python implementation of Jac's object-spatial progr
 - **Zero-Friction Integration**: Drop into existing Python projects with no build-system changes
 
 Use it when you want Jac's graph-native and AI-integrated programming model while staying entirely in Python syntax.
+
+### Standard permissions in this experimental runtime
+
+Archetypes must use standard anchor permissions (owner, public, root grants and
+ group grants). Defining or inheriting a custom `__jac_access__` raises `TypeError`
+at class registration; assigning an instance override is also rejected. There is
+no compatibility switch. Native graph queries and TTG SQL apply standard ACL
+conditions at every hop, including untyped intermediate nodes. SQL templates no
+longer enumerate all persisted node types to prove the absence of custom hooks.
+Recompile application artifacts after upgrading: old templates contain the removed
+catalog-proof output branch. Arbitrary Python mutation of framework classes is
+outside the supported runtime contract.
