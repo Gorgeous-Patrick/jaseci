@@ -10,7 +10,110 @@ from jaclang.compiler.frontend.parser.frontend import parse
 from jaclang.compiler.frontend import unitree as u
 from jaclang.runtime.ttg_access_plan import (
     compile_access_plan, BackgroundSQLRun, _background_pool, _background_work, _background_submit,
+    _background_capture_type_facts, _background_batch_demands, _background_type_fact_key,
+    warm_background_prefetch,
 )
+from jaclang.runtime.archetype import NodeArchetype, NodeAnchor
+
+
+class TypeFactBase(NodeArchetype):
+    pass
+
+
+class TypeFactChild(TypeFactBase):
+    pass
+
+
+class TypeFactOther(NodeArchetype):
+    pass
+
+
+class TypeFactWalker:
+    pass
+
+
+class BackgroundTypeFactTests(unittest.TestCase):
+    def loaded(self, cls, number):
+        value = cls()
+        anchor = NodeAnchor(archetype=value, edges=[])
+        anchor.id = UUID(int=number)
+        object.__getattribute__(value, '__dict__')['__jac__'] = anchor
+        return anchor, value
+
+    def capture(self, binding, value_class=TypeFactChild, present=True):
+        anchor, value = self.loaded(value_class, 21)
+        root, _ = self.loaded(TypeFactBase, 22)
+        guard = ['node_isinstance', binding, 'TypeFactBase']
+        program = {'demands': [{'guards': [(guard, True)]}]}
+        mem = SimpleNamespace(__mem__={anchor.id: anchor} if present else {})
+        facts = _background_capture_type_facts(program, TypeFactWalker(), anchor, root,
+            mem, {'item':value}, {'target_id':anchor.id.hex}, {}, {}, {'item':anchor.id})
+        return facts, anchor, root, guard
+
+    def test_true_subclass_and_false_type_for_all_bound_origins(self):
+        for binding in ({'origin':'here'}, {'origin':'root'},
+                        {'origin':'local','local_name':'item'},
+                        {'origin':'lookup','lookup_id':['field','self','target_id']}):
+            with self.subTest(binding=binding):
+                facts, anchor, root, _ = self.capture(binding)
+                self.assertEqual(len(facts),1)
+                self.assertIs(facts[0][2],True)
+                if binding['origin']!='root':
+                    facts, _, _, _ = self.capture(binding,TypeFactOther)
+                    self.assertIs(facts[0][2],False)
+
+    def test_missing_lookup_is_not_false(self):
+        binding={'origin':'lookup','lookup_id':['field','self','target_id']}
+        facts, _, _, _ = self.capture(binding,present=False)
+        self.assertEqual(facts,())
+
+    def test_unpopulated_lookup_does_not_get_or_materialize(self):
+        anchor,_=self.loaded(TypeFactChild,23)
+        stub=object.__new__(NodeAnchor);stub.id=anchor.id
+        class Mem:
+            __mem__={anchor.id:stub}
+            def get(self,*args):raise AssertionError('Foreground Session.get')
+        guard=['node_isinstance',{'origin':'lookup','lookup_id':['field','self','target_id']},'TypeFactBase']
+        self.assertEqual(_background_capture_type_facts({'demands':[{'guards':[(guard,True)]}]},
+            TypeFactWalker(),anchor,None,Mem(),{}, {'target_id':anchor.id.hex},{},{},{}),())
+
+    def test_unsafe_getter_and_class_descriptor_never_execute(self):
+        class Getter(TypeFactBase):
+            def __getattribute__(self,name):raise AssertionError('User getter')
+        class ClassDescriptor(TypeFactBase):
+            @property
+            def __class__(self):raise AssertionError('User class descriptor')
+        for cls in (Getter,ClassDescriptor):
+            with self.subTest(cls=cls):
+                facts,_,_,_=self.capture({'origin':'local','local_name':'item'},cls)
+                self.assertEqual(facts,())
+
+    def test_false_guard_works_but_unknown_and_wrong_identity_decline(self):
+        binding={'origin':'local','local_name':'item'}
+        facts,anchor,root,guard=self.capture(binding,TypeFactOther)
+        descriptor={'sql':'static','params':{},'slots':[['origin','text[]',False]]}
+        demand=dict(guards=[(guard,False)],path={'origin':'here','hops':[]},
+                    access_kind='graph_query',templates={'open':{'execute':descriptor,'native':descriptor}})
+        job=dict(program={'demands':[demand]},actor=None,origin=str(anchor.id),root=str(root.id),
+                 walker={},node={},locals={},local_origins={'item':anchor.id},type_facts=facts)
+        with patch('jaclang.runtime.ttg_templates.bind_template',return_value='bound') as bind:
+            self.assertEqual(len(_background_batch_demands(job,anchor,root)),1)
+            self.assertEqual(bind.call_count,1)
+            job['type_facts']=()
+            self.assertEqual(_background_batch_demands(job,anchor,root),[])
+            job['type_facts']=facts;job['local_origins']={'item':UUID(int=999)}
+            self.assertEqual(_background_batch_demands(job,anchor,root),[])
+            self.assertEqual(bind.call_count,1)
+
+    def test_only_required_deduplicated_primitive_facts_cross_boundary(self):
+        binding={'origin':'local','local_name':'item'}
+        facts,anchor,root,guard=self.capture(binding)
+        self.assertEqual(facts,((_background_type_fact_key(binding,'TypeFactBase',str(anchor.id))[0],str(anchor.id),True),))
+        mem=SimpleNamespace(__mem__={anchor.id:anchor})
+        program={'demands':[{'guards':[(guard,True),(guard,False)]}]}
+        copied=_background_capture_type_facts(program,TypeFactWalker(),anchor,root,mem,
+            {'item':anchor.archetype}, {},{},{},{'item':anchor.id})
+        self.assertEqual(copied,facts)
 
 
 def program(source):
@@ -58,6 +161,74 @@ class BackgroundCompilerTests(unittest.TestCase):
 
 
 class BackgroundMailboxTests(unittest.TestCase):
+    def test_server_startup_hook_prestarts_configured_workers(self):
+        from jaclang.server.server import _warm_prefetch_policy
+        import jaclang.runtime.ttg_access_plan as background
+        cfg = SimpleNamespace(run=SimpleNamespace(
+            prefetching='ttg_dependency', prefetch_limit=64, ttg_background_sql=True,
+            async_prefetch='thread', ttg_prefetch_model='always', prefetch_workers=2))
+        pools = {}
+        try:
+            with patch.dict(_warm_prefetch_policy.__globals__, {'get_config': lambda: cfg}), \
+                 patch.object(background, '_background_pools', pools), \
+                 patch.object(background, '_background_warmed', set()), \
+                 patch('jaclang.data.pgload.connect', side_effect=AssertionError('Startup opened DB')):
+                _warm_prefetch_policy()
+                self.assertIn(2, pools)
+                self.assertEqual(len(pools[2][0]._threads), 2)
+                self.assertTrue(all(t.is_alive() for t in pools[2][0]._threads))
+        finally:
+            for pool, _ in pools.values():
+                pool.shutdown(wait=True)
+
+    def test_startup_prestarts_all_workers_once_without_inheriting_context(self):
+        from contextvars import ContextVar
+        from threading import Barrier
+        import jaclang.runtime.ttg_access_plan as background
+        secret = ContextVar('startup_actor', default=None)
+        token = secret.set('private-startup-context')
+        cfg = SimpleNamespace(run=SimpleNamespace(
+            prefetching='ttg_dependency', prefetch_limit=64, ttg_background_sql=True,
+            async_prefetch='thread', ttg_prefetch_model='always', prefetch_workers=3))
+        pool = None
+        try:
+            with patch.object(background, '_background_pools', {}), \
+                 patch.object(background, '_background_warmed', set()), \
+                 patch('jaclang.data.pgload.connect', side_effect=AssertionError('Startup opened DB')):
+                warm_background_prefetch(cfg)
+                pool, _ = _background_pool(3)
+                original = {t.ident for t in pool._threads}
+                self.assertEqual(len(original), 3)
+                self.assertTrue(all(t.is_alive() for t in pool._threads))
+                with patch.object(pool, 'submit', side_effect=AssertionError('Repeated warmup')):
+                    warm_background_prefetch(cfg)
+                # Occupy every existing thread. No per-job Context wrapper here:
+                # even the persistent thread baseline must be empty.
+                barrier = Barrier(3)
+                def inspect():
+                    barrier.wait(timeout=5)
+                    return get_ident(), secret.get()
+                futures = [pool.submit(inspect) for _ in range(3)]
+                observed = [f.result(timeout=5) for f in futures]
+                self.assertEqual({tid for tid, _ in observed}, original)
+                self.assertTrue(all(value is None for _, value in observed))
+        finally:
+            secret.reset(token)
+            if pool is not None:
+                pool.shutdown(wait=True)
+
+    def test_startup_does_not_create_workers_for_disabled_or_other_modes(self):
+        import jaclang.runtime.ttg_access_plan as background
+        base = dict(prefetching='ttg_dependency', prefetch_limit=64,
+                    ttg_background_sql=True, async_prefetch='thread',
+                    ttg_prefetch_model='always', prefetch_workers=2)
+        with patch.object(background, '_background_pool', side_effect=AssertionError('Created pool')):
+            warm_background_prefetch(None)
+            for field, value in (('prefetching', 'off'), ('prefetch_limit', 0),
+                                 ('ttg_background_sql', False), ('async_prefetch', 'process'),
+                                 ('ttg_prefetch_model', 'never')):
+                warm_background_prefetch(SimpleNamespace(run=SimpleNamespace(**dict(base, **{field:value}))))
+
     def fake_run(self):
         import threading
         class Mem:
@@ -134,11 +305,11 @@ class BackgroundMailboxTests(unittest.TestCase):
         calls = []
         class Reader:
             def __init__(self, **kw): pass
-            def begin(self, isolation): calls.append('begin')
-            def rows(self, sql, params):
-                calls.append(sql)
-                return [(123,)] if sql == 'SELECT pg_backend_pid()' else []
-            def rollback(self): calls.append('rollback'); raise RuntimeError('rollback failure')
+            def rows_batch(self, statements, isolation=None):
+                calls.extend(sql for sql,_ in statements)
+                return [[(123,)] if sql == 'SELECT pg_backend_pid()' else [] for sql,_ in statements]
+            def load_full(self, ids, _batch_end=False): return {}
+            def _finish_read_batch(self, statements): calls.append('rollback'); raise RuntimeError('rollback failure')
             def close(self): calls.append('close'); raise RuntimeError('close failure')
         job = dict(job_id='test:1', request_id='test', region=('read',), actor=None,
             snapshot='00000001-00000001-1', cancel=Event(), connection={},
@@ -155,15 +326,14 @@ class BackgroundMailboxTests(unittest.TestCase):
         calls = []
         class Reader:
             def __init__(self, **kw): pass
-            def begin(self, isolation): pass
-            def rows(self, sql, params):
-                if sql.startswith('SET TRANSACTION SNAPSHOT'):
-                    raise RuntimeError('invalid snapshot identifier')
-                return []
-            def rollback(self): calls.append('rollback')
+            def rows_batch(self, statements, isolation=None):
+                raise RuntimeError('invalid snapshot identifier')
+            def _finish_read_batch(self, statements): calls.append('rollback')
             def close(self): calls.append('close')
         job = dict(job_id='test:2', request_id='test', region=('read',), actor=None,
-            snapshot='00000001-00000001-1', cancel=Event(), connection={}, isolation='serializable')
+            snapshot='00000001-00000001-1', cancel=Event(), connection={}, isolation='serializable',
+            excluded=(), origin=str(UUID(int=1)), root=None, program=dict(demands=[]),
+            walker={}, node={}, locals={}, local_origins={}, limit=1)
         with patch('jaclang.data.store.PgStore', Reader):
             result = _background_work(job)
         self.assertIn('invalid snapshot identifier', result['error'])
@@ -213,21 +383,25 @@ class BackgroundMailboxTests(unittest.TestCase):
                  ('55000', 'could not import the requested snapshot', 'The source process with PID 123 is not running anymore.', False, False),
                  ('55000', 'could not import the requested snapshot', 'The source transaction is not running anymore.', True, False),
                  ('55000', 'other failure', 'The source process with PID 123 is not running anymore.', True, False)]
-        for code,message,detail,cancelled,expected in cases:
+        cases = [(*case, 0) for case in cases] + [
+            ('42704', 'snapshot "' + token + '" does not exist', '', True, False, 1)]
+        for code,message,detail,cancelled,expected,index_offset in cases:
             with self.subTest(code=code, message=message, cancelled=cancelled):
                 cancel = Event(); calls = []
                 class Reader:
                     def __init__(self, **kw): pass
-                    def begin(self, isolation):
+                    def rows_batch(self, statements, isolation=None):
                         if cancelled: cancel.set()
-                    def rows(self, sql, params):
-                        if sql.startswith('SET TRANSACTION SNAPSHOT'):
-                            raise PgWireError({'C':code,'M':message,'D':detail})
-                        return []
-                    def rollback(self): calls.append('rollback')
+                        index = next(i for i,(sql,_) in enumerate(statements)
+                                     if sql.startswith('SET TRANSACTION SNAPSHOT'))
+                        raise PgWireError({'C':code,'M':message,'D':detail},
+                                          {'statement_index':index+index_offset})
+                    def _finish_read_batch(self, statements): calls.append('rollback')
                     def close(self): calls.append('close')
                 job = dict(job_id='test:cancel', request_id='test', region=('read',), actor=None,
-                    snapshot=token, cancel=cancel, connection={}, isolation='serializable')
+                    snapshot=token, cancel=cancel, connection={}, isolation='serializable',
+                    excluded=(), origin=str(UUID(int=1)), root=None, program=dict(demands=[]),
+                    walker={}, node={}, locals={}, local_origins={}, limit=1)
                 with patch('jaclang.data.store.PgStore', Reader):
                     result = _background_work(job)
                 self.assertEqual(result.get('cancelled', False), expected)

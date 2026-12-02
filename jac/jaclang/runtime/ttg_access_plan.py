@@ -899,8 +899,130 @@ def _background_plain_fields(value):
     return result
 
 
+def _background_static_attribute(cls, name):
+    """Ordinary-class metadata only; never invoke a class descriptor."""
+    if type(cls) is not type:
+        raise Unresolved('Custom type metaclass')
+    for base in type.__getattribute__(cls, '__mro__'):
+        namespace = type.__dict__['__dict__'].__get__(base, type(base))
+        if name in namespace:
+            return namespace[name]
+    return None
+
+
+def _background_safe_node_type(cls):
+    from jaclang.runtime.archetype import Archetype, NodeArchetype
+    from jaclang.runtime.ttg_dependencies import _trace_safe_storage
+    return (type(cls) is type and NodeArchetype in type.__getattribute__(cls, '__mro__')
+            and _trace_safe_storage(cls)
+            and _background_static_attribute(cls, '__getattribute__') is
+            _background_static_attribute(Archetype, '__getattribute__')
+            and _background_static_attribute(cls, '__class__') is object.__dict__['__class__'])
+
+
+def _background_loaded_node(anchor):
+    from jaclang.runtime.archetype import NodeAnchor
+    if type(anchor) is not NodeAnchor:
+        return None
+    fields = object.__getattribute__(anchor, '__dict__')
+    value = fields.get('archetype')
+    if ('edges' not in fields or type(fields.get('id')) is not UUID
+            or not _background_safe_node_type(type(value))):
+        return None
+    return fields['id'], value
+
+
+def _background_type_identity(binding, origin, root, walker, node, locals_, origins):
+    """Only existing identities/exact captured string IDs, not guard evaluation."""
+    kind = binding['origin']
+    if kind == 'here':
+        return str(UUID(str(origin)))
+    if kind == 'root' and root is not None:
+        return str(UUID(str(root)))
+    if kind == 'local' and binding['local_name'] in origins:
+        return str(origins[binding['local_name']])
+    if kind == 'lookup':
+        expr = binding['lookup_id']
+        if expr[0] == 'constant':
+            value = expr[1]
+        elif expr[0] == 'field' and expr[1] in ('self', 'here'):
+            facts = walker if expr[1] == 'self' else node
+            value = None if facts.get(expr[2] + '::unsafe') else facts.get(expr[2])
+        elif expr[0] == 'local':
+            value = locals_.get(expr[1])
+        else:
+            raise Unresolved('Unsupported type-guard identity')
+        if type(value) is str:
+            if value == 'root' and root is not None:
+                return str(UUID(str(root)))
+            return str(UUID(value))
+    raise Unresolved('Uncaptured type-guard identity')
+
+
+def _background_type_fact_key(binding, name, identity):
+    return json.dumps([binding, name], sort_keys=True, separators=(',', ':')), identity
+
+
+def _background_capture_type_facts(program, wlk, anchor, root, mem, local_values,
+                                   walker, node, locals_, origins):
+    """One immutable bool per required safe populated-object type predicate."""
+    from types import ModuleType
+    import sys
+    from jaclang.runtime.runtime import JacRuntime
+    if type(type(wlk)) is not type:
+        return ()
+    namespace = type.__dict__['__dict__'].__get__(type(wlk), type)
+    module_name = namespace.get('__module__')
+    if type(module_name) is not str:
+        return ()
+    module = JacRuntime.loaded_modules.get(module_name) or sys.modules.get(module_name)
+    if type(module) is not ModuleType:
+        return ()
+    declared = ModuleType.__getattribute__(module, '__dict__')
+    facts = {}
+    def collect(spec):
+        if type(spec) is not list or not spec:
+            return
+        if spec[0] != 'node_isinstance':
+            for item in spec[1:]:
+                collect(item)
+            return
+        binding, name = spec[1:]
+        try:
+            wanted = declared.get(name)
+            if not _background_safe_node_type(wanted):
+                return
+            identity = _background_type_identity(binding, anchor.id, root.id if root else None,
+                                                 walker, node, locals_, origins)
+            if binding['origin'] == 'local':
+                value = (local_values or {}).get(binding['local_name'])
+                if not _background_safe_node_type(type(value)):
+                    return
+                bound = object.__getattribute__(value, '__dict__').get('__jac__')
+            elif binding['origin'] == 'here':
+                bound = anchor
+            elif binding['origin'] == 'root':
+                bound = root
+            else:
+                bound = mem.__mem__.get(UUID(identity))  # Never Session.get/populate.
+            loaded = _background_loaded_node(bound)
+            if loaded is None or str(loaded[0]) != identity:
+                return
+            if binding['origin'] == 'local' and loaded[1] is not value:
+                return
+            key = _background_type_fact_key(binding, name, identity)
+            facts[key] = wanted in type.__getattribute__(type(loaded[1]), '__mro__')
+        except (Unresolved, ValueError, KeyError, TypeError):
+            return  # Unknown is never a false fact (also for negated guards).
+    for demand in program['demands']:
+        for guard, wanted in demand['guards']:
+            collect(guard)
+    return tuple((key, identity, value) for (key, identity), value in facts.items())
+
+
 _background_pools = {}
 _background_pool_lock = __import__('threading').Lock()
+_background_warmed = set()
 
 
 def background_job_event(event):
@@ -939,19 +1061,65 @@ def _background_submit(pool, job):
     return Context().run(pool.submit, Context().run, _background_work, job)
 
 
-def _background_tree_paths(reader, job):
-    """Bind the existing output-tree artifact and prove the complete SQL result."""
+def warm_background_prefetch(cfg):
+    """Prestart configured workers at application startup, without DB access."""
+    run = getattr(cfg, 'run', None)
+    if (run is None or str(getattr(run, 'prefetching', '')).strip().lower() != 'ttg_dependency'
+            or int(getattr(run, 'prefetch_limit', 0) or 0) <= 0
+            or not getattr(run, 'ttg_background_sql', False)
+            or str(getattr(run, 'async_prefetch', '')) != 'thread'
+            or str(getattr(run, 'ttg_prefetch_model', 'always')) != 'always'):
+        return
+    workers = max(1, min(4, int(getattr(run, 'prefetch_workers', 1) or 1)))
+    pool, _ = _background_pool(workers)
+    from contextvars import Context
+    from threading import Barrier, Event
+    with _background_pool_lock:
+        if pool in _background_warmed:
+            return
+        ready, release = Barrier(workers + 1), Event()
+
+        def started():
+            ready.wait(timeout=10)
+            release.wait(timeout=10)
+
+        futures = []
+        try:
+            # Blocking startup tasks force all workers to exist; a series of
+            # no-ops could run entirely on one thread. Neither thread birth nor
+            # task execution inherits the startup caller's ContextVars.
+            for _ in range(workers):
+                futures.append(Context().run(pool.submit, Context().run, started))
+            ready.wait(timeout=10)
+        finally:
+            release.set()
+        for future in futures:
+            future.result(timeout=10)
+        _background_warmed.add(pool)
+
+
+def _background_tree_query(job):
+    """Select/bind the existing artifact without reading the private database."""
     from jaclang.runtime.ttg_templates import bind_template
-    from jaclang.runtime.ttg_output_tree import validate_tree_rows
-    from jaclang.data.query_planner import _query_cache_key
     cert = job['tree']
     mode = 'gated' if job['actor'] else 'open'
     values = dict(origin=UUID(job['origin']), node_module=job['source_module'],
                   row_limit=job['limit'] + 1)
     if job['actor']:
         values.update(actor_uuid=UUID(job['actor']), actor_text=job['actor'])
-    compiled = bind_template(cert['templates'][mode], values)
-    rows = reader.rows(compiled.sql, compiled.params)
+    return bind_template(cert['templates'][mode], values)
+
+
+def _background_tree_paths(reader, job, rows=None):
+    """Prove the complete existing output-tree result before any publication."""
+    from jaclang.runtime.ttg_templates import bind_template
+    from jaclang.runtime.ttg_output_tree import validate_tree_rows
+    from jaclang.data.query_planner import _query_cache_key
+    cert = job['tree']
+    mode = 'gated' if job['actor'] else 'open'
+    if rows is None:
+        compiled = _background_tree_query(job)
+        rows = reader.rows(compiled.sql, compiled.params)
     try:
         groups = validate_tree_rows(cert, rows, job['source_type'], job['source_module'],
             job['tree_fields'], UUID(job['origin']), job['limit'])
@@ -978,6 +1146,59 @@ def _background_tree_paths(reader, job):
     return dict(puts=puts, ids=ids, coverage=list(groups))
 
 
+def _background_batch_demands(job, anchor, root):
+    """Static binding only; keep demand order without executing abilities."""
+    from jaclang.runtime.ttg_templates import bind_template
+    facts = {(key, identity): value for key, identity, value in job.get('type_facts', ())}
+    def node_predicate(binding, name):
+        identity = _background_type_identity(binding, job['origin'], job['root'],
+                                             job['walker'], job['node'], job['locals'], job['local_origins'])
+        key = _background_type_fact_key(binding, name, identity)
+        if key not in facts or type(facts[key]) is not bool:
+            raise Unresolved('Missing immutable node type fact')
+        return facts[key]
+    prepared = []
+    for demand in job['program']['demands']:
+        try:
+            if any(bool(scalar_value(g, job['walker'], job['node'], anchor, root,
+                                     job['locals'], node_predicate)) != wanted for g,wanted in demand['guards']):
+                continue
+            spec = demand['path']
+            if spec['origin'] == 'lookup':
+                origin = lookup_identity(spec['lookup_id'], job['walker'], job['node'], anchor, root, job['locals'])
+            elif spec['origin'] == 'local':
+                origin = job['local_origins'][spec['local_name']]
+            elif spec['origin'] == 'root':
+                if root is None:
+                    continue
+                origin = root.id
+            else:
+                origin = anchor.id
+            if demand['access_kind'] == 'lookup_by_id':
+                prepared.append(dict(lookup=origin))
+                continue
+            descriptors = demand['templates']['gated' if job['actor'] else 'open']
+            values = {'origin': (str(origin),)}
+            for name,dtype,nullable in descriptors['execute']['slots']:
+                if name != 'origin':
+                    values[name] = job['actor']
+            if demand.get('linear'):
+                linear = demand['linear']['gated' if job['actor'] else 'open']
+                bindings = dict(origin=UUID(str(origin)), source_type=job['source_type'],
+                    source_module=job['source_module'], max_depth=job['limit'] - 1,
+                    row_limit=2049)
+                if job['actor']:
+                    bindings.update(actor_uuid=UUID(job['actor']), actor_text=job['actor'])
+                compiled = bind_template(linear, bindings)
+            else:
+                compiled = bind_template(descriptors['execute'], values)
+            prepared.append(dict(demand=demand, spec=spec, origin=origin,
+                                 values=values, descriptors=descriptors, compiled=compiled))
+        except (Unresolved, ValueError, TypeError, KeyError):
+            continue
+    return prepared
+
+
 def _background_work(job):
     """Only immutable capture and a private store cross the worker boundary."""
     from threading import get_ident
@@ -994,17 +1215,33 @@ def _background_work(job):
         background_job_event(dict(event, phase='started'))
         if job['cancel'].is_set():
             return dict(cancelled=True)
-        # No foreground Store/Session or inherited ExecutionContext is used.
-        reader = PgStore(conninfo=ConnInfo(**job['connection']), use_pool=False)
+        # Bind immutable static demands before transport, without a Session.
+        root = SimpleNamespace(id=UUID(job['root'])) if job['root'] else None
+        anchor = SimpleNamespace(id=UUID(job['origin']))
+        prepared = [] if job.get('tree') is not None else _background_batch_demands(job, anchor, root)
+        queries = ([_background_tree_query(job)] if job.get('tree') is not None else
+                   [item['compiled'] for item in prepared if 'lookup' not in item])
         isolation = TxnIsolation.SERIALIZABLE if job['isolation'] == 'serializable' else TxnIsolation.SNAPSHOT_READ_ONLY
-        reader.begin(isolation)
-        if job['isolation'] == 'serializable':
-            reader.rows('SET TRANSACTION READ ONLY', {})
         import re
         if re.fullmatch(r'[0-9A-Fa-f]+-[0-9A-Fa-f]+-[0-9]+', job['snapshot']) is None:
             raise Unresolved('Invalid exported snapshot token')
+        setup = [(f'BEGIN {isolation.value}', {}), ("SET LOCAL lock_timeout = '10s'", {})]
+        if job['isolation'] == 'serializable':
+            setup.append(('SET TRANSACTION READ ONLY', {}))
+        snapshot_index = len(setup)
+        # PostgreSQL requires a string literal for this control command. Keep
+        # the pre-existing strict token check; all query values use Bind.
+        setup.append(("SET TRANSACTION SNAPSHOT '" + job['snapshot'] + "'", {}))
+        backend_index = len(setup)
+        setup.append(('SELECT pg_backend_pid()', {}))
+        if len(setup) + len(queries) > 64:
+            return dict(declined='Static batch statement limit')
+        # No foreground Store/Session or inherited ExecutionContext is used.
+        # The Store/transaction stays job-local; the underlying connection is
+        # exclusively checked out and reset by Store.close before reuse.
+        reader = PgStore(conninfo=ConnInfo(**job['connection']), use_pool=True)
         try:
-            reader.rows("SET TRANSACTION SNAPSHOT '" + job['snapshot'] + "'", {})
+            first = reader.rows_batch(setup + [(q.sql, q.params) for q in queries], isolation=isolation)
         except PgWireError as exc:
             fields = next((a for a in exc.args if type(a) is dict), {})
             expired = (fields.get('C') == '42704' and fields.get('M') ==
@@ -1012,63 +1249,43 @@ def _background_work(job):
             source_exited = (fields.get('C') == '55000'
                 and fields.get('M') == 'could not import the requested snapshot'
                 and re.fullmatch(r'The source process with PID [1-9][0-9]* is not running anymore\.', fields.get('D', '')) is not None)
-            if job['cancel'].is_set() and (expired or source_exited):
+            batch = next((a for a in exc.args if type(a) is dict and 'statement_index' in a), {})
+            if batch.get('statement_index') == snapshot_index and job['cancel'].is_set() and (expired or source_exited):
                 background_job_event(dict(event, phase='cancelled', reason='expired_snapshot'))
                 return dict(cancelled=True, reason='expired_snapshot_after_owner_cancel')
             raise
-        backend = reader.rows('SELECT pg_backend_pid()', {})[0][0]
-        background_job_event(dict(event, phase='imported', backend_pid=int(backend)))
+        backend = first[backend_index][0][0]
+        path_rows = first[len(setup):]
+        background_job_event(dict(event, phase='imported', backend_pid=int(backend),
+                                  observation='after_setup_and_path_batch'))
         puts, ids, coverage = [], [], []
         seen = set(job['excluded'])
         root = SimpleNamespace(id=UUID(job['root'])) if job['root'] else None
         anchor = SimpleNamespace(id=UUID(job['origin']))
         if job.get('tree') is not None:
-            tree_result = _background_tree_paths(reader, job)
+            tree_result = _background_tree_paths(reader, job, rows=path_rows[0])
             if 'declined' in tree_result:
                 background_job_event(dict(event, phase='declined', kind='output_tree',
                                           reason=tree_result['declined']))
                 return tree_result
             puts, ids, coverage = (tree_result[k] for k in ('puts', 'ids', 'coverage'))
-        for demand in (() if job.get('tree') is not None else job['program']['demands']):
+        path_index = 0
+        for item in prepared:
             if job['cancel'].is_set():
                 return dict(cancelled=True)
             try:
-                # Scalar evaluation is a bounded expression over frozen facts,
-                # not ability execution or continuation/queue interpretation.
-                if any(bool(scalar_value(g, job['walker'], job['node'], anchor, root,
-                                         job['locals'])) != wanted for g,wanted in demand['guards']):
-                    continue
-                spec = demand['path']
-                if spec['origin'] == 'lookup':
-                    origin = lookup_identity(spec['lookup_id'], job['walker'], job['node'], anchor, root, job['locals'])
-                elif spec['origin'] == 'local':
-                    origin = job['local_origins'][spec['local_name']]
-                elif spec['origin'] == 'root':
-                    if root is None:
-                        continue
-                    origin = root.id
-                else:
-                    origin = anchor.id
-                if demand['access_kind'] == 'lookup_by_id':
+                if 'lookup' in item:
+                    origin = item['lookup']
                     if origin not in seen and len(ids) < job['limit']:
                         ids.append(origin); seen.add(origin)
                     continue
-                descriptors = demand['templates']['gated' if job['actor'] else 'open']
-                values = {'origin': (str(origin),)}
-                for name,dtype,nullable in descriptors['execute']['slots']:
-                    if name != 'origin':
-                        values[name] = job['actor']
+                demand, spec, origin, values, descriptors = (item[k] for k in
+                    ('demand', 'spec', 'origin', 'values', 'descriptors'))
+                rows = path_rows[path_index]
+                path_index += 1
+                if len(rows) > 2048:
+                    return dict(overflow=True)  # Never publish partial paths.
                 if demand.get('linear'):
-                    linear = demand['linear']['gated' if job['actor'] else 'open']
-                    bindings = dict(origin=UUID(str(origin)), source_type=job['source_type'],
-                        source_module=job['source_module'], max_depth=job['limit'] - 1,
-                        row_limit=2049)
-                    if job['actor']:
-                        bindings.update(actor_uuid=UUID(job['actor']), actor_text=job['actor'])
-                    compiled = bind_template(linear, bindings)
-                    rows = reader.rows(compiled.sql, compiled.params)
-                    if len(rows) > 2048:
-                        return dict(overflow=True)
                     groups, arities = {}, {}
                     for row in rows:
                         source = UUID(str(row[2]))
@@ -1088,10 +1305,6 @@ def _background_work(job):
                             raise Unresolved('Incomplete background path')
                         paths.append((key[1], tuple(pairs)))
                 else:
-                    compiled = bind_template(descriptors['execute'], values)
-                    rows = reader.rows(compiled.sql, compiled.params)
-                    if len(rows) > 2048:
-                        return dict(overflow=True)  # Never publish partial paths.
                     paths = [(origin, tuple((UUID(str(r[0])), UUID(str(r[1])) if r[1] else None) for r in rows))]
                 for source,pairs in paths:
                     native_values = dict(values, origin=(str(source),))
@@ -1107,7 +1320,7 @@ def _background_work(job):
                             ids.append(uid); seen.add(uid)
             except (Unresolved, ValueError, TypeError, KeyError):
                 continue  # Unsupported demand is a native miss.
-        loaded = reader.load_full(ids) if ids else {}
+        loaded = reader.load_full(ids, _batch_end=True)
         if job['cancel'].is_set():
             return dict(cancelled=True)
         background_job_event(dict(event, phase='completed', backend_pid=int(backend),
@@ -1125,9 +1338,12 @@ def _background_work(job):
         cleanup_errors = []
         if reader is not None:
             try:
-                reader.rollback()
+                # Normal payload completion already reset/released the main
+                # connection. Early cancellation/errors finish it here in one
+                # ROLLBACK + DISCARD batch, before the Store's fallback close.
+                reader._finish_read_batch([])
             except Exception as exc:
-                cleanup_errors.append('rollback: ' + str(exc))
+                cleanup_errors.append('reset: ' + str(exc))
                 background_job_event(dict(event, phase='cleanup_failed', error=type(exc).__name__))
             try:
                 reader.close()
@@ -1258,10 +1474,11 @@ class BackgroundSQLRun:
             for name,value in (local_values or {}).items():
                 if type(value) in (str,int,float,bool,type(None)):
                     locals_[name] = value
-                elif isinstance(value, NodeArchetype) and _trace_safe_storage(type(value)):
+                elif _background_safe_node_type(type(value)):
                     bound = object.__getattribute__(value, '__dict__').get('__jac__')
-                    if bound is not None and bound.archetype is value and type(bound.id) is UUID:
-                        origins[name] = bound.id
+                    loaded = _background_loaded_node(bound)
+                    if loaded is not None and loaded[1] is value:
+                        origins[name] = loaded[0]
             from jaclang.runtime.graph_walk import access_gated
             root = self.state.ctx.user_root
             actor = str(root.id) if access_gated() else None
@@ -1335,6 +1552,9 @@ class BackgroundSQLRun:
         if limit <= 0:
             slots.release()
             return
+        type_facts = _background_capture_type_facts(
+            program, scope.wlk, anchor, root, self.mem, local_values,
+            walker, facts, locals_, origins)
         job_id = self.state.cache_token + ':' + str(self.counts['enqueued'])
         cancel = Event()
         job = dict(job_id=job_id, request_id=self.state.cache_token, region=identity,
@@ -1346,6 +1566,8 @@ class BackgroundSQLRun:
             shapes=shapes,
             tree=tree, tree_fields=tree_fields, tree_shape=tree_shape,
             connection={n:getattr(info,n) for n in ('host','port','user','password','database','unix_socket_dir')})
+        if type_facts:
+            job['type_facts'] = type_facts
         event = dict(phase='submitting', job_id=job_id,
             request_id=self.state.cache_token, region=identity, actor=actor,
             snapshot=self.snapshot, owner_thread=self.owner)

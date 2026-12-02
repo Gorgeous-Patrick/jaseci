@@ -6,17 +6,21 @@ import secrets as _pysecrets;
 import socket;
 import struct;
 import from collections { deque }
+import from uuid { uuid4 }
 glob logger = logging.getLogger(__name__),
      PROTOCOL_VERSION = 196608,
      __all__ = [
-        'PgWireConnection',
-        'PgWireError',
-        'selep_trace_reset_for_tests',
-        'sql_log_reset_for_tests'
+         'PgWireConnection',
+         'PgWireError',
+         'selep_trace_reset_for_tests',
+         'sql_log_reset_for_tests'
      ];
 
 
 class PgWireError(Exception) {}
+
+
+def pgwire_batch_event(event: dict) -> None;
 
 
 def _encode_param(v: any) -> (bytes | None);
@@ -39,10 +43,14 @@ obj PgWireConnection {
         notifications: deque postinit,
         parameters: dict[str, str] postinit,
         _sock: (any | None) postinit,
-        _closed: bool postinit;
+        _closed: bool postinit,
+        _batch_sequence: int = 0,
+        _batch_ready_sequence: int = 0,
+        _batch_status: str = '';
 
     def postinit -> None;
     def run(sql: str, **params: any) -> list;
+    def run_batch(statements: list[tuple[str, dict]]) -> list;
     def close -> None;
     def _connect_socket -> None;
     def _startup -> None;

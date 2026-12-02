@@ -334,7 +334,9 @@ impl PgStore._connect -> any {
 }
 
 
-def _park_conn(info: any, conn: any, in_txn: bool, listened: bool, use_pool: bool = True) -> None {
+def _park_conn(
+    info: any, conn: any, in_txn: bool, listened: bool, use_pool: bool = True
+) -> None {
     import from jaclang.data.pgpool { pool_enabled, release }
     if conn is None {
         return;
@@ -836,13 +838,52 @@ impl PgStore.reader_clone -> Store {
 }
 
 
-impl PgStore.load_full(ids: list[UUID]) -> dict[UUID, AnchorRow] {
+impl PgStore._finish_read_batch(statements: list[tuple[str, dict]]) -> list {
+    import from jaclang.data.pgpool { pool_enabled, release }
+    with self._lock {
+        pooled = self.use_pool and pool_enabled();
+        if not statements and (self._conn is None or (not pooled and not self._in_txn)) {
+            return [];
+        }
+        ending: list[tuple[str, dict]] = [('ROLLBACK', {})];
+        if pooled {
+            ending.append(('DISCARD ALL', {}));
+        }
+        # Each statement executes before the next Parse/Bind/Execute pair.
+        # ROLLBACK ends the transaction before DISCARD, with one final Sync.
+        rows = self.rows_batch(statements + ending);
+        if pooled {
+            conn = self._conn;
+            if conn is None or self._in_txn or getattr(conn, '_batch_status', '') != 'I' {
+                raise RuntimeError('Read batch reset did not reach idle');
+            }
+            # Return the acknowledged-clean connection immediately. Keeping a
+            # "clean" flag on a still-borrowed Store could become stale after
+            # another query; detaching avoids that invalidation problem.
+            self._conn = None;
+            try {
+                release(self.conninfo, conn);
+            } except Exception {
+                conn.close();
+                raise;
+            }
+        }
+        return rows;
+    }
+}
+
+
+impl PgStore.load_full(
+    ids: list[UUID], _batch_end: bool = False
+) -> dict[UUID, AnchorRow] {
     if not ids {
+        if _batch_end {
+            self._finish_read_batch([]);
+        }
         return {};
     }
     out: dict[UUID, AnchorRow] = {};
-    rows = self._run(
-        """
+    sql = """
         SELECT a.id, a.kind, a.arch_type, a.arch_module, a.fingerprint,
                a.root_id, a.src, a.dst, a.undirected, a.props, a.version,
                CASE WHEN a.kind = 'NodeAnchor' THEN
@@ -850,9 +891,11 @@ impl PgStore.load_full(ids: list[UUID]) -> dict[UUID, AnchorRow] {
                       FROM anchors e WHERE e.src = a.id OR e.dst = a.id)
                END
         FROM anchors a WHERE a.id = ANY(CAST(:ids AS uuid[]))
-        """,
-        {'ids': [str(i) for i in ids]}
-    );
+        """;
+    params = {'ids': [str(i) for i in ids]};
+    rows = self._finish_read_batch([(sql, params)])[0]
+        if _batch_end
+        else self._run(sql, params);
     for r in rows {
         raw_props = r[9];
         props: dict = (
@@ -1054,6 +1097,47 @@ impl PgStore.subtype_names(type_name: str) -> list[str] {
 
 impl PgStore.rows(sql: str, params: dict) -> list[tuple] {
     return [tuple(r) for r in self._run(sql, params)];
+}
+
+
+impl PgStore.rows_batch(
+    statements: list[tuple[str, dict]], isolation: (TxnIsolation | None) = None
+) -> list {
+    if not statements {
+        return [];
+    }
+    self._ensure_ready();
+    with self._lock {
+        if isolation is not None and self._in_txn {
+            raise ValueError('batch transaction already active');
+        }
+        conn = self._main();
+        before = getattr(conn, '_batch_sequence', 0);
+        try {
+            return conn.run_batch(statements);
+        } finally {
+            status = getattr(conn, '_batch_status', '');
+            fresh_ready = getattr(conn, '_batch_ready_sequence', 0) > before;
+            if fresh_ready and status in ('I', 'T', 'E') {
+                self._in_txn = status != 'I';
+                if not self._in_txn {
+                    self._isolation = None;
+                } elif isolation is not None {
+                    self._isolation = isolation;
+                }
+            } elif fresh_ready or getattr(conn, '_closed', False) {
+                # A transport/protocol failure leaves no reusable stream.
+                try {
+                    conn.close();
+                } except Exception { }
+                self._conn = None;
+                self._in_txn = False;
+                self._isolation = None;
+            }
+            # No current Z and an open stream means pre-send validation
+            # failed. Preserve Store's current state, not a previous batch Z.
+        }
+    }
 }
 
 

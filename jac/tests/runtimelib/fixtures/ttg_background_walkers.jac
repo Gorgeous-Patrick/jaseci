@@ -42,3 +42,21 @@ walker BackgroundSum {
         visit [->:BackgroundNext:->];
     }
 }
+
+def background_owns(item: object, kind: type) -> bool {
+    return isinstance(item, kind) and jid(item) in [jid(n) for n in [root-->]];
+}
+
+walker BackgroundTypeRead {
+    has target_id: str,
+        found: bool = False;
+    can read with Root entry {
+        item = jobj(self.target_id);
+        if not background_owns(item, BackgroundItem) {
+            report False;
+            return;
+        }
+        self.found = True;
+        report True;
+    }
+}

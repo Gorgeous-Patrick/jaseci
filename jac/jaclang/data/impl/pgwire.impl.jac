@@ -112,9 +112,10 @@ def _write_selep_trace(
     params: dict,
     pos_sql: str,
     args: list,
-    elapsed_ms: float,
+    elapsed_ms: (float | None),
     row_count: int,
-    error: str = ''
+    error: str = '',
+    status: str = ''
 ) -> None {
     if _selep_trace_state[0] is False {
         return;
@@ -131,7 +132,7 @@ def _write_selep_trace(
                 }
                 p = pathlib.Path(path);
                 p.parent.mkdir(parents=True, exist_ok=True);
-                state = (p.open('a'),);
+                state = (p.open('a'), );
                 _selep_trace_state[0] = state;
             } except Exception {
                 _selep_trace_state[0] = False;
@@ -152,7 +153,7 @@ def _write_selep_trace(
                 "application_name": str(getattr(conn, 'application_name', '') or ''),
                 "elapsed_ms": elapsed_ms,
                 "row_count": row_count,
-                "status": 'error' if error else 'ok',
+                "status": status or ('error' if error else 'ok'),
                 "error": error,
                 "sql": _compact_sql(sql),
                 "params": _trace_jsonable_params(params),
@@ -172,9 +173,10 @@ def _write_sql_log(
     conn: any,
     sql: str,
     params: dict,
-    elapsed_ms: float,
+    elapsed_ms: (float | None),
     row_count: int,
-    error: str = ''
+    error: str = '',
+    status: str = ''
 ) -> None {
     if _sql_log_state[0] is False {
         return;
@@ -194,19 +196,21 @@ def _write_sql_log(
                 p.parent.mkdir(parents=True, exist_ok=True);
                 fh = p.open('w', newline='');
                 writer = csv.writer(fh);
-                writer.writerow([
-                    'ts_ns',
-                    'thread_id',
-                    'database',
-                    'application_name',
-                    'elapsed_ms',
-                    'row_count',
-                    'param_count',
-                    'param_keys',
-                    'status',
-                    'error',
-                    'sql'
-                ]);
+                writer.writerow(
+                    [
+                        'ts_ns',
+                        'thread_id',
+                        'database',
+                        'application_name',
+                        'elapsed_ms',
+                        'row_count',
+                        'param_count',
+                        'param_keys',
+                        'status',
+                        'error',
+                        'sql'
+                    ]
+                );
                 state = (fh, writer);
                 _sql_log_state[0] = state;
             } except Exception {
@@ -222,19 +226,21 @@ def _write_sql_log(
             fh = state[0];
             writer = state[1];
             keys = sorted([str(k) for k in params.keys()]);
-            writer.writerow([
-                time.time_ns(),
-                threading.get_ident(),
-                str(getattr(conn, 'database', '') or ''),
-                str(getattr(conn, 'application_name', '') or ''),
-                f"{elapsed_ms:.3f}",
-                row_count,
-                len(params),
-                ' '.join(keys),
-                'error' if error else 'ok',
-                error,
-                _compact_sql(sql)
-            ]);
+            writer.writerow(
+                [
+                    time.time_ns(),
+                    threading.get_ident(),
+                    str(getattr(conn, 'database', '') or ''),
+                    str(getattr(conn, 'application_name', '') or ''),
+                    '' if elapsed_ms is None else f"{elapsed_ms:.3f}",
+                    row_count,
+                    len(params),
+                    ' '.join(keys),
+                    status or ('error' if error else 'ok'),
+                    error,
+                    _compact_sql(sql)
+                ]
+            );
             fh.flush();
         } except Exception {
             ;
@@ -755,6 +761,276 @@ impl PgWireConnection.run(sql: str, **params: any) -> list {
             }
         }
         raise;
+    }
+}
+
+
+impl pgwire_batch_event(event: dict) -> None {
+    # Primitive observation seam. One batch interval, never one fake Z per SQL.
+    ;
+}
+
+
+impl PgWireConnection.run_batch(statements: list[tuple[str, dict]]) -> list {
+    assert not self._closed , 'connection is closed';
+    if not statements {
+        return [];
+    }
+    if len(statements) > 64 {
+        raise ValueError('wire batch exceeds 64 statements');
+    }
+    import time as _time;
+    self._batch_sequence += 1;
+    batch_id = uuid4().hex;
+    frames: list[bytes] = [];
+    prepared: list = [];
+    states: list = [];
+    # Validate and encode every value BEFORE sending anything. Each P/B/D/E
+    # stays adjacent: SET SNAPSHOT executes before the path SELECT is parsed.
+    for (sql, params) in statements {
+        (pos_sql, args) = _named_to_positional(sql, params);
+        bind = b'\x00\x00' + struct.pack(_INT16, 0) + struct.pack(_INT16, len(args));
+        for arg in args {
+            encoded = _encode_param(arg);
+            bind += struct.pack(_INT32, -1)
+                if encoded is None
+                else (struct.pack(_INT32, len(encoded)) + encoded);
+        }
+        bind += struct.pack(_INT16, 0);
+        frames.extend(
+            [
+                _frame(
+                    'P',
+                    b'\x00' + pos_sql.encode('utf-8') + b'\x00' + struct.pack(_INT16, 0)
+                ),
+                _frame('B', bind),
+                _frame('D', b'P\x00'),
+                _frame('E', b'\x00' + struct.pack(_INT32, 0))
+            ]
+        );
+        prepared.append((sql, params, pos_sql, args));
+        states.append(
+            {
+                'index': len(states),
+                'sql': sql,
+                'pos_sql': pos_sql,
+                'param_names': sorted(str(key) for key in params),
+                'parameter_count': len(args),
+                'status': 'not_sent',
+                'row_count': 0,
+                'elapsed_ns': None
+            }
+        );
+    }
+    wire = b''.join(frames) + _frame('S', b'');
+    self._batch_status = '';
+    results: list = [];
+    rows: list = [];
+    oids: list[int] = [];
+    err: (dict | None) = None;
+    failed = -1;
+    current = 0;
+    send_ns = 0;
+    ready_ns = 0;
+    send_completed = False;
+    try {
+        pgwire_batch_event(
+            {
+                'phase': 'send',
+                'batch_id': batch_id,
+                'connection_id': id(self),
+                'ns': _time.perf_counter_ns(),
+                'statements': [dict(s) for s in states],
+                'send_ns': None,
+                'sendall_count': 1,
+                'sync_count': 1,
+                'ready_count': 0,
+                'timing_scope': 'ready event carries exact send_ns'
+            }
+        );
+        sock: any = self._sock;
+        send_ns = _time.perf_counter_ns();
+        sock.sendall(wire);
+        send_completed = True;
+        for state in states {
+            state['status'] = 'sent';
+        }
+        while True {
+            (mtype, payload) = self._read_message();
+            observed_ns = _time.perf_counter_ns();
+            if self._handle_async(mtype, payload) {
+                continue;
+            }
+            if mtype == 'T' {
+                oids = [];
+                nfields = struct.unpack(_INT16, payload[:2])[0];
+                pos = 2;
+                for _i in range(nfields) {
+                    end = payload.index(b'\x00', pos);
+                    pos = end + 1 + 6;
+                    oids.append(struct.unpack(_INT32, payload[pos:pos + 4])[0]);
+                    pos += 4 + 8;
+                }
+            } elif mtype == 'D' {
+                ncols = struct.unpack(_INT16, payload[:2])[0];
+                pos = 2;
+                row: list = [];
+                for ci in range(ncols) {
+                    length = struct.unpack(_INT32, payload[pos:pos + 4])[0];
+                    pos += 4;
+                    if length == -1 {
+                        row.append(None);
+                    } else {
+                        raw = payload[pos:pos + length];
+                        pos += length;
+                        row.append(
+                            _decode_value(oids[ci] if ci < len(oids) else 25, raw)
+                        );
+                    }
+                }
+                rows.append(tuple(row));
+            } elif mtype in ('C', 'I') {
+                if current >= len(states) or err is not None {
+                    raise PgWireError(
+                        {'C': '08P01', 'M': 'unexpected batch completion'}
+                    );
+                }
+                states[current]['status'] = 'empty' if mtype == 'I' else 'completed';
+                states[current]['row_count'] = len(rows);
+                states[current]['command'] = payload.rstrip(b'\x00').decode('utf-8')
+                    if mtype == 'C'
+                    else '';
+                results.append(rows);
+                pgwire_batch_event(
+                    {
+                        'phase': 'statement_complete',
+                        'batch_id': batch_id,
+                        'connection_id': id(self),
+                        'ns': observed_ns,
+                        'statement': dict(states[current]),
+                        'elapsed_ns': None
+                    }
+                );
+                current += 1;
+                rows = [];
+                oids = [];
+            } elif mtype == 'E' {
+                if err is None {
+                    err = _parse_error_fields(payload);
+                    failed = current;
+                    if current < len(states) {
+                        states[current]['status'] = 'error';
+                        states[current]['row_count'] = len(rows);
+                    }
+                    for state in states[current + 1:] {
+                        state['status'] = 'skipped';
+                    }
+                    pgwire_batch_event(
+                        {
+                            'phase': 'error',
+                            'batch_id': batch_id,
+                            'connection_id': id(self),
+                            'ns': observed_ns,
+                            'statement_index': failed,
+                            'error': dict(err)
+                        }
+                    );
+                }
+                # PostgreSQL discards through Sync after E. Do not issue
+                # ROLLBACK until this loop has consumed that Sync's Z.
+            } elif mtype == 'Z' {
+                ready_ns = observed_ns;
+                self._batch_status = payload[:1].decode('ascii');
+                self._batch_ready_sequence = self._batch_sequence;
+                pgwire_batch_event(
+                    {
+                        'phase': 'ready',
+                        'batch_id': batch_id,
+                        'connection_id': id(self),
+                        'ns': ready_ns,
+                        'send_ns': send_ns,
+                        'ready_ns': ready_ns,
+                        'elapsed_ns': ready_ns - send_ns,
+                        'transaction_status': self._batch_status,
+                        'sendall_count': 1,
+                        'sync_count': 1,
+                        'ready_count': 1,
+                        'statements': [dict(s) for s in states]
+                    }
+                );
+                if err is not None {
+                    raise PgWireError(
+                        err,
+                        {
+                            'batch_id': batch_id,
+                            'statement_index': failed,
+                            'completed_results': results,
+                            'statements': states,
+                            'transaction_status': self._batch_status
+                        }
+                    );
+                }
+                if current != len(states) {
+                    raise PgWireError({'C': '08P01', 'M': 'incomplete wire batch'});
+                }
+                return results;
+            } elif mtype in ('G', 'H', 'W') {
+                raise PgWireError(
+                    {'C': '0A000', 'M': 'COPY is unsupported in run_batch'}
+                );
+            }
+        }
+    } except Exception {
+        if not ready_ns {
+            # Unknown stream position is never reused. Private worker cleanup
+            # closes the connection; no transaction retry or partial cache.
+            self._batch_status = '';
+            try {
+                self.close();
+            } except Exception { }
+            pgwire_batch_event(
+                {
+                    'phase': 'error',
+                    'batch_id': batch_id,
+                    'connection_id': id(self),
+                    'ns': _time.perf_counter_ns(),
+                    'transport_incomplete': True,
+                    'send_completed': send_completed,
+                    'ready_count': 0,
+                    'statements': [dict(s) for s in states]
+                }
+            );
+        }
+        raise;
+    } finally {
+        for i in range(len(prepared)) {
+            (sql, params, pos_sql, args) = prepared[i];
+            error = str(err) if states[i]['status'] == 'error' else '';
+            if _sql_log_state[0] is not False {
+                _write_sql_log(
+                    self,
+                    sql,
+                    params,
+                    None,
+                    states[i]['row_count'],
+                    error,
+                    states[i]['status']
+                );
+            }
+            if _selep_trace_state[0] is not False {
+                _write_selep_trace(
+                    self,
+                    sql,
+                    params,
+                    pos_sql,
+                    args,
+                    None,
+                    states[i]['row_count'],
+                    error,
+                    states[i]['status']
+                );
+            }
+        }
     }
 }
 

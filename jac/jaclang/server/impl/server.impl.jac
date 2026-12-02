@@ -1862,6 +1862,10 @@ def _warm_prefetch_policy {
         }
         import from jaclang.runtime.prefetch_policy { get_prefetch_plan }
         _ = (prefetch_worker_times_reset, run_prefetch_policy, get_prefetch_plan);
+        if policy == 'ttg_dependency' and bool(getattr(run_cfg, 'ttg_background_sql', False)) {
+            import from jaclang.runtime.ttg_access_plan { warm_background_prefetch }
+            warm_background_prefetch(cfg);
+        }
         log.debug(f"prefetch policy warmed at startup: {policy}");
     } except Exception as e {
         log.debug(f"prefetch policy warmup failed: {type(e).__name__}: {e}");

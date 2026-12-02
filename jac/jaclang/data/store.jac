@@ -149,13 +149,17 @@ obj PgStore(Store) {
     def in_txn -> bool;
     def txn_isolation -> (TxnIsolation | None);
     def reader_clone -> Store;
-    def load_full(ids: list[UUID]) -> dict[UUID, AnchorRow];
+    def load_full(ids: list[UUID], _batch_end: bool = False) -> dict[UUID, AnchorRow];
+    def _finish_read_batch(statements: list[tuple[str, dict]]) -> list;
     def upsert(rows_in: list[AnchorRow]) -> None;
     def delete(ids: list[UUID]) -> None;
     def existing(ids: list[UUID]) -> set[UUID];
     def root_ids -> list[UUID];
     def subtype_names(type_name: str) -> list[str];
     def rows(sql: str, params: dict) -> list[tuple];
+    def rows_batch(
+        statements: list[tuple[str, dict]], isolation: (TxnIsolation | None) = None
+    ) -> list;
     def kv_get(key: str) -> (str | None);
     def kv_put(key: str, value: str) -> None;
     def kv_put_ttl(key: str, value: str, ttl_seconds: int) -> None;
