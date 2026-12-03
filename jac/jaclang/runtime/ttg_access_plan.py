@@ -872,12 +872,37 @@ def compile_background_sql(plan, arch=None, graph=None):
                         from jaclang.runtime.ttg_fusion_sql import compile_fused_region
                         rule = dict(event=0, origin='here', hops=[(h['edge'],h['node'],h['direction']) for h in spec['hops']])
                         item['linear'] = {}
+                        item['linear_profiled'] = {}
                         for gated in (False, True):
                             actor = dict(uuid=q.slot('actor_uuid',q.uuid_type()),text=q.slot('actor_text',q.text_type())) if gated else None
                             item['linear']['gated' if gated else 'open'] = sql_descriptor(compile_fused_region(
                                 dict(kind='linear', rules=[rule]), [], actor, 2048, template=True))
+                            item['linear_profiled']['gated' if gated else 'open'] = sql_descriptor(compile_fused_region(
+                                dict(kind='linear', rules=[rule]), [], actor, 2048,
+                                template=True, probability_cutoff=True))
                     demands.append(item)
-            programs[key] = dict(trigger=initial['trigger'], demands=demands)
+            pairs = []
+            from jaclang.runtime.ttg_fusion_sql import compile_finite_pair
+            # Bounded candidate search. Fusion legality is a compiler proof;
+            # probability chooses among these artifacts, never proves legality.
+            for left, right in zip(demands, demands[1:]):
+                if len(pairs) >= 16:
+                    break
+                if any(d.get('recurrence') or d['access_kind'] != 'graph_query'
+                       or d['path'].get('singletons')
+                       or any(h['predicates'] for h in d['path']['hops']) for d in (left, right)):
+                    continue
+                rules = [dict(event=i, origin='here', hops=[(h['edge'], h['node'], h['direction'])
+                         for h in d['path']['hops']]) for i, d in enumerate((left, right))]
+                templates = {}
+                for gated in (False, True):
+                    actor = dict(uuid=q.slot('actor_uuid',q.uuid_type()),text=q.slot('actor_text',q.text_type())) if gated else None
+                    fused = compile_finite_pair(dict(kind='batch', rules=rules), actor, 2048)
+                    if fused is not None:
+                        templates['gated' if gated else 'open'] = sql_descriptor(fused)
+                if len(templates) == 2:
+                    pairs.append(dict(ids=[left['id'], right['id']], templates=templates))
+            programs[key] = dict(trigger=initial['trigger'], demands=demands, fusion_pairs=pairs)
     return dict(version=1, max_rows=2048, programs=programs,
                 contract='Finite emitted demands only; unsupported is native, never continuation interpretation')
 
@@ -1068,7 +1093,7 @@ def warm_background_prefetch(cfg):
             or int(getattr(run, 'prefetch_limit', 0) or 0) <= 0
             or not getattr(run, 'ttg_background_sql', False)
             or str(getattr(run, 'async_prefetch', '')) != 'thread'
-            or str(getattr(run, 'ttg_prefetch_model', 'always')) != 'always'):
+            or str(getattr(run, 'ttg_prefetch_model', 'always')) not in ('always', 'probability')):
         return
     workers = max(1, min(4, int(getattr(run, 'prefetch_workers', 1) or 1)))
     pool, _ = _background_pool(workers)
@@ -1189,6 +1214,14 @@ def _background_batch_demands(job, anchor, root):
                     row_limit=2049)
                 if job['actor']:
                     bindings.update(actor_uuid=UUID(job['actor']), actor_text=job['actor'])
+                survival = job.get('profile_survival', {}).get(demand['id'])
+                if survival is not None:
+                    from math import isfinite
+                    if (type(survival) is not tuple or len(survival) > 64
+                            or any(type(p) not in (float, int) or not isfinite(p) or not 0 <= p <= 1 for p in survival)):
+                        raise Unresolved('Invalid probability profile')
+                    linear = demand['linear_profiled']['gated' if job['actor'] else 'open']
+                    bindings.update(profile_survival=survival, profile_min_survival=0.2)
                 compiled = bind_template(linear, bindings)
             else:
                 compiled = bind_template(descriptors['execute'], values)
@@ -1200,6 +1233,15 @@ def _background_batch_demands(job, anchor, root):
 
 
 def _background_work(job):
+    if not job.get('profile_enabled'):
+        return _background_work_impl(job)
+    started = perf_counter()
+    result = _background_work_impl(job)
+    result['profile_worker_ms'] = (perf_counter() - started) * 1000
+    return result
+
+
+def _background_work_impl(job):
     """Only immutable capture and a private store cross the worker boundary."""
     from threading import get_ident
     from types import SimpleNamespace
@@ -1221,6 +1263,22 @@ def _background_work(job):
         prepared = [] if job.get('tree') is not None else _background_batch_demands(job, anchor, root)
         queries = ([_background_tree_query(job)] if job.get('tree') is not None else
                    [item['compiled'] for item in prepared if 'lookup' not in item])
+        paired = None
+        pair = job.get('profile_pair')
+        if pair is not None:
+            items = [p for p in prepared if 'demand' in p and p['demand']['id'] in pair['ids']]
+            # Both guarded bindings must actually be selected. Otherwise use
+            # the original statements; never synthesize an inactive branch.
+            if len(items) == 2 and [p['demand']['id'] for p in items] == pair['ids']:
+                binds = {f'pair_origin_{i}': UUID(str(p['origin'])) for i, p in enumerate(items)}
+                if job['actor']:
+                    binds.update(actor_uuid=UUID(job['actor']), actor_text=job['actor'])
+                fused = bind_template(pair['templates']['gated' if job['actor'] else 'open'], binds)
+                query_items = [p for p in prepared if 'lookup' not in p]
+                positions = [query_items.index(p) for p in items]
+                if positions[1] == positions[0] + 1:
+                    queries[positions[0]:positions[1]+1] = [fused]
+                    paired = (positions[0], items)
         isolation = TxnIsolation.SERIALIZABLE if job['isolation'] == 'serializable' else TxnIsolation.SNAPSHOT_READ_ONLY
         import re
         if re.fullmatch(r'[0-9A-Fa-f]+-[0-9A-Fa-f]+-[0-9]+', job['snapshot']) is None:
@@ -1256,9 +1314,39 @@ def _background_work(job):
             raise
         backend = first[backend_index][0][0]
         path_rows = first[len(setup):]
+        if paired is not None:
+            index, items = paired
+            unpacked = [[], []]
+            arities = [None, None]
+            empties = set()
+            seen_slots = set()
+            for row in path_rows[index]:
+                slot = int(row[0])
+                if slot not in (0, 1) or UUID(str(row[1])) != items[slot]['origin']:
+                    raise Unresolved('Invalid fused pair provenance')
+                seen_slots.add(slot)
+                if row[2] is None:
+                    if any(v is not None for v in row[3:]) or unpacked[slot] or slot in empties:
+                        raise Unresolved('Invalid fused empty path')
+                    empties.add(slot)
+                    continue
+                if (slot in empties or int(row[6]) != len(unpacked[slot]) + 1
+                        or int(row[7]) < 1):
+                    raise Unresolved('Invalid fused pair provenance/order')
+                if arities[slot] not in (None, int(row[7])):
+                    raise Unresolved('Invalid fused pair cardinality')
+                arities[slot] = int(row[7])
+                unpacked[slot].append((row[2], row[3]))
+            if seen_slots != {0, 1}:
+                raise Unresolved('Missing fused pair branch (not an empty result)')
+            if any(len(rows) > 2048 for rows in unpacked):
+                return dict(overflow=True)
+            if any(len(rows) != (arity or 0) for rows, arity in zip(unpacked, arities)):
+                raise Unresolved('Incomplete fused pair')
+            path_rows[index:index+1] = unpacked
         background_job_event(dict(event, phase='imported', backend_pid=int(backend),
                                   observation='after_setup_and_path_batch'))
-        puts, ids, coverage = [], [], []
+        puts, ids, coverage, profile_paths = [], [], [], []
         seen = set(job['excluded'])
         root = SimpleNamespace(id=UUID(job['root'])) if job['root'] else None
         anchor = SimpleNamespace(id=UUID(job['origin']))
@@ -1303,17 +1391,20 @@ def _background_work(job):
                     for key,pairs in groups.items():
                         if len(pairs) != arities.get(key, 0):
                             raise Unresolved('Incomplete background path')
-                        paths.append((key[1], tuple(pairs)))
+                        paths.append((key[1], tuple(pairs), key[0]))
                 else:
-                    paths = [(origin, tuple((UUID(str(r[0])), UUID(str(r[1])) if r[1] else None) for r in rows))]
-                for source,pairs in paths:
+                    paths = [(origin, tuple((UUID(str(r[0])), UUID(str(r[1])) if r[1] else None) for r in rows), 0)]
+                for source,pairs,depth in paths:
                     native_values = dict(values, origin=(str(source),))
                     native = bind_template(descriptors['native'], native_values)
                     key = _query_cache_key('pairs', native.sql, native.params, len(spec['hops']))
                     puts.append((key, (pairs, ())))
                     shape = job['shapes'].get(demand['id'])
                     if shape is not None:
-                        puts.append((('ttg_compiled_pairs_v1', (source,), shape, job['actor']), (pairs, ())))
+                        alias = ('ttg_compiled_pairs_v1', (source,), shape, job['actor'])
+                        puts.append((alias, (pairs, ())))
+                        if job.get('profile_enabled'):
+                            profile_paths.append((demand['id'], depth, alias, key))
                     coverage.append(source)
                     for uid,_ in pairs:
                         if uid not in seen and len(ids) < job['limit']:
@@ -1322,13 +1413,14 @@ def _background_work(job):
                 continue  # Unsupported demand is a native miss.
         loaded = reader.load_full(ids, _batch_end=True)
         if job['cancel'].is_set():
-            return dict(cancelled=True)
+            return dict(cancelled=True, profile_paths=profile_paths)
         background_job_event(dict(event, phase='completed', backend_pid=int(backend),
                                  paths=len(coverage), payloads=len(loaded),
                                  kind='output_tree' if job.get('tree') is not None else 'finite'))
         return dict(puts=puts, loaded=loaded, coverage=coverage,
                     path_count=len(coverage),
                     tree=job.get('tree') is not None,
+                    profile_paths=profile_paths, profile_merged=paired is not None,
                     thread=get_ident(), backend_pid=int(backend))
     except Exception as exc:
         # An expired exporter or worker failure must never fail native business.
@@ -1372,6 +1464,14 @@ class BackgroundSQLRun:
                            tree_declines=0)
         self.state.fusion['background_sql'] = self.counts
         self.mem._ttg_background_sql = self
+        self.probability = None
+        from jaclang.runtime.ttg_prefetch_model import ProbabilityPrefetch
+        if type(getattr(state, 'model', None)) is ProbabilityPrefetch:
+            from jaclang.runtime.ttg_probability_runtime import BackgroundProfile, default_model
+            self.probability = BackgroundProfile(self, state.model.engine or default_model)
+            self.counts['probability'] = self.probability.stats
+            self.state.fusion.update(enabled=True, effective_mode='background_sql_probability',
+                fallback_reason='', admission='Online exact-target demand/service and cost; certified SQL candidates only')
 
     def invalidate(self):
         # Called by native Session invalidation; no worker is allowed to mutate
@@ -1438,7 +1538,7 @@ class BackgroundSQLRun:
         identity = (getattr(graph, '_model_prefix', graph.walker_name), ability, region_id)
         program = graph.access_plan.get('background_sql', {}).get('programs', {}).get(ability + ':' + str(region_id))
         tree = graph.interability_regions.get('regions', {}).get(str(graph.entries.get(ability)))
-        if tree is not None and tree.get('kind') != 'output_tree':
+        if tree is not None and (tree.get('kind') != 'output_tree' or self.probability is not None):
             tree = None
         if tree is not None:
             identity = (identity[0], ability, 'output_tree', id(scope))
@@ -1535,6 +1635,17 @@ class BackgroundSQLRun:
             if tree is not None:
                 self.counts['tree_declines'] += 1
             return
+        profile_records = []
+        if self.probability is not None:
+            try:
+                profile_records, program = self.probability.plan(identity, program, shapes,
+                    anchor.id, root.id if root else None, origins, actor,
+                    immediate=kind == 'visit')
+            except (ValueError, TypeError, KeyError) as exc:
+                self.probability.stats['errors'] += 1
+                return  # Prediction failure only disables speculation.
+            if not program['demands']:
+                return
         pool, slots = _background_pool(self.state.workers)
         if not slots.acquire(blocking=False):
             self.counts['queue_full'] += 1
@@ -1568,6 +1679,14 @@ class BackgroundSQLRun:
             connection={n:getattr(info,n) for n in ('host','port','user','password','database','unix_socket_dir')})
         if type_facts:
             job['type_facts'] = type_facts
+        if self.probability is not None:
+            job['profile_enabled'] = True
+            job['profile_survival'] = {r.demand_id: self.probability.survival(r)
+                for r in profile_records if any(d['id'] == r.demand_id and d.get('recurrence')
+                                               for d in program['demands'])}
+            pair = self.probability.choose_pair(program, profile_records)
+            if pair is not None:
+                job['profile_pair'] = pair
         event = dict(phase='submitting', job_id=job_id,
             request_id=self.state.cache_token, region=identity, actor=actor,
             snapshot=self.snapshot, owner_thread=self.owner)
@@ -1581,6 +1700,8 @@ class BackgroundSQLRun:
         self.pending[future] = dict(key=key, region=identity, cancel=cancel,
                                     epoch=self.epoch, snapshot=self.snapshot, job_id=job_id,
                                     tree_binding=(expected, tree_fields) if tree is not None else None)
+        if self.probability is not None:
+            self.probability.submitted(job, profile_records)
         self.counts['enqueued'] += 1
         event = dict(event, phase='submitted')
         background_job_event(event)
@@ -1605,6 +1726,8 @@ class BackgroundSQLRun:
                     self.counts['worker_errors'] += 1
                     self.state.errors.append(type(exc).__name__ + ': ' + str(exc))
                     continue
+                if self.probability is not None:
+                    self.probability.result(record, result)
                 if record['cancel'].is_set() or record['epoch'] is not self.mem._query_cache or not self.mem.store.in_txn():
                     self.counts['stale'] += 1
                     continue
@@ -1639,6 +1762,8 @@ class BackgroundSQLRun:
                         self.raw_ids.add(uid)
                         self.state.submitted.add(uid)
                 self.covered.add(record['key'])
+                if self.probability is not None:
+                    self.probability.published(record, result['puts'])
                 for uid in result.get('coverage', []):
                     self.covered.add(record['region'] + (uid,))
                 self.counts['completed'] += 1
@@ -1650,8 +1775,13 @@ class BackgroundSQLRun:
         finally:
             self.draining = False
 
-    def close(self):
+    def close(self, scope_complete=True):
         self.drain()
+        if self.probability is not None:
+            try:
+                self.probability.close(scope_complete)
+            except (ValueError, TypeError, KeyError):
+                self.probability.stats['errors'] += 1
         self.closed = True
         self.invalidate()
         if getattr(self.mem, '_ttg_background_sql', None) is self:

@@ -218,8 +218,26 @@ def _path_output(
 
 
 def compile_fused_region(
-    contract: dict, origins: list, actor: any, max_rows: int, template: bool = False
+    contract: dict,
+    origins: list,
+    actor: any,
+    max_rows: int,
+    template: bool = False,
+    probability_cutoff: bool = False
 ) -> any {
+    # Opt-in compiler artifact only. The owner binds finite [0,1] cumulative
+    # NECESSITY P(native demand at depth) from one coherent history. These are
+    # not joint timely-service scores: an early miss must not block a useful
+    # deeper target. Joint service informs block admission upstream instead.
+    # The original artifact has neither extra slots nor a changed SQL shape.
+    if probability_cutoff and (
+        contract.get('kind') != 'linear'
+        or len(contract.get('rules', [])) != 1
+        or contract['rules'][0].get('origin') != 'here'
+        or len(contract['rules'][0].get('hops', ())) != 1
+    ) {
+        raise ValueError('Probability cutoff requires one certified linear here-hop');
+    }
     origins = [
         value if isinstance(value, UUID) else UUID(str(value)) for value in origins
     ];
@@ -248,13 +266,47 @@ def compile_fused_region(
         matches = _native_path(
             cols, cols.col(walk, 'origin_id'), rule['hops'], actor, template
         );
+        step_joins: list = [q.cross_join(matches)];
+        step_predicates: list = [];
+        if probability_cutoff {
+            # Slot entry 1 controls B as an ORIGIN in A->B->C: it never
+            # suppresses the complete A->B result or fabricates B->C=[].
+            survival = q.optional_source(
+                q.unnest(
+                    q.slot('profile_survival', q.array_type(q.float64_type())),
+                    q.field('survival', q.float64_type()),
+                    q.field('profile_depth', q.int64_type())
+                )
+            );
+            step_joins.append(
+                q.left_join(
+                    survival,
+                    _cmp(
+                        cols.col(survival, 'profile_depth'),
+                        q.add(cols.col(walk, 'depth'), q.int64(1))
+                    )
+                )
+            );
+            # Missing scores are explicitly budgeted exploration upstream;
+            # this neutral fallback is not a learned certainty or empty proof.
+            step_predicates.append(
+                _cmp(
+                    q.coalesce(
+                        cols.col(survival, 'survival'),
+                        q.param(q.float64_type(), 1.0)
+                    ),
+                    q.slot('profile_min_survival', q.float64_type()),
+                    '>='
+                )
+            );
+        }
         step = _select(
             walk,
             [
                 ('origin_id', cols.col(matches, 'target_id')),
                 ('depth', q.add(cols.col(walk, 'depth'), q.int64(1)))
             ],
-            joins=[q.cross_join(matches)],
+            joins=step_joins,
             predicate=_all(
                 [
                     _cmp(cols.col(matches, 'arity'), q.int64(1)),
@@ -277,7 +329,7 @@ def compile_fused_region(
                             else q.int64(contract['max_origins'] - 1),
                         '<'
                     )
-                ]
+                ] + step_predicates
             )
         );
         q.define_cte(walk, q.union_all(anchor, step), recursive=True);
@@ -331,4 +383,86 @@ def compile_fused_region(
         limit=q.slot('row_limit', q.int64_type()) if template else max_rows + 1
     );
     return q.compile_sql(ordered);
+}
+
+
+def compile_finite_pair(
+    contract: dict, actor: any, max_rows: int = 2048
+) -> any {
+    # The compiler supplies structured certified paths, never compiled SQL
+    # strings. Compiling both ASTs together allocates disjoint parameter names.
+    if type(contract) is not dict
+        or contract.get('kind') != 'batch'
+        or type(max_rows) is not int
+        or max_rows < 1
+        or max_rows > 2048 {
+        return None;
+    }
+    rules = contract.get('rules');
+    if not isinstance(rules, (list, tuple)) or len(rules) != 2 {
+        return None;
+    }
+    for rule in rules {
+        if type(rule) is not dict
+            or any(
+                key not in ('event', 'origin', 'hops', 'ability', 'line', 'column')
+                for key in rule
+            ) {
+            return None;
+        }
+        hops = rule.get('hops');
+        if not isinstance(hops, (list, tuple)) or not hops {
+            return None;
+        }
+        for hop in hops {
+            if not isinstance(hop, (list, tuple))
+                or len(hop) != 3
+                or (hop[0] is not None and type(hop[0]) is not str)
+                or (hop[1] is not None and type(hop[1]) is not str)
+                or type(hop[2]) is not int
+                or hop[2] not in (1, 2, 3) {
+                return None;
+            }
+        }
+    }
+    cols = _BuildColumns();
+    bodies: list = [];
+    for (slot, rule) in enumerate(rules) {
+        seed = _select(
+            None,
+            [('origin_id', q.slot('pair_origin_' + str(slot), q.uuid_type()))]
+        ).as_source();
+        matches = q.optional_source(
+            _native_path(
+                cols, cols.col(seed, 'origin_id'), rule['hops'], actor, True
+            )
+        );
+        branch = _select(
+            seed,
+            [('slot', q.int64(slot)), ('origin_id', cols.col(seed, 'origin_id'))]
+                + cols.pick(
+                    matches,
+                    ['target_id', 'edge_id', 'arch_type', 'arch_module', 'ord', 'arity']
+                ),
+            joins=[q.left_join(matches, q.boolean(True))]
+        );
+        # Each slot retains its OWN overflow sentinel; no global limit can
+        # truncate the other slot or turn an unqueried origin into empty proof.
+        bodies.append(
+            q.ordered(
+                branch,
+                [q.asc(q.output(q.field('ord', q.nullable(q.int64_type()))))],
+                limit=max_rows + 1
+            )
+        );
+    }
+    return q.compile_sql(
+        q.ordered(
+            _union(bodies),
+            [
+                q.asc(q.output(q.field('slot', q.int64_type()))),
+                q.asc(q.output(q.field('ord', q.nullable(q.int64_type()))))
+            ]
+        )
+    );
 }

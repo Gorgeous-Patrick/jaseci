@@ -247,7 +247,7 @@ def _topology_node_ids(
 
 
 impl _sql_pairs(
-    mem: Session, origin_ids: list[UUID], q: GraphQuery, upto: int
+    mem: Session, origin_ids: list[UUID], q: GraphQuery, upto: int, probability: any = None
 ) -> tuple[list[tuple[(UUID | None), (UUID | None)]], list[QPred]] {
     store = mem.store;
     if store is None or not origin_ids {
@@ -257,11 +257,21 @@ impl _sql_pairs(
     acl_root = _acl_pushdown_root(q, upto, mem);
     import from jaclang.runtime.ttg_templates { cache_key as emitted_cache_key }
     emitted_key = emitted_cache_key(q, origin_ids, acl_root);
+    observation: any = None;
+    if probability is not None and emitted_key is not None and upto == len(q.hops) {
+        observation = probability[0].access(emitted_key);
+        if observation is not None {
+            probability[2].append(observation);
+        }
+    }
     if upto == len(q.hops)
         and emitted_key is not None
         and (not access_gated() or acl_root is not None) {
         emitted = mem.query_cache_get(emitted_key);
         if emitted is not None {
+            if observation is not None {
+                probability[0].hit(observation, emitted_key);
+            }
             return (list(emitted[0]), list(emitted[1]));
         }
     }
@@ -307,6 +317,9 @@ impl _sql_pairs(
         cache_key = _query_cache_key("pairs", cq.sql, cq.params, upto);
         cached = mem.query_cache_get(cache_key);
         if cached is not None {
+            if observation is not None {
+                probability[0].hit(observation, cache_key);
+            }
             return (list(cached[0]), list(cached[1]));
         }
     }
@@ -338,7 +351,7 @@ def _tail_ok(anchor: Anchor, tail: list[QPred]) -> bool {
 
 
 def _resolve_pairs(
-    mem: Session, q: GraphQuery, upto: int
+    mem: Session, q: GraphQuery, upto: int, probability: any = None
 ) -> tuple[list[tuple[any, any]], dict[any, Anchor], list[QPred], bool] {
     origins = origin_anchors(q);
     local: dict[any, Anchor] = {};
@@ -359,7 +372,7 @@ def _resolve_pairs(
         tail: list[QPred] = [];
         used_topology = bool(sql_ids);
     } else {
-        (pairs, tail) = _sql_pairs(mem, sql_ids, q, upto);
+        (pairs, tail) = _sql_pairs(mem, sql_ids, q, upto, probability);
     }
     if upto == 0 {
         pairs = [(i, None) for i in sql_ids];
@@ -373,6 +386,13 @@ def _resolve_pairs(
             local[ekey] = e;
         }
         pairs.append((akey, ekey));
+    }
+    if probability is not None and upto == len(q.hops) and not tail
+        and not mem_origins and len(sql_ids) == 1 {
+        import from jaclang.runtime.ttg_templates { cache_key as emitted_cache_key }
+        probability[0].resolved(emitted_cache_key(q, sql_ids, _acl_pushdown_root(q, upto, mem)), pairs);
+    } elif probability is not None {
+        probability[0].incomplete_resolution();
     }
     return (pairs, local, tail, used_topology);
 }
@@ -411,7 +431,24 @@ def _unique_nodes(pairs: list[tuple[any, any]]) -> list {
 }
 
 
+def _probability_scope(mem: any) -> any {
+    background = getattr(mem, '_ttg_background_sql', None);
+    profile = getattr(background, 'probability', None);
+    return profile.begin_resolution() if profile is not None else None;
+}
+
+
+def _probability_incomplete(mem: any) -> None {
+    background = getattr(mem, '_ttg_background_sql', None);
+    profile = getattr(background, 'probability', None);
+    if profile is not None {
+        profile.incomplete_resolution();
+    }
+}
+
+
 impl resolve_query_prefix(mem: Session, q: GraphQuery, upto: int) -> list[UUID] {
+    _probability_incomplete(mem);
     (pairs, _local, _tail, _used_topology) = _resolve_pairs(mem, q, upto);
     return [
         k
@@ -429,9 +466,11 @@ impl resolve_query(mem: Session, q: GraphQuery) -> list[Anchor] {
     gated = access_gated();
 
     if not needs_store(mem, origins) {
+        _probability_incomplete(mem);
         return walk_nodes(origins, q, gated);
     }
-    (pairs, local, tail, used_topology) = _resolve_pairs(mem, q, len(q.hops));
+    probability = _probability_scope(mem);
+    (pairs, local, tail, used_topology) = _resolve_pairs(mem, q, len(q.hops), probability);
     ids = _unique_nodes(pairs);
     out = _materialize_ids(mem, ids, local);
     if tail {
@@ -456,6 +495,9 @@ impl resolve_query(mem: Session, q: GraphQuery) -> list[Anchor] {
         }
     } elif q.slc is not None {
         out = out[q.slc];
+    }
+    if probability is not None {
+        probability[0].finish_resolution(probability);
     }
     return out;
 }
@@ -498,9 +540,11 @@ impl resolve_query_edges(mem: Session, q: GraphQuery) -> list[Anchor] {
     origins = origin_anchors(q);
     gated = access_gated();
     if not needs_store(mem, origins) {
+        _probability_incomplete(mem);
         return walk_edges(origins, q, gated);
     }
-    (pairs, local, tail, _used_topology) = _resolve_pairs(mem, q, len(q.hops));
+    probability = _probability_scope(mem);
+    (pairs, local, tail, _used_topology) = _resolve_pairs(mem, q, len(q.hops), probability);
     edge_ids: list = [];
     node_of: dict = {};
     seen: set = set();
@@ -537,6 +581,9 @@ impl resolve_query_edges(mem: Session, q: GraphQuery) -> list[Anchor] {
         if q.slc is not None {
             out_e = out_e[q.slc];
         }
+        if probability is not None {
+            probability[0].finish_resolution(probability);
+        }
         return out_e;
     }
     out: list[Anchor] = [];
@@ -555,6 +602,9 @@ impl resolve_query_edges(mem: Session, q: GraphQuery) -> list[Anchor] {
     }
     if q.slc is not None {
         out = out[q.slc];
+    }
+    if probability is not None {
+        probability[0].finish_resolution(probability);
     }
     return out;
 }

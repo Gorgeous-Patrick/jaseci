@@ -27,7 +27,7 @@ glob logger = logging.getLogger(__name__),
 
 
 def _sql_pairs(
-    mem: Session, origin_ids: list[UUID], q: GraphQuery, upto: int
+    mem: Session, origin_ids: list[UUID], q: GraphQuery, upto: int, probability: any = None
 ) -> tuple[list[tuple[(UUID | None), (UUID | None)]], list[QPred]];
 
 

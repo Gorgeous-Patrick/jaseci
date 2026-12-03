@@ -1,5 +1,11 @@
 # Replaceable prefetch admission
 
+For the background executor's online per-target probability policy, SQL fusion
+selection, and depth cutoff, see [Online probability](online-probability.md).
+The provider and expected-benefit interface below describes the earlier
+per-path dispatcher; its timing definitions are not background publication
+measurements.
+
 TTG establishes that a future visit is stable, path-determined and execution-preserved. An admission model then decides whether fetching its data is worthwhile. The correctness certificate, supported-query checks and node budget are enforced by the runtime before admission.
 
 ## Interface and replacement

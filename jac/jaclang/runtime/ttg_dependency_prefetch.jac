@@ -7,6 +7,7 @@ import from uuid { UUID, uuid4 }
 import from jaclang.runtime.ttg_prefetch_model {
     PrefetchDecisionModel,
     AlwaysPrefetch,
+    ProbabilityPrefetch,
     PrefetchFeatures,
     PrefetchAdmission,
     PrefetchOutcome,
@@ -137,12 +138,12 @@ def dependency_prefetch(
     };
     if background_sql {
         state.fusion['effective_mode'] = 'background_sql';
-        if mode == 'thread' and type(state.model) is AlwaysPrefetch {
+        if mode == 'thread' and type(state.model) in (AlwaysPrefetch, ProbabilityPrefetch) {
             import from jaclang.runtime.ttg_access_plan { BackgroundSQLRun }
             state.background_run = BackgroundSQLRun(state);
         } else {
             state.fusion['effective_mode'] = 'native';
-            state.fusion['fallback_reason'] = 'Background SQL requires exact AlwaysPrefetch and thread execution';
+            state.fusion['fallback_reason'] = 'Background SQL requires AlwaysPrefetch or ProbabilityPrefetch and thread execution';
         }
     }
     existing = _capture.get();
@@ -151,12 +152,14 @@ def dependency_prefetch(
         else capture_dependency_checkpoints(record_decisions=False);
     with observer {
         token = _active.set(state);
+        completed = False;
         try {
             yield state;
+            completed = True;
         } finally {
             try {
                 if state.background_run is not None {
-                    state.background_run.close();
+                    state.background_run.close(scope_complete=completed);
                 }
                 for thread in list(getattr(ctx.mem, '_prefetch_threads', [])) {
                     thread.join();

@@ -181,7 +181,20 @@ def _sv_on_complete(scope: WalkScope, ok: bool) {
     }
     if ok {
         try {
-            JacRuntimeInterface.get_context().mem.commit();
+            memory = JacRuntimeInterface.get_context().mem;
+            background = getattr(memory, '_ttg_background_sql', None);
+            profile = getattr(background, 'probability', None);
+            if profile is not None {
+                # Native execution is complete. Its normal commit invalidates
+                # cache epochs, so seal demand-only evidence before that reset.
+                # Background publication and snapshot lifetime are unchanged.
+                try {
+                    profile.seal_native_scope();
+                } except Exception {
+                    ;
+                }
+            }
+            memory.commit();
         } except Exception {
             ;
         }

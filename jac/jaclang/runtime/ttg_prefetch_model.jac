@@ -94,6 +94,14 @@ obj AlwaysPrefetch(PrefetchDecisionModel) {
     }
 }
 
+obj ProbabilityPrefetch(PrefetchDecisionModel) {
+    # Exact request/epoch/UUID provenance stays in the owner's bounded ledger.
+    has engine: any = None;
+    def decide(features: PrefetchFeatures) -> PrefetchAdmission {
+        return PrefetchAdmission(False, 'probability policy requires background target evidence');
+    }
+}
+
 obj ExpectedBenefit(PrefetchDecisionModel) {
     has min_samples: int = 3,
         margin_ms: float = 0.0,
@@ -167,7 +175,8 @@ glob _model_override: any = ContextVar(
      _model_lock = RLock(),
      _model_factories: dict[str, any] = {
          'always': AlwaysPrefetch,
-         'expected_benefit': ExpectedBenefit
+         'expected_benefit': ExpectedBenefit,
+         'probability': ProbabilityPrefetch
      };
 
 def register_prefetch_model(name: str, factory: any, replace: bool = False) {
@@ -184,7 +193,7 @@ def register_prefetch_model(name: str, factory: any, replace: bool = False) {
 
 def unregister_prefetch_model(name: str) {
     with _model_lock {
-        if name in ('always', 'expected_benefit') {
+        if name in ('always', 'expected_benefit', 'probability') {
             raise ValueError('Built-in model names must remain registered');
         }
         _model_factories.pop(name, None);
