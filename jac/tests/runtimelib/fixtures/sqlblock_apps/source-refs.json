@@ -1,0 +1,25 @@
+{
+  "scope": "Exact source copies for DB-free compiler regressions; no business code rewrites.",
+  "files": [
+    {
+      "fixture": "mixed/server.jac",
+      "source": "reproduction/ttg-probability-bench-20261202/app/server.jac",
+      "sha256": "d254ce07e433a86925a0c542c1245546f52b0018c87241ff07380924551d3283"
+    },
+    {
+      "fixture": "mixed/native_seed.py",
+      "source": "reproduction/ttg-probability-bench-20261202/app/native_seed.py",
+      "sha256": "106f1151fb341fe92bb10a4804e18adea3cc777d73c7abbaea313bd3e179d9ba"
+    },
+    {
+      "fixture": "jdrive/server.jac",
+      "source": "reproduction/ttg-app-performance/suite-final-20261030-v1/originals/jdrive/server.jac",
+      "sha256": "10a7f455d7ad63c44a05e7b3667d76f017f717968e6a89bae76cdcccd5859942"
+    },
+    {
+      "fixture": "jdrive/server.impl.jac",
+      "source": "reproduction/ttg-app-performance/suite-final-20261030-v1/originals/jdrive/server.impl.jac",
+      "sha256": "0ffa9c18875036ed0eeabd40e59d94c076db7ea36601ed405be36477c2dac731"
+    }
+  ]
+}

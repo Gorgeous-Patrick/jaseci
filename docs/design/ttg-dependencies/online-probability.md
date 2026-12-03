@@ -10,122 +10,116 @@ ttg_background_sql = true
 ttg_prefetch_model = "probability"
 ```
 
-The default remains `always`. `ProbabilityPrefetch(engine=ProbabilityModel(...))`
-can also be supplied through `use_prefetch_model` or `dependency_prefetch` for an
-isolated experiment. The default engine is shared within a process; restarting
-the process resets learning. No database or disk persistence is performed.
+The default remains `always`. An explicit `ProbabilityPrefetch(engine=...)` can
+isolate learning for an experiment. The default model learns within the current
+process; a restart resets it. No learned state is persisted to the database.
 
-Defaults use 16 samples, 95% posterior bounds, and one randomly positioned probe
-per block of 32 eligible rejected decisions. The observation window expands to
-512 to retain sparse probes; it is capped at 4,096. The runtime examines at most
-32 learned service depths, 64 native necessity depths and 16 adjacent fusion candidates. Its
-current joint-admission threshold is 0.5 and SQL necessity cutoff is 0.2; the
-existing 2,048-row budget and overflow rejection still apply. These are
-experimental policy settings, not correctness assumptions.
-Confidently low service probability thins probes further within the same global
-budget, with a nonzero refresh floor. Unknown and censored contexts retain the
-ordinary exploration rate; aging can return a context to that rate.
+## Logical SqlBlock and its runtime binding
 
-## What is predicted
+A SqlBlock groups accesses whose dependency relation has been certified by the
+compiler and bound to the running graph. It is not a SQL statement, protocol
+batch, or necessarily a single handler basic block. The serialized catalog is
+`graph.access_plan.sql_blocks`. Each entry has a stable template identity,
+source member IDs and shape identities, and an optional traversal certificate.
 
-Each compiler-certified graph demand has its own source/region/type-context
-bucket. The model estimates necessity and the **joint probability of native
-demand and timely background service**. It does not multiply independent
-estimates of demand and readiness. Native lookups still run normally; a policy
-decision only controls speculation. A target at a direct pre-Visit hook has no
-lead and is skipped (a certified recursive program can still benefit its later
-origins). Entry/resumed-region targets learn their actual lead times.
+* `MixedInvoice.read` has one finite block containing all three unconditional
+  accesses: Heavy, LaterB and LaterC. Its ID stage is one tagged `UNION ALL`
+  statement covering all three members, followed by the payload stage.
+* `VisibleFolderTree.walk` in JDrive has one certified `output_tree` block.
+  The loop and trailing visit use the same path shape. Recursive Folder
+  activations reuse one owner-scope block instance; they do not create a new
+  logical block for each Folder. Both `always` and `probability` can execute the
+  certified recursive ID plan and payload stage.
 
-An actual native pairs lookup supplies the demand timestamp. A positive service
-label requires an actual cache return of that exact target or its validated
-native SQL alias, in the same actor/epoch, after owner publication. Worker or
-Future completion alone is insufficient. A miss while a submitted job is
-pending is a service negative for that Access. Absent demand is negative only
-after normal scope completion. Errors, incomplete scopes, rejected jobs' absent
-latency, and missing observations remain censored. Runtime profiling errors
-disable feedback/speculation and never waive a native check.
+Reusable template/statistics identities exclude actor, row, epoch and request
+IDs. A runtime binding retains the exact actor, origin, epoch and owner scope.
+Finite bindings distinguish origins. A tree binding retains its first origin
+and records later native activations under that same instance. The bounded
+registry separately reports native activation origins and validated published
+coverage. Neither registry membership nor a template is cache-completeness proof.
 
-The native miss cost includes the resolver's SQL and payload materialization.
-One worker wall interval includes setup, binding, SQL, payload and cleanup; it
-is divided among that job's profiled targets as an explicitly **shared cost
-estimate**, not per-statement latency or CPU time. Admission requires enough
-evidence that a conservative joint-probability estimate times observed native
-miss cost exceeds this estimated speculative cost. This is an observational
-forecast, not proof of a causal speedup. The measured benchmark must include
-foreground profiling/admission overhead.
-For a compiler-certified homogeneous linear query, deeper cache hits may have
-no own native miss samples. Admission can then use a measured miss cost from the
-same source/query shape at the base depth. The decision explicitly records this
-reference; it does not add fictitious per-depth cost observations.
+The finite compiler supports one to 32 predicate-free demands, independently
+ordered and capped. Every selected empty branch must return an explicit marker.
+A missing branch, incomplete cardinality, invalid provenance or overflow rejects
+the entire fused result before publication. Existing native descriptors still
+define the actual cache keys. Unsupported fusion retains the original statement
+path, or declines speculation; foreground execution remains authoritative.
 
-## SQL fusion and depth cutoff
+## Block admission and observed service
 
-The compiler emits bounded adjacent-pair candidates from supported finite,
-predicate-free graph demands. Each is one tagged `UNION ALL` query plan, with
-separate origin parameters, stable order and overflow sentinel for each branch.
-This differs from sending separate SQL statements in one protocol batch. The
-runtime chooses among already compiled candidates using co-demand, actual
-separate/merged action costs and early-target service evidence. Both guarded
-bindings must actually be available; otherwise the original statements remain.
-No predicate is made true by a statistical prediction.
-When candidates compete, a learned admission takes priority over an exploratory
-candidate, irrespective of source order.
+Known required members of the current bound block are necessary by construction.
+Their necessity is not discounted by a learned probability. The policy decides
+whether executing the **whole block** is worthwhile. It cannot select just an
+arbitrary pair from Mixed's three known accesses. A first Access that is already
+near does not by itself veto benefits to later members.
 
-Certified homogeneous linear recurrence has an optional bound probability
-array. Depth zero is the current origin; element one scores expansion of its
-successor origin. These are cumulative **necessity** observations, not
-independent marginals multiplied twice. A low service probability at an early
-origin must not cut off deeper targets that can still be timely. Block admission
-therefore also considers the joint utility of its profiled later targets.
-Necessity has a separate native-observation history. The first certified chain
-entry is registered before admission; full native path results supply actual
-origin-to-successor identities, including topology and cache results. Normal
-scope completion can label deeper demand absent even when no background job
-ran. Fanout, cycles, unlinked demand, invalidation and incomplete resolver
-coverage censor negative labels. Depth is never inferred from visit counts.
-Successful outer-walker completion seals demand-only labels before the normal
-Session commit replaces the query-cache epoch. The outer profile consumes this
-snapshot only when its scope also closes successfully. An earlier invalidation
-or a failed outer scope still censors absence. Sealing neither publishes cache
-entries nor extends a background lease; it only distinguishes normal completion
-from invalidation during execution.
-This first-origin curve is not reused for a later origin in the same request.
-Unknown depths explore neutrally under the normal job budget. Well observed
-low-probability depths can stop expansion
-inside PostgreSQL. The cutoff removes **whole future origins**: reached origins
-retain complete native-order neighbor results, ACL checks, duplicates and caps.
-A pruned origin supplies no empty-result cache entry or whole-chain certificate.
-The foreground will query it if execution actually reaches it.
+Timing utility is learned from actual native demands and cache returns. Positive
+background service requires the actual returned key (or a published native
+alias), actor and epoch to match validated owner publication. Worker completion
+alone is insufficient. Shared aliases must not duplicate savings: JDrive's loop
+and visit can use the same per-origin cache entry. The block's worker cost is
+observed once, not divided into invented per-query durations. Forecasts based on
+service frequency, observed native misses and shared block cost are observational
+estimates, not proof of causal speedup.
 
-Output-tree certificates, arbitrary predicates, dynamic lookup origins and
-general heterogeneous fusion are not trained by this initial background policy.
-Unsupported targets retain ordinary foreground execution. This implementation
-does not infer graph depth from source line numbers or native visit counts;
-recursive depth observations come from actual SQL result origins.
+Randomized bounded probes allow cold learning; a test may explicitly configure
+more frequent probes but must not seed fictitious observations. Unknown costs,
+unfinished scopes and profiling failures remain unknown. Safety, ACL, snapshot,
+cancellation and full-result validation never depend on a probability threshold.
+No prediction removes a foreground Access or makes a false guard true.
 
-## Bounded learning and evaluation
+## Scope and limits
 
-Source/context/history keys exclude actor IDs, row IDs, credentials and request
-IDs. Exact ephemeral provenance stays in a bounded owner-local ledger. The
-shared model uses locked bounded rolling histories and LRU caps. Estimates
-are computed lazily and cached until observation or eviction; repeated
-decisions do not repeatedly scan the same history. Missing
-evidence cannot turn into a zero-latency sample. Budgeted randomized probes
-allow learning after rejection without deterministic phase-lock to one site.
-Model parameters, training cost, cold starts and unfavorable measurements must
-be reported along with warmed results. A near-only workload has no intrinsic
-prefetch benefit; skipping its speculation does not guarantee zero overhead or
-a speedup over TTG off.
+This repair establishes block identity and whole-block admission for finite
+regions and the certified output-tree traversal. It does **not** claim a general
+predictor that speculatively follows arbitrary conditional blocks A → B → C.
+Recording native block transitions alone is not permission to execute an
+unreached block. General heterogeneous fusion and unresolved predicates retain
+native fallback.
 
-The Beta posterior bounds are conservative bounds under the model's assumed
-Bernoulli observations. Adaptive admission, censoring and repeated requests can
-select which outcomes are observed. These estimates are not demonstrated to be
-unbiased or calibrated population probabilities, and their confidence setting
-is not a measured end-to-end speedup guarantee.
+The earlier adjacent-pair and homogeneous depth-cutoff compiler APIs remain
+available for compatibility and focused tests. A homogeneous necessity-depth
+curve is not a general cross-block control-flow model. The earlier December 2
+measurements below used that earlier runtime policy; they are preserved evidence,
+not performance results for the unified SqlBlock implementation.
 
-## Local native evaluation (2026-12-02)
+Model histories and registries are bounded. Posterior intervals assume the
+model's Bernoulli observations; adaptive admission and censoring can select
+which outcomes are observed. They are not measured end-to-end speedup guarantees.
+A near-only workload may have no prefetch benefit, and skipping speculation does
+not eliminate the cost of profiling and admission.
 
-The final implementation passed eight native correctness cells, including exact
+## Unified-block correctness regression (2026-12-03)
+
+Real MixedInvoice and JDrive sources passed all six local PostgreSQL cases:
+each application under Off, Always, and Probability. Business reports and full
+persisted graph state matched across modes. Repository catalog tests compile
+the actual sources and verify stable identities on repeated compilation.
+
+| Application | Logical blocks | Runtime evidence in each admitted case |
+|---|---:|---|
+| MixedInvoice | 1 finite block, 3 members | One instance, all three accesses covered by one ID statement and one payload stage |
+| JDrive VisibleFolderTree | 1 output-tree block, 2 source aliases | One instance across six Folder origins; loop and visit share each origin's cache key |
+
+Each admitted case observed two background send/Sync/Ready cycles on its private
+backend. After owner publication, the covered foreground traversal issued no
+anchor queries. Off submitted no background jobs. These counts exclude the
+foreground snapshot export and application setup.
+
+This is a correctness regression, **not a performance measurement**: a test-only
+hook waits for the submitted Future, and Probability uses exploration interval
+one with seed 42 to exercise cold admission without fabricated observations.
+There is no production wait. The first JDrive attempt exposed missing Jac object
+metadata in the test oracle; strict type/UUID/key validation repaired that oracle
+without changing runtime or business code. Its failed evidence was retained;
+the passing Mixed cases were carried with unchanged-source proof, and all three
+JDrive modes were rerun. Native records are under the parent workspace's
+`project-notes/measurements/ttg-sqlblock-regression-20261203`; compact receipts
+are durable, while full raw records remain in the test's RAM directory.
+
+## Historical local native evaluation (2026-12-02)
+
+The December 2 implementation passed eight native correctness cells, including exact
 business output and persisted graph checks for each policy/workload. A separate
 PostgreSQL fixture passed 14 SQL semantics checks. Focused tests passed 38 model,
 27 ledger, 14 worker/owner-publication, 11 compiler, and 27 existing background

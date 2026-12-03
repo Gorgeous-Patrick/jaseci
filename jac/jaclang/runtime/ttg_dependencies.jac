@@ -1219,7 +1219,7 @@ def compile_checkpoint_plan(arch: uni.Archetype) -> dict {
     }
     return {
         'version': 2,
-        'access_plan': compile_access_plan(arch, graph),
+        'access_plan': compile_access_plan(arch, graph, regions),
         'sql_templates': compile_templates(graph.events),
         'interability_regions': regions,
         'walker_name': graph.walker_name,

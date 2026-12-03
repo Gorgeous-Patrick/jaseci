@@ -461,10 +461,76 @@ class AccessCompiler:
                     contract='Access decides payload demand; Visit scheduling is separate. Unknown effects terminate speculative regions. Later native branch/body/join hooks bind live locals, without evaluating unknown conditions or reusing stale pre-call bindings. Loops and exception regions are not resumed yet.')
 
 
-def compile_access_plan(arch, graph=None):
+def compile_access_plan(arch, graph=None, regions=None):
     plan = AccessCompiler(arch).compile()
     plan['background_sql'] = compile_background_sql(plan, arch, graph)
+    plan['sql_blocks'] = compile_sql_blocks(plan, arch, graph, regions or {})
     return plan
+
+
+def compile_sql_blocks(plan, arch, graph, regions):
+    """Logical deterministic regions, independent of transport/query count.
+
+    A certified graph traversal supersedes its ability-local projections. Its
+    recursive activations bind ONE owner-scope instance, not one per Folder.
+    Conditional members remain conditional; a catalog is never cache proof.
+    """
+    from hashlib import sha256
+    from jaclang.runtime.ttg_output_tree import path_spec
+    def digest(value):
+        return sha256(json.dumps(value, sort_keys=True, separators=(',', ':')).encode()).hexdigest()
+    source = digest([graph.walker_name if graph is not None else arch.name.value, text(arch)])
+    catalog, trees = {}, {}
+    programs = plan['background_sql']['programs']
+    for tree in regions.get('regions', {}).values():
+        if tree.get('kind') != 'output_tree':
+            continue
+        ability = tree['ability']
+        declaration = next(a for a in arch.get_methods() if a.py_resolve_name() == ability)
+        members = []
+        query_nodes = [node for statement in AccessCompiler.body(declaration)
+                       for node in statement.get_all_sub_nodes(u.EdgeRefTrailer)]
+        for node in query_nodes:
+            try:
+                spec = path_spec(node)
+            except (ValueError, AttributeError, TypeError):
+                continue
+            if spec != {k: tree[k] for k in ('hops', 'predicates')}:
+                continue
+            members.append(dict(member_id=str(len(members)), native_shape_key=digest(spec),
+                required=True, line=node.loc.first_line, column=node.loc.col_start))
+        if not members:
+            continue
+        certificate = digest({k:v for k,v in tree.items()
+                              if k not in ('templates', 'native', 'sql_block_id')})
+        block_id = 'tree:' + digest([source, ability, certificate])[:24]
+        keys = [key for key in programs if key.startswith(ability + ':')]
+        catalog[block_id] = dict(block_id=block_id, source_key=source, kind='output_tree',
+            members=members, member_ids=[m['member_id'] for m in members],
+            program_keys=keys, certificate_key=certificate, ability=ability)
+        tree['sql_block_id'] = block_id
+        trees[ability] = block_id
+    for key, program in programs.items():
+        ability = key.split(':', 1)[0]
+        if ability in trees:
+            program['sql_block_id'] = trees[ability]
+            continue
+        if not program['demands'] or any(d['guards'] or d.get('recurrence') for d in program['demands']):
+            # A list of conditional alternatives is not a determined runtime
+            # block. Until selected-guard binding has a catalog certificate,
+            # retain its existing guarded/native fallback without relabeling it.
+            # A linear speculative overfetch certificate likewise does not prove
+            # that native control consumes the whole chain (e.g. disengage).
+            continue
+        members = [dict(member_id=str(d['id']), native_shape_key=digest(d['path']),
+                        required=not bool(d['guards']), line=d.get('line'), column=d.get('column'))
+                   for d in program['demands']]
+        block_id = 'finite:' + digest([source, key, members])[:24]
+        catalog[block_id] = dict(block_id=block_id, source_key=source, kind='finite',
+            members=members, member_ids=[m['member_id'] for m in members],
+            program_keys=[key], certificate_key=None, ability=ability)
+        program['sql_block_id'] = block_id
+    return catalog
 
 
 def scalar_value(spec, walker_facts, node_facts, origin, root, local_values=None, node_predicate=None):
@@ -902,7 +968,27 @@ def compile_background_sql(plan, arch=None, graph=None):
                         templates['gated' if gated else 'open'] = sql_descriptor(fused)
                 if len(templates) == 2:
                     pairs.append(dict(ids=[left['id'], right['id']], templates=templates))
-            programs[key] = dict(trigger=initial['trigger'], demands=demands, fusion_pairs=pairs)
+            # A finite deterministic region is a single logical block. Compile
+            # its complete ID stage once; runtime never picks an arbitrary pair
+            # from a three-member block. Unsupported shapes retain full native
+            # demand descriptors and the existing separate-statement fallback.
+            whole = None
+            if demands and all(not d.get('recurrence') and not d['guards']
+                    and d['access_kind'] == 'graph_query' and not d['path'].get('singletons')
+                    and not any(h['predicates'] for h in d['path']['hops']) for d in demands):
+                from jaclang.runtime.ttg_fusion_sql import compile_finite_block
+                rules = [dict(event=i, origin='here', hops=[(h['edge'], h['node'], h['direction'])
+                         for h in d['path']['hops']]) for i,d in enumerate(demands)]
+                templates = {}
+                for gated in (False, True):
+                    actor = dict(uuid=q.slot('actor_uuid',q.uuid_type()),text=q.slot('actor_text',q.text_type())) if gated else None
+                    fused = compile_finite_block(dict(kind='batch', rules=rules), actor, 2048)
+                    if fused is not None:
+                        templates['gated' if gated else 'open'] = sql_descriptor(fused)
+                if len(templates) == 2:
+                    whole = dict(ids=[d['id'] for d in demands], templates=templates)
+            programs[key] = dict(trigger=initial['trigger'], demands=demands,
+                                 fusion_pairs=pairs, finite_block=whole)
     return dict(version=1, max_rows=2048, programs=programs,
                 contract='Finite emitted demands only; unsupported is native, never continuation interpretation')
 
@@ -1150,7 +1236,7 @@ def _background_tree_paths(reader, job, rows=None):
             job['tree_fields'], UUID(job['origin']), job['limit'])
     except (ValueError, TypeError, KeyError, IndexError) as exc:
         return dict(declined='Output tree row proof: ' + str(exc))
-    puts, ids, seen = [], [], set(job['excluded'])
+    puts, ids, seen, profile_paths = [], [], set(job['excluded']), []
     for source, typed_pairs in groups.items():
         pairs = tuple((p[0], p[1]) for p in typed_pairs)
         descriptors = cert['native'][mode]
@@ -1164,11 +1250,17 @@ def _background_tree_paths(reader, job, rows=None):
             key = _query_cache_key('ttg_path' if name == 'typed' else 'pairs',
                                    native.sql, native.params, 1)
             puts.append((key, tuple(typed_pairs) if name == 'typed' else (pairs, ())))
-        puts.append((('ttg_compiled_pairs_v1', (source,), job['tree_shape'], job['actor']), (pairs, ())))
+        alias = ('ttg_compiled_pairs_v1', (source,), job['tree_shape'], job['actor'])
+        puts.append((alias, (pairs, ())))
+        if job.get('profile_enabled'):
+            for member_id in job.get('sql_block_member_ids', ()):
+                # No inferred tree depth: each actual source key is associated
+                # with the one certified block and both native Access sites.
+                profile_paths.append((member_id, 0, alias, key))
         for uid,_ in pairs:
             if uid not in seen and len(ids) < job['limit']:
                 ids.append(uid); seen.add(uid)
-    return dict(puts=puts, ids=ids, coverage=list(groups))
+    return dict(puts=puts, ids=ids, coverage=list(groups), profile_paths=profile_paths)
 
 
 def _background_batch_demands(job, anchor, root):
@@ -1253,6 +1345,8 @@ def _background_work_impl(job):
     event = dict(job_id=job['job_id'], request_id=job['request_id'],
                  region=job['region'], actor=job['actor'], snapshot=job['snapshot'],
                  worker_thread=get_ident(), isolation=job['isolation'])
+    event.update({k:job[k] for k in ('sql_block_id', 'sql_block_instance_id',
+                  'sql_block_member_ids', 'sql_block_kind') if k in job})
     try:
         background_job_event(dict(event, phase='started'))
         if job['cancel'].is_set():
@@ -1264,20 +1358,24 @@ def _background_work_impl(job):
         queries = ([_background_tree_query(job)] if job.get('tree') is not None else
                    [item['compiled'] for item in prepared if 'lookup' not in item])
         paired = None
-        pair = job.get('profile_pair')
+        whole = job['program'].get('finite_block')
+        pair = whole or job.get('profile_pair')
         if pair is not None:
             items = [p for p in prepared if 'demand' in p and p['demand']['id'] in pair['ids']]
             # Both guarded bindings must actually be selected. Otherwise use
             # the original statements; never synthesize an inactive branch.
-            if len(items) == 2 and [p['demand']['id'] for p in items] == pair['ids']:
-                binds = {f'pair_origin_{i}': UUID(str(p['origin'])) for i, p in enumerate(items)}
+            if whole and (len(items) != len(pair['ids']) or len(items) != len(prepared)):
+                raise Unresolved('Incomplete finite block binding')
+            if len(items) == len(pair['ids']) and [p['demand']['id'] for p in items] == pair['ids']:
+                prefix = 'block' if whole else 'pair'
+                binds = {f'{prefix}_origin_{i}': UUID(str(p['origin'])) for i, p in enumerate(items)}
                 if job['actor']:
                     binds.update(actor_uuid=UUID(job['actor']), actor_text=job['actor'])
                 fused = bind_template(pair['templates']['gated' if job['actor'] else 'open'], binds)
                 query_items = [p for p in prepared if 'lookup' not in p]
                 positions = [query_items.index(p) for p in items]
-                if positions[1] == positions[0] + 1:
-                    queries[positions[0]:positions[1]+1] = [fused]
+                if positions == list(range(positions[0], positions[0] + len(items))):
+                    queries[positions[0]:positions[-1]+1] = [fused]
                     paired = (positions[0], items)
         isolation = TxnIsolation.SERIALIZABLE if job['isolation'] == 'serializable' else TxnIsolation.SNAPSHOT_READ_ONLY
         import re
@@ -1316,13 +1414,15 @@ def _background_work_impl(job):
         path_rows = first[len(setup):]
         if paired is not None:
             index, items = paired
-            unpacked = [[], []]
-            arities = [None, None]
+            unpacked = [[] for _ in items]
+            arities = [None for _ in items]
             empties = set()
             seen_slots = set()
             for row in path_rows[index]:
-                slot = int(row[0])
-                if slot not in (0, 1) or UUID(str(row[1])) != items[slot]['origin']:
+                if len(row) != 8 or type(row[0]) is not int:
+                    raise Unresolved('Invalid fused block row shape')
+                slot = row[0]
+                if slot not in range(len(items)) or UUID(str(row[1])) != items[slot]['origin']:
                     raise Unresolved('Invalid fused pair provenance')
                 seen_slots.add(slot)
                 if row[2] is None:
@@ -1337,7 +1437,7 @@ def _background_work_impl(job):
                     raise Unresolved('Invalid fused pair cardinality')
                 arities[slot] = int(row[7])
                 unpacked[slot].append((row[2], row[3]))
-            if seen_slots != {0, 1}:
+            if seen_slots != set(range(len(items))):
                 raise Unresolved('Missing fused pair branch (not an empty result)')
             if any(len(rows) > 2048 for rows in unpacked):
                 return dict(overflow=True)
@@ -1357,6 +1457,7 @@ def _background_work_impl(job):
                                           reason=tree_result['declined']))
                 return tree_result
             puts, ids, coverage = (tree_result[k] for k in ('puts', 'ids', 'coverage'))
+            profile_paths = tree_result.get('profile_paths', [])
         path_index = 0
         for item in prepared:
             if job['cancel'].is_set():
@@ -1410,6 +1511,8 @@ def _background_work_impl(job):
                         if uid not in seen and len(ids) < job['limit']:
                             ids.append(uid); seen.add(uid)
             except (Unresolved, ValueError, TypeError, KeyError):
+                if whole:
+                    raise  # A block's validated ID stage publishes atomically.
                 continue  # Unsupported demand is a native miss.
         loaded = reader.load_full(ids, _batch_end=True)
         if job['cancel'].is_set():
@@ -1457,12 +1560,16 @@ class BackgroundSQLRun:
         self.snapshot, self.epoch, self.isolation = None, None, None
         self.pending, self.covered, self.raw_ids = {}, set(), set()
         self.tree_attempts = {}
+        from jaclang.runtime.ttg_sqlblock import BlockBindings
+        self.block_bindings = BlockBindings(limit=256)
+        self.block_templates = {}
         self.counts = dict(enqueued=0, duplicate_skips=0, queue_full=0, stale=0,
                            completed=0, published_paths=0, published_payloads=0,
                            snapshot_exports=0, native_declines=0, worker_errors=0,
                            tree_proofs=0, tree_publications=0, tree_cache_paths=0,
                            tree_declines=0)
         self.state.fusion['background_sql'] = self.counts
+        self.counts['sql_blocks'] = self.block_bindings.summary
         self.mem._ttg_background_sql = self
         self.probability = None
         from jaclang.runtime.ttg_prefetch_model import ProbabilityPrefetch
@@ -1538,7 +1645,7 @@ class BackgroundSQLRun:
         identity = (getattr(graph, '_model_prefix', graph.walker_name), ability, region_id)
         program = graph.access_plan.get('background_sql', {}).get('programs', {}).get(ability + ':' + str(region_id))
         tree = graph.interability_regions.get('regions', {}).get(str(graph.entries.get(ability)))
-        if tree is not None and (tree.get('kind') != 'output_tree' or self.probability is not None):
+        if tree is not None and tree.get('kind') != 'output_tree':
             tree = None
         if tree is not None:
             identity = (identity[0], ability, 'output_tree', id(scope))
@@ -1551,6 +1658,19 @@ class BackgroundSQLRun:
         if expected is None or type(anchor.archetype) is not expected:
             self.counts['native_declines'] += 1
             return
+        # Bind before deduplication: cache-covered recursive native activations
+        # belong to the same tree instance even when they launch no worker.
+        from jaclang.runtime.graph_walk import access_gated
+        root = self.state.ctx.user_root
+        actor = str(root.id) if access_gated() else None
+        try:
+            bound_block = self._bind_sql_block(graph, tree or program, scope, anchor.id, actor)
+        except (ValueError, TypeError, KeyError):
+            self.counts['native_declines'] += 1
+            return
+        if (tree or program).get('sql_block_id') and bound_block is None:
+            self.counts['native_declines'] += 1
+            return  # Registry capacity/invalid catalog cannot silently relabel.
         key = identity + (anchor.id,)
         if key in self.covered or any(r['region'] == identity for r in self.pending.values()):
             self.counts['duplicate_skips'] += 1
@@ -1638,13 +1758,18 @@ class BackgroundSQLRun:
         profile_records = []
         if self.probability is not None:
             try:
-                profile_records, program = self.probability.plan(identity, program, shapes,
-                    anchor.id, root.id if root else None, origins, actor,
-                    immediate=kind == 'visit')
+                if bound_block is not None:
+                    profile_records, program = self.probability.plan_block(identity, program, shapes,
+                        anchor.id, root.id if root else None, origins, actor, bound_block,
+                        immediate=kind == 'visit', tree_shape=tree_shape)
+                else:
+                    profile_records, program = self.probability.plan(identity, program, shapes,
+                        anchor.id, root.id if root else None, origins, actor,
+                        immediate=kind == 'visit')
             except (ValueError, TypeError, KeyError) as exc:
                 self.probability.stats['errors'] += 1
                 return  # Prediction failure only disables speculation.
-            if not program['demands']:
+            if not program['demands'] and not (tree is not None and program.get('block_admitted')):
                 return
         pool, slots = _background_pool(self.state.workers)
         if not slots.acquire(blocking=False):
@@ -1654,6 +1779,10 @@ class BackgroundSQLRun:
             slots.release()
             self.counts['native_declines'] += 1
             return
+        if bound_block is not None and bound_block.epoch is not self.epoch:
+            slots.release()
+            self.counts['native_declines'] += 1
+            return  # A native conflict recovery cannot rebind captured facts.
         if tree is not None:
             self.tree_attempts[identity] = self.epoch
         info = self.mem.store.conninfo
@@ -1679,17 +1808,24 @@ class BackgroundSQLRun:
             connection={n:getattr(info,n) for n in ('host','port','user','password','database','unix_socket_dir')})
         if type_facts:
             job['type_facts'] = type_facts
+        if bound_block is not None:
+            job.update(sql_block_id=bound_block.template.block_id,
+                       sql_block_instance_id=bound_block.instance_id,
+                       sql_block_member_ids=tuple(m.member_id for m in bound_block.template.members),
+                       sql_block_kind=bound_block.template.kind)
         if self.probability is not None:
             job['profile_enabled'] = True
             job['profile_survival'] = {r.demand_id: self.probability.survival(r)
                 for r in profile_records if any(d['id'] == r.demand_id and d.get('recurrence')
                                                for d in program['demands'])}
-            pair = self.probability.choose_pair(program, profile_records)
+            pair = self.probability.choose_pair(program, profile_records) if bound_block is None else None
             if pair is not None:
                 job['profile_pair'] = pair
         event = dict(phase='submitting', job_id=job_id,
             request_id=self.state.cache_token, region=identity, actor=actor,
             snapshot=self.snapshot, owner_thread=self.owner)
+        event.update({k:job[k] for k in ('sql_block_id', 'sql_block_instance_id',
+                      'sql_block_member_ids', 'sql_block_kind') if k in job})
         background_job_event(event)  # Bind origin before a pool thread can run.
         try:
             future = _background_submit(pool, job)
@@ -1699,6 +1835,8 @@ class BackgroundSQLRun:
         future.add_done_callback(lambda _: slots.release())
         self.pending[future] = dict(key=key, region=identity, cancel=cancel,
                                     epoch=self.epoch, snapshot=self.snapshot, job_id=job_id,
+                                    sql_block=bound_block,
+                                    whole_finite=program.get('finite_block') is not None,
                                     tree_binding=(expected, tree_fields) if tree is not None else None)
         if self.probability is not None:
             self.probability.submitted(job, profile_records)
@@ -1706,6 +1844,31 @@ class BackgroundSQLRun:
         event = dict(event, phase='submitted')
         background_job_event(event)
         background_job_submitted(future, event)
+
+    def _bind_sql_block(self, graph, projection, scope, origin, actor):
+        from jaclang.runtime.ttg_sqlblock import BlockMember, SQLBlockTemplate
+        block_id = projection.get('sql_block_id')
+        if block_id is None:
+            return None  # Old serialized plans remain readable/native-safe.
+        descriptor = graph.access_plan.get('sql_blocks', {}).get(block_id)
+        if descriptor is None:
+            return None
+        cache_key = (descriptor['source_key'], block_id)
+        template = self.block_templates.get(cache_key)
+        if template is None:
+            if len(self.block_templates) >= self.block_bindings.limit:
+                return None
+            template = SQLBlockTemplate(source_key=descriptor['source_key'], block_id=block_id,
+                members=tuple(BlockMember(m['member_id'], m['native_shape_key'], m['required'])
+                              for m in descriptor['members']), kind=descriptor['kind'],
+                certificate_key=descriptor['certificate_key'])
+            self.block_templates[cache_key] = template
+        bound = self.block_bindings.bind(template, origin, actor, self.mem._query_cache,
+                                        str(id(scope)))
+        if bound is not None:
+            self.block_bindings.record_activation(bound, origin,
+                tuple(m.member_id for m in template.members))
+        return bound
 
     def drain(self):
         from threading import get_ident
@@ -1743,6 +1906,12 @@ class BackgroundSQLRun:
                 # Publication is owner-only and all-or-nothing after complete
                 # SQL validation. The worker never holds a Session reference.
                 with self.mem._lock:
+                    if result.get('tree') or record.get('whole_finite'):
+                        # query_cache_put clears at the boundary even for an
+                        # overwrite. Reserve every put, not just distinct keys.
+                        if len(self.mem._query_cache) + len(result['puts']) > 4096:
+                            self.counts['native_declines'] += 1
+                            continue  # No mid-block capacity clear/partial publication.
                     if result.get('tree'):
                         from jaclang.runtime.ttg_output_tree import validate_cached_tree_sources
                         source, fields = record['tree_binding']
@@ -1751,9 +1920,6 @@ class BackgroundSQLRun:
                         except (ValueError, TypeError, KeyError, AttributeError):
                             self.counts['tree_declines'] += 1
                             continue
-                        if len(self.mem._query_cache) + len(result['puts']) > 4096:
-                            self.counts['tree_declines'] += 1
-                            continue  # No partial publication/cache eviction.
                     for key,value in result['puts']:
                         self.mem.query_cache_put(key, value)
                     remaining = self.state.max_length - len(self.state.submitted)
@@ -1762,6 +1928,8 @@ class BackgroundSQLRun:
                         self.raw_ids.add(uid)
                         self.state.submitted.add(uid)
                 self.covered.add(record['key'])
+                if record.get('sql_block') is not None:
+                    self.block_bindings.record_coverage(record['sql_block'], result.get('coverage', []))
                 if self.probability is not None:
                     self.probability.published(record, result['puts'])
                 for uid in result.get('coverage', []):

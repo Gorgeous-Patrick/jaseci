@@ -386,11 +386,12 @@ def compile_fused_region(
 }
 
 
-def compile_finite_pair(
-    contract: dict, actor: any, max_rows: int = 2048
+def _compile_finite_block(
+    contract: dict, actor: any, max_rows: int,
+    minimum_rules: int, maximum_rules: int, origin_prefix: str
 ) -> any {
     # The compiler supplies structured certified paths, never compiled SQL
-    # strings. Compiling both ASTs together allocates disjoint parameter names.
+    # strings. Compiling all ASTs together allocates disjoint parameter names.
     if type(contract) is not dict
         or contract.get('kind') != 'batch'
         or type(max_rows) is not int
@@ -399,7 +400,8 @@ def compile_finite_pair(
         return None;
     }
     rules = contract.get('rules');
-    if not isinstance(rules, (list, tuple)) or len(rules) != 2 {
+    if not isinstance(rules, (list, tuple))
+        or len(rules) < minimum_rules or len(rules) > maximum_rules {
         return None;
     }
     for rule in rules {
@@ -430,7 +432,7 @@ def compile_finite_pair(
     for (slot, rule) in enumerate(rules) {
         seed = _select(
             None,
-            [('origin_id', q.slot('pair_origin_' + str(slot), q.uuid_type()))]
+            [('origin_id', q.slot(origin_prefix + str(slot), q.uuid_type()))]
         ).as_source();
         matches = q.optional_source(
             _native_path(
@@ -465,4 +467,22 @@ def compile_finite_pair(
             ]
         )
     );
+}
+
+
+def compile_finite_block(
+    contract: dict, actor: any, max_rows: int = 2048
+) -> any {
+    # One finite, compiler-certified block may span several native activations.
+    # Slots label ordered demands, not activations or SQL transport batches.
+    # Bound AST size independently from the unchanged per-demand row cap.
+    return _compile_finite_block(contract, actor, max_rows, 1, 32, 'block_origin_');
+}
+
+
+def compile_finite_pair(
+    contract: dict, actor: any, max_rows: int = 2048
+) -> any {
+    # Preserve the two-demand API, slot names, and generated SQL for callers.
+    return _compile_finite_block(contract, actor, max_rows, 2, 2, 'pair_origin_');
 }
