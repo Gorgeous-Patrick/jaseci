@@ -47,6 +47,41 @@ path, or declines speculation; foreground execution remains authoritative.
 
 ## Block admission and observed service
 
+### Agreed compiler and policy contract
+
+The intended contract is one database round trip to obtain the complete ID
+result of an admitted SqlBlock. Fetching the payload is a separate stage.
+Transaction setup may share the ID-stage protocol batch; this contract does
+not count connection establishment or foreground snapshot export as free.
+Mixed's whole finite statement and JDrive's recursive statement implement this
+contract for their supported shapes. Splitting a block into dependent ID-stage
+round trips is not an alternative implementation of this contract. Existing
+unsupported-shape fallbacks remain fallbacks, not proof of whole-block prefetch.
+
+Compiler analysis must establish read/write dependencies, effects and legal
+block boundaries, including graph traversal across abilities. Private output
+accumulation should not itself be a boundary when noninterference with the
+graph reads can be proved. This requires receiver/alias/effect and control-flow
+reasoning, not a blanket exemption for methods named `append`. Current narrow
+output-tree certificates and ordinary-access analysis do not yet provide this
+uniform analysis; JDrive support must not be read as general walker support.
+
+The cost model's intended decisions are:
+
+1. Whether to prefetch a whole SqlBlock, using demand probability, usable lead
+   time and expected benefit versus cost. This includes deciding whether to
+   prefetch a later, conditionally reached block.
+2. Whether to prefetch multiple SqlBlocks together using a compiler-proven
+   legal fused plan. Their combined ID stage must still take one round trip;
+   co-demand, cost and the earlier block's availability deadline inform the
+   decision.
+
+The compiler proves legality; the model predicts profitability. The model
+must not reinterpret the deterministic members of one block as independent
+probabilistic targets to select or split. General cross-block prediction and
+fusion remain intended scope, not a claim that the current implementation
+supports arbitrary block transitions (see Scope and limits below).
+
 Known required members of the current bound block are necessary by construction.
 Their necessity is not discounted by a learned probability. The policy decides
 whether executing the **whole block** is worthwhile. It cannot select just an
