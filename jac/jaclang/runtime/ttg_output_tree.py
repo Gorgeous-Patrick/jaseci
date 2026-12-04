@@ -1,9 +1,10 @@
-"""A bounded output-effect certificate for homogeneous, filtered traversals.
+"""Effect-separated graph reads across a walker's entry and exit abilities.
 
-The native program is never rewritten.  The accepted entry grammar has one
-unconditional trailing visit; preceding statements may compute private output,
-but cannot mutate a node, enqueue, cancel, call an unknown helper or inspect
-another ability's state.  Runtime contracts are separate from this syntax proof.
+The native program is never rewritten. Entry abilities have unconditional
+trailing visits and may share private output state, provided those writes cannot
+affect graph reads. Unknown calls, graph writes and conditional visits decline.
+Single-type trees and multi-type ability graphs share the same effect summaries;
+runtime storage, ownership, dispatch and call contracts remain mandatory.
 """
 import ast
 import dis
@@ -19,7 +20,7 @@ def _text(node):
     return _trace_text(node)
 
 
-def path_spec(node):
+def path_spec(node, allow_untyped_edge=False):
     from jaclang.compiler.frontend import unitree as u
     from jaclang.runtime.ttg import JacTTGGenerator
     if not isinstance(node, u.EdgeRefTrailer):
@@ -54,113 +55,104 @@ def path_spec(node):
                         and type(expr.comparators[0].value) is bool):
                     raise ValueError('Only exact boolean equality predicates')
                 predicates.append([expr.left.id, '==', expr.comparators[0].value])
-    if not edge or not target or direction not in (1, 2, 3):
+    if (not edge and not allow_untyped_edge) or not target or direction not in (1, 2, 3):
         raise ValueError('Explicit typed hop required')
     return dict(hops=[[edge, target, direction]], predicates=predicates)
 
 
 def compile_effect_certificate(arch):
-    """Return syntactic access/output separation; unknown programs return None."""
+    """Separate native outputs from the whole walker's deterministic reads.
+
+    Each handler has an independently checked output prefix and unconditional
+    visit suffix. The union is closed over exact dispatch types; no sibling's
+    private writes can influence a visit because all visits have only current
+    origin, fixed types and constant predicates as inputs.
+    """
     from jaclang.compiler.frontend import unitree as u
-    entries = [a for a in arch.get_all_sub_nodes(u.Ability)
-               if isinstance(a.signature, u.EventSignature) and a.signature.event.value == 'entry']
-    if len(entries) != 1:
+    from jaclang.runtime.ttg_effects import summarize_output_statements
+    methods = list(arch.get_methods())
+    entries = [a for a in methods if isinstance(a.signature, u.EventSignature)
+               and a.signature.event.value == 'entry']
+    if not entries:
         return None
-    ability = entries[0]
-    types = ability.event_trigger_type_names() or []
-    if not types and isinstance(ability.signature.arch_tag_info, u.Name):
-        types = [ability.signature.arch_tag_info.value]
-    if len(types) != 1:
-        return None
-    body = ability.body.body if isinstance(ability.body, u.ImplDef) else ability.body
-    if not isinstance(body, list) or not body or not isinstance(body[-1], u.VisitStmt):
-        return None
-    visit = body[-1]
-    if visit.else_body is not None or visit.insert_loc is not None:
-        return None
+    def body(a):
+        return a.body.body if isinstance(a.body, u.ImplDef) else a.body
+    def trigger(a):
+        values = a.event_trigger_type_names() or []
+        if not values and isinstance(a.signature.arch_tag_info, u.Name):
+            values = [a.signature.arch_tag_info.value]
+        if len(values) != 1: raise ValueError('Ambiguous handler dispatch')
+        return values[0]
     try:
-        spec = path_spec(visit.target)
-        if spec['hops'][0][1] != types[0]:
+        handlers, rules, exit_abilities, exits_by_type = [], [], [], {}
+        types = [trigger(a) for a in entries]
+        if len(set(types)) != len(types):
             return None
-        node_fields = set(p[0] for p in spec['predicates'])
-        self_fields = set()
-        constructors = set()
-        node_variables = {'here'}
-        def expression(node):
-            text = _text(node).strip().rstrip(";")
-            tree = ast.parse(text, mode='eval').body
-            for n in ast.walk(tree):
-                if isinstance(n, (ast.Lambda, ast.ListComp, ast.DictComp, ast.SetComp,
-                                  ast.GeneratorExp, ast.NamedExpr, ast.Await)):
-                    raise ValueError('Unknown expression effects')
-                if isinstance(n, ast.Attribute) and isinstance(n.value, ast.Name):
-                    if n.value.id == 'self': self_fields.add(n.attr)
-                    elif n.value.id in node_variables: node_fields.add(n.attr)
-                if isinstance(n, ast.Call) and isinstance(n.func, ast.Name) and n.func.id != 'jid':
-                    constructors.add(n.func.id)
-            return ast.unparse(tree)
-        def statements(items, inside_loop=False, exiting=False):
-            out = []
-            for stmt in items:
-                if not exiting and isinstance(stmt, u.Assignment) and len(stmt.target) == 1 and stmt.aug_op is None and stmt.value is not None:
-                    left = expression(stmt.target[0]); right = expression(stmt.value)
-                    out.append(dict(kind='assign', left=left, right=right))
-                elif isinstance(stmt, u.IfStmt):
-                    if stmt.else_body is not None:
-                        raise ValueError('Output else branch unsupported')
-                    out.append(dict(kind='if', condition=expression(stmt.condition), body=statements(stmt.body, inside_loop, exiting)))
-                elif not exiting and isinstance(stmt, u.InForStmt) and not inside_loop:
-                    loop_name = _text(stmt.target).strip()
-                    if not isinstance(stmt.target, u.Name) or stmt.else_body is not None or path_spec(stmt.collection) != spec:
-                        raise ValueError('Output loop differs from visit')
-                    node_variables.add(loop_name)
-                    out.append(dict(kind='for', target=loop_name, body=statements(stmt.body, True)))
-                elif exiting and isinstance(stmt, u.ReportStmt):
-                    out.append(dict(kind='report', value=expression(stmt.expr)))
-                else:
-                    text = _text(stmt).strip().rstrip(';')
-                    if exiting:
-                        text = re.sub(r'lambda\s*\(\s*(\w+)\s*:\s*\w+\s*\)\s*\{\s*\1\s*\.\s*(\w+)\s*;?\s*\}', r'lambda \1: \1.\2', text)
-                        expr = ast.parse(text, mode='eval').body
-                        if not (isinstance(expr, ast.Call) and isinstance(expr.func, ast.Attribute) and expr.func.attr == 'sort'
-                            and isinstance(expr.func.value, ast.Attribute) and isinstance(expr.func.value.value, ast.Name)
-                            and expr.func.value.value.id == 'self' and not expr.args and len(expr.keywords) == 1
-                            and expr.keywords[0].arg == 'key' and isinstance(expr.keywords[0].value, ast.Lambda)):
-                            raise ValueError('Unproved exit effects')
-                        key = expr.keywords[0].value
-                        if not (len(key.args.args) == 1 and isinstance(key.body, ast.Attribute) and isinstance(key.body.value, ast.Name)
-                            and key.body.value.id == key.args.args[0].arg): raise ValueError('Unproved sort key')
-                        self_fields.add(expr.func.value.attr)
-                        out.append(dict(kind='sort', field=expr.func.value.attr, key=key.body.attr))
-                        continue
-                    expr = ast.parse(text, mode='eval').body
-                    if not (isinstance(expr, ast.Call) and isinstance(expr.func, ast.Attribute)
-                            and isinstance(expr.func.value, ast.Attribute)
-                            and isinstance(expr.func.value.value, ast.Name)
-                            and expr.func.value.value.id == 'self' and expr.func.attr == 'append'
-                            and len(expr.args) == 1 and not expr.keywords):
-                        raise ValueError('Statement has unproved effects')
-                    self_fields.add(expr.func.value.attr)
-                    out.append(dict(kind='append', field=expr.func.value.attr,
-                                    value=expression(stmt).rstrip(';')))
-            return out
-        effects = statements(body[:-1])
-        exits = []
-        exit_abilities = []
-        for other in arch.get_all_sub_nodes(u.Ability):
-            if isinstance(other.signature, u.EventSignature) and other.signature.event.value == 'exit':
-                exit_abilities.append(other.py_resolve_name())
-                exit_body = other.body.body if isinstance(other.body, u.ImplDef) else other.body
-                exits.extend(statements(exit_body, exiting=True))
-        # Bare, existing pure chains use the older certificate.
-        if not effects or not spec['predicates']:
+        for ability in methods:
+            if isinstance(ability.signature, u.EventSignature) and ability.signature.event.value == 'exit':
+                name = trigger(ability)
+                summary = summarize_output_statements(body(ability), _text, path_spec, None, exiting=True)
+                exits_by_type.setdefault(name, []).append(summary)
+                exit_abilities.append(ability.py_resolve_name())
+        for ability in entries:
+            items = body(ability)
+            if not isinstance(items, list): raise ValueError('Missing handler body')
+            source_type = trigger(ability)
+            suffix = len(items)
+            while suffix and isinstance(items[suffix - 1], u.VisitStmt): suffix -= 1
+            visits = []
+            for visit in items[suffix:]:
+                if visit.else_body is not None or visit.insert_loc is not None:
+                    raise ValueError('Conditional/reordered visit')
+                spec = path_spec(visit.target, allow_untyped_edge=True)
+                if spec['hops'][0][1] not in types:
+                    raise ValueError('Traversal leaves certified dispatch closure')
+                rule = dict(rule_id=len(rules), ability=ability.py_resolve_name(),
+                            source_type=source_type, **spec, line=visit.loc.first_line,
+                            column=visit.loc.col_start)
+                visits.append(rule); rules.append(rule)
+            summary = summarize_output_statements(items[:suffix], _text, path_spec,
+                {k: visits[0][k] for k in ('hops', 'predicates')} if len(visits) == 1 else None)
+            def has_loop(effects):
+                return any(e['kind'] == 'for' or has_loop(e.get('body', []))
+                           or has_loop(e.get('else_body', [])) for e in effects)
+            if has_loop(summary['effects']) and visits[0]['hops'][0][1] != source_type:
+                # The current expression proof types a loop element as the
+                # current node. Do not use source-field facts for a different
+                # target class (even when their field names happen to match).
+                raise ValueError('Cross-type output loop needs a target-field proof')
+            own_exits = exits_by_type.get(source_type, [])
+            all_summaries = [summary] + own_exits
+            handlers.append(dict(ability=ability.py_resolve_name(), source_type=source_type,
+                effects=summary['effects'], visits=visits,
+                exits=[e for x in own_exits for e in x['effects']],
+                node_fields=sorted({f for x in all_summaries for f in x['node_fields']}),
+                self_fields=sorted({f for x in all_summaries for f in x['self_fields']}),
+                calls=sorted({f for x in all_summaries for f in x['calls']}),
+                effect_summary={k:summary[k] for k in ('reads','writes','graph_writes','queue_effects','unknown_effects','proof')}))
+        if not rules or set(exits_by_type) - set(types):
             return None
-        return dict(version=1, kind='output_tree', ability=ability.py_resolve_name(),
-                    source_type=types[0], **spec, effects=effects, exits=exits, exit_abilities=exit_abilities,
-                    node_fields=sorted(node_fields), self_fields=sorted(self_fields),
-                    constructors=sorted(constructors), visit_line=visit.loc.first_line,
-                    dependency_proof='Unconditional trailing visit has only origin/type/constant-predicate inputs; checked output grammar has no graph/queue writes. Runtime ownership, field and constructor contracts remain mandatory.')
-    except (ValueError, SyntaxError, AttributeError, TypeError):
+        # Predicate fields belong to the target handler, not the source handler.
+        for handler in handlers:
+            handler['node_fields'] = sorted(set(handler['node_fields']) | {
+                p[0] for rule in rules if rule['hops'][0][1] == handler['source_type']
+                for p in rule['predicates']})
+        common = dict(version=2, kind='output_tree', exit_abilities=exit_abilities,
+            ability_effects=[dict(ability=h['ability'], source_type=h['source_type'],
+                                 **h['effect_summary']) for h in handlers],
+            dependency_proof='Whole-walker closure: graph reads use current origin, fixed types and constant predicates only; all native output prefixes and exits have closed effect summaries. Exact runtime types, aliases, dispatch and call bindings remain mandatory.')
+        if len(handlers) == 1 and len(rules) == 1 and rules[0]['hops'][0][0] is not None:
+            h, rule = handlers[0], rules[0]
+            return dict(common, ability=h['ability'], source_type=h['source_type'],
+                hops=rule['hops'], predicates=rule['predicates'], effects=h['effects'],
+                exits=h['exits'], node_fields=h['node_fields'], self_fields=h['self_fields'],
+                constructors=[n for n in h['calls'] if n not in ('jid','len','max','min')],
+                calls=h['calls'], visit_line=rule['line'])
+        first = next((h for h in handlers if h['source_type'] == 'Root'), handlers[0])
+        return dict(common, traversal='effect_graph', ability=first['ability'],
+                    source_type=first['source_type'], handlers=handlers, rules=rules,
+                    self_fields=sorted({f for h in handlers for f in h['self_fields']}))
+    except (ValueError, SyntaxError, AttributeError, TypeError, KeyError):
         return None
 
 
@@ -241,20 +233,34 @@ def _plain_init(cls, names):
     return False
 
 
+def validate_node_effects(node_type):
+    """Node exit callbacks can change a later read; never execute them to prove it."""
+    if getattr(node_type, '_jac_exit_funcs_', ()):
+        raise ValueError('Node exit effects are not proved independent of graph reads')
+
+
 def validate_effects(certificate, wlk, node_type, mem, scope, proof_roots=()):
     """Type/effect-check expressions without calling an application helper."""
     from jaclang.runtime.ttg_dependencies import _trace_safe_storage
     from jaclang.runtime.ttg_continuation import _plain_scalar_field
-    from jaclang.runtime.archetype import NodeArchetype, Archetype
+    from jaclang.runtime.archetype import NodeArchetype, Archetype, Root
     from jaclang.runtime.runtime import JacPersistence
+    validate_node_effects(node_type)
     if (not _trace_safe_storage(type(wlk)) or type(wlk).__getattribute__ is not object.__getattribute__
             or type(wlk).__setattr__ is not Archetype.__setattr__
             or node_type.__setattr__ is not Archetype.__setattr__):
         raise ValueError('Walker custom storage')
     namespace = vars(sys.modules[type(wlk).__module__])
-    if namespace.get('jid') is not JacPersistence.object_ref:
+    if 'jid' in certificate.get('calls', ['jid']) and namespace.get('jid') is not JacPersistence.object_ref:
         raise ValueError('Identity helper is shadowed')
-    if next((vars(b)['__jac__'] for b in node_type.__mro__ if '__jac__' in vars(b)), None) is not vars(NodeArchetype)['__jac__']:
+    import builtins
+    module_builtins = namespace.get('__builtins__', builtins)
+    for name in set(certificate.get('calls', ())) & {'len', 'max', 'min'}:
+        inherited = module_builtins.get(name) if type(module_builtins) is dict else getattr(module_builtins, name, None)
+        if namespace.get(name, inherited) is not getattr(builtins, name):
+            raise ValueError('Pure builtin binding is shadowed: ' + name)
+    identity_owner = Root if node_type is Root else NodeArchetype
+    if next((vars(b)['__jac__'] for b in node_type.__mro__ if '__jac__' in vars(b)), None) is not vars(identity_owner)['__jac__']:
         raise ValueError('Node identity descriptor is custom')
     field_types = {}
     for name in certificate['node_fields']:
@@ -271,7 +277,7 @@ def validate_effects(certificate, wlk, node_type, mem, scope, proof_roots=()):
     types = {}
     containers = set()
     for name in certificate['self_fields']:
-        if any(any('__set__' in vars(t) for t in type(vars(b).get(name)).__mro__) for b in type(wlk).__mro__):
+        if any(any('__set__' in vars(t) or '__get__' in vars(t) for t in type(vars(b).get(name)).__mro__) for b in type(wlk).__mro__):
             raise ValueError('Walker output field is a descriptor')
         value = own.get(name)
         if type(value) in (str, int, bool):
@@ -294,6 +300,7 @@ def validate_effects(certificate, wlk, node_type, mem, scope, proof_roots=()):
     # Inspect raw storage only; unknown storage fails closed, never calls getters.
     seen = set()
     work = list(mem.__mem__.values()) + [scope] + list(proof_roots)
+    work.extend(value for name,value in own.items() if name not in certificate['self_fields'])
     while work:
         value = work.pop()
         if id(value) in containers:
@@ -316,14 +323,36 @@ def validate_effects(certificate, wlk, node_type, mem, scope, proof_roots=()):
         if isinstance(n, ast.Attribute) and isinstance(n.value, ast.Name):
             if n.value.id == 'self': return types[n.attr]
             if env.get(n.value.id) == ('node', node_type): return field_types[n.attr]
-        if isinstance(n, ast.UnaryOp) and isinstance(n.op, ast.Not):
-            if infer(n.operand) not in (str, int, bool): raise ValueError('Custom truthiness')
-            return bool
-        if isinstance(n, ast.BinOp) and isinstance(n.op, ast.Add):
+        if isinstance(n, ast.UnaryOp) and isinstance(n.op, (ast.Not, ast.UAdd, ast.USub)):
+            typ = infer(n.operand)
+            if isinstance(n.op, ast.Not) and typ in (str, int, bool): return bool
+            if isinstance(n.op, (ast.UAdd, ast.USub)) and typ is int: return int
+            raise ValueError('Custom unary operation')
+        if isinstance(n, ast.BinOp) and isinstance(n.op, (ast.Add, ast.Sub, ast.Mult)):
             left, right = infer(n.left), infer(n.right)
-            if left is right and left in (int, str): return left
-        if isinstance(n, ast.Compare) and len(n.ops) == len(n.comparators) == 1 and isinstance(n.ops[0], (ast.Eq, ast.NotEq)):
-            if infer(n.left) in (str, int, bool) and infer(n.comparators[0]) in (str, int, bool): return bool
+            if left is right and left is int: return int
+            if isinstance(n.op, ast.Add) and left is right and left is str: return str
+        if isinstance(n, ast.Compare) and len(n.ops) == len(n.comparators) == 1 and isinstance(n.ops[0], (ast.Eq, ast.NotEq, ast.Lt, ast.LtE, ast.Gt, ast.GtE)):
+            left, right = infer(n.left), infer(n.comparators[0])
+            if left is right and left in (str, int, bool): return bool
+        if isinstance(n, ast.BoolOp) and isinstance(n.op, (ast.And, ast.Or)):
+            values = [infer(v) for v in n.values]
+            if values and len(set(values)) == 1 and values[0] in (str, int, bool): return values[0]
+        if isinstance(n, ast.Dict):
+            if any(k is None or infer(k) is not str for k in n.keys):
+                raise ValueError('Plain output dict requires string keys')
+            return ('dict', tuple(infer(v) for v in n.values))
+        if isinstance(n, (ast.List, ast.Tuple)):
+            return ('literal', tuple(infer(v) for v in n.elts))
+        if isinstance(n, ast.Call) and isinstance(n.func, ast.Name) and n.func.id in env:
+            raise ValueError('Locally shadowed call')
+        if isinstance(n, ast.Call) and not n.keywords and isinstance(n.func, ast.Name):
+            if n.func.id in ('min', 'max') and len(n.args) >= 2:
+                args = [infer(v) for v in n.args]
+                if all(t is int for t in args): return int
+            if n.func.id == 'len' and len(n.args) == 1:
+                typ = infer(n.args[0])
+                if typ is str or type(typ) is tuple and typ[0] in ('list','map','dict','literal'): return int
         if isinstance(n, ast.Call) and not n.keywords and isinstance(n.func, ast.Name) and n.func.id == 'jid' and len(n.args) == 1:
             if infer(n.args[0]) == ('node', node_type): return str
         if isinstance(n, ast.Call) and isinstance(n.func, ast.Attribute) and n.func.attr == 'get' and len(n.args) == 2 and not n.keywords:
@@ -357,6 +386,9 @@ def validate_effects(certificate, wlk, node_type, mem, scope, proof_roots=()):
                 check(item['body'])
                 # Values introduced only in a conditional branch are not definite.
                 env.clear(); env.update(previous)
+                if item.get('else_body'):
+                    check(item['else_body'])
+                    env.clear(); env.update(previous)
             elif kind == 'for':
                 env[item['target']] = ('node', node_type)
                 previous = dict(env)
@@ -365,8 +397,11 @@ def validate_effects(certificate, wlk, node_type, mem, scope, proof_roots=()):
             elif kind == 'append':
                 expr = ast.parse(item['value'], mode='eval').body
                 typ = infer(expr.args[0])
-                if types[item['field']][0] != 'list' or type(typ) is not tuple or typ[0] != 'record':
-                    raise ValueError('Output append must target a private list of plain records')
+                def plain(value):
+                    return value in (str,int,bool) or (type(value) is tuple and (
+                        value[0] == 'record' or value[0] in ('dict','literal') and all(plain(v) for v in value[1])))
+                if types[item['field']][0] != 'list' or not plain(typ):
+                    raise ValueError('Output append must target a private list of plain values')
                 types[item['field']] = ('list', typ)
             elif kind == 'sort':
                 item_type = types[item['field']][1]
@@ -378,6 +413,22 @@ def validate_effects(certificate, wlk, node_type, mem, scope, proof_roots=()):
     check(certificate['effects'])
     check(certificate.get('exits', []))
     return {name: typ.__name__ for name, typ in field_types.items()}
+
+
+def validate_graph_effects(certificate, wlk, node_types, mem, scope, proof_roots=()):
+    """Check every handler's proof against exact live types, without execution.
+
+    Native visits depend on no output field. Each handler preserves primitive
+    output storage; append-only lists may hold only freshly proved plain values.
+    Graph/session ownership is checked against the union of output fields.
+    """
+    result = {}
+    for handler in certificate['handlers']:
+        source_type = handler['source_type']
+        selected = dict(handler, predicates=[], self_fields=certificate['self_fields'])
+        result[source_type] = validate_effects(selected, wlk, node_types[source_type],
+                                               mem, scope, proof_roots)
+    return result
 
 
 def compile_tree_sql(certificate, gated):
@@ -547,6 +598,12 @@ def validate_tree_rows(cert, rows, source_name, source_module, field_types, orig
 
 
 def resolve_output_tree(mem, graph, wlk, scope, point, current, pending, user_root, max_rows, metrics, cache_token, cert):
+    if cert.get('traversal') == 'effect_graph':
+        # This new certificate currently binds the asynchronous Always path.
+        # Older synchronous strategies must retain their native fallback.
+        metrics['region_fallbacks'] = metrics.get('region_fallbacks', 0) + 1
+        metrics['region_fallback_reason'] = 'Effect graph requires background block execution'
+        return None
     from jaclang.runtime.ttg_regions import region_coverage_key
     from jaclang.runtime.ttg_continuation import continuation_type
     from jaclang.runtime.ttg_frontier import template_type_matches
@@ -569,6 +626,10 @@ def resolve_output_tree(mem, graph, wlk, scope, point, current, pending, user_ro
     effects=TraceEffects();handlers=_trace_entry_handlers(graph,source,effects);_trace_node_effects(graph,source,effects)
     if effects.unknown or handlers != [cert['ability']]:
         return decline('Output tree entry effects differ')
+    try:
+        validate_node_effects(source)
+    except ValueError as error:
+        return decline(str(error))
     if sorted(cb.name for cb in type(wlk)._jac_exit_funcs_) != sorted(cert.get('exit_abilities', [])):
         return decline('Output tree exit dispatch differs')
     # Walker exits run after the queue is drained. Node entry/exit hooks are

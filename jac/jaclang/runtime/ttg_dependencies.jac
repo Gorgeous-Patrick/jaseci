@@ -1213,9 +1213,17 @@ def compile_checkpoint_plan(arch: uni.Archetype) -> dict {
     output_tree = compile_effect_certificate(arch);
     if output_tree is not None {
         output_tree['entry'] = graph.entries[output_tree['ability']];
-        regions['regions'][str(output_tree['entry'])] = compile_tree_templates(
-            output_tree
-        );
+        if output_tree.get('traversal') == 'effect_graph' {
+            import from jaclang.runtime.ttg_effect_graph { compile_graph_templates }
+            compiled_graph = compile_graph_templates(output_tree);
+            for handler in output_tree['handlers'] {
+                regions['regions'][str(graph.entries[handler['ability']])] = compiled_graph;
+            }
+        } else {
+            regions['regions'][str(output_tree['entry'])] = compile_tree_templates(
+                output_tree
+            );
+        }
     }
     return {
         'version': 2,

@@ -480,12 +480,30 @@ def compile_sql_blocks(plan, arch, graph, regions):
     def digest(value):
         return sha256(json.dumps(value, sort_keys=True, separators=(',', ':')).encode()).hexdigest()
     source = digest([graph.walker_name if graph is not None else arch.name.value, text(arch)])
-    catalog, trees = {}, {}
+    catalog, trees, seen_certificates = {}, {}, set()
     programs = plan['background_sql']['programs']
     for tree in regions.get('regions', {}).values():
         if tree.get('kind') != 'output_tree':
             continue
+        if id(tree) in seen_certificates:
+            continue
+        seen_certificates.add(id(tree))
         ability = tree['ability']
+        if tree.get('traversal') == 'effect_graph':
+            abilities = [h['ability'] for h in tree['handlers']]
+            members = [dict(member_id=str(r['rule_id']),
+                native_shape_key=digest({k:r[k] for k in ('hops', 'predicates')}),
+                required=True, line=r['line'], column=r['column'], ability=r['ability']) for r in tree['rules']]
+            certificate = digest({k:v for k,v in tree.items()
+                if k not in ('templates', 'native_rules', 'sql_block_id')})
+            block_id = 'tree:' + digest([source, abilities, certificate])[:24]
+            keys = [key for key in programs if key.split(':', 1)[0] in abilities]
+            catalog[block_id] = dict(block_id=block_id, source_key=source, kind='output_tree',
+                members=members, member_ids=[m['member_id'] for m in members],
+                program_keys=keys, certificate_key=certificate, ability=ability, abilities=abilities)
+            tree['sql_block_id'] = block_id
+            trees.update({name:block_id for name in abilities})
+            continue
         declaration = next(a for a in arch.get_methods() if a.py_resolve_name() == ability)
         members = []
         query_nodes = [node for statement in AccessCompiler.body(declaration)
@@ -1216,6 +1234,10 @@ def _background_tree_query(job):
     mode = 'gated' if job['actor'] else 'open'
     values = dict(origin=UUID(job['origin']), node_module=job['source_module'],
                   row_limit=job['limit'] + 1)
+    if cert.get('traversal') == 'effect_graph':
+        values.pop('node_module')
+        values.update({'module_' + str(i): job['graph_bindings'][h['source_type']]['module']
+                       for i,h in enumerate(cert['handlers'])})
     if job['actor']:
         values.update(actor_uuid=UUID(job['actor']), actor_text=job['actor'])
     return bind_template(cert['templates'][mode], values)
@@ -1231,6 +1253,33 @@ def _background_tree_paths(reader, job, rows=None):
     if rows is None:
         compiled = _background_tree_query(job)
         rows = reader.rows(compiled.sql, compiled.params)
+    if cert.get('traversal') == 'effect_graph':
+        from jaclang.runtime.ttg_effect_graph import validate_graph_rows
+        try:
+            groups, source_types = validate_graph_rows(cert, rows, job['graph_bindings'], UUID(job['origin']), job['limit'])
+        except (ValueError, TypeError, KeyError, IndexError) as exc:
+            return dict(declined='Effect graph row proof: ' + str(exc))
+        puts, ids, seen = [], [], set(job['excluded'])
+        for (source, rid), typed_pairs in groups.items():
+            if rid < 0:
+                continue
+            pairs = tuple((p[0], p[1]) for p in typed_pairs)
+            for name, descriptor in cert['native_rules'][mode][str(rid)].items():
+                binds = {'origin': (str(source),)}
+                for slot, dtype, nullable in descriptor['slots']:
+                    if slot != 'origin': binds[slot] = job['actor']
+                native = bind_template(descriptor, binds)
+                key = _query_cache_key('ttg_path' if name == 'typed' else 'pairs', native.sql, native.params, 1)
+                puts.append((key, tuple(typed_pairs) if name == 'typed' else (pairs, ())))
+            alias = ('ttg_compiled_pairs_v1', (source,), job['graph_shapes'][rid], job['actor'])
+            puts.append((alias, (pairs, ())))
+            for uid, _ in pairs:
+                if uid not in seen:
+                    ids.append(uid); seen.add(uid)
+        if len(ids) > job['limit']:
+            return dict(declined='Effect graph payload budget')
+        return dict(puts=puts, ids=ids, coverage=list(source_types), source_types=source_types,
+                    path_count=sum(rid >= 0 for _, rid in groups), profile_paths=[])
     try:
         groups = validate_tree_rows(cert, rows, job['source_type'], job['source_module'],
             job['tree_fields'], UUID(job['origin']), job['limit'])
@@ -1517,11 +1566,13 @@ def _background_work_impl(job):
         loaded = reader.load_full(ids, _batch_end=True)
         if job['cancel'].is_set():
             return dict(cancelled=True, profile_paths=profile_paths)
+        path_count = tree_result.get('path_count', len(coverage)) if job.get('tree') is not None else len(coverage)
         background_job_event(dict(event, phase='completed', backend_pid=int(backend),
-                                 paths=len(coverage), payloads=len(loaded),
+                                 paths=path_count, payloads=len(loaded),
                                  kind='output_tree' if job.get('tree') is not None else 'finite'))
         return dict(puts=puts, loaded=loaded, coverage=coverage,
-                    path_count=len(coverage),
+                    path_count=path_count,
+                    source_types=tree_result.get('source_types') if job.get('tree') is not None else None,
                     tree=job.get('tree') is not None,
                     profile_paths=profile_paths, profile_merged=paired is not None,
                     thread=get_ident(), backend_pid=int(backend))
@@ -1648,8 +1699,9 @@ class BackgroundSQLRun:
         if tree is not None and tree.get('kind') != 'output_tree':
             tree = None
         if tree is not None:
-            identity = (identity[0], ability, 'output_tree', id(scope))
-            program = dict(trigger=tree['source_type'], demands=[])
+            identity = (identity[0], tree['ability'], 'output_tree', id(scope))
+            trigger = next((h['source_type'] for h in tree.get('handlers', []) if h['ability'] == ability), tree['source_type'])
+            program = dict(trigger=trigger, demands=[])
         if not program or (not program['demands'] and tree is None):
             self.counts['native_declines'] += 1
             return
@@ -1710,10 +1762,22 @@ class BackgroundSQLRun:
             from jaclang.runtime.ttg_frontier import template_type_matches
             shapes = {}
             tree_fields, tree_shape = None, None
-            if tree is not None:
+            graph_bindings, graph_shapes, graph_types = None, None, None
+            if tree is not None and tree.get('traversal') == 'effect_graph':
+                if self.probability is not None:
+                    # Multi-shape whole-block probability feedback is a separate
+                    # integration. Never feed fictitious homogeneous labels.
+                    raise Unresolved('Effect graph probability feedback not yet supported')
+                from jaclang.runtime.ttg_effect_graph import bind_graph
+                if self.mem._dirty or self.mem._deleted or self.mem._txn_changed:
+                    raise Unresolved('Effect graph snapshot has native writes')
+                self.counts['tree_proofs'] += 1
+                graph_bindings, graph_shapes, graph_types = bind_graph(tree, graph, scope.wlk, self.mem, scope, [root])
+            elif tree is not None:
                 from jaclang.runtime.ttg_dependencies import (
                     _trace_entry_handlers, _trace_node_effects, TraceEffects)
-                from jaclang.runtime.ttg_output_tree import validate_effects
+                from jaclang.runtime.ttg_output_tree import validate_effects, validate_node_effects
+                validate_node_effects(expected)
                 edge = continuation_type(scope.wlk, tree['hops'][0][0])
                 if (not template_type_matches(edge, tree['hops'][0][0])
                         or not template_type_matches(expected, tree['hops'][0][1])):
@@ -1806,6 +1870,8 @@ class BackgroundSQLRun:
             shapes=shapes,
             tree=tree, tree_fields=tree_fields, tree_shape=tree_shape,
             connection={n:getattr(info,n) for n in ('host','port','user','password','database','unix_socket_dir')})
+        if graph_bindings is not None:
+            job.update(graph_bindings=graph_bindings, graph_shapes=graph_shapes)
         if type_facts:
             job['type_facts'] = type_facts
         if bound_block is not None:
@@ -1837,6 +1903,7 @@ class BackgroundSQLRun:
                                     epoch=self.epoch, snapshot=self.snapshot, job_id=job_id,
                                     sql_block=bound_block,
                                     whole_finite=program.get('finite_block') is not None,
+                                    graph_binding=(graph_types, graph_bindings) if graph_bindings is not None else None,
                                     tree_binding=(expected, tree_fields) if tree is not None else None)
         if self.probability is not None:
             self.probability.submitted(job, profile_records)
@@ -1916,7 +1983,16 @@ class BackgroundSQLRun:
                         from jaclang.runtime.ttg_output_tree import validate_cached_tree_sources
                         source, fields = record['tree_binding']
                         try:
-                            validate_cached_tree_sources(self.mem, source, fields, result['coverage'])
+                            if record.get('graph_binding') is not None:
+                                types, bindings = record['graph_binding']
+                                source_types = result.get('source_types')
+                                if source_types is None or set(source_types) != set(result['coverage']):
+                                    raise ValueError('Missing effect graph source proof')
+                                for name, typ in types.items():
+                                    validate_cached_tree_sources(self.mem, typ, bindings[name]['fields'],
+                                        [uid for uid, n in source_types.items() if n == name])
+                            else:
+                                validate_cached_tree_sources(self.mem, source, fields, result['coverage'])
                         except (ValueError, TypeError, KeyError, AttributeError):
                             self.counts['tree_declines'] += 1
                             continue
