@@ -489,7 +489,7 @@ def compile_sql_blocks(plan, arch, graph, regions):
             continue
         seen_certificates.add(id(tree))
         ability = tree['ability']
-        if tree.get('traversal') == 'effect_graph':
+        if tree.get('traversal') in ('effect_graph', 'access_dependencies'):
             abilities = [h['ability'] for h in tree['handlers']]
             members = [dict(member_id=str(r['rule_id']),
                 native_shape_key=digest({k:r[k] for k in ('hops', 'predicates')}),
@@ -1234,6 +1234,9 @@ def _background_tree_query(job):
     mode = 'gated' if job['actor'] else 'open'
     values = dict(origin=UUID(job['origin']), node_module=job['source_module'],
                   row_limit=job['limit'] + 1)
+    if cert.get('traversal') == 'access_dependencies':
+        values.pop('node_module')
+        values.update({'input_' + name: json.dumps(job['walker'][name]) for name in cert['inputs']})
     if cert.get('traversal') == 'effect_graph':
         values.pop('node_module')
         values.update({'module_' + str(i): job['graph_bindings'][h['source_type']]['module']
@@ -1253,6 +1256,9 @@ def _background_tree_paths(reader, job, rows=None):
     if rows is None:
         compiled = _background_tree_query(job)
         rows = reader.rows(compiled.sql, compiled.params)
+    if cert.get('traversal') == 'access_dependencies':
+        from jaclang.runtime.ttg_access_dependencies import dependency_paths
+        return dependency_paths(job, rows)
     if cert.get('traversal') == 'effect_graph':
         from jaclang.runtime.ttg_effect_graph import validate_graph_rows
         try:
@@ -1763,16 +1769,20 @@ class BackgroundSQLRun:
             shapes = {}
             tree_fields, tree_shape = None, None
             graph_bindings, graph_shapes, graph_types = None, None, None
-            if tree is not None and tree.get('traversal') == 'effect_graph':
+            if tree is not None and tree.get('traversal') in ('effect_graph', 'access_dependencies'):
                 if self.probability is not None:
                     # Multi-shape whole-block probability feedback is a separate
                     # integration. Never feed fictitious homogeneous labels.
                     raise Unresolved('Effect graph probability feedback not yet supported')
-                from jaclang.runtime.ttg_effect_graph import bind_graph
                 if self.mem._dirty or self.mem._deleted or self.mem._txn_changed:
                     raise Unresolved('Effect graph snapshot has native writes')
                 self.counts['tree_proofs'] += 1
-                graph_bindings, graph_shapes, graph_types = bind_graph(tree, graph, scope.wlk, self.mem, scope, [root])
+                if tree.get('traversal') == 'access_dependencies':
+                    from jaclang.runtime.ttg_access_dependencies import bind_dependencies
+                    graph_bindings, graph_shapes, graph_types = bind_dependencies(tree, graph, scope.wlk, self.mem, scope, root)
+                else:
+                    from jaclang.runtime.ttg_effect_graph import bind_graph
+                    graph_bindings, graph_shapes, graph_types = bind_graph(tree, graph, scope.wlk, self.mem, scope, [root])
             elif tree is not None:
                 from jaclang.runtime.ttg_dependencies import (
                     _trace_entry_handlers, _trace_node_effects, TraceEffects)

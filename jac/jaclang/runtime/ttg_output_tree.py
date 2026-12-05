@@ -85,6 +85,7 @@ def compile_effect_certificate(arch):
         return values[0]
     try:
         handlers, rules, exit_abilities, exits_by_type = [], [], [], {}
+        access_types = {}
         types = [trigger(a) for a in entries]
         if len(set(types)) != len(types):
             return None
@@ -111,8 +112,20 @@ def compile_effect_certificate(arch):
                             source_type=source_type, **spec, line=visit.loc.first_line,
                             column=visit.loc.col_start)
                 visits.append(rule); rules.append(rule)
+            def leaf_access(node):
+                spec = path_spec(node, allow_untyped_edge=True)
+                rule = dict(rule_id=len(rules), ability=ability.py_resolve_name(),
+                    source_type=source_type, **spec, line=node.loc.first_line,
+                    column=node.loc.col_start, traversal=False)
+                rules.append(rule)
+                return rule
+            has_leaf = not visits and any(isinstance(s, u.Assignment)
+                and isinstance(s.value, u.EdgeRefTrailer) for s in items)
             summary = summarize_output_statements(items[:suffix], _text, path_spec,
-                {k: visits[0][k] for k in ('hops', 'predicates')} if len(visits) == 1 else None)
+                {k: visits[0][k] for k in ('hops', 'predicates')} if len(visits) == 1 else None,
+                leaf_access=leaf_access if has_leaf else None)
+            for name, fields in summary.get('leaf_fields', {}).items():
+                access_types.setdefault(name, set()).update(fields)
             def has_loop(effects):
                 return any(e['kind'] == 'for' or has_loop(e.get('body', []))
                            or has_loop(e.get('else_body', [])) for e in effects)
@@ -130,8 +143,11 @@ def compile_effect_certificate(arch):
                 self_fields=sorted({f for x in all_summaries for f in x['self_fields']}),
                 calls=sorted({f for x in all_summaries for f in x['calls']}),
                 effect_summary={k:summary[k] for k in ('reads','writes','graph_writes','queue_effects','unknown_effects','proof')}))
-        if not rules or set(exits_by_type) - set(types):
+        if not rules or not any(r.get('traversal') is not False for r in rules) or set(exits_by_type) - set(types):
             return None
+        for rule in rules:
+            if rule.get('traversal') is False:
+                access_types[rule['hops'][0][1]].update(p[0] for p in rule['predicates'])
         # Predicate fields belong to the target handler, not the source handler.
         for handler in handlers:
             handler['node_fields'] = sorted(set(handler['node_fields']) | {
@@ -141,7 +157,9 @@ def compile_effect_certificate(arch):
             ability_effects=[dict(ability=h['ability'], source_type=h['source_type'],
                                  **h['effect_summary']) for h in handlers],
             dependency_proof='Whole-walker closure: graph reads use current origin, fixed types and constant predicates only; all native output prefixes and exits have closed effect summaries. Exact runtime types, aliases, dispatch and call bindings remain mandatory.')
-        if len(handlers) == 1 and len(rules) == 1 and rules[0]['hops'][0][0] is not None:
+        if access_types:
+            common['access_types'] = {name: sorted(fields) for name, fields in access_types.items()}
+        if not access_types and len(handlers) == 1 and len(rules) == 1 and rules[0]['hops'][0][0] is not None:
             h, rule = handlers[0], rules[0]
             return dict(common, ability=h['ability'], source_type=h['source_type'],
                 hops=rule['hops'], predicates=rule['predicates'], effects=h['effects'],
@@ -239,7 +257,7 @@ def validate_node_effects(node_type):
         raise ValueError('Node exit effects are not proved independent of graph reads')
 
 
-def validate_effects(certificate, wlk, node_type, mem, scope, proof_roots=()):
+def validate_effects(certificate, wlk, node_type, mem, scope, proof_roots=(), *, leaf_types=None, leaf_fields=None):
     """Type/effect-check expressions without calling an application helper."""
     from jaclang.runtime.ttg_dependencies import _trace_safe_storage
     from jaclang.runtime.ttg_continuation import _plain_scalar_field
@@ -255,7 +273,7 @@ def validate_effects(certificate, wlk, node_type, mem, scope, proof_roots=()):
         raise ValueError('Identity helper is shadowed')
     import builtins
     module_builtins = namespace.get('__builtins__', builtins)
-    for name in set(certificate.get('calls', ())) & {'len', 'max', 'min'}:
+    for name in set(certificate.get('calls', ())) & {'len', 'max', 'min', 'ValueError'}:
         inherited = module_builtins.get(name) if type(module_builtins) is dict else getattr(module_builtins, name, None)
         if namespace.get(name, inherited) is not getattr(builtins, name):
             raise ValueError('Pure builtin binding is shadowed: ' + name)
@@ -319,10 +337,15 @@ def validate_effects(certificate, wlk, node_type, mem, scope, proof_roots=()):
     env = {'here': ('node', node_type)}
     def infer(n):
         if isinstance(n, ast.Constant) and type(n.value) in (str, int, bool): return type(n.value)
-        if isinstance(n, ast.Name): return env[n.id]
+        if isinstance(n, ast.Name):
+            if n.id not in env: raise ValueError('Unbound output local: ' + n.id)
+            return env[n.id]
         if isinstance(n, ast.Attribute) and isinstance(n.value, ast.Name):
             if n.value.id == 'self': return types[n.attr]
             if env.get(n.value.id) == ('node', node_type): return field_types[n.attr]
+            bound = env.get(n.value.id)
+            if leaf_types and type(bound) is tuple and bound[0] == 'leaf_node':
+                return leaf_fields[bound[1]][n.attr]
         if isinstance(n, ast.UnaryOp) and isinstance(n.op, (ast.Not, ast.UAdd, ast.USub)):
             typ = infer(n.operand)
             if isinstance(n.op, ast.Not) and typ in (str, int, bool): return bool
@@ -352,7 +375,7 @@ def validate_effects(certificate, wlk, node_type, mem, scope, proof_roots=()):
                 if all(t is int for t in args): return int
             if n.func.id == 'len' and len(n.args) == 1:
                 typ = infer(n.args[0])
-                if typ is str or type(typ) is tuple and typ[0] in ('list','map','dict','literal'): return int
+                if typ is str or type(typ) is tuple and typ[0] in ('list','map','dict','literal','query'): return int
         if isinstance(n, ast.Call) and not n.keywords and isinstance(n.func, ast.Name) and n.func.id == 'jid' and len(n.args) == 1:
             if infer(n.args[0]) == ('node', node_type): return str
         if isinstance(n, ast.Call) and isinstance(n.func, ast.Attribute) and n.func.attr == 'get' and len(n.args) == 2 and not n.keywords:
@@ -369,7 +392,20 @@ def validate_effects(certificate, wlk, node_type, mem, scope, proof_roots=()):
     def check(items):
         for item in items:
             kind = item['kind']
-            if kind == 'assign':
+            if kind == 'read':
+                if not leaf_types or item['node_type'] not in leaf_types or item['target'] in ('here','self'):
+                    raise ValueError('Unbound leaf query')
+                env[item['target']] = ('query', item['node_type'])
+            elif kind == 'select_read':
+                value = env.get(item['query'])
+                if not value or value[0] != 'query' or item['target'] in ('here','self'):
+                    raise ValueError('Unbound leaf selection')
+                env[item['target']] = ('leaf_node', value[1])
+            elif kind == 'abort':
+                # Native raises at its original program point. No user call
+                # or output evaluation is performed by the background worker.
+                pass
+            elif kind == 'assign':
                 left = ast.parse(item['left'], mode='eval').body
                 typ = infer(ast.parse(item['right'], mode='eval').body)
                 if isinstance(left, ast.Name): env[left.id] = typ
@@ -423,11 +459,25 @@ def validate_graph_effects(certificate, wlk, node_types, mem, scope, proof_roots
     Graph/session ownership is checked against the union of output fields.
     """
     result = {}
+    from jaclang.runtime.ttg_continuation import _plain_scalar_field
+    leaf_fields = {}
+    for name, fields in certificate.get('access_types', {}).items():
+        leaf_fields[name] = {}
+        for field in fields:
+            for typ in (str, int, bool):
+                if _plain_scalar_field(node_types[name], field, (typ, typ.__name__)):
+                    leaf_fields[name][field] = typ
+                    break
+            else:
+                raise ValueError('Unproved leaf node field: ' + name + '.' + field)
     for handler in certificate['handlers']:
         source_type = handler['source_type']
         selected = dict(handler, predicates=[], self_fields=certificate['self_fields'])
         result[source_type] = validate_effects(selected, wlk, node_types[source_type],
-                                               mem, scope, proof_roots)
+                                               mem, scope, proof_roots,
+                                               leaf_types=node_types, leaf_fields=leaf_fields)
+    for name, fields in leaf_fields.items():
+        result.setdefault(name, {}).update({field: typ.__name__ for field, typ in fields.items()})
     return result
 
 
@@ -598,6 +648,8 @@ def validate_tree_rows(cert, rows, source_name, source_module, field_types, orig
 
 
 def resolve_output_tree(mem, graph, wlk, scope, point, current, pending, user_root, max_rows, metrics, cache_token, cert):
+    if cert.get('traversal') == 'access_dependencies':
+        return None  # This certificate currently uses the snapshot background executor.
     if cert.get('traversal') == 'effect_graph':
         # This new certificate currently binds the asynchronous Always path.
         # Older synchronous strategies must retain their native fallback.

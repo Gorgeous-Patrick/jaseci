@@ -29,6 +29,15 @@ def bind_graph(cert, graph, wlk, mem, scope, roots):
         if effects.unknown or entries != [handler['ability']] or getattr(typ, '_jac_exit_funcs_', ()):
             raise ValueError('Effect graph dispatch differs')
         types[name] = typ
+    # Access-only targets are payload objects, not traversal activations.
+    # Validate storage/ACL without requiring (or invoking) an entry ability.
+    for name in cert.get('access_types', {}):
+        if name in types:
+            continue
+        typ = continuation_type(wlk, name)
+        if typ is None or not _background_safe_node_type(typ) or not standard_node_access(typ):
+            raise ValueError('Leaf access custom node access/storage')
+        types[name] = typ
     if sorted(cb.name for cb in type(wlk)._jac_exit_funcs_) != sorted(cert['exit_abilities']):
         raise ValueError('Effect graph exit dispatch differs')
     fields = validate_graph_effects(cert, wlk, types, mem, scope, roots)
@@ -96,6 +105,8 @@ def compile_graph_sql(cert, gated):
     source = _native_anchors()
     steps = []
     for rule in cert['rules']:
+        if rule.get('traversal') is False:
+            continue
         matches = path(cols.col(walk, 'origin_id'), rule, True).as_source(lateral=True)
         steps.append(_select(matches, [('target_id', cols.col(matches, 'target_id'))],
                              predicate=dispatch(source, rule['source_type'])))
@@ -148,7 +159,9 @@ def compile_graph_templates(certificate):
         for rule in cert['rules']:
             et, nt, direction = rule['hops'][0]
             query = GraphQuery([], hops=[QHop(dir=direction, edge=type(et, (object,), {}) if et else None,
-                nd=type(nt, (object,), {}), preds=[QPred(field=f, op=o, value=v) for f, o, v in rule['predicates']])]).visit()
+                nd=type(nt, (object,), {}), preds=[QPred(field=f, op=o, value=v) for f, o, v in rule['predicates']])])
+            if rule.get('traversal') is not False:
+                query = query.visit()
             descriptors = native[str(rule['rule_id'])] = {}
             for typed in (False, True):
                 compiled = compile_query(query, 1, acl_root=str(UUID(int=1)) if gated else None, include_type=typed)
@@ -227,8 +240,9 @@ def validate_graph_rows(cert, rows, bindings, origin, max_rows):
         if {rid for u, rid in groups if u == uid} != expected_rules[name]:
             raise ValueError('Missing effect graph branch')
     edges = {uid: [] for uid in types}
-    for (uid, _), pairs in groups.items():
-        edges[uid].extend(p[0] for p in pairs)
+    for (uid, rid), pairs in groups.items():
+        if rid >= 0 and rules[rid].get('traversal') is not False:
+            edges[uid].extend(p[0] for p in pairs)
     if set(types) != {origin} | {v for vs in edges.values() for v in vs}:
         raise ValueError('Missing or foreign effect graph origin')
     grey, black, stack = set(), set(), [(origin, False)]
