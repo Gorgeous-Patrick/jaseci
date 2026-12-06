@@ -281,3 +281,8 @@ demand lookup. Branch probabilities and cost-based admission are separate work.
 PostgreSQL. It covers both branches, reverse edges, node/edge subtypes, decoy-edge
 rejection, repeated-hook deduplication, consumed raw rows, budget fallback,
 cancellation, configured activation, ordinary SQL errors and failed workers.
+# Base / Adaptive ablation
+
+See [TTG Base and TTG Adaptive](base-adaptive.md) for the optional conditional
+SQLRegion predictor, the default-off configuration flag, and the distinction
+from the separate legacy probability admission policy.

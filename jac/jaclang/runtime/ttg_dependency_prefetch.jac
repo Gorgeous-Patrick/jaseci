@@ -41,6 +41,7 @@ obj DependencyPrefetchRun {
         cache_token: str = '',
         fused_sql: bool = False,
         background_sql: bool = False,
+        sqlregion_prediction: bool = False,
         background_run: any = None,
         fusion: dict = {},
         scope_snapshots: dict[int, dict] = {};
@@ -82,7 +83,8 @@ def dependency_prefetch(
     model: PrefetchDecisionModel | None = None,
     provider: PrefetchFeatureProvider | None = None,
     fused_sql: bool = False,
-    background_sql: bool = False
+    background_sql: bool = False,
+    sqlregion_prediction: bool = False
 ) -> any {
     import from jaclang.runtime.ttg_checkpoints {
         _capture,
@@ -100,6 +102,7 @@ def dependency_prefetch(
     state.cache_token = str(uuid4());
     state.fused_sql = fused_sql and type(state.model) is AlwaysPrefetch;
     state.background_sql = background_sql;
+    state.sqlregion_prediction = sqlregion_prediction;
     state.fusion = {
         'enabled': state.fused_sql,
         'requested': fused_sql,
@@ -191,6 +194,7 @@ def configured_dependency_prefetch(ctx: any, cfg: any) -> any {
         workers=int(getattr(run_cfg, 'prefetch_workers', 1) or 1),
         fused_sql=bool(getattr(run_cfg, 'ttg_fused_sql', False)),
         background_sql=bool(getattr(run_cfg, 'ttg_background_sql', False)),
+        sqlregion_prediction=bool(getattr(run_cfg, 'ttg_sqlregion_prediction', False)),
         model=_model_override.get()
             or create_prefetch_model(
                 str(getattr(run_cfg, 'ttg_prefetch_model', 'always'))

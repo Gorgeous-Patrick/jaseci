@@ -387,6 +387,10 @@ def add(
     left: ScalarExpr[SqlInt64], right: ScalarExpr[SqlInt64]
 ) -> ScalarExpr[SqlInt64];
 
+def multiply_float64(
+    left: ScalarExpr[SqlFloat64], right: ScalarExpr[SqlFloat64]
+) -> ScalarExpr[SqlFloat64];
+
 def and_(terms: list[ScalarExpr[SqlBool]]) -> ScalarExpr[SqlBool];
 
 def is_null[T](term: ScalarExpr[Nullable[T]]) -> ScalarExpr[SqlBool];

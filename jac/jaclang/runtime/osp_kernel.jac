@@ -25,7 +25,8 @@ obj WalkScope {
         reports: list[any],
         disengaged: bool = False,
         next_head: int = 0,
-        nested: bool = False;
+        nested: bool = False,
+        ttg_visit_observer: any = None;
 }
 
 obj OspRuntime {
@@ -59,6 +60,15 @@ def osp_visit(targets: list[int], insert_loc: int = -1) -> bool {
             }
         }
         filtered = kept;
+    }
+    if scope.ttg_visit_observer is not None {
+        # Passive native insertion counts, including real empty visits. SQL
+        # rows/cache publication must never impersonate a scheduled visit.
+        try {
+            scope.ttg_visit_observer.inserted(len(filtered));
+        } except Exception {
+            scope.ttg_visit_observer.valid = False;
+        }
     }
     if not filtered {
         return False;

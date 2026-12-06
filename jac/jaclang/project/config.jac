@@ -55,6 +55,7 @@ obj RunConfig {
         ttg_prefetch_model: str = "always",
         ttg_fused_sql: bool = False,
         ttg_background_sql: bool = False,
+        ttg_sqlregion_prediction: bool = False,
         async_prefetch: str = "",
         prefetch_workers: int = 1,
         capre_enabled: bool = True,

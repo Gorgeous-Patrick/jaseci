@@ -282,6 +282,14 @@ impl and_(terms: list[ScalarExpr[SqlBool]]) -> ScalarExpr[SqlBool] {
     );
 }
 
+impl multiply_float64(
+    left: ScalarExpr[SqlFloat64], right: ScalarExpr[SqlFloat64]
+) -> ScalarExpr[SqlFloat64] {
+    return ScalarExpr(
+        BinaryNode(dtype=DataType('double precision'), op='*', left=left.ast, right=right.ast)
+    );
+}
+
 impl is_null(term: ScalarExpr[Nullable[T]]) -> ScalarExpr[SqlBool] {
     return ScalarExpr(
         UnaryNode(dtype=DataType('boolean'), op='IS NULL', term=term.ast)
@@ -882,6 +890,12 @@ impl QueryValidator.expr_uncached(
                     and not ast.dtype.nullable
                 ) {
                 raise SqlError('Invalid comparison result type');
+            }
+        } elif ast.op == '*' {
+            if not same_type(ast.left.dtype, DataType('double precision'))
+                or not same_type(ast.right.dtype, DataType('double precision'))
+                or not same_type(ast.dtype, DataType('double precision')) {
+                raise SqlError('Multiplication requires non-null float64');
             }
         } elif ast.op in ('+', '-') {
             if not same_type(ast.left.dtype, DataType('bigint'))

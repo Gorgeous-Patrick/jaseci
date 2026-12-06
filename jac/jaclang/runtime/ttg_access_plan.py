@@ -465,6 +465,8 @@ def compile_access_plan(arch, graph=None, regions=None):
     plan = AccessCompiler(arch).compile()
     plan['background_sql'] = compile_background_sql(plan, arch, graph)
     plan['sql_blocks'] = compile_sql_blocks(plan, arch, graph, regions or {})
+    from jaclang.runtime.ttg_sqlregion import compile_catalog
+    plan['sql_regions'] = compile_catalog(plan)
     return plan
 
 
@@ -883,6 +885,9 @@ def _background_chain(ability, compiler, trigger):
         if spec['hops'][0]['node'] not in (None, trigger):
             return None
         demand['recurrence'] = True
+        demand['conditional_recurrence'] = any(isinstance(s, (u.IfStmt, u.DisengageStmt))
+            for stmt in compiler.body(ability) for s in [stmt, *stmt.get_all_sub_nodes(u.IfStmt),
+                                                        *stmt.get_all_sub_nodes(u.DisengageStmt)])
         demand['certificate'] = 'One fixed here-hop; ordinary scalar output/branch/cancel only. Native cutoff and disengage retained; bounded overfetch permitted. SQL continues only with one exact homogeneous successor.'
         return demand
     except (Unresolved, SyntaxError, AttributeError, TypeError):
@@ -957,6 +962,8 @@ def compile_background_sql(plan, arch=None, graph=None):
                         rule = dict(event=0, origin='here', hops=[(h['edge'],h['node'],h['direction']) for h in spec['hops']])
                         item['linear'] = {}
                         item['linear_profiled'] = {}
+                        if item.get('conditional_recurrence'):
+                            item['region_templates'] = {}
                         for gated in (False, True):
                             actor = dict(uuid=q.slot('actor_uuid',q.uuid_type()),text=q.slot('actor_text',q.text_type())) if gated else None
                             item['linear']['gated' if gated else 'open'] = sql_descriptor(compile_fused_region(
@@ -964,6 +971,10 @@ def compile_background_sql(plan, arch=None, graph=None):
                             item['linear_profiled']['gated' if gated else 'open'] = sql_descriptor(compile_fused_region(
                                 dict(kind='linear', rules=[rule]), [], actor, 2048,
                                 template=True, probability_cutoff=True))
+                            if item.get('conditional_recurrence'):
+                                from jaclang.runtime.ttg_sqlregion import compile_region_sql
+                                item['region_templates']['gated' if gated else 'open'] = sql_descriptor(
+                                    compile_region_sql(rule, actor))
                     demands.append(item)
             pairs = []
             from jaclang.runtime.ttg_fusion_sql import compile_finite_pair
@@ -1362,7 +1373,13 @@ def _background_batch_demands(job, anchor, root):
                 if job['actor']:
                     bindings.update(actor_uuid=UUID(job['actor']), actor_text=job['actor'])
                 survival = job.get('profile_survival', {}).get(demand['id'])
-                if survival is not None:
+                if job.get('sql_region') is not None:
+                    from jaclang.runtime.ttg_sqlregion import validate_parameters
+                    mean, threshold = validate_parameters(job['transition_mean'], job['min_expected_visits'])
+                    linear = demand['region_templates']['gated' if job['actor'] else 'open']
+                    bindings.update(transition_mean=mean, min_expected_visits=threshold)
+                    bindings['max_depth'] = min(bindings['max_depth'], job['sql_region']['max_depth'])
+                elif survival is not None:
                     from math import isfinite
                     if (type(survival) is not tuple or len(survival) > 64
                             or any(type(p) not in (float, int) or not isfinite(p) or not 0 <= p <= 1 for p in survival)):
@@ -1402,6 +1419,8 @@ def _background_work_impl(job):
                  worker_thread=get_ident(), isolation=job['isolation'])
     event.update({k:job[k] for k in ('sql_block_id', 'sql_block_instance_id',
                   'sql_block_member_ids', 'sql_block_kind') if k in job})
+    event.update({k:job[k] for k in ('sql_region_id', 'transition_mean', 'transition_samples',
+                                   'min_expected_visits') if k in job})
     try:
         background_job_event(dict(event, phase='started'))
         if job['cancel'].is_set():
@@ -1529,7 +1548,11 @@ def _background_work_impl(job):
                 path_index += 1
                 if len(rows) > 2048:
                     return dict(overflow=True)  # Never publish partial paths.
-                if demand.get('linear'):
+                if job.get('sql_region') is not None:
+                    from jaclang.runtime.ttg_sqlregion import decode_region_rows
+                    paths = decode_region_rows(rows, origin, job['source_type'], job['source_module'],
+                                               min(job['limit'] - 1, job['sql_region']['max_depth']))
+                elif demand.get('linear'):
                     groups, arities = {}, {}
                     for row in rows:
                         source = UUID(str(row[2]))
@@ -1566,7 +1589,7 @@ def _background_work_impl(job):
                         if uid not in seen and len(ids) < job['limit']:
                             ids.append(uid); seen.add(uid)
             except (Unresolved, ValueError, TypeError, KeyError):
-                if whole:
+                if whole or job.get('sql_region') is not None:
                     raise  # A block's validated ID stage publishes atomically.
                 continue  # Unsupported demand is a native miss.
         loaded = reader.load_full(ids, _batch_end=True)
@@ -1608,6 +1631,27 @@ def _background_work_impl(job):
         background_job_event(dict(event, phase='finished', cleanup_ok=True))
 
 
+def background_program(program, region_prediction=False):
+    """Select a runtime projection without changing the shared compiler catalog.
+
+    Base retains complete current-block reads but never expands a conditional
+    recurrence through the old unprofiled linear CTE. Adaptive uses the existing
+    certified SQLRegion. Deterministic blocks/trees keep their exact artifacts.
+    """
+    if program is None or region_prediction:
+        return program
+    if not program.get('sql_region') and not any(
+            d.get('conditional_recurrence') for d in program.get('demands', ())):
+        return program
+    result = {key: value for key, value in program.items() if key != 'sql_region'}
+    result['demands'] = [
+        {key: value for key, value in demand.items()
+         if key not in ('linear', 'linear_profiled', 'region_templates', 'recurrence')}
+        if demand.get('conditional_recurrence') else demand
+        for demand in program['demands']]
+    return result
+
+
 class BackgroundSQLRun:
     """Owner-thread mailbox and snapshot lifetime; workers never access self."""
     def __init__(self, state):
@@ -1617,6 +1661,11 @@ class BackgroundSQLRun:
         self.snapshot, self.epoch, self.isolation = None, None, None
         self.pending, self.covered, self.raw_ids = {}, set(), set()
         self.tree_attempts = {}
+        self.region_traces = {}
+        self.region_scopes = {}  # Strong references prevent owner-scope ID reuse.
+        self.region_prediction = bool(getattr(state, 'sqlregion_prediction', False))
+        self.state.fusion.update(ttg_mode='adaptive' if self.region_prediction else 'base',
+                                 region_prediction_enabled=self.region_prediction)
         from jaclang.runtime.ttg_sqlblock import BlockBindings
         self.block_bindings = BlockBindings(limit=256)
         self.block_templates = {}
@@ -1701,6 +1750,7 @@ class BackgroundSQLRun:
             region_id = -1  # Same static recurrence at entry and native visit.
         identity = (getattr(graph, '_model_prefix', graph.walker_name), ability, region_id)
         program = graph.access_plan.get('background_sql', {}).get('programs', {}).get(ability + ':' + str(region_id))
+        program = background_program(program, self.region_prediction)
         tree = graph.interability_regions.get('regions', {}).get(str(graph.entries.get(ability)))
         if tree is not None and tree.get('kind') != 'output_tree':
             tree = None
@@ -1708,6 +1758,21 @@ class BackgroundSQLRun:
             identity = (identity[0], tree['ability'], 'output_tree', id(scope))
             trigger = next((h['source_type'] for h in tree.get('handlers', []) if h['ability'] == ability), tree['source_type'])
             program = dict(trigger=trigger, demands=[])
+        sql_region = program.get('sql_region') if program and tree is None else None
+        if sql_region is not None:
+            from jaclang.runtime.ttg_sqlregion import VisitTrace
+            trace = self.region_traces.get(id(scope))
+            if trace is None:
+                trace = VisitTrace()
+                self.region_traces[id(scope)] = trace
+                self.region_scopes[id(scope)] = scope
+                scope.ttg_visit_observer = trace
+            if kind == 'entry' and region is None:
+                trace.entry(sql_region['transition_key'])
+            elif kind == 'visit':
+                trace.confirm()
+            elif region is not None:
+                return  # Resumed source hooks are not new native activations.
         if not program or (not program['demands'] and tree is None):
             self.counts['native_declines'] += 1
             return
@@ -1830,7 +1895,7 @@ class BackgroundSQLRun:
                 self.counts['tree_declines'] += 1
             return
         profile_records = []
-        if self.probability is not None:
+        if self.probability is not None and sql_region is None:
             try:
                 if bound_block is not None:
                     profile_records, program = self.probability.plan_block(identity, program, shapes,
@@ -1882,6 +1947,13 @@ class BackgroundSQLRun:
             connection={n:getattr(info,n) for n in ('host','port','user','password','database','unix_socket_dir')})
         if graph_bindings is not None:
             job.update(graph_bindings=graph_bindings, graph_shapes=graph_shapes)
+        if sql_region is not None:
+            from jaclang.runtime.ttg_sqlregion import default_visit_model
+            estimate = default_visit_model.estimate(sql_region['transition_key'])
+            mean = estimate.mean if estimate.samples >= default_visit_model.min_samples else 1.0
+            job.update(sql_region=sql_region, sql_region_id=sql_region['region_id'],
+                       transition_mean=mean, transition_samples=estimate.samples,
+                       min_expected_visits=sql_region['min_expected_visits'])
         if type_facts:
             job['type_facts'] = type_facts
         if bound_block is not None:
@@ -1889,7 +1961,7 @@ class BackgroundSQLRun:
                        sql_block_instance_id=bound_block.instance_id,
                        sql_block_member_ids=tuple(m.member_id for m in bound_block.template.members),
                        sql_block_kind=bound_block.template.kind)
-        if self.probability is not None:
+        if self.probability is not None and sql_region is None:
             job['profile_enabled'] = True
             job['profile_survival'] = {r.demand_id: self.probability.survival(r)
                 for r in profile_records if any(d['id'] == r.demand_id and d.get('recurrence')
@@ -1902,6 +1974,8 @@ class BackgroundSQLRun:
             snapshot=self.snapshot, owner_thread=self.owner)
         event.update({k:job[k] for k in ('sql_block_id', 'sql_block_instance_id',
                       'sql_block_member_ids', 'sql_block_kind') if k in job})
+        event.update({k:job[k] for k in ('sql_region_id', 'transition_mean', 'transition_samples',
+                                       'min_expected_visits') if k in job})
         background_job_event(event)  # Bind origin before a pool thread can run.
         try:
             future = _background_submit(pool, job)
@@ -1912,7 +1986,7 @@ class BackgroundSQLRun:
         self.pending[future] = dict(key=key, region=identity, cancel=cancel,
                                     epoch=self.epoch, snapshot=self.snapshot, job_id=job_id,
                                     sql_block=bound_block,
-                                    whole_finite=program.get('finite_block') is not None,
+                                    whole_finite=program.get('finite_block') is not None or sql_region is not None,
                                     graph_binding=(graph_types, graph_bindings) if graph_bindings is not None else None,
                                     tree_binding=(expected, tree_fields) if tree is not None else None)
         if self.probability is not None:
@@ -2031,6 +2105,12 @@ class BackgroundSQLRun:
 
     def close(self, scope_complete=True):
         self.drain()
+        if self.region_traces:
+            self.counts['sql_regions'] = [trace.finish(scope_complete) for trace in self.region_traces.values()]
+            for key, scope in self.region_scopes.items():
+                if scope.ttg_visit_observer is self.region_traces[key]:
+                    scope.ttg_visit_observer = None
+            self.region_scopes.clear()
         if self.probability is not None:
             try:
                 self.probability.close(scope_complete)
