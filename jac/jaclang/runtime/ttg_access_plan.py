@@ -467,6 +467,10 @@ def compile_access_plan(arch, graph=None, regions=None):
     plan['sql_blocks'] = compile_sql_blocks(plan, arch, graph, regions or {})
     from jaclang.runtime.ttg_sqlregion import compile_catalog
     plan['sql_regions'] = compile_catalog(plan)
+    from jaclang.runtime.ttg_recursive_call_runtime import compile_call_catalog
+    recursive_calls = compile_call_catalog(plan, arch)
+    if recursive_calls:
+        plan['background_sql']['recursive_calls'] = recursive_calls
     return plan
 
 
@@ -803,7 +807,7 @@ def with_access_checkpoint(emitter, statement, emitted) -> list:
         if implementation is not None and isinstance(implementation.decl_link, u.Ability):
             ability = implementation.decl_link
     arch = ability.find_parent_of_type(u.Archetype) if ability is not None else None
-    if ability is None or not isinstance(ability.signature, u.EventSignature) or arch is None or arch.arch_type.value != 'walker' or ability.signature.event.value != 'entry':
+    if ability is None or arch is None or arch.arch_type.value != 'walker':
         return emitted
     key = id(arch)
     if key not in emitter._ttg_plans:
@@ -811,6 +815,30 @@ def with_access_checkpoint(emitter, statement, emitted) -> list:
         plan = compile_checkpoint_plan(arch)
         emitter._ttg_plans[key] = (plan, json.dumps(plan, separators=(',', ':')))
     plan, serialized = emitter._ttg_plans[key]
+    if not isinstance(ability.signature, u.EventSignature):
+        cert = plan['access_plan'].get('background_sql', {}).get('recursive_calls', {}).get(ability.py_resolve_name())
+        if cert is None:
+            return emitted
+        location = dict(file=statement.loc.mod_path, line=statement.loc.first_line,
+                        column=statement.loc.col_start)
+        phases = [phase for phase, field in (('entry', 'entry_location'), ('read', 'first_read_location'))
+                  if cert[field] == location]
+        n = emitter.nod
+        hooks = []
+        for phase in phases:
+            module = n('Call', ['func', 'args', 'keywords'], [emitter.name_load('__import__'),
+                [emitter.const_of('jaclang.runtime.ttg_recursive_call_runtime')],
+                [n('keyword', ['arg', 'value'], ['fromlist', n('List', ['elts', 'ctx'],
+                    [[emitter.const_of('recursive_checkpoint')], n('Load', [], [])])])]])
+            function = n('Attribute', ['value', 'attr', 'ctx'], [module, 'recursive_checkpoint', n('Load', [], [])])
+            call = n('Call', ['func', 'args', 'keywords'], [function,
+                [emitter.name_load('self'), emitter.name_load(cert['origin_arg']),
+                 emitter.const_of(serialized), emitter.const_of(ability.py_resolve_name()),
+                 emitter.const_of(phase), emitter.name_load('__class__')], []])
+            hooks.append(n('Expr', ['value'], [call], jac_node=statement))
+        return [*hooks, *emitted]
+    if ability.signature.event.value != 'entry':
+        return emitted
     regions = plan['access_plan']['abilities'].get(ability.py_resolve_name(), {}).get('resumed_regions', [])
     matching = [r for r in regions if r['line'] == statement.loc.first_line and r['column'] == statement.loc.col_start and r['file'] == statement.loc.mod_path]
     if not matching:
@@ -1248,6 +1276,11 @@ def _background_tree_query(job):
     if cert.get('traversal') == 'access_dependencies':
         values.pop('node_module')
         values.update({'input_' + name: json.dumps(job['walker'][name]) for name in cert['inputs']})
+    if cert.get('traversal') == 'recursive_calls':
+        values.pop('node_module')
+        values.update({'input_' + name: json.dumps(job['walker'][name]) for name in cert['self_inputs']})
+        values.update(adaptive=job['call_adaptive'], transition_mean=job['transition_mean'],
+                      min_expected_visits=cert['min_expected_visits'], max_depth=cert['max_depth'])
     if cert.get('traversal') == 'effect_graph':
         values.pop('node_module')
         values.update({'module_' + str(i): job['graph_bindings'][h['source_type']]['module']
@@ -1270,6 +1303,9 @@ def _background_tree_paths(reader, job, rows=None):
     if cert.get('traversal') == 'access_dependencies':
         from jaclang.runtime.ttg_access_dependencies import dependency_paths
         return dependency_paths(job, rows)
+    if cert.get('traversal') == 'recursive_calls':
+        from jaclang.runtime.ttg_recursive_call_runtime import call_paths
+        return call_paths(job, rows)
     if cert.get('traversal') == 'effect_graph':
         from jaclang.runtime.ttg_effect_graph import validate_graph_rows
         try:
@@ -1662,6 +1698,7 @@ class BackgroundSQLRun:
         self.pending, self.covered, self.raw_ids = {}, set(), set()
         self.tree_attempts = {}
         self.region_traces = {}
+        self.call_traces = {}
         self.region_scopes = {}  # Strong references prevent owner-scope ID reuse.
         self.region_prediction = bool(getattr(state, 'sqlregion_prediction', False))
         self.state.fusion.update(ttg_mode='adaptive' if self.region_prediction else 'base',
@@ -1733,7 +1770,7 @@ class BackgroundSQLRun:
         finally:
             self.exporting = False
 
-    def enqueue(self, graph, scope, point, region=None, local_values=None):
+    def enqueue(self, graph, scope, point, region=None, local_values=None, *, recursive=None, origin_anchor=None):
         from contextvars import Context
         from threading import Event, get_ident
         from jaclang.runtime.ttg_continuation import continuation_type
@@ -1758,6 +1795,10 @@ class BackgroundSQLRun:
             identity = (identity[0], tree['ability'], 'output_tree', id(scope))
             trigger = next((h['source_type'] for h in tree.get('handlers', []) if h['ability'] == ability), tree['source_type'])
             program = dict(trigger=trigger, demands=[])
+        if recursive is not None:
+            tree = recursive
+            identity = (identity[0], tree['helper_name'], 'recursive_calls', id(scope))
+            program = dict(trigger=tree['source_type'], demands=[])
         sql_region = program.get('sql_region') if program and tree is None else None
         if sql_region is not None:
             from jaclang.runtime.ttg_sqlregion import VisitTrace
@@ -1776,7 +1817,7 @@ class BackgroundSQLRun:
         if not program or (not program['demands'] and tree is None):
             self.counts['native_declines'] += 1
             return
-        anchor = scope.path[-1]
+        anchor = origin_anchor if recursive is not None else scope.path[-1]
         expected = continuation_type(scope.wlk, program['trigger'])
         if expected is None or type(anchor.archetype) is not expected:
             self.counts['native_declines'] += 1
@@ -1798,7 +1839,7 @@ class BackgroundSQLRun:
         if key in self.covered or any(r['region'] == identity for r in self.pending.values()):
             self.counts['duplicate_skips'] += 1
             return
-        if tree is not None:
+        if tree is not None and recursive is None:
             if self.tree_attempts.get(identity) is self.mem._query_cache:
                 self.counts['duplicate_skips'] += 1
                 return
@@ -1834,7 +1875,7 @@ class BackgroundSQLRun:
             shapes = {}
             tree_fields, tree_shape = None, None
             graph_bindings, graph_shapes, graph_types = None, None, None
-            if tree is not None and tree.get('traversal') in ('effect_graph', 'access_dependencies'):
+            if tree is not None and tree.get('traversal') in ('effect_graph', 'access_dependencies', 'recursive_calls'):
                 if self.probability is not None:
                     # Multi-shape whole-block probability feedback is a separate
                     # integration. Never feed fictitious homogeneous labels.
@@ -1842,7 +1883,10 @@ class BackgroundSQLRun:
                 if self.mem._dirty or self.mem._deleted or self.mem._txn_changed:
                     raise Unresolved('Effect graph snapshot has native writes')
                 self.counts['tree_proofs'] += 1
-                if tree.get('traversal') == 'access_dependencies':
+                if tree.get('traversal') == 'recursive_calls':
+                    from jaclang.runtime.ttg_recursive_call_runtime import bind_call
+                    graph_bindings, graph_shapes, graph_types = bind_call(tree, graph, scope.wlk, self.mem, scope)
+                elif tree.get('traversal') == 'access_dependencies':
                     from jaclang.runtime.ttg_access_dependencies import bind_dependencies
                     graph_bindings, graph_shapes, graph_types = bind_dependencies(tree, graph, scope.wlk, self.mem, scope, root)
                 else:
@@ -1947,6 +1991,19 @@ class BackgroundSQLRun:
             connection={n:getattr(info,n) for n in ('host','port','user','password','database','unix_socket_dir')})
         if graph_bindings is not None:
             job.update(graph_bindings=graph_bindings, graph_shapes=graph_shapes)
+        if recursive is not None:
+            from jaclang.runtime.ttg_call_prediction import default_call_model
+            from jaclang.runtime.ttg_recursive_call_runtime import prediction_key
+            estimate = default_call_model.estimate(prediction_key(recursive, walker))
+            mean = estimate.mean if estimate.samples >= default_call_model.min_samples else 1.0
+            if not 0 <= mean <= 1:
+                slots.release()
+                self.counts['native_declines'] += 1
+                return
+            job.update(call_adaptive=self.region_prediction, transition_mean=mean,
+                       transition_samples=estimate.samples, min_expected_visits=recursive['min_expected_visits'])
+            if self.region_prediction:
+                job['sql_region_id'] = recursive['region_id']
         if sql_region is not None:
             from jaclang.runtime.ttg_sqlregion import default_visit_model
             estimate = default_visit_model.estimate(sql_region['transition_key'])
@@ -1988,6 +2045,7 @@ class BackgroundSQLRun:
                                     sql_block=bound_block,
                                     whole_finite=program.get('finite_block') is not None or sql_region is not None,
                                     graph_binding=(graph_types, graph_bindings) if graph_bindings is not None else None,
+                                    recursive_calls=recursive is not None,
                                     tree_binding=(expected, tree_fields) if tree is not None else None)
         if self.probability is not None:
             self.probability.submitted(job, profile_records)
@@ -2065,6 +2123,9 @@ class BackgroundSQLRun:
                             continue  # No mid-block capacity clear/partial publication.
                     if result.get('tree'):
                         from jaclang.runtime.ttg_output_tree import validate_cached_tree_sources
+                        if record.get('recursive_calls'):
+                            from jaclang.runtime.ttg_recursive_call_runtime import validate_cached_call_sources
+                            validate_cached_tree_sources = validate_cached_call_sources
                         source, fields = record['tree_binding']
                         try:
                             if record.get('graph_binding') is not None:
@@ -2105,6 +2166,8 @@ class BackgroundSQLRun:
 
     def close(self, scope_complete=True):
         self.drain()
+        if self.call_traces:
+            self.counts['recursive_calls'] = [trace.finish(scope_complete) for trace in self.call_traces.values()]
         if self.region_traces:
             self.counts['sql_regions'] = [trace.finish(scope_complete) for trace in self.region_traces.values()]
             for key, scope in self.region_scopes.items():
