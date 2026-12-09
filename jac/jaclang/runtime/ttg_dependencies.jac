@@ -1215,9 +1215,19 @@ def compile_checkpoint_plan(arch: uni.Archetype) -> dict {
         import from jaclang.runtime.ttg_access_dependencies { compile_dependency_certificate }
         output_tree = compile_dependency_certificate(arch);
     }
+    if output_tree is None {
+        import from jaclang.runtime.ttg_visit_dependencies { compile_visit_certificate }
+        output_tree = compile_visit_certificate(arch, graph=graph);
+    }
     if output_tree is not None {
         output_tree['entry'] = graph.entries[output_tree['ability']];
-        if output_tree.get('traversal') == 'access_dependencies' {
+        if output_tree.get('traversal') == 'visit_dependencies' {
+            import from jaclang.runtime.ttg_visit_region_sql { compile_visit_templates }
+            compiled_visit = compile_visit_templates(output_tree);
+            for handler in output_tree['handlers'] {
+                regions['regions'][str(graph.entries[handler['ability']])] = compiled_visit;
+            }
+        } elif output_tree.get('traversal') == 'access_dependencies' {
             import from jaclang.runtime.ttg_access_dependencies { compile_dependency_templates }
             compiled_dependencies = compile_dependency_templates(output_tree);
             for handler in output_tree['handlers'] {
@@ -1235,9 +1245,13 @@ def compile_checkpoint_plan(arch: uni.Archetype) -> dict {
             );
         }
     }
+    access_plan = compile_access_plan(arch, graph, regions);
+    for key in access_plan.get('visit_dependency_points', {}) {
+        if int(key) not in points { points.append(int(key)); }
+    }
     return {
         'version': 2,
-        'access_plan': compile_access_plan(arch, graph, regions),
+        'access_plan': access_plan,
         'sql_templates': compile_templates(graph.events),
         'interability_regions': regions,
         'walker_name': graph.walker_name,

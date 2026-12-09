@@ -3147,7 +3147,8 @@ impl JcirGenPass._ttg_checkpoint(nd: UniNode, observe: bool = False) -> CgNode |
     for point in points {
         event = plan['events'][point];
         if event['ability'] == ability.py_resolve_name()
-            and event['kind'] == kind
+            and (event['kind'] == kind
+                or (kind == 'visit' and str(point) in plan['access_plan'].get('visit_dependency_points', {})))
             and event['line'] == nd.loc.first_line
             and event['column'] == nd.loc.col_start {
             return self.nod(

@@ -648,7 +648,7 @@ def validate_tree_rows(cert, rows, source_name, source_module, field_types, orig
 
 
 def resolve_output_tree(mem, graph, wlk, scope, point, current, pending, user_root, max_rows, metrics, cache_token, cert):
-    if cert.get('traversal') == 'access_dependencies':
+    if cert.get('traversal') in ('access_dependencies', 'visit_dependencies'):
         return None  # This certificate currently uses the snapshot background executor.
     if cert.get('traversal') == 'effect_graph':
         # This new certificate currently binds the asynchronous Always path.

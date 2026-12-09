@@ -1,0 +1,323 @@
+"""Query-result provenance across native visits, independently of queue order.
+
+A closed read-only grammar licenses fetching paths, never executing handlers.
+Only current-origin queries with immutable scalar parameters are translated.
+Private bookkeeping remains native. Query aliases and scalar-key sorting retain
+membership; no application name, field name, or fixture is special-cased.
+"""
+import ast
+import hashlib
+import json
+import re
+
+
+def compile_visit_certificate(arch, diagnostics=None, graph=None):
+    from jaclang.compiler.frontend import unitree as u
+    from jaclang.runtime.ttg_output_tree import _text
+    from jaclang.runtime.ttg_access_plan import AccessCompiler
+    from jaclang.runtime.ttg_visit_guards import parse_guard
+    def fail(message):
+        raise ValueError(message)
+    def text(node):
+        source = _text(node).strip().rstrip(';').strip()
+        return re.sub(r'lambda\s*\(\s*(\w+)\s*:\s*\w+\s*\)\s*\{\s*\1\s*\.\s*(\w+)\s*;?\s*\}',
+                      r'lambda \1: \1.\2', source)
+    def py(node):
+        try: return ast.parse(text(node), mode='eval').body
+        except SyntaxError as exc: raise ValueError('Unparsed expression: '+repr(text(node))) from exc
+    def fields(a):
+        return {v.name.value: _text(v.type_tag).strip().lstrip(':').replace(' ', '')
+                for v in a.get_has_vars()}
+    try:
+        module = arch.find_parent_of_type(u.Module)
+        nodes = {a.name.value: fields(a) for a in module.get_all_sub_nodes(u.Archetype)
+                 if a.arch_type.value == 'node'}
+        own = fields(arch)
+        methods = list(arch.get_methods())
+        handlers = []
+        for a in methods:
+            if not isinstance(a.signature, u.EventSignature) or a.signature.event.value != 'entry':
+                fail('Visit dependency grammar requires entry handlers only')
+            names = a.event_trigger_type_names() or []
+            if not names and isinstance(a.signature.arch_tag_info, u.Name):
+                names = [a.signature.arch_tag_info.value]
+            if len(names) != 1 or names[0] not in nodes:
+                fail('Ambiguous visit dependency dispatch')
+            handlers.append(dict(ability=a.py_resolve_name(), source_type=names[0]))
+        if not handlers or len({h['source_type'] for h in handlers}) != len(handlers):
+            return None
+        rules, visits, caches, required, inputs, written, builtins, dedups = [], [], {}, {}, {}, set(), set(), []
+        mutations = []
+        conditional = False
+        def field(kind, name):
+            typ = nodes.get(kind, {}).get(name)
+            if typ not in ('str', 'int', 'bool', 'float'):
+                fail('Nonprimitive node field in visit dependency: ' + name)
+            required.setdefault(kind, {})[name] = typ
+            return typ
+        def safe(n, env, source):
+            # Expressions execute ONLY natively. Reject unknown calls and
+            # descriptors; runtime validates exact builtin storage recursively.
+            if isinstance(n, ast.Constant) and type(n.value) in (str,int,float,bool,type(None)):
+                return 'scalar'
+            if isinstance(n, ast.Name):
+                if n.id not in env: fail('Unbound visit local: ' + n.id)
+                return env[n.id]
+            if isinstance(n, ast.Attribute):
+                if isinstance(n.value, ast.Name) and n.value.id == 'self':
+                    if n.attr not in own: fail('Undeclared walker field')
+                    return ('private', n.attr)
+                base = safe(n.value, env, source)
+                if isinstance(base, tuple) and base[0] == 'node':
+                    field(base[1], n.attr); return 'scalar'
+                fail('Unproved attribute receiver')
+            if isinstance(n, ast.Subscript):
+                base = safe(n.value, env, source); safe(n.slice, env, source)
+                if isinstance(base, tuple) and base[0] == 'query':
+                    return ('node', rules[base[1]]['hops'][0][1])
+                if isinstance(base, tuple) and base[0] == 'private' and base[1] in caches:
+                    # Exact here.key cache read only. This is a narrow query
+                    # memo proof, not general dictionary alias analysis.
+                    cache = caches[base[1]]
+                    if ast.dump(n.slice) != cache['key'] or cache['source_type'] != source:
+                        fail('Query cache origin differs')
+                    return ('query', cache['rule'])
+                return 'safe'
+            if isinstance(n, (ast.List, ast.Tuple, ast.Set)):
+                for e in n.elts:
+                    value = safe(e, env, source)
+                    if isinstance(value, tuple) and value[0] in ('node', 'query'): fail('Node escapes into private output')
+                return 'safe'
+            if isinstance(n, ast.Dict):
+                for k,v in zip(n.keys,n.values):
+                    if k is None: fail('Mapping unpack is unproved')
+                    safe(k, env, source)
+                    value = safe(v, env, source)
+                    if isinstance(value, tuple) and value[0] in ('node', 'query'): fail('Node escapes into private mapping')
+                return 'safe'
+            if isinstance(n, ast.BinOp) and isinstance(n.op,(ast.Add,ast.Sub,ast.Mult,ast.Div)):
+                for operand in (n.left,n.right):
+                    value=safe(operand,env,source)
+                    if isinstance(value,tuple) and value[0] in ('node','query'):fail('Node operator or query membership mutation')
+                return 'safe'
+            if isinstance(n, ast.UnaryOp) and isinstance(n.op,(ast.Not,ast.USub,ast.UAdd)):
+                safe(n.operand,env,source);return 'scalar'
+            if isinstance(n, ast.BoolOp):
+                for v in n.values:safe(v,env,source)
+                return 'scalar'
+            if isinstance(n, ast.Compare) and all(isinstance(o,(ast.Eq,ast.NotEq,ast.Lt,ast.LtE,ast.Gt,ast.GtE,ast.In,ast.NotIn,ast.Is,ast.IsNot)) for o in n.ops):
+                for v in [n.left]+n.comparators:
+                    value=safe(v,env,source)
+                    if isinstance(value,tuple) and value[0] in ('node','query'):fail('Node/query comparison callback unproved')
+                return 'scalar'
+            if isinstance(n, ast.Call):
+                if isinstance(n.func, ast.Name) and n.func.id in ('len','set','list','dict','ValueError') and not n.keywords:
+                    builtins.add(n.func.id)
+                    for arg in n.args:
+                        value = safe(arg,env,source)
+                        if n.func.id != 'len' and isinstance(value,tuple) and value[0] in ('node','query'):fail('Query copy loses provenance')
+                    return 'safe'
+                if isinstance(n.func, ast.Attribute):
+                    base = safe(n.func.value,env,source)
+                    if isinstance(base,tuple) and base[0] == 'node':fail('Node method is unproved')
+                    if n.func.attr not in ('append','add','pop','get','sort'):fail('Unknown container method')
+                    if isinstance(base,tuple) and base[0] == 'query' and n.func.attr != 'sort':
+                        fail('Query membership mutation')
+                    if isinstance(base,tuple) and base[0] == 'private':
+                        written.add(base[1]); mutations.append((base[1], ast.unparse(n)))
+                    if n.func.attr == 'sort':
+                        if not (isinstance(base,tuple) and base[0]=='query' and not n.args
+                                and len(n.keywords)==1 and n.keywords[0].arg=='key'):
+                            fail('Sort requires a proven query list and one scalar field key')
+                        key=n.keywords[0].value
+                        if not (isinstance(key,ast.Lambda) and len(key.args.args)==1 and not key.args.defaults
+                                and isinstance(key.body,ast.Attribute) and isinstance(key.body.value,ast.Name)
+                                and key.body.value.id==key.args.args[0].arg):fail('Unproved sort callback')
+                        field(rules[base[1]]['hops'][0][1],key.body.attr)
+                        rules[base[1]]['native_sort']=key.body.attr
+                    else:
+                        if n.keywords:fail('Unknown container keywords')
+                        for arg in n.args:
+                            value=safe(arg,env,source)
+                            if isinstance(value,tuple) and value[0] in ('node','query'):fail('Node escapes through private mutation')
+                    return 'safe'
+            fail('Unproved visit expression: '+type(n).__name__)
+        def query(node, source, ability, guarded, guards=()):
+            chain=node.chain
+            if node.edges_only or node.is_async:fail('Nonstandard graph query')
+            if chain and not isinstance(chain[0],(u.EdgeOpRef,u.FilterCompr)):
+                if _text(chain[0]).strip()!='here':fail('Query origin is not current activation')
+                chain=chain[1:]
+            hop=None;preds=[]
+            for x in chain:
+                if isinstance(x,u.EdgeOpRef):
+                    fc=x.filter_cond
+                    if hop is not None or fc is None or not isinstance(fc.f_type,u.Name) or fc.compares:
+                        fail('Requires one explicitly typed edge')
+                    hop=[fc.f_type.value,None,int(x.edge_dir.value)]
+                elif isinstance(x,u.FilterCompr) and hop is not None and isinstance(x.f_type,u.Name):
+                    hop[1]=x.f_type.value
+                    if hop[1] not in nodes:fail('Unknown query target type')
+                    for p in x.compares:
+                        n=py(p)
+                        if not (isinstance(n,ast.Compare) and isinstance(n.left,ast.Name) and len(n.ops)==1
+                                and isinstance(n.ops[0],ast.Eq)):fail('Only exact equality query filters')
+                        v=n.comparators[0];typ=field(hop[1],n.left.id)
+                        if isinstance(v,ast.Constant) and type(v.value).__name__==typ:val=['constant',v.value]
+                        elif isinstance(v,ast.Attribute) and isinstance(v.value,ast.Name) and v.value.id=='self' and own.get(v.attr)==typ:
+                            inputs[v.attr]=typ;val=['input',v.attr]
+                        else:fail('Query filter is not an immutable scalar')
+                        preds.append([n.left.id,'==',val,typ])
+                else:fail('Unsupported visit query chain')
+            if not hop or not hop[1] or hop[2] not in (1,2,3):fail('Incomplete typed path')
+            rid=len(rules)
+            rules.append(dict(rule_id=rid,source_type=source,ability=ability,hops=[hop],predicates=preds,
+                line=node.loc.first_line,column=node.loc.col_start,conditional=guarded,traversal=False,
+                source_guards=list(guards)))
+            required.setdefault(source,{});required.setdefault(hop[1],{})
+            return ('query',rid)
+        def assign(left,value,env,source):
+            if isinstance(left,ast.Name):
+                if left.id in ('self','here','root','len','set','list','dict','ValueError'):fail('Reserved binding shadowed')
+                env[left.id]=value;return
+            if isinstance(left,ast.Attribute) and isinstance(left.value,ast.Name) and left.value.id=='self' and left.attr in own:
+                if isinstance(value,tuple) and value[0] in ('node','query'):fail('Node escapes through walker assignment')
+                written.add(left.attr);mutations.append((left.attr,'assignment'));return
+            if isinstance(left,ast.Subscript) and isinstance(left.value,ast.Attribute) and isinstance(left.value.value,ast.Name) and left.value.value.id=='self':
+                name=left.value.attr
+                if name not in own or not own[name].startswith('dict['):fail('Nonprivate mapping write')
+                safe(left.slice,env,source);written.add(name);mutations.append((name,'subscript'))
+                if isinstance(value,tuple) and value[0]=='node':fail('Node escapes into private map')
+                if isinstance(value,tuple) and value[0]=='query':
+                    if not (isinstance(left.slice,ast.Attribute) and isinstance(left.slice.value,ast.Name) and left.slice.value.id=='here'):
+                        fail('Query memo needs an exact current-origin scalar key')
+                    if field(source,left.slice.attr)!='str':fail('Query memo key must be string')
+                    old=caches.get(name);new=dict(rule=value[1],key=ast.dump(left.slice),source_type=source,key_field=left.slice.attr)
+                    if old is not None and old!=new:fail('Multiple incompatible memo definitions')
+                    caches[name]=new
+                return
+            fail('Graph or unproved alias write')
+        def statements(items,env,source,ability,guarded=False,guards=()):
+            nonlocal conditional
+            for pos,s in enumerate(items):
+                if isinstance(s,u.Assignment):
+                    if len(s.target)!=1 or s.aug_op is not None or s.value is None:fail('Unsupported assignment')
+                    value=query(s.value,source,ability,guarded,guards) if isinstance(s.value,u.EdgeRefTrailer) else safe(py(s.value),env,source)
+                    assign(py(s.target[0]),value,env,source)
+                elif isinstance(s,u.IfStmt):
+                    condition=py(s.condition);safe(condition,env,source)
+                    # A seen-set return is a fetch-dedup certificate, provided
+                    # the key is unique in validated rows and entry state empty.
+                    is_seen=(isinstance(condition,ast.Compare) and len(condition.ops)==1 and isinstance(condition.ops[0],ast.In)
+                        and isinstance(condition.left,ast.Attribute) and isinstance(condition.left.value,ast.Name) and condition.left.value.id=='here'
+                        and isinstance(condition.comparators[0],ast.Attribute) and isinstance(condition.comparators[0].value,ast.Name)
+                        and condition.comparators[0].value.id=='self' and own.get(condition.comparators[0].attr)=='set[str]'
+                        and len(s.body)==1 and text(s.body[0])=='return' and s.else_body is None)
+                    if is_seen:
+                        field(source,condition.left.attr)
+                        container=condition.comparators[0].attr
+                        expected='self.'+container+'.add(here.'+condition.left.attr+')'
+                        if pos != 0 or len(items)<2 or ast.unparse(py(items[1])) != expected:fail('Dedup marker must immediately follow the entry check')
+                        dedups.append(dict(source_type=source,field=condition.left.attr,container=container,mutation=expected));continue
+                    # A checked singleton query remains deterministic only after
+                    # the row validator proves this cardinality. Native errors
+                    # are never raised by speculative evaluation.
+                    if (isinstance(condition,ast.Compare) and len(condition.ops)==1 and isinstance(condition.ops[0],ast.NotEq)
+                        and isinstance(condition.left,ast.Call) and isinstance(condition.left.func,ast.Name) and condition.left.func.id=='len'
+                        and len(condition.left.args)==1 and isinstance(condition.left.args[0],ast.Name)
+                        and isinstance(condition.comparators[0],ast.Constant) and condition.comparators[0].value==1
+                        and len(s.body)==1 and text(s.body[0]).startswith('raise ') and s.else_body is None):
+                        value=env.get(condition.left.args[0].id)
+                        if isinstance(value,tuple) and value[0]=='query':
+                            raised=ast.parse(text(s.body[0])).body[0]
+                            safe(raised.exc,env,source)
+                            rules[value[1]]['exact_arity']=1
+                            continue
+                    scalar_guard=parse_guard(condition,'here',source,field,own,inputs)
+                    leftenv=dict(env);statements(s.body,leftenv,source,ability,True,
+                        (*guards,scalar_guard) if scalar_guard is not None else guards)
+                    rightenv=dict(env)
+                    if s.else_body is not None:
+                        other=s.else_body
+                        statements([other] if isinstance(other,u.IfStmt) else other.body,rightenv,source,ability,True,
+                            (*guards,['not',scalar_guard]) if scalar_guard is not None else guards)
+                    for name in set(env)|set(leftenv)|set(rightenv):
+                        if name in leftenv and name in rightenv and leftenv[name]==rightenv[name]:
+                            env[name]=leftenv[name]
+                        else:env.pop(name,None)
+                elif isinstance(s,u.InForStmt):
+                    if not isinstance(s.target,u.Name) or s.else_body is not None:fail('Unproved loop binding')
+                    value=safe(py(s.collection),env,source);inner=dict(env)
+                    inner[s.target.value]=('node',rules[value[1]]['hops'][0][1]) if isinstance(value,tuple) and value[0]=='query' else 'safe'
+                    statements(s.body,inner,source,ability,True,guards)
+                    # Zero or multiple loop iterations cannot preserve an
+                    # outer query alias overwritten by the loop body.
+                    for name in list(env):
+                        if inner.get(name)!=env[name]:env.pop(name,None)
+                    # An exact scalar early-exit scan licenses NOT EXISTS for
+                    # subsequent reads. It does not translate arbitrary loops
+                    # or execute private output updates in the database.
+                    if isinstance(value,tuple) and value[0]=='query' and len(s.body)==1 and isinstance(s.body[0],u.IfStmt):
+                        branch=s.body[0];body=list(branch.body)
+                        terminal=bool(body) and text(body[-1]) in ('return','disengage')
+                        prefix=[x for x in body if text(x) not in ('return','disengage')]
+                        private_outputs=all(isinstance(x,u.Assignment) and len(x.target)==1
+                            and isinstance(py(x.target[0]),ast.Attribute)
+                            and isinstance(py(x.target[0]).value,ast.Name) and py(x.target[0]).value.id=='self'
+                            and isinstance(py(x.value),ast.Constant) for x in prefix)
+                        if terminal and private_outputs and branch.else_body is None:
+                            condition=parse_guard(py(branch.condition),s.target.value,
+                                rules[value[1]]['hops'][0][1],field,own,inputs)
+                            if condition is not None:guards=(*guards,['not_exists',value[1],condition])
+                elif isinstance(s,u.VisitStmt):
+                    if s.else_body is not None:fail('Visit else is unproved')
+                    if s.insert_loc is not None and text(s.insert_loc) not in ('0','-1'):fail('Dynamic visit insertion')
+                    value=query(s.target,source,ability,guarded,guards) if isinstance(s.target,u.EdgeRefTrailer) else safe(py(s.target),env,source)
+                    if not isinstance(value,tuple) or value[0]!='query':fail('Visit has no unique query provenance')
+                    rid=value[1];target=rules[rid]['hops'][0][1]
+                    if target not in {h['source_type'] for h in handlers}:fail('Visit leaves dispatch closure')
+                    if rules[rid]['traversal']:fail('Repeated visit of the same query needs separate transition proof')
+                    rules[rid]['traversal']=True
+                    visits.append(dict(rule_id=rid,source=source,target=target,ability=ability,
+                        line=s.loc.first_line,column=s.loc.col_start,conditional=guarded))
+                    conditional |= guarded
+                else:
+                    source_text=text(s)
+                    if source_text in ('return','disengage'):
+                        conditional=True;continue
+                    if source_text.startswith('raise '):
+                        raised=ast.parse(source_text).body[0]
+                        if not isinstance(raised,ast.Raise) or raised.cause is not None:fail('Unproved raise')
+                        safe(raised.exc,env,source);conditional=True;continue
+                    if source_text=='':continue
+                    safe(py(s),env,source)
+        for h,a in zip(handlers,methods):
+            statements(AccessCompiler.body(a),{'here':('node',h['source_type'])},h['source_type'],h['ability'])
+        if not visits or not rules or len(rules)>32:return None
+        if graph is not None:
+            for visit in visits:
+                matches=[e for e in graph.events if e.ability==visit['ability']
+                    and e.line==visit['line'] and e.column==visit['column']
+                    and e.kind in ('visit','barrier')]
+                if len(matches)!=1:fail('Visit lacks a unique native checkpoint')
+        if set(inputs)&written:fail('Read parameter is mutated by the walker')
+        for name in caches:
+            if [m for n,m in mutations if n==name] != ['subscript']:fail('Query memo has other operations or definitions')
+        for d in dedups:
+            if [m for name,m in mutations if name==d['container']] != [d['mutation']]:fail('Dedup set has other writes')
+        for rule in rules:
+            # Query memo population is conditional, but its path shape is not.
+            if rule['conditional'] and not any(c['rule']==rule['rule_id'] for c in caches.values()):
+                conditional=True
+        first=handlers[0]
+        identity=hashlib.sha256(_text(arch).encode()).hexdigest()
+        return dict(version=1,kind='output_tree',traversal='visit_dependencies',source_digest=identity,
+            ability=first['ability'],source_type=first['source_type'],handlers=handlers,rules=rules,visits=visits,
+            model_inputs={k:v for k,v in own.items() if v in ('str','int','bool','float') and k not in written},
+            self_inputs=inputs,private_fields={k:v for k,v in own.items() if k not in inputs},
+            primitive_fields=required,builtins=sorted(builtins),memo_fields=caches,dedup_fields=dedups,
+            conditional=conditional,max_depth=64,min_expected_visits=0.2,exit_abilities=[],
+            dependency_proof='Read-only current-origin paths; query-list aliases and scalar-key sorting preserve membership; native control/queue/cache/effects remain authoritative')
+    except (ValueError,SyntaxError,AttributeError,TypeError,KeyError,IndexError) as exc:
+        if diagnostics is not None:diagnostics.append(str(exc))
+        return None

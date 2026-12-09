@@ -1,0 +1,83 @@
+"""Fail-closed complete-path validation for multi-type visit read worklists."""
+import json
+from math import isfinite
+from uuid import UUID
+
+
+def validate_visit_rows(cert, rows, bindings, origin, inputs, max_rows):
+    from jaclang.runtime.ttg_visit_guards import guard_value
+    if not rows or len(rows)>max_rows:raise ValueError('Visit region row bound')
+    origin=UUID(str(origin));rules={r['rule_id']:r for r in cert['rules']}
+    expected={h['source_type']:{r['rule_id'] for r in cert['rules'] if r['source_type']==h['source_type']} for h in cert['handlers']}
+    if any(not r for r in expected.values()):raise ValueError('Handler without a read proof')
+    primitives={'str':str,'bool':bool,'int':int,'float':float}
+    groups,identities,arities,empty,sources={},{},{},set(),{}
+    markers=set()
+    def identity(uid,name,module,raw):
+        if name not in bindings or module!=bindings[name]['module']:raise ValueError('Visit dispatch/module differs')
+        p=json.loads(raw) if type(raw)is str else raw
+        if type(p)is not dict or type(p.get('archetype'))is not dict:raise ValueError('Missing visit properties')
+        p=p['archetype']
+        for field,typ in bindings[name]['fields'].items():
+            if type(p.get(field))is not primitives.get(typ):raise ValueError('Visit field type differs')
+            if typ=='float' and not isfinite(p[field]):raise ValueError('Nonfinite visit field')
+        # Compare only the exact proof fields, not arbitrary graph payloads.
+        current=(name,module,{f:p[f] for f in bindings[name]['fields']})
+        if uid in identities and identities[uid]!=current:raise ValueError('Conflicting visit node identity')
+        identities[uid]=current
+        return p
+    for row in rows:
+        if len(row)!=12 or type(row[11])is not int:raise ValueError('Visit row shape/rule')
+        if row[11]==-1 and cert.get('origin_markers'):
+            uid=UUID(str(row[0]))
+            if uid in markers or row[9] not in expected or any(v is not None for v in row[1:7]) or row[8] is not None:
+                raise ValueError('Invalid visit origin marker')
+            markers.add(uid);identity(uid,row[9],row[10],row[7]);sources[uid]=row[9]
+            continue
+        if row[11] not in rules:raise ValueError('Visit row shape/rule')
+        uid=UUID(str(row[0]));rid=row[11];rule=rules[rid]
+        if row[9]!=rule['source_type']:raise ValueError('Visit source type differs')
+        identity(uid,row[9],row[10],row[7]);sources[uid]=row[9]
+        key=(uid,rid);pairs=groups.setdefault(key,[])
+        if row[1] is None:
+            if key in arities or key in empty or any(x is not None for x in row[2:7]) or row[8]is not None:raise ValueError('Invalid explicit empty visit path')
+            empty.add(key);arities[key]=0;continue
+        if key in empty:raise ValueError('Mixed empty visit path')
+        target,edge=UUID(str(row[1])),UUID(str(row[2]))
+        if row[3]!=rule['hops'][0][1]:raise ValueError('Visit target type differs')
+        props=identity(target,row[3],row[4],row[8])
+        if type(row[5])is not int or type(row[6])is not int or row[5]!=len(pairs)+1 or row[6]<=0:raise ValueError('Visit ordinal/arity')
+        if arities.setdefault(key,row[6])!=row[6]:raise ValueError('Changing visit arity')
+        for field,op,value,typ in rule['predicates']:
+            val=inputs[value[1]] if value[0]=='input' else value[1]
+            if op!='==' or type(val)is not primitives[typ] or props[field]!=val:raise ValueError('Visit query predicate differs')
+        pairs.append((target,edge,row[3],row[4]))
+    if origin not in sources or sources[origin]!=cert['source_type']:raise ValueError('Visit seed missing')
+    for key,pairs in groups.items():
+        if len(pairs)!=arities[key]:raise ValueError('Incomplete visit path')
+        if 'exact_arity' in rules[key[1]] and len(pairs)!=rules[key[1]]['exact_arity']:raise ValueError('Native cardinality guard would fail')
+    if cert.get('origin_markers') and markers!=set(sources):raise ValueError('Missing visit origin marker')
+    for uid,name in sources.items():
+        selected={rid for rid in expected[name] if all(guard_value(g,identities[uid][2],uid,inputs,groups,identities)
+            for g in rules[rid].get('source_guards',()))}
+        if {rid for s,rid in groups if s==uid}!=selected:raise ValueError('Missing or false-guard visit rule branch')
+    edges={uid:[] for uid in sources}
+    for (uid,rid),pairs in groups.items():
+        if rules[rid]['traversal']:
+            edges[uid].extend(t for t,*_ in pairs)
+    reached={origin};pending=[origin]
+    while pending:
+        for target in edges[pending.pop()]:
+            if target not in sources:
+                if not cert['conditional']:raise ValueError('Deterministic visit closure incomplete')
+                continue  # No path/empty proof is published for pruned origins.
+            if target not in reached:reached.add(target);pending.append(target)
+    if reached!=set(sources):raise ValueError('Disconnected visit origin')
+    for item in cert['dedup_fields']+list(cert['memo_fields'].values()):
+        field=item.get('field',item.get('key_field'));seen={}
+        for uid,(name,module,props) in identities.items():
+            if name!=item['source_type']:continue
+            key=props[field]
+            if key in seen and seen[key]!=uid:raise ValueError('Private memo/dedup key is not unique')
+            seen[key]=uid
+    return {k:tuple(v) for k,v in groups.items()},sources
