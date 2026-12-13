@@ -264,6 +264,12 @@ impl _sql_pairs(
             probability[2].append(observation);
         }
     }
+    background = getattr(mem, '_ttg_background_sql', None);
+    if background is not None and bool(getattr(background, 'block_wait', False))
+        and upto == len(q.hops) and emitted_key is not None
+        and (not access_gated() or acl_root is not None) {
+        background.wait_for_query(emitted_key);
+    }
     if upto == len(q.hops)
         and emitted_key is not None
         and (not access_gated() or acl_root is not None) {
@@ -368,6 +374,16 @@ def _resolve_pairs(
     }
     topo_ids = _topology_node_ids(mem, sql_ids, q, upto);
     if topo_ids is not None {
+        # A topology hit can still need payloads from the submitted block.
+        background = getattr(mem, '_ttg_background_sql', None);
+        if background is not None and bool(getattr(background, 'block_wait', False))
+            and upto == len(q.hops) {
+            import from jaclang.runtime.ttg_templates { cache_key as emitted_cache_key }
+            actor = _acl_pushdown_root(q, upto, mem);
+            if not access_gated() or actor is not None {
+                background.wait_for_query(emitted_cache_key(q, sql_ids, actor));
+            }
+        }
         pairs = [(i, None) for i in topo_ids];
         tail: list[QPred] = [];
         used_topology = bool(sql_ids);

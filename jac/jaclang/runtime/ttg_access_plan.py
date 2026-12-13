@@ -1702,6 +1702,51 @@ def background_program(program, region_prediction=False):
     return result
 
 
+def _background_wait_keys(job):
+    """Known entry-origin aliases only; never guess recursive descendants.
+
+    These are candidates for joining, not proof of a cache hit. Conditional
+    pruning, declined proofs and overflow are decided by the existing worker.
+    """
+    from types import SimpleNamespace
+    anchor = SimpleNamespace(id=UUID(job['origin']))
+    root = SimpleNamespace(id=UUID(job['root'])) if job.get('root') else None
+    keys = {}
+    def add(origin, shape):
+        if shape is not None:
+            # Graph certificates retain an empty predicate tuple; native_shape
+            # omits it. Preserve the original publication alias separately.
+            native_shape = tuple(hop[:3] if len(hop) == 4 and not hop[3] else hop
+                                 for hop in shape)
+            native = ('ttg_compiled_pairs_v1', (origin,), native_shape, job['actor'])
+            keys[native] = ('ttg_compiled_pairs_v1', (origin,), shape, job['actor'])
+    if job.get('tree') is not None:
+        for shape in job.get('graph_shapes', {}).values():
+            add(anchor.id, shape)
+        add(anchor.id, job.get('tree_shape'))
+    else:
+        for demand in job['program']['demands']:
+            try:
+                spec = demand['path']
+                if demand['access_kind'] == 'lookup_by_id':
+                    continue
+                if spec['origin'] == 'root':
+                    if root is None:
+                        continue
+                    origin = root.id
+                elif spec['origin'] == 'local':
+                    origin = job['local_origins'][spec['local_name']]
+                elif spec['origin'] == 'lookup':
+                    origin = lookup_identity(spec['lookup_id'], job['walker'],
+                        job['node'], anchor, root, job['locals'])
+                else:
+                    origin = anchor.id
+                add(origin, job['shapes'].get(demand['id']))
+            except (Unresolved, ValueError, TypeError, KeyError):
+                continue
+    return keys
+
+
 class BackgroundSQLRun:
     """Owner-thread mailbox and snapshot lifetime; workers never access self."""
     def __init__(self, state):
@@ -1715,6 +1760,7 @@ class BackgroundSQLRun:
         self.call_traces = {}
         self.region_scopes = {}  # Strong references prevent owner-scope ID reuse.
         self.region_prediction = bool(getattr(state, 'sqlregion_prediction', False))
+        self.block_wait = bool(getattr(state, 'block_wait', False))
         self.state.fusion.update(ttg_mode='adaptive' if self.region_prediction else 'base',
                                  region_prediction_enabled=self.region_prediction)
         from jaclang.runtime.ttg_sqlblock import BlockBindings
@@ -1725,6 +1771,8 @@ class BackgroundSQLRun:
                            snapshot_exports=0, native_declines=0, worker_errors=0,
                            tree_proofs=0, tree_publications=0, tree_cache_paths=0,
                            tree_declines=0)
+        self.counts.update(block_wait_enabled=self.block_wait, block_wait_count=0,
+                           block_wait_ns=0, block_wait_ready=0, block_wait_fallback=0)
         self.state.fusion['background_sql'] = self.counts
         self.counts['sql_blocks'] = self.block_bindings.summary
         self.mem._ttg_background_sql = self
@@ -2101,6 +2149,8 @@ class BackgroundSQLRun:
                                     recursive_calls=recursive is not None,
                                     visit_dependencies=tree is not None and tree.get('traversal') == 'visit_dependencies',
                                     tree_binding=(expected, tree_fields) if tree is not None else None)
+        if self.block_wait and bound_block is not None:
+            self.pending[future]['wait_keys'] = _background_wait_keys(job)
         if self.probability is not None:
             self.probability.submitted(job, profile_records)
         self.counts['enqueued'] += 1
@@ -2133,6 +2183,38 @@ class BackgroundSQLRun:
                 tuple(m.member_id for m in template.members))
         return bound
 
+    def wait_for_query(self, key):
+        """Join an already submitted block at an exact native demand.
+
+        Waiting never submits work or promises coverage. Publication still goes
+        through drain's epoch, row-proof and capacity checks; a missing key
+        falls through to the unchanged native query. Workers own no Session.
+        """
+        from threading import get_ident
+        from time import perf_counter_ns
+        if (not self.block_wait or self.closed or self.exporting or self.draining
+                or get_ident() != self.owner or key in self.mem._query_cache):
+            return
+        for future, record in list(self.pending.items()):
+            if (key not in record.get('wait_keys', ())
+                    or record['cancel'].is_set()
+                    or record['epoch'] is not self.mem._query_cache
+                    or not self.mem.store.in_txn()):
+                continue
+            started = perf_counter_ns()
+            self.counts['block_wait_count'] += 1
+            try:
+                future.result()  # Future's condition releases the waiting thread.
+            except Exception:
+                pass  # drain records worker failures and preserves native fallback.
+            finally:
+                self.counts['block_wait_ns'] += perf_counter_ns() - started
+            self.drain()  # Owner publication, not merely worker completion.
+            published_key = record['wait_keys'][key]
+            counter = 'block_wait_ready' if published_key in self.mem._query_cache else 'block_wait_fallback'
+            self.counts[counter] += 1
+            return
+
     def drain(self):
         from threading import get_ident
         if self.exporting or self.draining or self.closed or get_ident() != self.owner:
@@ -2141,7 +2223,7 @@ class BackgroundSQLRun:
         try:
             for future, record in list(self.pending.items()):
                 if not future.done():
-                    continue  # No foreground wait, including demand paths.
+                    continue  # Only an explicitly matched demand may join a worker.
                 del self.pending[future]
                 if future.cancelled():
                     self.counts['stale'] += 1
