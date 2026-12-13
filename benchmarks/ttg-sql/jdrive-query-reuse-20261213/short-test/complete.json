@@ -1,0 +1,82 @@
+{
+  "passed": true,
+  "source_after_passed": true,
+  "lifecycles": [
+    {
+      "path": "/dev/shm/visitweave-jdrive-reuse-20261213/compiler-fix-short-v1/native/jdrive/lifecycle-d7ff2a48.json",
+      "sha256": "86d80d6dfcf72918d57e802626624aadc39cdbe1dadd59c3bbd853bf09eaf0dc"
+    },
+    {
+      "path": "/dev/shm/visitweave-jdrive-reuse-20261213/compiler-fix-short-v1/native/jdrive/lifecycle-da079ffc.json",
+      "sha256": "e003dcb3a972942d2dbe67486080187b726a13f6ac911a91592a0cad871f4efe"
+    },
+    {
+      "path": "/dev/shm/visitweave-jdrive-reuse-20261213/compiler-fix-short-v1/native/jdrive/lifecycle-e2c2e290.json",
+      "sha256": "5c791303471e36887487131efbeff782e13ec3c8b297cf93e52ebc35dcf52543"
+    }
+  ],
+  "children_all_exit0": 37,
+  "stages": [
+    {
+      "stage": "prepare",
+      "pid": 741040,
+      "command": [
+        "/home/baichuan/.pyenv/versions/3.12.11/bin/python3",
+        "-B",
+        "/home/baichuan/jaseci/reproduction/visitweave-jdrive-reuse-20261213/experiment.py",
+        "prepare",
+        "--task",
+        "/dev/shm/visitweave-jdrive-reuse-20261213/compiler-fix-short-v1/native/jdrive",
+        "--case",
+        "jdrive255",
+        "--runtime-plan",
+        "/dev/shm/visitweave-jdrive-reuse-20261213/compiler-fix-short-v1/source/plan.json"
+      ],
+      "started": "2026-12-13T07:17:40.154112+00:00",
+      "log": "/dev/shm/visitweave-jdrive-reuse-20261213/compiler-fix-short-v1/prepare.log",
+      "exit_code": 0,
+      "finished": "2026-12-13T07:19:15.156052+00:00"
+    },
+    {
+      "stage": "pilot",
+      "pid": 744556,
+      "command": [
+        "/home/baichuan/.pyenv/versions/3.12.11/bin/python3",
+        "-B",
+        "/home/baichuan/jaseci/reproduction/visitweave-jdrive-reuse-20261213/experiment.py",
+        "pilot",
+        "--task",
+        "/dev/shm/visitweave-jdrive-reuse-20261213/compiler-fix-short-v1/native/jdrive"
+      ],
+      "started": "2026-12-13T07:19:15.966530+00:00",
+      "log": "/dev/shm/visitweave-jdrive-reuse-20261213/compiler-fix-short-v1/pilot.log",
+      "exit_code": 0,
+      "finished": "2026-12-13T07:20:15.968101+00:00"
+    },
+    {
+      "stage": "main",
+      "pid": 747711,
+      "command": [
+        "/home/baichuan/.pyenv/versions/3.12.11/bin/python3",
+        "-B",
+        "/home/baichuan/jaseci/reproduction/visitweave-jdrive-reuse-20261213/experiment.py",
+        "main",
+        "--task",
+        "/dev/shm/visitweave-jdrive-reuse-20261213/compiler-fix-short-v1/native/jdrive"
+      ],
+      "started": "2026-12-13T07:20:16.783582+00:00",
+      "log": "/dev/shm/visitweave-jdrive-reuse-20261213/compiler-fix-short-v1/main.log",
+      "exit_code": 0,
+      "finished": "2026-12-13T07:23:11.787160+00:00"
+    }
+  ],
+  "closure_reader_note": {
+    "original_wrapper_exit": 1,
+    "error": "KeyError pg_status after main exited0; original expected flat stopped, actual schema stopped.after",
+    "repair_scope": "Saved metadata only; no capture/source/DB changes or retry"
+  },
+  "reader": {
+    "path": "/tmp/finalize_jdrive_fix.py",
+    "sha256": "c0de72c77e4bcc0ac649f1de76dc7dad4ac559c22b78f4416b5aecbe555ecb9e"
+  }
+}

@@ -1,0 +1,180 @@
+{
+  "passed": true,
+  "source": "/dev/shm/visitweave-jdrive-reuse-20261213/compiler-fix-short-v1/native/jdrive/formal-fixture-app/server.jac",
+  "walkers": [
+    {
+      "walker": "Download",
+      "walker_role": "source_declared_helper_or_setup",
+      "blocks": [],
+      "regions": {},
+      "recursive_calls": {},
+      "catalog_sha256": "fb1d2c04627be66545c462516b00bbbbcd8fa3c88ef52fceaa2fba377a8439c1"
+    },
+    {
+      "walker": "GetRoot",
+      "walker_role": "source_declared_helper_or_setup",
+      "blocks": [
+        {
+          "block_id": "finite:2490572812b230addf8c6cd7",
+          "descriptor": {
+            "block_id": "finite:2490572812b230addf8c6cd7",
+            "source_key": "c112a7320c9495905e6feb78ff7b63ca963608db6e7fd3aab9b72b03c8734573",
+            "kind": "finite",
+            "members": [
+              {
+                "member_id": "0",
+                "native_shape_key": "c05e9bd7f221b6b82a57a542b4503c68d09b63187d48600b0970c94d2956287a",
+                "required": true,
+                "line": 23,
+                "column": 16
+              }
+            ],
+            "member_ids": [
+              "0"
+            ],
+            "program_keys": [
+              "run:-1"
+            ],
+            "certificate_key": null,
+            "ability": "run"
+          },
+          "member_source_map": []
+        }
+      ],
+      "regions": {},
+      "recursive_calls": {},
+      "catalog_sha256": "d1b029ca810481b6b0ae7a8eb8c1e27839390dec84cc6915da02c2b509bf6e02"
+    },
+    {
+      "walker": "ListFolder",
+      "walker_role": "source_declared_helper_or_setup",
+      "blocks": [
+        {
+          "block_id": "finite:261f1ba8cf7ca02a2bf3c952",
+          "descriptor": {
+            "block_id": "finite:261f1ba8cf7ca02a2bf3c952",
+            "source_key": "0f9ba54a340eec9641e36c61aeaff67281f5a1511172b26f0ac7d856a3d41631",
+            "kind": "finite",
+            "members": [
+              {
+                "member_id": "0",
+                "native_shape_key": "dae50b25a2fbed22ebdd177a77a4d9ee46732e9ae9d6c7544c1475fcc5dbd7f6",
+                "required": true,
+                "line": 5,
+                "column": 14
+              }
+            ],
+            "member_ids": [
+              "0"
+            ],
+            "program_keys": [
+              "run:-1"
+            ],
+            "certificate_key": null,
+            "ability": "run"
+          },
+          "member_source_map": []
+        }
+      ],
+      "regions": {},
+      "recursive_calls": {},
+      "catalog_sha256": "1b4f8927ad02adae7f0e492e8d1a465207b10f7699362dd916d9ccdea1facb38"
+    },
+    {
+      "walker": "NewFolder",
+      "walker_role": "source_declared_helper_or_setup",
+      "blocks": [],
+      "regions": {},
+      "recursive_calls": {},
+      "catalog_sha256": "fb1d2c04627be66545c462516b00bbbbcd8fa3c88ef52fceaa2fba377a8439c1"
+    },
+    {
+      "walker": "SuiteImport",
+      "walker_role": "source_declared_helper_or_setup",
+      "blocks": [],
+      "regions": {},
+      "recursive_calls": {},
+      "catalog_sha256": "fb1d2c04627be66545c462516b00bbbbcd8fa3c88ef52fceaa2fba377a8439c1"
+    },
+    {
+      "walker": "SuiteInspect",
+      "walker_role": "source_declared_helper_or_setup",
+      "blocks": [],
+      "regions": {},
+      "recursive_calls": {},
+      "catalog_sha256": "fb1d2c04627be66545c462516b00bbbbcd8fa3c88ef52fceaa2fba377a8439c1"
+    },
+    {
+      "walker": "SuiteRoot",
+      "walker_role": "source_declared_helper_or_setup",
+      "blocks": [],
+      "regions": {},
+      "recursive_calls": {},
+      "catalog_sha256": "fb1d2c04627be66545c462516b00bbbbcd8fa3c88ef52fceaa2fba377a8439c1"
+    },
+    {
+      "walker": "TrashFolder",
+      "walker_role": "source_declared_helper_or_setup",
+      "blocks": [],
+      "regions": {},
+      "recursive_calls": {},
+      "catalog_sha256": "fb1d2c04627be66545c462516b00bbbbcd8fa3c88ef52fceaa2fba377a8439c1"
+    },
+    {
+      "walker": "Upload",
+      "walker_role": "source_declared_helper_or_setup",
+      "blocks": [],
+      "regions": {},
+      "recursive_calls": {},
+      "catalog_sha256": "fb1d2c04627be66545c462516b00bbbbcd8fa3c88ef52fceaa2fba377a8439c1"
+    },
+    {
+      "walker": "VisibleFolderTree",
+      "walker_role": "business_entry",
+      "blocks": [
+        {
+          "block_id": "tree:4370e45629949948cf8f8310",
+          "descriptor": {
+            "block_id": "tree:4370e45629949948cf8f8310",
+            "source_key": "97e812ec1f666072ce7c302492d9e6b4f53065affcac777f3d42afecf25ba5ce",
+            "kind": "output_tree",
+            "members": [
+              {
+                "member_id": "0",
+                "native_shape_key": "1f3983caa12a1ca65ef55c8f847ce285aec683519a1b439e5250d6f347bc28be",
+                "required": true,
+                "line": 56,
+                "column": 16
+              }
+            ],
+            "member_ids": [
+              "0"
+            ],
+            "program_keys": [
+              "walk:-1",
+              "walk:0"
+            ],
+            "certificate_key": "55fbd0f73f7302c255d61d45613f1a867ef56aa3cec04e3a83731283c51541e8",
+            "ability": "walk"
+          },
+          "member_source_map": [
+            {
+              "block_id": "tree:4370e45629949948cf8f8310",
+              "member_id": "0",
+              "certificate_key": "55fbd0f73f7302c255d61d45613f1a867ef56aa3cec04e3a83731283c51541e8",
+              "evidence_method": "compiler_ast",
+              "source_file": "/dev/shm/visitweave-jdrive-reuse-20261213/compiler-fix-short-v1/native/jdrive/formal-fixture-app/server.impl.jac",
+              "source_sha256": "f706c9f25173a4013c63ca0df4a6bc39c4c3cbbc1b5dacdf84779af617ee5387",
+              "line": 56,
+              "column": 16,
+              "ability": "walk"
+            }
+          ]
+        }
+      ],
+      "regions": {},
+      "recursive_calls": {},
+      "catalog_sha256": "fef557cb4eae8a59cefefafc0b195494254b7017d8f162d99b06008392c37887"
+    }
+  ]
+}

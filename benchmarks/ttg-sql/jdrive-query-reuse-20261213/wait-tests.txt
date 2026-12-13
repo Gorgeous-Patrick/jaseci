@@ -1,0 +1,22 @@
+/home/baichuan/jaseci/jac-ttg/jac/jaclang/runtime/ttg_access_plan.py:1680: SyntaxWarning: 'return' in a 'finally' block
+  return dict(error='Worker cleanup failed; result discarded: ' + '; '.join(cleanup_errors))
+test_actual_sql_resolver_records_demand_before_join_and_uses_published_result (test_ttg_block_wait.BlockWaitTests.test_actual_sql_resolver_records_demand_before_join_and_uses_published_result) ... 
+Setting up Jac for first use (compiling and caching compiler)...
+  Compiling jaclang/runtime/ttg_prefetch_model.jac...
+ok
+test_actual_topology_resolver_joins_before_payload_materialization (test_ttg_block_wait.BlockWaitTests.test_actual_topology_resolver_joins_before_payload_materialization) ... ok
+test_default_false_and_unrelated_keys_never_join (test_ttg_block_wait.BlockWaitTests.test_default_false_and_unrelated_keys_never_join) ... ok
+test_empty_predicates_match_native_without_changing_publication_alias (test_ttg_block_wait.BlockWaitTests.test_empty_predicates_match_native_without_changing_publication_alias) ... ok
+test_epoch_change_while_waiting_rejects_result (test_ttg_block_wait.BlockWaitTests.test_epoch_change_while_waiting_rejects_result) ... ok
+test_keys_bind_entry_origin_actor_and_exact_shapes (test_ttg_block_wait.BlockWaitTests.test_keys_bind_entry_origin_actor_and_exact_shapes) ... ok
+test_publication_capacity_and_already_cached (test_ttg_block_wait.BlockWaitTests.test_publication_capacity_and_already_cached) ... ok
+test_stale_cancelled_closed_and_nonowner_never_join (test_ttg_block_wait.BlockWaitTests.test_stale_cancelled_closed_and_nonowner_never_join) ... ok
+test_toml_default_and_opt_in (test_ttg_block_wait.BlockWaitTests.test_toml_default_and_opt_in) ... ok
+test_wait_until_worker_cleanup_and_publish_on_owner (test_ttg_block_wait.BlockWaitTests.test_wait_until_worker_cleanup_and_publish_on_owner) ... ok
+test_worker_failure_decline_overflow_and_missing_coverage_fall_back (test_ttg_block_wait.BlockWaitTests.test_worker_failure_decline_overflow_and_missing_coverage_fall_back) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.299s
+
+OK
+Jac setup complete (1 modules compiled and cached)

@@ -1,0 +1,260 @@
+{
+  "rows": [
+    {
+      "schema": {
+        "version": "PostgreSQL 18.6 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit",
+        "indexes": [
+          {
+            "tablename": "anchors",
+            "indexname": "anchors_pkey",
+            "indexdef": "CREATE UNIQUE INDEX anchors_pkey ON public.anchors USING btree (id)"
+          },
+          {
+            "tablename": "anchors",
+            "indexname": "idx_anchors_dst",
+            "indexdef": "CREATE INDEX idx_anchors_dst ON public.anchors USING btree (dst, arch_type) WHERE (dst IS NOT NULL)"
+          },
+          {
+            "tablename": "anchors",
+            "indexname": "idx_anchors_edge_dst_type_order",
+            "indexdef": "CREATE INDEX idx_anchors_edge_dst_type_order ON public.anchors USING btree (dst, arch_type, seq, id) INCLUDE (src, undirected) WHERE ((kind = 'EdgeAnchor'::text) AND (src IS NOT NULL) AND (dst IS NOT NULL))"
+          },
+          {
+            "tablename": "anchors",
+            "indexname": "idx_anchors_edge_src_type_order",
+            "indexdef": "CREATE INDEX idx_anchors_edge_src_type_order ON public.anchors USING btree (src, arch_type, seq, id) INCLUDE (dst, undirected) WHERE ((kind = 'EdgeAnchor'::text) AND (src IS NOT NULL) AND (dst IS NOT NULL))"
+          },
+          {
+            "tablename": "anchors",
+            "indexname": "idx_anchors_kind_type",
+            "indexdef": "CREATE INDEX idx_anchors_kind_type ON public.anchors USING btree (kind, arch_type)"
+          },
+          {
+            "tablename": "anchors",
+            "indexname": "idx_anchors_root",
+            "indexdef": "CREATE INDEX idx_anchors_root ON public.anchors USING btree (root_id) WHERE (root_id IS NOT NULL)"
+          },
+          {
+            "tablename": "anchors",
+            "indexname": "idx_anchors_src",
+            "indexdef": "CREATE INDEX idx_anchors_src ON public.anchors USING btree (src, arch_type) WHERE (src IS NOT NULL)"
+          },
+          {
+            "tablename": "graph_types",
+            "indexname": "graph_types_pkey",
+            "indexdef": "CREATE UNIQUE INDEX graph_types_pkey ON public.graph_types USING btree (type_name, ancestor)"
+          },
+          {
+            "tablename": "identity_lookups",
+            "indexname": "identity_lookups_pkey",
+            "indexdef": "CREATE UNIQUE INDEX identity_lookups_pkey ON public.identity_lookups USING btree (value_normalized)"
+          },
+          {
+            "tablename": "identity_lookups",
+            "indexname": "idx_identity_lookups_user",
+            "indexdef": "CREATE INDEX idx_identity_lookups_user ON public.identity_lookups USING btree (user_id)"
+          },
+          {
+            "tablename": "identity_users",
+            "indexname": "identity_users_pkey",
+            "indexdef": "CREATE UNIQUE INDEX identity_users_pkey ON public.identity_users USING btree (user_id)"
+          },
+          {
+            "tablename": "jac_docs",
+            "indexname": "jac_docs_pkey",
+            "indexdef": "CREATE UNIQUE INDEX jac_docs_pkey ON public.jac_docs USING btree (collection, id)"
+          },
+          {
+            "tablename": "kv_state",
+            "indexname": "kv_state_pkey",
+            "indexdef": "CREATE UNIQUE INDEX kv_state_pkey ON public.kv_state USING btree (key)"
+          },
+          {
+            "tablename": "quarantine",
+            "indexname": "quarantine_pkey",
+            "indexdef": "CREATE UNIQUE INDEX quarantine_pkey ON public.quarantine USING btree (missing_id, kind)"
+          },
+          {
+            "tablename": "sso_lookups",
+            "indexname": "sso_lookups_pkey",
+            "indexdef": "CREATE UNIQUE INDEX sso_lookups_pkey ON public.sso_lookups USING btree (provider, external_id)"
+          }
+        ],
+        "columns": [
+          {
+            "table_name": "anchors",
+            "column_name": "id",
+            "data_type": "uuid"
+          },
+          {
+            "table_name": "anchors",
+            "column_name": "kind",
+            "data_type": "text"
+          },
+          {
+            "table_name": "anchors",
+            "column_name": "arch_type",
+            "data_type": "text"
+          },
+          {
+            "table_name": "anchors",
+            "column_name": "arch_module",
+            "data_type": "text"
+          },
+          {
+            "table_name": "anchors",
+            "column_name": "fingerprint",
+            "data_type": "text"
+          },
+          {
+            "table_name": "anchors",
+            "column_name": "root_id",
+            "data_type": "uuid"
+          },
+          {
+            "table_name": "anchors",
+            "column_name": "src",
+            "data_type": "uuid"
+          },
+          {
+            "table_name": "anchors",
+            "column_name": "dst",
+            "data_type": "uuid"
+          },
+          {
+            "table_name": "anchors",
+            "column_name": "undirected",
+            "data_type": "boolean"
+          },
+          {
+            "table_name": "anchors",
+            "column_name": "props",
+            "data_type": "jsonb"
+          },
+          {
+            "table_name": "anchors",
+            "column_name": "format_version",
+            "data_type": "integer"
+          },
+          {
+            "table_name": "anchors",
+            "column_name": "version",
+            "data_type": "bigint"
+          },
+          {
+            "table_name": "anchors",
+            "column_name": "updated_at",
+            "data_type": "timestamp with time zone"
+          },
+          {
+            "table_name": "anchors",
+            "column_name": "seq",
+            "data_type": "bigint"
+          },
+          {
+            "table_name": "graph_types",
+            "column_name": "type_name",
+            "data_type": "text"
+          },
+          {
+            "table_name": "graph_types",
+            "column_name": "ancestor",
+            "data_type": "text"
+          },
+          {
+            "table_name": "identity_lookups",
+            "column_name": "value_normalized",
+            "data_type": "text"
+          },
+          {
+            "table_name": "identity_lookups",
+            "column_name": "user_id",
+            "data_type": "text"
+          },
+          {
+            "table_name": "identity_users",
+            "column_name": "user_id",
+            "data_type": "text"
+          },
+          {
+            "table_name": "identity_users",
+            "column_name": "doc",
+            "data_type": "jsonb"
+          },
+          {
+            "table_name": "jac_docs",
+            "column_name": "collection",
+            "data_type": "text"
+          },
+          {
+            "table_name": "jac_docs",
+            "column_name": "id",
+            "data_type": "text"
+          },
+          {
+            "table_name": "jac_docs",
+            "column_name": "doc",
+            "data_type": "jsonb"
+          },
+          {
+            "table_name": "kv_state",
+            "column_name": "key",
+            "data_type": "text"
+          },
+          {
+            "table_name": "kv_state",
+            "column_name": "value",
+            "data_type": "text"
+          },
+          {
+            "table_name": "kv_state",
+            "column_name": "expires_at",
+            "data_type": "timestamp with time zone"
+          },
+          {
+            "table_name": "kv_state",
+            "column_name": "updated_at",
+            "data_type": "timestamp with time zone"
+          },
+          {
+            "table_name": "quarantine",
+            "column_name": "missing_id",
+            "data_type": "uuid"
+          },
+          {
+            "table_name": "quarantine",
+            "column_name": "referrer_id",
+            "data_type": "uuid"
+          },
+          {
+            "table_name": "quarantine",
+            "column_name": "kind",
+            "data_type": "text"
+          },
+          {
+            "table_name": "quarantine",
+            "column_name": "created_at",
+            "data_type": "timestamp with time zone"
+          },
+          {
+            "table_name": "sso_lookups",
+            "column_name": "provider",
+            "data_type": "text"
+          },
+          {
+            "table_name": "sso_lookups",
+            "column_name": "external_id",
+            "data_type": "text"
+          },
+          {
+            "table_name": "sso_lookups",
+            "column_name": "user_id",
+            "data_type": "text"
+          }
+        ]
+      }
+    }
+  ],
+  "rowCount": 1,
+  "command": "SELECT"
+}

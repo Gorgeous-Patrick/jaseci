@@ -1,0 +1,293 @@
+{
+  "passed": true,
+  "scope": "Actual source compile plus synthetic three-origin registry check; no business/DB/performance execution",
+  "source": [
+    {
+      "path": "/home/baichuan/jaseci/JDrive/server.jac",
+      "sha256": "10a7f455d7ad63c44a05e7b3667d76f017f717968e6a89bae76cdcccd5859942"
+    },
+    {
+      "path": "/home/baichuan/jaseci/JDrive/server.impl.jac",
+      "sha256": "f706c9f25173a4013c63ca0df4a6bc39c4c3cbbc1b5dacdf84779af617ee5387"
+    }
+  ],
+  "certificate": {
+    "version": 2,
+    "kind": "output_tree",
+    "exit_abilities": [
+      "done"
+    ],
+    "ability_effects": [
+      {
+        "ability": "walk",
+        "source_type": "Folder",
+        "reads": [
+          "child.name",
+          "here.name",
+          "self.depths",
+          "self.paths",
+          "self.start_id"
+        ],
+        "writes": [
+          "self.depths",
+          "self.entries",
+          "self.paths",
+          "self.start_id"
+        ],
+        "graph_writes": false,
+        "queue_effects": false,
+        "unknown_effects": false,
+        "proof": "Native output only; exact types, ownership and call bindings require runtime validation"
+      }
+    ],
+    "dependency_proof": "Whole-walker closure: graph reads use current origin, fixed types and constant predicates only; all native output prefixes and exits have closed effect summaries. Exact runtime types, aliases, dispatch and call bindings remain mandatory.",
+    "ability": "walk",
+    "source_type": "Folder",
+    "hops": [
+      [
+        "Contains",
+        "Folder",
+        2
+      ]
+    ],
+    "predicates": [
+      [
+        "trashed",
+        "==",
+        false
+      ]
+    ],
+    "effects": [
+      {
+        "kind": "assign",
+        "left": "cur_id",
+        "right": "jid(here)"
+      },
+      {
+        "kind": "if",
+        "condition": "not self.start_id",
+        "body": [
+          {
+            "kind": "assign",
+            "left": "self.start_id",
+            "right": "cur_id"
+          },
+          {
+            "kind": "assign",
+            "left": "self.depths[cur_id]",
+            "right": "0"
+          },
+          {
+            "kind": "assign",
+            "left": "self.paths[cur_id]",
+            "right": "here.name"
+          }
+        ]
+      },
+      {
+        "kind": "assign",
+        "left": "depth",
+        "right": "self.depths.get(cur_id, 0)"
+      },
+      {
+        "kind": "assign",
+        "left": "path",
+        "right": "self.paths.get(cur_id, here.name)"
+      },
+      {
+        "kind": "append",
+        "field": "entries",
+        "value": "self.entries.append(FolderTreeEntry(id=cur_id, name=here.name, depth=depth, path=path))"
+      },
+      {
+        "kind": "for",
+        "target": "child",
+        "body": [
+          {
+            "kind": "assign",
+            "left": "child_id",
+            "right": "jid(child)"
+          },
+          {
+            "kind": "assign",
+            "left": "self.depths[child_id]",
+            "right": "depth + 1"
+          },
+          {
+            "kind": "assign",
+            "left": "self.paths[child_id]",
+            "right": "path + '/' + child.name"
+          }
+        ]
+      }
+    ],
+    "exits": [
+      {
+        "kind": "if",
+        "condition": "jid(here) == self.start_id",
+        "body": [
+          {
+            "kind": "sort",
+            "field": "entries",
+            "key": "path"
+          },
+          {
+            "kind": "report",
+            "value": "FolderTreeView(id=self.start_id, entries=self.entries)"
+          }
+        ]
+      }
+    ],
+    "node_fields": [
+      "name",
+      "trashed"
+    ],
+    "self_fields": [
+      "depths",
+      "entries",
+      "paths",
+      "start_id"
+    ],
+    "constructors": [
+      "FolderTreeEntry",
+      "FolderTreeView"
+    ],
+    "calls": [
+      "FolderTreeEntry",
+      "FolderTreeView",
+      "jid"
+    ],
+    "visit_line": 62
+  },
+  "catalog": {
+    "tree:4370e45629949948cf8f8310": {
+      "block_id": "tree:4370e45629949948cf8f8310",
+      "source_key": "97e812ec1f666072ce7c302492d9e6b4f53065affcac777f3d42afecf25ba5ce",
+      "kind": "output_tree",
+      "members": [
+        {
+          "member_id": "0",
+          "native_shape_key": "1f3983caa12a1ca65ef55c8f847ce285aec683519a1b439e5250d6f347bc28be",
+          "required": true,
+          "line": 56,
+          "column": 16
+        }
+      ],
+      "member_ids": [
+        "0"
+      ],
+      "program_keys": [
+        "walk:-1",
+        "walk:0"
+      ],
+      "certificate_key": "55fbd0f73f7302c255d61d45613f1a867ef56aa3cec04e3a83731283c51541e8",
+      "ability": "walk"
+    }
+  },
+  "recursive_id_sql": {
+    "sql": "WITH RECURSIVE \"_cte0\" (\"origin_id\") AS (SELECT * FROM (SELECT CAST(:origin AS uuid) AS \"origin_id\") AS \"_recursive_anchor\" UNION SELECT \"_t10\".\"id\" AS \"origin_id\" FROM \"_cte0\" AS \"_t0\" INNER JOIN \"anchors\" AS \"_t8\" ON ((\"_t8\".\"kind\" = CAST(:p0 AS text)) AND ((\"_t8\".\"src\" = \"_t0\".\"origin_id\") OR (\"_t8\".\"undirected\" AND (\"_t8\".\"dst\" = \"_t0\".\"origin_id\"))) AND ((\"_t8\".\"arch_type\" = CAST(:p1 AS text)) OR (\"_t8\".\"arch_type\" IN (SELECT \"_t9\".\"type_name\" AS \"type_name\" FROM \"graph_types\" AS \"_t9\" WHERE (\"_t9\".\"ancestor\" = CAST(:p1 AS text)))))) INNER JOIN \"anchors\" AS \"_t10\" ON ((\"_t10\".\"id\" = (CASE WHEN (\"_t8\".\"src\" = \"_t0\".\"origin_id\") THEN \"_t8\".\"dst\" ELSE \"_t8\".\"src\" END)) AND (\"_t10\".\"kind\" = CAST(:p2 AS text)) AND ((\"_t10\".\"arch_type\" = CAST(:p3 AS text)) OR (\"_t10\".\"arch_type\" IN (SELECT \"_t11\".\"type_name\" AS \"type_name\" FROM \"graph_types\" AS \"_t11\" WHERE (\"_t11\".\"ancestor\" = CAST(:p3 AS text))))) AND CAST(:p4 AS boolean)) WHERE ((\"_t10\".\"arch_type\" = CAST(:p5 AS text)) AND (\"_t10\".\"arch_module\" = CAST(:node_module AS text)) AND (jsonb_typeof(((\"_t10\".\"props\" -> CAST(:p6 AS text)) -> CAST(:p7 AS text))) = CAST(:p8 AS text)) AND (((\"_t10\".\"props\" -> CAST(:p6 AS text)) ->> CAST(:p9 AS text)) = CAST(:p10 AS text)))) SELECT * FROM (SELECT \"_t0\".\"origin_id\" AS \"origin_id\", \"_t2\".\"target_id\" AS \"target_id\", \"_t2\".\"edge_id\" AS \"edge_id\", \"_t2\".\"arch_type\" AS \"arch_type\", \"_t2\".\"arch_module\" AS \"arch_module\", \"_t2\".\"ord\" AS \"ord\", \"_t2\".\"arity\" AS \"arity\", \"_t1\".\"props\" AS \"source_props\", \"_t2\".\"target_props\" AS \"target_props\", \"_t1\".\"arch_type\" AS \"source_type\", \"_t1\".\"arch_module\" AS \"source_module\" FROM \"_cte0\" AS \"_t0\" INNER JOIN \"anchors\" AS \"_t1\" ON (\"_t1\".\"id\" = \"_t0\".\"origin_id\") LEFT JOIN LATERAL (SELECT \"_t5\".\"id\" AS \"target_id\", \"_t4\".\"id\" AS \"edge_id\", \"_t5\".\"arch_type\" AS \"arch_type\", \"_t5\".\"arch_module\" AS \"arch_module\", ROW_NUMBER() OVER (ORDER BY \"_t4\".\"seq\" ASC, \"_t4\".\"id\" ASC) AS \"ord\", COUNT(*) OVER () AS \"arity\", \"_t5\".\"props\" AS \"target_props\" FROM \"anchors\" AS \"_t4\" INNER JOIN \"anchors\" AS \"_t5\" ON ((\"_t5\".\"id\" = (CASE WHEN (\"_t4\".\"src\" = \"_t0\".\"origin_id\") THEN \"_t4\".\"dst\" ELSE \"_t4\".\"src\" END)) AND (\"_t5\".\"kind\" = CAST(:p12 AS text)) AND ((\"_t5\".\"arch_type\" = CAST(:p13 AS text)) OR (\"_t5\".\"arch_type\" IN (SELECT \"_t6\".\"type_name\" AS \"type_name\" FROM \"graph_types\" AS \"_t6\" WHERE (\"_t6\".\"ancestor\" = CAST(:p13 AS text))))) AND CAST(:p14 AS boolean)) WHERE ((\"_t4\".\"kind\" = CAST(:p15 AS text)) AND ((\"_t4\".\"src\" = \"_t0\".\"origin_id\") OR (\"_t4\".\"undirected\" AND (\"_t4\".\"dst\" = \"_t0\".\"origin_id\"))) AND ((\"_t4\".\"arch_type\" = CAST(:p16 AS text)) OR (\"_t4\".\"arch_type\" IN (SELECT \"_t7\".\"type_name\" AS \"type_name\" FROM \"graph_types\" AS \"_t7\" WHERE (\"_t7\".\"ancestor\" = CAST(:p16 AS text))))))) AS \"_t2\" ON CAST(:p11 AS boolean)) AS \"_set\" (\"origin_id\", \"target_id\", \"edge_id\", \"arch_type\", \"arch_module\", \"ord\", \"arity\", \"source_props\", \"target_props\", \"source_type\", \"source_module\") ORDER BY \"origin_id\" ASC, \"ord\" ASC LIMIT CAST(:row_limit AS bigint)",
+    "params": {
+      "p0": "EdgeAnchor",
+      "p1": "Contains",
+      "p2": "NodeAnchor",
+      "p3": "Folder",
+      "p4": true,
+      "p5": "Folder",
+      "p6": "archetype",
+      "p7": "trashed",
+      "p8": "boolean",
+      "p9": "trashed",
+      "p10": "false",
+      "p11": true,
+      "p12": "NodeAnchor",
+      "p13": "Folder",
+      "p14": true,
+      "p15": "EdgeAnchor",
+      "p16": "Contains"
+    },
+    "slots": [
+      [
+        "row_limit",
+        "bigint",
+        false
+      ],
+      [
+        "origin",
+        "uuid",
+        false
+      ],
+      [
+        "node_module",
+        "text",
+        false
+      ]
+    ],
+    "nonnegative_slots": [
+      "row_limit"
+    ]
+  },
+  "synthetic_registry": {
+    "version": 1,
+    "templates": [
+      {
+        "block_id": "tree:4370e45629949948cf8f8310",
+        "stats_key": "f943d4b3698ca75a1278b292698dadf4950e0cd52884d1c21bfee2d8ed7a8838",
+        "source_key": "97e812ec1f666072ce7c302492d9e6b4f53065affcac777f3d42afecf25ba5ce",
+        "kind": "output_tree",
+        "certificate_key": "55fbd0f73f7302c255d61d45613f1a867ef56aa3cec04e3a83731283c51541e8",
+        "member_ids": [
+          "0"
+        ],
+        "members": [
+          {
+            "member_id": "0",
+            "native_shape_key": "1f3983caa12a1ca65ef55c8f847ce285aec683519a1b439e5250d6f347bc28be",
+            "required": true
+          }
+        ]
+      }
+    ],
+    "instances": [
+      {
+        "instance_id": "6ce187153b0e5d3e124e76e221519979b628212f5077db448204f5fec64d7b0c",
+        "block_id": "tree:4370e45629949948cf8f8310",
+        "template_key": "f943d4b3698ca75a1278b292698dadf4950e0cd52884d1c21bfee2d8ed7a8838",
+        "scope_key": "smoke-scope",
+        "origin": "00000000-0000-0000-0000-000000000001",
+        "actor": "00000000-0000-0000-0000-000000000063",
+        "epoch_token": 2260265730848,
+        "member_ids": [
+          "0"
+        ],
+        "activations": [
+          {
+            "origin": "00000000-0000-0000-0000-000000000001",
+            "member_ids": [
+              "0"
+            ]
+          },
+          {
+            "origin": "00000000-0000-0000-0000-000000000002",
+            "member_ids": [
+              "0"
+            ]
+          },
+          {
+            "origin": "00000000-0000-0000-0000-000000000003",
+            "member_ids": [
+              "0"
+            ]
+          }
+        ],
+        "dropped_entries": 0,
+        "coverage_origins": [],
+        "coverage_known": false
+      }
+    ],
+    "truncated": false,
+    "dropped_bindings": 0,
+    "dropped_entries": 0,
+    "dropped_coverage": 0
+  },
+  "native_business_runs": 0
+}

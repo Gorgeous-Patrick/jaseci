@@ -1,0 +1,939 @@
+{
+  "passed": true,
+  "cell": {
+    "case_id": "jdrive255",
+    "repeat": 0,
+    "arm": "jac-adaptive-wait"
+  },
+  "mode": "adaptive",
+  "database": "vwref_7889568db2d54633afd38ed3",
+  "started_utc": "2026-12-13T07:20:55Z",
+  "catalog": {
+    "path": "/dev/shm/visitweave-jdrive-reuse-20261213/compiler-fix-short-v1/native/jdrive/catalog.json",
+    "sha256": "d732aae3db2ab40baca7b8716bf9eefde43c793440d6afafd450a316f26458fc"
+  },
+  "source": {
+    "case": {
+      "case_id": "jdrive255",
+      "family": "current",
+      "scale": "255",
+      "parameters": {
+        "case_id": "jdrive255",
+        "app": "jdrive",
+        "walker": "VisibleFolderTree"
+      }
+    },
+    "source_dir": "/dev/shm/visitweave-jdrive-reuse-20261213/compiler-fix-short-v1/native/jdrive/formal-fixture-app",
+    "environment": {
+      "TTG_DATASET": "/dev/shm/visitweave-jdrive-reuse-20261213/compiler-fix-short-v1/native/jdrive/formal-fixture-app/dataset"
+    },
+    "fixture_metadata": {
+      "family": "current",
+      "counts": {
+        "domain_nodes": 255,
+        "directed_edges": 255
+      },
+      "fixture": {
+        "path": "/dev/shm/visitweave-jdrive-reuse-20261213/compiler-fix-short-v1/native/jdrive/formal-fixture-app/dataset/fixture.json",
+        "sha256": "e55a304d91779d3ed0a7b6f17a8245fc7483e90838610c915639f2e20b1d5b15"
+      },
+      "sources": [
+        {
+          "path": "/home/baichuan/jaseci/reproduction/ttg-app-performance/suite-final-20261030-v1/originals/jdrive/server.jac",
+          "sha256": "10a7f455d7ad63c44a05e7b3667d76f017f717968e6a89bae76cdcccd5859942"
+        },
+        {
+          "path": "/home/baichuan/jaseci/reproduction/ttg-app-performance/suite-final-20261030-v1/originals/jdrive/server.impl.jac",
+          "sha256": "0ffa9c18875036ed0eeabd40e59d94c076db7ea36601ed405be36477c2dac731"
+        },
+        {
+          "path": "/home/baichuan/jaseci/reproduction/ttg-probability-bench-20261202/app/native_seed.py",
+          "sha256": "106f1151fb341fe92bb10a4804e18adea3cc777d73c7abbaea313bd3e179d9ba"
+        }
+      ],
+      "fixture_helper": {
+        "path": "/home/baichuan/jaseci/reproduction/ttg-sqlblock-performance-20261203/jdrive_fixture.py",
+        "sha256": "062fc917012fd56a46d3c4cd77226a628e10d449b83348fd7c8156bfe603f891"
+      },
+      "oracle": {
+        "path": "/home/baichuan/jaseci/reproduction/ttg-probability-bench-20261202/oracle.py",
+        "sha256": "276459c4241a1557a27725f943043e241751cd58669765aceda64d64a32b8fb7"
+      },
+      "wire_oracle": {
+        "path": "/home/baichuan/jaseci/reproduction/ttg-sqlblock-regression-20261203/fixtures.py",
+        "sha256": "ad60b74f4b6d7256290d0d73e0fce74a15fa97d49661747774988a3c5780ef1f"
+      },
+      "setup_source": {
+        "path": "/home/baichuan/jaseci/reproduction/ttg-sqlblock-regression-20261203/prepare.py",
+        "sha256": "f8b376df20d76a59b96f7ac27f38fb60af81d31a8130dbc06a07004ee2844eb8"
+      },
+      "seed": 42,
+      "application_patch": {
+        "original": {
+          "path": "/dev/shm/visitweave-jdrive-reuse-20261213/compiler-fix-short-v1/native/jdrive/formal-fixture-app/server.impl.jac",
+          "sha256": "0ffa9c18875036ed0eeabd40e59d94c076db7ea36601ed405be36477c2dac731"
+        },
+        "patched": {
+          "path": "/dev/shm/visitweave-jdrive-reuse-20261213/compiler-fix-short-v1/native/jdrive/formal-fixture-app/server.impl.jac",
+          "sha256": "f706c9f25173a4013c63ca0df4a6bc39c4c3cbbc1b5dacdf84779af617ee5387"
+        },
+        "patch_source": {
+          "path": "/home/baichuan/jaseci/reproduction/visitweave-jdrive-reuse-20261213/app/server.impl.jac",
+          "sha256": "f706c9f25173a4013c63ca0df4a6bc39c4c3cbbc1b5dacdf84779af617ee5387"
+        },
+        "change": "Reuse one ordered child Access for bookkeeping and visit"
+      }
+    },
+    "operations": [
+      {
+        "op_id": "jdrive255/read",
+        "walker": "VisibleFolderTree",
+        "body": {},
+        "target_key": "folder:0"
+      }
+    ],
+    "reference_scope": "Existing independent oracles; runtime compiler coverage remains separately assessed"
+  },
+  "workflows": [
+    {
+      "index": 0,
+      "phase": "cold",
+      "business_requests": [
+        {
+          "request_id": "2:2",
+          "operation_id": "jdrive255/read",
+          "http_ms": 139.510983,
+          "business_oracle_passed": true,
+          "post_response_drain": {
+            "origin_request_id": "2:2",
+            "start_ns": 5682836702689914,
+            "end_ns": 5682836702742628,
+            "observed_threads": 0,
+            "pending": 0,
+            "flush": {
+              "calls": 0,
+              "events": 16,
+              "client_process_pid": 749474,
+              "live_wire": {
+                "api": 32,
+                "batch_events": 13,
+                "errors": 0
+              }
+            },
+            "observed_pool_futures": 1,
+            "pool_jobs": [
+              {
+                "job_id": "fb4d8bb1-9a21-41f4-a179-04c5183f3fa6:0",
+                "status": "finished"
+              }
+            ]
+          },
+          "post_response_drain_wall_ms": 2.817786
+        }
+      ],
+      "total_http_ms": 139.510983
+    },
+    {
+      "index": 1,
+      "phase": "warmup",
+      "business_requests": [
+        {
+          "request_id": "2:3",
+          "operation_id": "jdrive255/read",
+          "http_ms": 113.915029,
+          "business_oracle_passed": true,
+          "post_response_drain": {
+            "origin_request_id": "2:3",
+            "start_ns": 5682836838697930,
+            "end_ns": 5682836838741997,
+            "observed_threads": 0,
+            "pending": 0,
+            "flush": {
+              "calls": 0,
+              "events": 11,
+              "client_process_pid": 749474,
+              "live_wire": {
+                "api": 13,
+                "batch_events": 13,
+                "errors": 0
+              }
+            },
+            "observed_pool_futures": 1,
+            "pool_jobs": [
+              {
+                "job_id": "e35f8093-1df4-4e3f-a63f-588b4349d9d9:0",
+                "status": "finished"
+              }
+            ]
+          },
+          "post_response_drain_wall_ms": 1.931092
+        }
+      ],
+      "total_http_ms": 113.915029
+    },
+    {
+      "index": 2,
+      "phase": "warmup",
+      "business_requests": [
+        {
+          "request_id": "2:4",
+          "operation_id": "jdrive255/read",
+          "http_ms": 111.319377,
+          "business_oracle_passed": true,
+          "post_response_drain": {
+            "origin_request_id": "2:4",
+            "start_ns": 5682836976222006,
+            "end_ns": 5682836976251933,
+            "observed_threads": 0,
+            "pending": 0,
+            "flush": {
+              "calls": 0,
+              "events": 11,
+              "client_process_pid": 749474,
+              "live_wire": {
+                "api": 13,
+                "batch_events": 13,
+                "errors": 0
+              }
+            },
+            "observed_pool_futures": 1,
+            "pool_jobs": [
+              {
+                "job_id": "a0d2bf55-9224-4b94-aa50-0a8906d9cd68:0",
+                "status": "finished"
+              }
+            ]
+          },
+          "post_response_drain_wall_ms": 1.733725
+        }
+      ],
+      "total_http_ms": 111.319377
+    },
+    {
+      "index": 3,
+      "phase": "evaluation",
+      "business_requests": [
+        {
+          "request_id": "2:5",
+          "operation_id": "jdrive255/read",
+          "http_ms": 111.938143,
+          "business_oracle_passed": true,
+          "post_response_drain": {
+            "origin_request_id": "2:5",
+            "start_ns": 5682837118127032,
+            "end_ns": 5682837118156146,
+            "observed_threads": 0,
+            "pending": 0,
+            "flush": {
+              "calls": 0,
+              "events": 11,
+              "client_process_pid": 749474,
+              "live_wire": {
+                "api": 13,
+                "batch_events": 13,
+                "errors": 0
+              }
+            },
+            "observed_pool_futures": 1,
+            "pool_jobs": [
+              {
+                "job_id": "893f5045-c6eb-47ad-93e2-3f1b6885b6ac:0",
+                "status": "finished"
+              }
+            ]
+          },
+          "post_response_drain_wall_ms": 1.775395
+        }
+      ],
+      "total_http_ms": 111.938143
+    },
+    {
+      "index": 4,
+      "phase": "evaluation",
+      "business_requests": [
+        {
+          "request_id": "2:6",
+          "operation_id": "jdrive255/read",
+          "http_ms": 113.425911,
+          "business_oracle_passed": true,
+          "post_response_drain": {
+            "origin_request_id": "2:6",
+            "start_ns": 5682837265921986,
+            "end_ns": 5682837265956456,
+            "observed_threads": 0,
+            "pending": 0,
+            "flush": {
+              "calls": 0,
+              "events": 11,
+              "client_process_pid": 749474,
+              "live_wire": {
+                "api": 13,
+                "batch_events": 13,
+                "errors": 0
+              }
+            },
+            "observed_pool_futures": 1,
+            "pool_jobs": [
+              {
+                "job_id": "74aa7054-0fa8-491f-9850-58eb6b086e48:0",
+                "status": "finished"
+              }
+            ]
+          },
+          "post_response_drain_wall_ms": 1.829683
+        }
+      ],
+      "total_http_ms": 113.425911
+    },
+    {
+      "index": 5,
+      "phase": "evaluation",
+      "business_requests": [
+        {
+          "request_id": "2:7",
+          "operation_id": "jdrive255/read",
+          "http_ms": 113.138497,
+          "business_oracle_passed": true,
+          "post_response_drain": {
+            "origin_request_id": "2:7",
+            "start_ns": 5682837418533042,
+            "end_ns": 5682837418564112,
+            "observed_threads": 0,
+            "pending": 0,
+            "flush": {
+              "calls": 0,
+              "events": 11,
+              "client_process_pid": 749474,
+              "live_wire": {
+                "api": 13,
+                "batch_events": 13,
+                "errors": 0
+              }
+            },
+            "observed_pool_futures": 1,
+            "pool_jobs": [
+              {
+                "job_id": "47111e61-17cd-4412-98ac-f3aa0063473a:0",
+                "status": "finished"
+              }
+            ]
+          },
+          "post_response_drain_wall_ms": 1.769426
+        }
+      ],
+      "total_http_ms": 113.138497
+    }
+  ],
+  "business_pid": 749474,
+  "block_wait_evidence": [
+    {
+      "request_id": "2:2",
+      "block_wait_enabled": true,
+      "block_wait_count": 1,
+      "block_wait_ns": 29553899,
+      "block_wait_ready": 1,
+      "block_wait_fallback": 0
+    },
+    {
+      "request_id": "2:3",
+      "block_wait_enabled": true,
+      "block_wait_count": 1,
+      "block_wait_ns": 21870573,
+      "block_wait_ready": 1,
+      "block_wait_fallback": 0
+    },
+    {
+      "request_id": "2:4",
+      "block_wait_enabled": true,
+      "block_wait_count": 1,
+      "block_wait_ns": 21696532,
+      "block_wait_ready": 1,
+      "block_wait_fallback": 0
+    },
+    {
+      "request_id": "2:5",
+      "block_wait_enabled": true,
+      "block_wait_count": 1,
+      "block_wait_ns": 21669617,
+      "block_wait_ready": 1,
+      "block_wait_fallback": 0
+    },
+    {
+      "request_id": "2:6",
+      "block_wait_enabled": true,
+      "block_wait_count": 1,
+      "block_wait_ns": 22183370,
+      "block_wait_ready": 1,
+      "block_wait_fallback": 0
+    },
+    {
+      "request_id": "2:7",
+      "block_wait_enabled": true,
+      "block_wait_count": 1,
+      "block_wait_ns": 21923800,
+      "block_wait_ready": 1,
+      "block_wait_fallback": 0
+    }
+  ],
+  "metrics": {
+    "path": "/dev/shm/visitweave-jdrive-reuse-20261213/compiler-fix-short-v1/native/jdrive/main/formal-cell-main-r0-jac-adaptive-wait/metrics.json",
+    "sha256": "221fb9582309edfe9c6799e2442ab13c3310d4ed0ca815d3884216f231e482da"
+  },
+  "block_evidence": {
+    "path": "/dev/shm/visitweave-jdrive-reuse-20261213/compiler-fix-short-v1/native/jdrive/main/formal-cell-main-r0-jac-adaptive-wait/block-evidence.json",
+    "sha256": "a712ae953c33adcbee38659047d64fca964ff3c227a952faddb0209c28f7cefb"
+  },
+  "request_role_counts": [
+    {
+      "request_id": "2:2",
+      "role": "background_prefetch",
+      "counts": {
+        "Ready": 2,
+        "SENT": 9,
+        "purpose:transaction_begin": 1,
+        "purpose:other_control": 3,
+        "purpose:snapshot_import": 1,
+        "purpose:worker_identity": 1,
+        "purpose:other_data": 1,
+        "purpose:payload": 1,
+        "purpose:transaction_rollback": 1
+      }
+    },
+    {
+      "request_id": "2:2",
+      "role": "foreground",
+      "counts": {
+        "Ready": 13,
+        "SENT": 13,
+        "purpose:identity": 1,
+        "purpose:transaction_begin": 2,
+        "purpose:other_control": 5,
+        "purpose:payload": 4,
+        "purpose:snapshot_export": 1
+      }
+    },
+    {
+      "request_id": "2:3",
+      "role": "background_prefetch",
+      "counts": {
+        "Ready": 2,
+        "SENT": 9,
+        "purpose:transaction_begin": 1,
+        "purpose:other_control": 3,
+        "purpose:snapshot_import": 1,
+        "purpose:worker_identity": 1,
+        "purpose:other_data": 1,
+        "purpose:payload": 1,
+        "purpose:transaction_rollback": 1
+      }
+    },
+    {
+      "request_id": "2:3",
+      "role": "foreground",
+      "counts": {
+        "Ready": 13,
+        "SENT": 13,
+        "purpose:identity": 1,
+        "purpose:transaction_begin": 2,
+        "purpose:other_control": 5,
+        "purpose:payload": 4,
+        "purpose:snapshot_export": 1
+      }
+    },
+    {
+      "request_id": "2:4",
+      "role": "background_prefetch",
+      "counts": {
+        "Ready": 2,
+        "SENT": 9,
+        "purpose:transaction_begin": 1,
+        "purpose:other_control": 3,
+        "purpose:snapshot_import": 1,
+        "purpose:worker_identity": 1,
+        "purpose:other_data": 1,
+        "purpose:payload": 1,
+        "purpose:transaction_rollback": 1
+      }
+    },
+    {
+      "request_id": "2:4",
+      "role": "foreground",
+      "counts": {
+        "Ready": 13,
+        "SENT": 13,
+        "purpose:identity": 1,
+        "purpose:transaction_begin": 2,
+        "purpose:other_control": 5,
+        "purpose:payload": 4,
+        "purpose:snapshot_export": 1
+      }
+    },
+    {
+      "request_id": "2:5",
+      "role": "background_prefetch",
+      "counts": {
+        "Ready": 2,
+        "SENT": 9,
+        "purpose:transaction_begin": 1,
+        "purpose:other_control": 3,
+        "purpose:snapshot_import": 1,
+        "purpose:worker_identity": 1,
+        "purpose:other_data": 1,
+        "purpose:payload": 1,
+        "purpose:transaction_rollback": 1
+      }
+    },
+    {
+      "request_id": "2:5",
+      "role": "foreground",
+      "counts": {
+        "Ready": 13,
+        "SENT": 13,
+        "purpose:identity": 1,
+        "purpose:transaction_begin": 2,
+        "purpose:other_control": 5,
+        "purpose:payload": 4,
+        "purpose:snapshot_export": 1
+      }
+    },
+    {
+      "request_id": "2:6",
+      "role": "background_prefetch",
+      "counts": {
+        "Ready": 2,
+        "SENT": 9,
+        "purpose:transaction_begin": 1,
+        "purpose:other_control": 3,
+        "purpose:snapshot_import": 1,
+        "purpose:worker_identity": 1,
+        "purpose:other_data": 1,
+        "purpose:payload": 1,
+        "purpose:transaction_rollback": 1
+      }
+    },
+    {
+      "request_id": "2:6",
+      "role": "foreground",
+      "counts": {
+        "Ready": 13,
+        "SENT": 13,
+        "purpose:identity": 1,
+        "purpose:transaction_begin": 2,
+        "purpose:other_control": 5,
+        "purpose:payload": 4,
+        "purpose:snapshot_export": 1
+      }
+    },
+    {
+      "request_id": "2:7",
+      "role": "background_prefetch",
+      "counts": {
+        "Ready": 2,
+        "SENT": 9,
+        "purpose:transaction_begin": 1,
+        "purpose:other_control": 3,
+        "purpose:snapshot_import": 1,
+        "purpose:worker_identity": 1,
+        "purpose:other_data": 1,
+        "purpose:payload": 1,
+        "purpose:transaction_rollback": 1
+      }
+    },
+    {
+      "request_id": "2:7",
+      "role": "foreground",
+      "counts": {
+        "Ready": 13,
+        "SENT": 13,
+        "purpose:identity": 1,
+        "purpose:transaction_begin": 2,
+        "purpose:other_control": 5,
+        "purpose:payload": 4,
+        "purpose:snapshot_export": 1
+      }
+    }
+  ],
+  "mechanism": {
+    "passed": true,
+    "scopes": [
+      {
+        "request_id": "2:2",
+        "counts": {
+          "enqueued": 1,
+          "duplicate_skips": 385,
+          "queue_full": 0,
+          "stale": 0,
+          "completed": 1,
+          "published_paths": 193,
+          "published_payloads": 192,
+          "snapshot_exports": 1,
+          "native_declines": 0,
+          "worker_errors": 0,
+          "tree_proofs": 1,
+          "tree_publications": 1,
+          "tree_cache_paths": 193,
+          "tree_declines": 0,
+          "block_wait_enabled": true,
+          "block_wait_count": 1,
+          "block_wait_ns": 29553899,
+          "block_wait_ready": 1,
+          "block_wait_fallback": 0
+        },
+        "region_traces": [],
+        "call_traces": []
+      },
+      {
+        "request_id": "2:3",
+        "counts": {
+          "enqueued": 1,
+          "duplicate_skips": 385,
+          "queue_full": 0,
+          "stale": 0,
+          "completed": 1,
+          "published_paths": 193,
+          "published_payloads": 192,
+          "snapshot_exports": 1,
+          "native_declines": 0,
+          "worker_errors": 0,
+          "tree_proofs": 1,
+          "tree_publications": 1,
+          "tree_cache_paths": 193,
+          "tree_declines": 0,
+          "block_wait_enabled": true,
+          "block_wait_count": 1,
+          "block_wait_ns": 21870573,
+          "block_wait_ready": 1,
+          "block_wait_fallback": 0
+        },
+        "region_traces": [],
+        "call_traces": []
+      },
+      {
+        "request_id": "2:4",
+        "counts": {
+          "enqueued": 1,
+          "duplicate_skips": 385,
+          "queue_full": 0,
+          "stale": 0,
+          "completed": 1,
+          "published_paths": 193,
+          "published_payloads": 192,
+          "snapshot_exports": 1,
+          "native_declines": 0,
+          "worker_errors": 0,
+          "tree_proofs": 1,
+          "tree_publications": 1,
+          "tree_cache_paths": 193,
+          "tree_declines": 0,
+          "block_wait_enabled": true,
+          "block_wait_count": 1,
+          "block_wait_ns": 21696532,
+          "block_wait_ready": 1,
+          "block_wait_fallback": 0
+        },
+        "region_traces": [],
+        "call_traces": []
+      },
+      {
+        "request_id": "2:5",
+        "counts": {
+          "enqueued": 1,
+          "duplicate_skips": 385,
+          "queue_full": 0,
+          "stale": 0,
+          "completed": 1,
+          "published_paths": 193,
+          "published_payloads": 192,
+          "snapshot_exports": 1,
+          "native_declines": 0,
+          "worker_errors": 0,
+          "tree_proofs": 1,
+          "tree_publications": 1,
+          "tree_cache_paths": 193,
+          "tree_declines": 0,
+          "block_wait_enabled": true,
+          "block_wait_count": 1,
+          "block_wait_ns": 21669617,
+          "block_wait_ready": 1,
+          "block_wait_fallback": 0
+        },
+        "region_traces": [],
+        "call_traces": []
+      },
+      {
+        "request_id": "2:6",
+        "counts": {
+          "enqueued": 1,
+          "duplicate_skips": 385,
+          "queue_full": 0,
+          "stale": 0,
+          "completed": 1,
+          "published_paths": 193,
+          "published_payloads": 192,
+          "snapshot_exports": 1,
+          "native_declines": 0,
+          "worker_errors": 0,
+          "tree_proofs": 1,
+          "tree_publications": 1,
+          "tree_cache_paths": 193,
+          "tree_declines": 0,
+          "block_wait_enabled": true,
+          "block_wait_count": 1,
+          "block_wait_ns": 22183370,
+          "block_wait_ready": 1,
+          "block_wait_fallback": 0
+        },
+        "region_traces": [],
+        "call_traces": []
+      },
+      {
+        "request_id": "2:7",
+        "counts": {
+          "enqueued": 1,
+          "duplicate_skips": 385,
+          "queue_full": 0,
+          "stale": 0,
+          "completed": 1,
+          "published_paths": 193,
+          "published_payloads": 192,
+          "snapshot_exports": 1,
+          "native_declines": 0,
+          "worker_errors": 0,
+          "tree_proofs": 1,
+          "tree_publications": 1,
+          "tree_cache_paths": 193,
+          "tree_declines": 0,
+          "block_wait_enabled": true,
+          "block_wait_count": 1,
+          "block_wait_ns": 21923800,
+          "block_wait_ready": 1,
+          "block_wait_fallback": 0
+        },
+        "region_traces": [],
+        "call_traces": []
+      }
+    ],
+    "native_declines_total": 0,
+    "recursive_activity": {
+      "capabilities": {
+        "VisibleFolderTree": {
+          "catalog_present": true,
+          "certified_helpers": {},
+          "supported": false,
+          "support_status": "no_certified_recursive_region"
+        }
+      },
+      "trace_count": 0,
+      "recursive_worker_submissions": 0,
+      "recursive_jobs": [],
+      "matching_certified_worker_submissions": 0,
+      "status": "no_certified_region_zero_activation_valid",
+      "trace_attribution": "scope level; native trace payload omits helper identity",
+      "zero_activation_is_valid": true,
+      "no_support_inferred_from_job_absence": true
+    }
+  },
+  "business_request_metrics": [
+    {
+      "request": "2:2",
+      "server_generation": 2,
+      "regime": "cold",
+      "HTTP_ms": 139.510983,
+      "SQL_observed_sent": 22,
+      "SQL_kind": {
+        "data": 9,
+        "control": 13
+      },
+      "SQL_status": {
+        "completed": 22
+      },
+      "actual_Ready_cycles": 15,
+      "single_API_calls": 13,
+      "actual_batch_API_exchanges": 2,
+      "single_API_wall_ns": 8329249,
+      "actual_batch_send_Ready_wall_ns": 14455200,
+      "purpose": {
+        "identity": 1,
+        "transaction_begin": 3,
+        "other_control": 8,
+        "payload": 5,
+        "snapshot_export": 1,
+        "snapshot_import": 1,
+        "worker_identity": 1,
+        "other_data": 1,
+        "transaction_rollback": 1
+      }
+    },
+    {
+      "request": "2:3",
+      "server_generation": 2,
+      "regime": "warmup",
+      "HTTP_ms": 113.915029,
+      "SQL_observed_sent": 22,
+      "SQL_kind": {
+        "data": 9,
+        "control": 13
+      },
+      "SQL_status": {
+        "completed": 22
+      },
+      "actual_Ready_cycles": 15,
+      "single_API_calls": 13,
+      "actual_batch_API_exchanges": 2,
+      "single_API_wall_ns": 7130331,
+      "actual_batch_send_Ready_wall_ns": 11454449,
+      "purpose": {
+        "identity": 1,
+        "transaction_begin": 3,
+        "other_control": 8,
+        "payload": 5,
+        "snapshot_export": 1,
+        "snapshot_import": 1,
+        "worker_identity": 1,
+        "other_data": 1,
+        "transaction_rollback": 1
+      }
+    },
+    {
+      "request": "2:4",
+      "server_generation": 2,
+      "regime": "warmup",
+      "HTTP_ms": 111.319377,
+      "SQL_observed_sent": 22,
+      "SQL_kind": {
+        "data": 9,
+        "control": 13
+      },
+      "SQL_status": {
+        "completed": 22
+      },
+      "actual_Ready_cycles": 15,
+      "single_API_calls": 13,
+      "actual_batch_API_exchanges": 2,
+      "single_API_wall_ns": 5769103,
+      "actual_batch_send_Ready_wall_ns": 11181489,
+      "purpose": {
+        "identity": 1,
+        "transaction_begin": 3,
+        "other_control": 8,
+        "payload": 5,
+        "snapshot_export": 1,
+        "snapshot_import": 1,
+        "worker_identity": 1,
+        "other_data": 1,
+        "transaction_rollback": 1
+      }
+    },
+    {
+      "request": "2:5",
+      "server_generation": 2,
+      "regime": "evaluation",
+      "HTTP_ms": 111.938143,
+      "SQL_observed_sent": 22,
+      "SQL_kind": {
+        "data": 9,
+        "control": 13
+      },
+      "SQL_status": {
+        "completed": 22
+      },
+      "actual_Ready_cycles": 15,
+      "single_API_calls": 13,
+      "actual_batch_API_exchanges": 2,
+      "single_API_wall_ns": 6394378,
+      "actual_batch_send_Ready_wall_ns": 11583946,
+      "purpose": {
+        "identity": 1,
+        "transaction_begin": 3,
+        "other_control": 8,
+        "payload": 5,
+        "snapshot_export": 1,
+        "snapshot_import": 1,
+        "worker_identity": 1,
+        "other_data": 1,
+        "transaction_rollback": 1
+      }
+    },
+    {
+      "request": "2:6",
+      "server_generation": 2,
+      "regime": "evaluation",
+      "HTTP_ms": 113.425911,
+      "SQL_observed_sent": 22,
+      "SQL_kind": {
+        "data": 9,
+        "control": 13
+      },
+      "SQL_status": {
+        "completed": 22
+      },
+      "actual_Ready_cycles": 15,
+      "single_API_calls": 13,
+      "actual_batch_API_exchanges": 2,
+      "single_API_wall_ns": 5921903,
+      "actual_batch_send_Ready_wall_ns": 11680243,
+      "purpose": {
+        "identity": 1,
+        "transaction_begin": 3,
+        "other_control": 8,
+        "payload": 5,
+        "snapshot_export": 1,
+        "snapshot_import": 1,
+        "worker_identity": 1,
+        "other_data": 1,
+        "transaction_rollback": 1
+      }
+    },
+    {
+      "request": "2:7",
+      "server_generation": 2,
+      "regime": "evaluation",
+      "HTTP_ms": 113.138497,
+      "SQL_observed_sent": 22,
+      "SQL_kind": {
+        "data": 9,
+        "control": 13
+      },
+      "SQL_status": {
+        "completed": 22
+      },
+      "actual_Ready_cycles": 15,
+      "single_API_calls": 13,
+      "actual_batch_API_exchanges": 2,
+      "single_API_wall_ns": 5729583,
+      "actual_batch_send_Ready_wall_ns": 11511761,
+      "purpose": {
+        "identity": 1,
+        "transaction_begin": 3,
+        "other_control": 8,
+        "payload": 5,
+        "snapshot_export": 1,
+        "snapshot_import": 1,
+        "worker_identity": 1,
+        "other_data": 1,
+        "transaction_rollback": 1
+      }
+    }
+  ],
+  "native_and_physical_oracles_passed": true,
+  "instrumentation": "Accepted wire/job observation included in HTTP; JSON parse, oracle and drain outside HTTP. SENT statements and ReadyForQuery are separate metrics; neither is relabeled RTT.",
+  "stopped": {
+    "passed": true,
+    "action": "stop",
+    "owner": "ee68818f-07ff-4bc3-8088-e15780b932bd",
+    "before": {
+      "pg_status": 3,
+      "pidfile_exists": false,
+      "pid": null,
+      "free_bytes": 16194105344
+    },
+    "after": {
+      "pg_status": 3,
+      "pidfile_exists": false,
+      "pid": null,
+      "free_bytes": 16194105344
+    }
+  },
+  "cleanup_errors": [],
+  "finished_utc": "2026-12-13T07:21:12Z"
+}

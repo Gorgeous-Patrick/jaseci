@@ -1,0 +1,589 @@
+{
+  "passed": true,
+  "cell": {
+    "case_id": "jdrive255",
+    "repeat": 0,
+    "arm": "jac-off"
+  },
+  "mode": "off",
+  "database": "vwref_7889568db2d54633afd38ed3",
+  "started_utc": "2026-12-13T07:20:17Z",
+  "catalog": {
+    "path": "/dev/shm/visitweave-jdrive-reuse-20261213/compiler-fix-short-v1/native/jdrive/catalog.json",
+    "sha256": "d732aae3db2ab40baca7b8716bf9eefde43c793440d6afafd450a316f26458fc"
+  },
+  "source": {
+    "case": {
+      "case_id": "jdrive255",
+      "family": "current",
+      "scale": "255",
+      "parameters": {
+        "case_id": "jdrive255",
+        "app": "jdrive",
+        "walker": "VisibleFolderTree"
+      }
+    },
+    "source_dir": "/dev/shm/visitweave-jdrive-reuse-20261213/compiler-fix-short-v1/native/jdrive/formal-fixture-app",
+    "environment": {
+      "TTG_DATASET": "/dev/shm/visitweave-jdrive-reuse-20261213/compiler-fix-short-v1/native/jdrive/formal-fixture-app/dataset"
+    },
+    "fixture_metadata": {
+      "family": "current",
+      "counts": {
+        "domain_nodes": 255,
+        "directed_edges": 255
+      },
+      "fixture": {
+        "path": "/dev/shm/visitweave-jdrive-reuse-20261213/compiler-fix-short-v1/native/jdrive/formal-fixture-app/dataset/fixture.json",
+        "sha256": "e55a304d91779d3ed0a7b6f17a8245fc7483e90838610c915639f2e20b1d5b15"
+      },
+      "sources": [
+        {
+          "path": "/home/baichuan/jaseci/reproduction/ttg-app-performance/suite-final-20261030-v1/originals/jdrive/server.jac",
+          "sha256": "10a7f455d7ad63c44a05e7b3667d76f017f717968e6a89bae76cdcccd5859942"
+        },
+        {
+          "path": "/home/baichuan/jaseci/reproduction/ttg-app-performance/suite-final-20261030-v1/originals/jdrive/server.impl.jac",
+          "sha256": "0ffa9c18875036ed0eeabd40e59d94c076db7ea36601ed405be36477c2dac731"
+        },
+        {
+          "path": "/home/baichuan/jaseci/reproduction/ttg-probability-bench-20261202/app/native_seed.py",
+          "sha256": "106f1151fb341fe92bb10a4804e18adea3cc777d73c7abbaea313bd3e179d9ba"
+        }
+      ],
+      "fixture_helper": {
+        "path": "/home/baichuan/jaseci/reproduction/ttg-sqlblock-performance-20261203/jdrive_fixture.py",
+        "sha256": "062fc917012fd56a46d3c4cd77226a628e10d449b83348fd7c8156bfe603f891"
+      },
+      "oracle": {
+        "path": "/home/baichuan/jaseci/reproduction/ttg-probability-bench-20261202/oracle.py",
+        "sha256": "276459c4241a1557a27725f943043e241751cd58669765aceda64d64a32b8fb7"
+      },
+      "wire_oracle": {
+        "path": "/home/baichuan/jaseci/reproduction/ttg-sqlblock-regression-20261203/fixtures.py",
+        "sha256": "ad60b74f4b6d7256290d0d73e0fce74a15fa97d49661747774988a3c5780ef1f"
+      },
+      "setup_source": {
+        "path": "/home/baichuan/jaseci/reproduction/ttg-sqlblock-regression-20261203/prepare.py",
+        "sha256": "f8b376df20d76a59b96f7ac27f38fb60af81d31a8130dbc06a07004ee2844eb8"
+      },
+      "seed": 42,
+      "application_patch": {
+        "original": {
+          "path": "/dev/shm/visitweave-jdrive-reuse-20261213/compiler-fix-short-v1/native/jdrive/formal-fixture-app/server.impl.jac",
+          "sha256": "0ffa9c18875036ed0eeabd40e59d94c076db7ea36601ed405be36477c2dac731"
+        },
+        "patched": {
+          "path": "/dev/shm/visitweave-jdrive-reuse-20261213/compiler-fix-short-v1/native/jdrive/formal-fixture-app/server.impl.jac",
+          "sha256": "f706c9f25173a4013c63ca0df4a6bc39c4c3cbbc1b5dacdf84779af617ee5387"
+        },
+        "patch_source": {
+          "path": "/home/baichuan/jaseci/reproduction/visitweave-jdrive-reuse-20261213/app/server.impl.jac",
+          "sha256": "f706c9f25173a4013c63ca0df4a6bc39c4c3cbbc1b5dacdf84779af617ee5387"
+        },
+        "change": "Reuse one ordered child Access for bookkeeping and visit"
+      }
+    },
+    "operations": [
+      {
+        "op_id": "jdrive255/read",
+        "walker": "VisibleFolderTree",
+        "body": {},
+        "target_key": "folder:0"
+      }
+    ],
+    "reference_scope": "Existing independent oracles; runtime compiler coverage remains separately assessed"
+  },
+  "workflows": [
+    {
+      "index": 0,
+      "phase": "cold",
+      "business_requests": [
+        {
+          "request_id": "2:2",
+          "operation_id": "jdrive255/read",
+          "http_ms": 461.416099,
+          "business_oracle_passed": true,
+          "post_response_drain": {
+            "origin_request_id": "2:2",
+            "start_ns": 5682798130741277,
+            "end_ns": 5682798130784836,
+            "observed_threads": 0,
+            "pending": 0,
+            "flush": {
+              "calls": 0,
+              "events": 8,
+              "client_process_pid": 747950,
+              "live_wire": {
+                "api": 321,
+                "batch_events": 0,
+                "errors": 0
+              }
+            },
+            "observed_pool_futures": 0,
+            "pool_jobs": []
+          },
+          "post_response_drain_wall_ms": 4.16905
+        }
+      ],
+      "total_http_ms": 461.416099
+    },
+    {
+      "index": 1,
+      "phase": "warmup",
+      "business_requests": [
+        {
+          "request_id": "2:3",
+          "operation_id": "jdrive255/read",
+          "http_ms": 448.655568,
+          "business_oracle_passed": true,
+          "post_response_drain": {
+            "origin_request_id": "2:3",
+            "start_ns": 5682798604023570,
+            "end_ns": 5682798604083721,
+            "observed_threads": 0,
+            "pending": 0,
+            "flush": {
+              "calls": 0,
+              "events": 4,
+              "client_process_pid": 747950,
+              "live_wire": {
+                "api": 302,
+                "batch_events": 0,
+                "errors": 0
+              }
+            },
+            "observed_pool_futures": 0,
+            "pool_jobs": []
+          },
+          "post_response_drain_wall_ms": 3.841003
+        }
+      ],
+      "total_http_ms": 448.655568
+    },
+    {
+      "index": 2,
+      "phase": "warmup",
+      "business_requests": [
+        {
+          "request_id": "2:4",
+          "operation_id": "jdrive255/read",
+          "http_ms": 418.894108,
+          "business_oracle_passed": true,
+          "post_response_drain": {
+            "origin_request_id": "2:4",
+            "start_ns": 5682799051195809,
+            "end_ns": 5682799051219234,
+            "observed_threads": 0,
+            "pending": 0,
+            "flush": {
+              "calls": 0,
+              "events": 4,
+              "client_process_pid": 747950,
+              "live_wire": {
+                "api": 302,
+                "batch_events": 0,
+                "errors": 0
+              }
+            },
+            "observed_pool_futures": 0,
+            "pool_jobs": []
+          },
+          "post_response_drain_wall_ms": 3.66714
+        }
+      ],
+      "total_http_ms": 418.894108
+    },
+    {
+      "index": 3,
+      "phase": "evaluation",
+      "business_requests": [
+        {
+          "request_id": "2:5",
+          "operation_id": "jdrive255/read",
+          "http_ms": 403.103112,
+          "business_oracle_passed": true,
+          "post_response_drain": {
+            "origin_request_id": "2:5",
+            "start_ns": 5682799487268240,
+            "end_ns": 5682799487292345,
+            "observed_threads": 0,
+            "pending": 0,
+            "flush": {
+              "calls": 0,
+              "events": 4,
+              "client_process_pid": 747950,
+              "live_wire": {
+                "api": 302,
+                "batch_events": 0,
+                "errors": 0
+              }
+            },
+            "observed_pool_futures": 0,
+            "pool_jobs": []
+          },
+          "post_response_drain_wall_ms": 3.586865
+        }
+      ],
+      "total_http_ms": 403.103112
+    },
+    {
+      "index": 4,
+      "phase": "evaluation",
+      "business_requests": [
+        {
+          "request_id": "2:6",
+          "operation_id": "jdrive255/read",
+          "http_ms": 410.319486,
+          "business_oracle_passed": true,
+          "post_response_drain": {
+            "origin_request_id": "2:6",
+            "start_ns": 5682799934901307,
+            "end_ns": 5682799934926322,
+            "observed_threads": 0,
+            "pending": 0,
+            "flush": {
+              "calls": 0,
+              "events": 4,
+              "client_process_pid": 747950,
+              "live_wire": {
+                "api": 302,
+                "batch_events": 0,
+                "errors": 0
+              }
+            },
+            "observed_pool_futures": 0,
+            "pool_jobs": []
+          },
+          "post_response_drain_wall_ms": 3.642493
+        }
+      ],
+      "total_http_ms": 410.319486
+    },
+    {
+      "index": 5,
+      "phase": "evaluation",
+      "business_requests": [
+        {
+          "request_id": "2:7",
+          "operation_id": "jdrive255/read",
+          "http_ms": 400.236966,
+          "business_oracle_passed": true,
+          "post_response_drain": {
+            "origin_request_id": "2:7",
+            "start_ns": 5682800378993463,
+            "end_ns": 5682800379022624,
+            "observed_threads": 0,
+            "pending": 0,
+            "flush": {
+              "calls": 0,
+              "events": 4,
+              "client_process_pid": 747950,
+              "live_wire": {
+                "api": 302,
+                "batch_events": 0,
+                "errors": 0
+              }
+            },
+            "observed_pool_futures": 0,
+            "pool_jobs": []
+          },
+          "post_response_drain_wall_ms": 3.525473
+        }
+      ],
+      "total_http_ms": 400.236966
+    }
+  ],
+  "business_pid": 747950,
+  "block_wait_evidence": [],
+  "metrics": {
+    "path": "/dev/shm/visitweave-jdrive-reuse-20261213/compiler-fix-short-v1/native/jdrive/main/formal-cell-main-r0-jac-off/metrics.json",
+    "sha256": "49a719e6e2eb0988ca257f37ead322b94cabff8fde32a6504c280509d2b36a7a"
+  },
+  "block_evidence": {
+    "path": "/dev/shm/visitweave-jdrive-reuse-20261213/compiler-fix-short-v1/native/jdrive/main/formal-cell-main-r0-jac-off/block-evidence.json",
+    "sha256": "d3ae9444cae109311002de0a887958b7bb85b6001b093523d7f191e388f37d71"
+  },
+  "request_role_counts": [
+    {
+      "request_id": "2:2",
+      "role": "foreground",
+      "counts": {
+        "Ready": 302,
+        "SENT": 302,
+        "purpose:identity": 1,
+        "purpose:transaction_begin": 2,
+        "purpose:other_control": 5,
+        "purpose:payload": 101,
+        "purpose:ordinary_path": 193
+      }
+    },
+    {
+      "request_id": "2:3",
+      "role": "foreground",
+      "counts": {
+        "Ready": 302,
+        "SENT": 302,
+        "purpose:identity": 1,
+        "purpose:transaction_begin": 2,
+        "purpose:other_control": 5,
+        "purpose:payload": 101,
+        "purpose:ordinary_path": 193
+      }
+    },
+    {
+      "request_id": "2:4",
+      "role": "foreground",
+      "counts": {
+        "Ready": 302,
+        "SENT": 302,
+        "purpose:identity": 1,
+        "purpose:transaction_begin": 2,
+        "purpose:other_control": 5,
+        "purpose:payload": 101,
+        "purpose:ordinary_path": 193
+      }
+    },
+    {
+      "request_id": "2:5",
+      "role": "foreground",
+      "counts": {
+        "Ready": 302,
+        "SENT": 302,
+        "purpose:identity": 1,
+        "purpose:transaction_begin": 2,
+        "purpose:other_control": 5,
+        "purpose:payload": 101,
+        "purpose:ordinary_path": 193
+      }
+    },
+    {
+      "request_id": "2:6",
+      "role": "foreground",
+      "counts": {
+        "Ready": 302,
+        "SENT": 302,
+        "purpose:identity": 1,
+        "purpose:transaction_begin": 2,
+        "purpose:other_control": 5,
+        "purpose:payload": 101,
+        "purpose:ordinary_path": 193
+      }
+    },
+    {
+      "request_id": "2:7",
+      "role": "foreground",
+      "counts": {
+        "Ready": 302,
+        "SENT": 302,
+        "purpose:identity": 1,
+        "purpose:transaction_begin": 2,
+        "purpose:other_control": 5,
+        "purpose:payload": 101,
+        "purpose:ordinary_path": 193
+      }
+    }
+  ],
+  "mechanism": {
+    "passed": true,
+    "scopes": [],
+    "native_declines_total": 0,
+    "recursive_activity": {
+      "capabilities": {
+        "VisibleFolderTree": {
+          "catalog_present": true,
+          "certified_helpers": {},
+          "supported": false,
+          "support_status": "no_certified_recursive_region"
+        }
+      },
+      "trace_count": 0,
+      "recursive_worker_submissions": 0,
+      "recursive_jobs": [],
+      "matching_certified_worker_submissions": 0,
+      "status": "no_certified_region_zero_activation_valid",
+      "trace_attribution": "scope level; native trace payload omits helper identity",
+      "zero_activation_is_valid": true,
+      "no_support_inferred_from_job_absence": true
+    }
+  },
+  "business_request_metrics": [
+    {
+      "request": "2:2",
+      "server_generation": 2,
+      "regime": "cold",
+      "HTTP_ms": 461.416099,
+      "SQL_observed_sent": 302,
+      "SQL_kind": {
+        "data": 295,
+        "control": 7
+      },
+      "SQL_status": {
+        "completed": 302
+      },
+      "actual_Ready_cycles": 302,
+      "single_API_calls": 302,
+      "actual_batch_API_exchanges": 0,
+      "single_API_wall_ns": 350732816,
+      "actual_batch_send_Ready_wall_ns": 0,
+      "purpose": {
+        "identity": 1,
+        "transaction_begin": 2,
+        "other_control": 5,
+        "payload": 101,
+        "ordinary_path": 193
+      }
+    },
+    {
+      "request": "2:3",
+      "server_generation": 2,
+      "regime": "warmup",
+      "HTTP_ms": 448.655568,
+      "SQL_observed_sent": 302,
+      "SQL_kind": {
+        "data": 295,
+        "control": 7
+      },
+      "SQL_status": {
+        "completed": 302
+      },
+      "actual_Ready_cycles": 302,
+      "single_API_calls": 302,
+      "actual_batch_API_exchanges": 0,
+      "single_API_wall_ns": 353870215,
+      "actual_batch_send_Ready_wall_ns": 0,
+      "purpose": {
+        "identity": 1,
+        "transaction_begin": 2,
+        "other_control": 5,
+        "payload": 101,
+        "ordinary_path": 193
+      }
+    },
+    {
+      "request": "2:4",
+      "server_generation": 2,
+      "regime": "warmup",
+      "HTTP_ms": 418.894108,
+      "SQL_observed_sent": 302,
+      "SQL_kind": {
+        "data": 295,
+        "control": 7
+      },
+      "SQL_status": {
+        "completed": 302
+      },
+      "actual_Ready_cycles": 302,
+      "single_API_calls": 302,
+      "actual_batch_API_exchanges": 0,
+      "single_API_wall_ns": 335567422,
+      "actual_batch_send_Ready_wall_ns": 0,
+      "purpose": {
+        "identity": 1,
+        "transaction_begin": 2,
+        "other_control": 5,
+        "payload": 101,
+        "ordinary_path": 193
+      }
+    },
+    {
+      "request": "2:5",
+      "server_generation": 2,
+      "regime": "evaluation",
+      "HTTP_ms": 403.103112,
+      "SQL_observed_sent": 302,
+      "SQL_kind": {
+        "data": 295,
+        "control": 7
+      },
+      "SQL_status": {
+        "completed": 302
+      },
+      "actual_Ready_cycles": 302,
+      "single_API_calls": 302,
+      "actual_batch_API_exchanges": 0,
+      "single_API_wall_ns": 319104602,
+      "actual_batch_send_Ready_wall_ns": 0,
+      "purpose": {
+        "identity": 1,
+        "transaction_begin": 2,
+        "other_control": 5,
+        "payload": 101,
+        "ordinary_path": 193
+      }
+    },
+    {
+      "request": "2:6",
+      "server_generation": 2,
+      "regime": "evaluation",
+      "HTTP_ms": 410.319486,
+      "SQL_observed_sent": 302,
+      "SQL_kind": {
+        "data": 295,
+        "control": 7
+      },
+      "SQL_status": {
+        "completed": 302
+      },
+      "actual_Ready_cycles": 302,
+      "single_API_calls": 302,
+      "actual_batch_API_exchanges": 0,
+      "single_API_wall_ns": 327942854,
+      "actual_batch_send_Ready_wall_ns": 0,
+      "purpose": {
+        "identity": 1,
+        "transaction_begin": 2,
+        "other_control": 5,
+        "payload": 101,
+        "ordinary_path": 193
+      }
+    },
+    {
+      "request": "2:7",
+      "server_generation": 2,
+      "regime": "evaluation",
+      "HTTP_ms": 400.236966,
+      "SQL_observed_sent": 302,
+      "SQL_kind": {
+        "data": 295,
+        "control": 7
+      },
+      "SQL_status": {
+        "completed": 302
+      },
+      "actual_Ready_cycles": 302,
+      "single_API_calls": 302,
+      "actual_batch_API_exchanges": 0,
+      "single_API_wall_ns": 316812806,
+      "actual_batch_send_Ready_wall_ns": 0,
+      "purpose": {
+        "identity": 1,
+        "transaction_begin": 2,
+        "other_control": 5,
+        "payload": 101,
+        "ordinary_path": 193
+      }
+    }
+  ],
+  "native_and_physical_oracles_passed": true,
+  "instrumentation": "Accepted wire/job observation included in HTTP; JSON parse, oracle and drain outside HTTP. SENT statements and ReadyForQuery are separate metrics; neither is relabeled RTT.",
+  "stopped": {
+    "passed": true,
+    "action": "stop",
+    "owner": "ee68818f-07ff-4bc3-8088-e15780b932bd",
+    "before": {
+      "pg_status": 3,
+      "pidfile_exists": false,
+      "pid": null,
+      "free_bytes": 16196870144
+    },
+    "after": {
+      "pg_status": 3,
+      "pidfile_exists": false,
+      "pid": null,
+      "free_bytes": 16196870144
+    }
+  },
+  "cleanup_errors": [],
+  "finished_utc": "2026-12-13T07:20:35Z"
+}

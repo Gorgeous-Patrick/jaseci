@@ -1,0 +1,508 @@
+{
+  "reservation": {
+    "path": "/home/baichuan/jaseci/project-notes/measurements/ttg-cost-model-accuracy-20261203/execution/reservation-v1.json",
+    "sha256": "bc71b3472822de666f0dccfa0ce8b57a36e1a8276c2dbe1918110d886a7a8c82"
+  },
+  "launch_argv": [
+    "bash",
+    "/home/baichuan/jaseci/reproduction/ttg-continuation-performance/runtime.sh"
+  ],
+  "python_paths": [
+    "/home/baichuan/jaseci/reproduction/ttg-probability-bench-20261202",
+    "/home/baichuan/jaseci/reproduction/ttg-background-pushdown-performance-20261115",
+    "/home/baichuan/jaseci/reproduction/ttg-continuation-performance"
+  ],
+  "observer_installers": [
+    {
+      "module": "compact_observer"
+    },
+    {
+      "module": "background_observer"
+    },
+    {
+      "module": "wire_observer"
+    }
+  ],
+  "control_module": "control_server",
+  "metrics_source": {
+    "path": "/home/baichuan/jaseci/reproduction/ttg-probability-bench-20261202/metrics.py",
+    "sha256": "f8318424ff5d208faefa161c5c075a6ea6e5d1e9743f9dce6196bb002530f825"
+  },
+  "ready": true,
+  "RAM_root": "/run/user/1007/ttg-cost-model-accuracy-20261203-replacement-visit-ttg-complete-dec9-remaining4-plan-v2",
+  "staging_base": "/run/user/1007",
+  "environment": {
+    "TTG_RUNTIME_SOURCE": "/dev/shm/visitweave-jdrive-reuse-20261213/compiler-fix-short-v1/source/runtime",
+    "TTG_RUNTIME_CACHE": "/run/user/1007/ttg-cost-model-accuracy-20261203-replacement-visit-ttg-complete-dec9-remaining4-plan-v2/cache/runtime",
+    "TTG_CACHE_DIR": "/run/user/1007/ttg-cost-model-accuracy-20261203-replacement-visit-ttg-complete-dec9-remaining4-plan-v2/cache/compiler",
+    "TTG_PYTHON": "/home/baichuan/jaseci/reproduction/ttg-littlex-freethreaded/python.sh",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "TMPDIR": "/run/user/1007/ttg-cost-model-accuracy-20261203-replacement-visit-ttg-complete-dec9-remaining4-plan-v2/tmp"
+  },
+  "sources": {
+    "path": "/home/baichuan/jaseci/reproduction/visitweave-reformulator-20261211/replay-reference/dependency-manifest.json",
+    "sha256": "2e6ec054b07f4232e677f00c518624b7b1c17a1be1e6048673e9f12f11bf24af"
+  },
+  "source_freeze": {
+    "path": "/dev/shm/visitweave-jdrive-reuse-20261213/compiler-fix-short-v1/source/runtime-source.json",
+    "sha256": "4477e5ad25396baef14fe749ef22cf552a0ee81c3a3ab464344e9d5298b3c677"
+  },
+  "runtime_snapshot_bytes": 118826518,
+  "cases": [
+    "jdrive255",
+    "daytrader/holdings100",
+    "openmrs_concept_set/larger",
+    "keycloak_attribute_inheritance/larger"
+  ],
+  "cells": [
+    {
+      "cell_id": "formal-cell-dec9-complete-remaining4-000-0-r0-off",
+      "case_id": "jdrive255",
+      "repeat": 0,
+      "mode": "off",
+      "arm": "off",
+      "label": "Off",
+      "version": "candidate"
+    },
+    {
+      "cell_id": "formal-cell-dec9-complete-remaining4-001-0-r0-base",
+      "case_id": "jdrive255",
+      "repeat": 0,
+      "mode": "base",
+      "arm": "base",
+      "label": "TTG Base",
+      "version": "candidate"
+    },
+    {
+      "cell_id": "formal-cell-dec9-complete-remaining4-002-0-r0-adaptive",
+      "case_id": "jdrive255",
+      "repeat": 0,
+      "mode": "adaptive",
+      "arm": "adaptive",
+      "label": "TTG Adaptive",
+      "version": "candidate"
+    },
+    {
+      "cell_id": "formal-cell-dec9-complete-remaining4-003-0-r1-base",
+      "case_id": "jdrive255",
+      "repeat": 1,
+      "mode": "base",
+      "arm": "base",
+      "label": "TTG Base",
+      "version": "candidate"
+    },
+    {
+      "cell_id": "formal-cell-dec9-complete-remaining4-004-0-r1-adaptive",
+      "case_id": "jdrive255",
+      "repeat": 1,
+      "mode": "adaptive",
+      "arm": "adaptive",
+      "label": "TTG Adaptive",
+      "version": "candidate"
+    },
+    {
+      "cell_id": "formal-cell-dec9-complete-remaining4-005-0-r1-off",
+      "case_id": "jdrive255",
+      "repeat": 1,
+      "mode": "off",
+      "arm": "off",
+      "label": "Off",
+      "version": "candidate"
+    },
+    {
+      "cell_id": "formal-cell-dec9-complete-remaining4-006-0-r2-adaptive",
+      "case_id": "jdrive255",
+      "repeat": 2,
+      "mode": "adaptive",
+      "arm": "adaptive",
+      "label": "TTG Adaptive",
+      "version": "candidate"
+    },
+    {
+      "cell_id": "formal-cell-dec9-complete-remaining4-007-0-r2-off",
+      "case_id": "jdrive255",
+      "repeat": 2,
+      "mode": "off",
+      "arm": "off",
+      "label": "Off",
+      "version": "candidate"
+    },
+    {
+      "cell_id": "formal-cell-dec9-complete-remaining4-008-0-r2-base",
+      "case_id": "jdrive255",
+      "repeat": 2,
+      "mode": "base",
+      "arm": "base",
+      "label": "TTG Base",
+      "version": "candidate"
+    },
+    {
+      "cell_id": "formal-cell-dec9-complete-remaining4-009-1-r0-base",
+      "case_id": "daytrader/holdings100",
+      "repeat": 0,
+      "mode": "base",
+      "arm": "base",
+      "label": "TTG Base",
+      "version": "candidate"
+    },
+    {
+      "cell_id": "formal-cell-dec9-complete-remaining4-010-1-r0-adaptive",
+      "case_id": "daytrader/holdings100",
+      "repeat": 0,
+      "mode": "adaptive",
+      "arm": "adaptive",
+      "label": "TTG Adaptive",
+      "version": "candidate"
+    },
+    {
+      "cell_id": "formal-cell-dec9-complete-remaining4-011-1-r0-off",
+      "case_id": "daytrader/holdings100",
+      "repeat": 0,
+      "mode": "off",
+      "arm": "off",
+      "label": "Off",
+      "version": "candidate"
+    },
+    {
+      "cell_id": "formal-cell-dec9-complete-remaining4-012-1-r1-adaptive",
+      "case_id": "daytrader/holdings100",
+      "repeat": 1,
+      "mode": "adaptive",
+      "arm": "adaptive",
+      "label": "TTG Adaptive",
+      "version": "candidate"
+    },
+    {
+      "cell_id": "formal-cell-dec9-complete-remaining4-013-1-r1-off",
+      "case_id": "daytrader/holdings100",
+      "repeat": 1,
+      "mode": "off",
+      "arm": "off",
+      "label": "Off",
+      "version": "candidate"
+    },
+    {
+      "cell_id": "formal-cell-dec9-complete-remaining4-014-1-r1-base",
+      "case_id": "daytrader/holdings100",
+      "repeat": 1,
+      "mode": "base",
+      "arm": "base",
+      "label": "TTG Base",
+      "version": "candidate"
+    },
+    {
+      "cell_id": "formal-cell-dec9-complete-remaining4-015-1-r2-off",
+      "case_id": "daytrader/holdings100",
+      "repeat": 2,
+      "mode": "off",
+      "arm": "off",
+      "label": "Off",
+      "version": "candidate"
+    },
+    {
+      "cell_id": "formal-cell-dec9-complete-remaining4-016-1-r2-base",
+      "case_id": "daytrader/holdings100",
+      "repeat": 2,
+      "mode": "base",
+      "arm": "base",
+      "label": "TTG Base",
+      "version": "candidate"
+    },
+    {
+      "cell_id": "formal-cell-dec9-complete-remaining4-017-1-r2-adaptive",
+      "case_id": "daytrader/holdings100",
+      "repeat": 2,
+      "mode": "adaptive",
+      "arm": "adaptive",
+      "label": "TTG Adaptive",
+      "version": "candidate"
+    },
+    {
+      "cell_id": "formal-cell-dec9-complete-remaining4-018-2-r0-adaptive",
+      "case_id": "openmrs_concept_set/larger",
+      "repeat": 0,
+      "mode": "adaptive",
+      "arm": "adaptive",
+      "label": "TTG Adaptive",
+      "version": "candidate"
+    },
+    {
+      "cell_id": "formal-cell-dec9-complete-remaining4-019-2-r0-off",
+      "case_id": "openmrs_concept_set/larger",
+      "repeat": 0,
+      "mode": "off",
+      "arm": "off",
+      "label": "Off",
+      "version": "candidate"
+    },
+    {
+      "cell_id": "formal-cell-dec9-complete-remaining4-020-2-r0-base",
+      "case_id": "openmrs_concept_set/larger",
+      "repeat": 0,
+      "mode": "base",
+      "arm": "base",
+      "label": "TTG Base",
+      "version": "candidate"
+    },
+    {
+      "cell_id": "formal-cell-dec9-complete-remaining4-021-2-r1-off",
+      "case_id": "openmrs_concept_set/larger",
+      "repeat": 1,
+      "mode": "off",
+      "arm": "off",
+      "label": "Off",
+      "version": "candidate"
+    },
+    {
+      "cell_id": "formal-cell-dec9-complete-remaining4-022-2-r1-base",
+      "case_id": "openmrs_concept_set/larger",
+      "repeat": 1,
+      "mode": "base",
+      "arm": "base",
+      "label": "TTG Base",
+      "version": "candidate"
+    },
+    {
+      "cell_id": "formal-cell-dec9-complete-remaining4-023-2-r1-adaptive",
+      "case_id": "openmrs_concept_set/larger",
+      "repeat": 1,
+      "mode": "adaptive",
+      "arm": "adaptive",
+      "label": "TTG Adaptive",
+      "version": "candidate"
+    },
+    {
+      "cell_id": "formal-cell-dec9-complete-remaining4-024-2-r2-base",
+      "case_id": "openmrs_concept_set/larger",
+      "repeat": 2,
+      "mode": "base",
+      "arm": "base",
+      "label": "TTG Base",
+      "version": "candidate"
+    },
+    {
+      "cell_id": "formal-cell-dec9-complete-remaining4-025-2-r2-adaptive",
+      "case_id": "openmrs_concept_set/larger",
+      "repeat": 2,
+      "mode": "adaptive",
+      "arm": "adaptive",
+      "label": "TTG Adaptive",
+      "version": "candidate"
+    },
+    {
+      "cell_id": "formal-cell-dec9-complete-remaining4-026-2-r2-off",
+      "case_id": "openmrs_concept_set/larger",
+      "repeat": 2,
+      "mode": "off",
+      "arm": "off",
+      "label": "Off",
+      "version": "candidate"
+    },
+    {
+      "cell_id": "formal-cell-dec9-complete-remaining4-027-3-r0-off",
+      "case_id": "keycloak_attribute_inheritance/larger",
+      "repeat": 0,
+      "mode": "off",
+      "arm": "off",
+      "label": "Off",
+      "version": "candidate"
+    },
+    {
+      "cell_id": "formal-cell-dec9-complete-remaining4-028-3-r0-base",
+      "case_id": "keycloak_attribute_inheritance/larger",
+      "repeat": 0,
+      "mode": "base",
+      "arm": "base",
+      "label": "TTG Base",
+      "version": "candidate"
+    },
+    {
+      "cell_id": "formal-cell-dec9-complete-remaining4-029-3-r0-adaptive",
+      "case_id": "keycloak_attribute_inheritance/larger",
+      "repeat": 0,
+      "mode": "adaptive",
+      "arm": "adaptive",
+      "label": "TTG Adaptive",
+      "version": "candidate"
+    },
+    {
+      "cell_id": "formal-cell-dec9-complete-remaining4-030-3-r1-base",
+      "case_id": "keycloak_attribute_inheritance/larger",
+      "repeat": 1,
+      "mode": "base",
+      "arm": "base",
+      "label": "TTG Base",
+      "version": "candidate"
+    },
+    {
+      "cell_id": "formal-cell-dec9-complete-remaining4-031-3-r1-adaptive",
+      "case_id": "keycloak_attribute_inheritance/larger",
+      "repeat": 1,
+      "mode": "adaptive",
+      "arm": "adaptive",
+      "label": "TTG Adaptive",
+      "version": "candidate"
+    },
+    {
+      "cell_id": "formal-cell-dec9-complete-remaining4-032-3-r1-off",
+      "case_id": "keycloak_attribute_inheritance/larger",
+      "repeat": 1,
+      "mode": "off",
+      "arm": "off",
+      "label": "Off",
+      "version": "candidate"
+    },
+    {
+      "cell_id": "formal-cell-dec9-complete-remaining4-033-3-r2-adaptive",
+      "case_id": "keycloak_attribute_inheritance/larger",
+      "repeat": 2,
+      "mode": "adaptive",
+      "arm": "adaptive",
+      "label": "TTG Adaptive",
+      "version": "candidate"
+    },
+    {
+      "cell_id": "formal-cell-dec9-complete-remaining4-034-3-r2-off",
+      "case_id": "keycloak_attribute_inheritance/larger",
+      "repeat": 2,
+      "mode": "off",
+      "arm": "off",
+      "label": "Off",
+      "version": "candidate"
+    },
+    {
+      "cell_id": "formal-cell-dec9-complete-remaining4-035-3-r2-base",
+      "case_id": "keycloak_attribute_inheritance/larger",
+      "repeat": 2,
+      "mode": "base",
+      "arm": "base",
+      "label": "TTG Base",
+      "version": "candidate"
+    }
+  ],
+  "modes": [
+    "off",
+    "base",
+    "adaptive"
+  ],
+  "arms": [
+    "off",
+    "base",
+    "adaptive"
+  ],
+  "carry_cases": [],
+  "carry_rows": [],
+  "resources": {
+    "disk_floor": 134217728,
+    "source_proof_workspace_cap": 8388608,
+    "tmpfs_file_cap": 2147483648,
+    "runtime_snapshot_cap": 134217728,
+    "cache_cap": 268435456,
+    "retained_status_maps_cap": 536870912,
+    "per_cell_raw_cap": 536870912,
+    "per_cell_archive_cap": 33554432,
+    "misc_private_proof_cap": 637534208,
+    "tmpfs_free_headroom": 1073741824,
+    "process_rss_reserve": 4294967296,
+    "helper_rss_reserve": 1073741824,
+    "memavailable_headroom": 1073741824,
+    "remote_PG_delta_cap": 1073741824,
+    "remote_archive_cap": 1207959552,
+    "remote_free_floor": 10737418240
+  },
+  "service_entrypoint": {
+    "path": "/home/baichuan/jaseci/reproduction/ttg-complete-benchmark-20261209/serve.py",
+    "sha256": "5ec9d85c078bcf6ed9372261380a774b1ad242197a3ea2a53edcca36d260b6c6"
+  },
+  "SQL_semantic_helper": null,
+  "stage": "Dec9 remaining suitable apps three-mode performance remaining4",
+  "correctness_handoff": {
+    "path": "/run/user/1007/ttg-cost-model-accuracy-20261203-replacement-visit-ttg-visit-region-correct-dec8-plan-v5/index-final.json",
+    "sha256": "12549fc2d982565fe9bbbef2983c23b99f1211d7ae5526036a09fb62ef95f1a6"
+  },
+  "declared": {
+    "process_cells": 36,
+    "cold": 1,
+    "warmup": 2,
+    "evaluation": 3,
+    "workflows_per_process": 6,
+    "max_business_HTTP": 540,
+    "native_deadline_seconds": 7200
+  },
+  "fixture_seed": 42,
+  "no_DROP": true,
+  "no_wait_injection": true,
+  "release_verified_new_duplicates": true,
+  "all_evidence_preserved_losslessly": true,
+  "old_study_evidence_untouched": true,
+  "actual_capacity": {
+    "disk_free": 170590208,
+    "tmpfs_free": 3683549184,
+    "MemAvailable": 30260170752,
+    "remote": {
+      "owner": "bed03b8a-cbda-4850-959b-7e56a6cd4e37",
+      "free_bytes": 21725609984,
+      "PG_bytes": 14234146844,
+      "archive_bytes": 1011103868
+    },
+    "owned_status": {
+      "passed": true,
+      "action": "status",
+      "owner": "bed03b8a-cbda-4850-959b-7e56a6cd4e37",
+      "root": "/home/baichuan/.local/share/ttg-cost-model-accuracy-20261203-bed03b8a",
+      "port": 55433,
+      "pg_status": 3,
+      "pidfile_exists": false,
+      "pid": null,
+      "free_bytes": 21725609984
+    }
+  },
+  "primary": "Mean of 3 evaluation full-workflow HTTP sums per process; arithmetic mean of 3 process means per mode; all vectors retained",
+  "scope": "JDrive255, DayTrader100 holdings/50 quotes, OpenMRS larger, original Keycloak attribute inheritance larger. Fixed committed runtime 55e707b25. Earlier compatible Deep90 and ERPNext/OpenFGA18 results separately audited, never pooled as extra repeats.",
+  "versions": {
+    "candidate": {
+      "plan": {
+        "path": "/run/user/1007/ttg-complete-dec9-remaining4-plan-v2/candidate-plan.json",
+        "sha256": "00018db3b810262af4df8fcda49eee119502d4a372fa31054ffa8b0948741ada"
+      },
+      "source": {
+        "path": "/run/user/1007/ttg-complete-dec9-remaining4-plan-v2/runtime-source.json",
+        "sha256": "54bc5065afcb5ea3ebbfc06eb0f3bf0571a8db83e837a08e3f6b4615c390a77c"
+      }
+    }
+  },
+  "replay_parent_original": {
+    "path": "/home/baichuan/jaseci/reproduction/visitweave-reformulator-20261211/replay-reference/parent-plan.original.json",
+    "sha256": "2cf551b6825f2d40b31e400898c923dc96806c0034b93a97cd59c51df3a54957"
+  },
+  "replay_only": true,
+  "visitweave_commit": "55e707b25de468329ed1a96618bed33056432915",
+  "runtime_diff": {
+    "path": "/dev/shm/visitweave-jdrive-reuse-20261213/compiler-fix-short-v1/source/compiler.patch",
+    "sha256": "04ca9693dd50cee2267b08c1134502a3a1c6d091047efd84fa534cd9b8899f47"
+  },
+  "wait_study": {
+    "switch": "ttg_block_wait",
+    "default": false,
+    "arms": [
+      "sequelize",
+      "reformulator",
+      "jac-off",
+      "jac-adaptive"
+    ],
+    "repeats": 3,
+    "counts": {
+      "cold": 1,
+      "warmup": 2,
+      "evaluation": 8
+    },
+    "extra_native_work": false
+  },
+  "compiler_fix_parent": {
+    "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-reformulator-suite-20261211/run-v1/source/plan.json",
+    "sha256": "a6dc21db395b7d3e255383e195c563f171949e5a10dc56b81d9280f360dffd45"
+  },
+  "compiler_fix_scope": [
+    "jac/jaclang/runtime/ttg_output_tree.py"
+  ]
+}

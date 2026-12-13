@@ -1,0 +1,28 @@
+{
+  "utc": "2026-12-13T07:19:12.529609+00:00",
+  "children": [
+    {
+      "pid": 742105,
+      "exit_code": 0
+    }
+  ],
+  "stopped": {
+    "passed": true,
+    "action": "stop",
+    "owner": "ee68818f-07ff-4bc3-8088-e15780b932bd",
+    "before": {
+      "pg_status": 3,
+      "pidfile_exists": false,
+      "pid": null,
+      "free_bytes": 16200376320
+    },
+    "after": {
+      "pg_status": 3,
+      "pidfile_exists": false,
+      "pid": null,
+      "free_bytes": 16200376320
+    }
+  },
+  "tunnel_exit": 0,
+  "guard_error": null
+}

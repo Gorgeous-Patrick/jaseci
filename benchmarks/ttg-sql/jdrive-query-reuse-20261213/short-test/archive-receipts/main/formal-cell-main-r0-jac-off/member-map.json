@@ -1,0 +1,217 @@
+{
+  "study": "visitweave-jdrive-reuse-20261213",
+  "owner": "ee68818f-07ff-4bc3-8088-e15780b932bd",
+  "sample": "/dev/shm/visitweave-jdrive-reuse-20261213/compiler-fix-short-v1/native/jdrive/main/formal-cell-main-r0-jac-off",
+  "members": [
+    {
+      "original_path": "/dev/shm/visitweave-jdrive-reuse-20261213/compiler-fix-short-v1/native/jdrive/main/formal-cell-main-r0-jac-off/analyze.log",
+      "member": "analyze.log",
+      "sha256": "2f827ddca42efd605532c6efb03b38c59bde9fd97dc56c44436cc68d85e71aaa",
+      "bytes": 61
+    },
+    {
+      "original_path": "/dev/shm/visitweave-jdrive-reuse-20261213/compiler-fix-short-v1/native/jdrive/main/formal-cell-main-r0-jac-off/block-evidence.json",
+      "member": "block-evidence.json",
+      "sha256": "d3ae9444cae109311002de0a887958b7bb85b6001b093523d7f191e388f37d71",
+      "bytes": 2944
+    },
+    {
+      "original_path": "/dev/shm/visitweave-jdrive-reuse-20261213/compiler-fix-short-v1/native/jdrive/main/formal-cell-main-r0-jac-off/gil-proof-747767.jsonl",
+      "member": "gil-proof-747767.jsonl",
+      "sha256": "a50005ccc47437c40fae41bb2d82a8c3a9f69e3b91d879348670bd1ec2aa89bf",
+      "bytes": 1417
+    },
+    {
+      "original_path": "/dev/shm/visitweave-jdrive-reuse-20261213/compiler-fix-short-v1/native/jdrive/main/formal-cell-main-r0-jac-off/gil-proof-747950.jsonl",
+      "member": "gil-proof-747950.jsonl",
+      "sha256": "725ce6873d3e6121d8e8457adb4937dd83d98915f448cc333bee247ba04629c3",
+      "bytes": 2565
+    },
+    {
+      "original_path": "/dev/shm/visitweave-jdrive-reuse-20261213/compiler-fix-short-v1/native/jdrive/main/formal-cell-main-r0-jac-off/gil-proof-748171.jsonl",
+      "member": "gil-proof-748171.jsonl",
+      "sha256": "3f915059e750382946c5c57a10f0738a8c9480f44f7fea511da227b8ae64cf02",
+      "bytes": 1130
+    },
+    {
+      "original_path": "/dev/shm/visitweave-jdrive-reuse-20261213/compiler-fix-short-v1/native/jdrive/main/formal-cell-main-r0-jac-off/http-raw.jsonl",
+      "member": "http-raw.jsonl",
+      "sha256": "5562202f8c54d996466da9fedbb8a43965190e0457e62930e1daba4eab9b650e",
+      "bytes": 1883624
+    },
+    {
+      "original_path": "/dev/shm/visitweave-jdrive-reuse-20261213/compiler-fix-short-v1/native/jdrive/main/formal-cell-main-r0-jac-off/http-receipts.jsonl",
+      "member": "http-receipts.jsonl",
+      "sha256": "ee7fc2a6a08bdad3744ffb17381fea3771e6f5981034d612573ffe5d9e6b09df",
+      "bytes": 31812
+    },
+    {
+      "original_path": "/dev/shm/visitweave-jdrive-reuse-20261213/compiler-fix-short-v1/native/jdrive/main/formal-cell-main-r0-jac-off/live-wire-1-747767.api.jsonl",
+      "member": "live-wire-1-747767.api.jsonl",
+      "sha256": "8ca8b2ffded29d08347c48e7246054e807fbe2936026f8978538bd11f2573680",
+      "bytes": 369650
+    },
+    {
+      "original_path": "/dev/shm/visitweave-jdrive-reuse-20261213/compiler-fix-short-v1/native/jdrive/main/formal-cell-main-r0-jac-off/live-wire-1-747767.startup.json",
+      "member": "live-wire-1-747767.startup.json",
+      "sha256": "8259ede0fdede84c092d3eacff4e758080fdd00970ab57c69f037cbdfa21d7b1",
+      "bytes": 197
+    },
+    {
+      "original_path": "/dev/shm/visitweave-jdrive-reuse-20261213/compiler-fix-short-v1/native/jdrive/main/formal-cell-main-r0-jac-off/live-wire-2-747950.api.jsonl",
+      "member": "live-wire-2-747950.api.jsonl",
+      "sha256": "0229de08eda4c257f2546e5de750b0e38374805392002005593c37e5f26a5dda",
+      "bytes": 3011421
+    },
+    {
+      "original_path": "/dev/shm/visitweave-jdrive-reuse-20261213/compiler-fix-short-v1/native/jdrive/main/formal-cell-main-r0-jac-off/live-wire-2-747950.startup.json",
+      "member": "live-wire-2-747950.startup.json",
+      "sha256": "7213e5af229110de577a31c7e82e13550dcc9f48a3626f3cadd7bf3917eeb7de",
+      "bytes": 197
+    },
+    {
+      "original_path": "/dev/shm/visitweave-jdrive-reuse-20261213/compiler-fix-short-v1/native/jdrive/main/formal-cell-main-r0-jac-off/live-wire-3-748171.api.jsonl",
+      "member": "live-wire-3-748171.api.jsonl",
+      "sha256": "79ae4e6d64a2b829da48f0bdb0e07020eba8fcc30690a4b9b932cdb6516ae313",
+      "bytes": 363162
+    },
+    {
+      "original_path": "/dev/shm/visitweave-jdrive-reuse-20261213/compiler-fix-short-v1/native/jdrive/main/formal-cell-main-r0-jac-off/live-wire-3-748171.startup.json",
+      "member": "live-wire-3-748171.startup.json",
+      "sha256": "113be7ae40346e369b179b9aa81c7db9db9d16160fd103551a34b9e06cb4f9d8",
+      "bytes": 197
+    },
+    {
+      "original_path": "/dev/shm/visitweave-jdrive-reuse-20261213/compiler-fix-short-v1/native/jdrive/main/formal-cell-main-r0-jac-off/metrics.json",
+      "member": "metrics.json",
+      "sha256": "49a719e6e2eb0988ca257f37ead322b94cabff8fde32a6504c280509d2b36a7a",
+      "bytes": 6151
+    },
+    {
+      "original_path": "/dev/shm/visitweave-jdrive-reuse-20261213/compiler-fix-short-v1/native/jdrive/main/formal-cell-main-r0-jac-off/requests.json",
+      "member": "requests.json",
+      "sha256": "ce3d58394d8f677582909e8f834fe3ed5fae9fea65204ee55d3e4253f35d35f0",
+      "bytes": 2789426
+    },
+    {
+      "original_path": "/dev/shm/visitweave-jdrive-reuse-20261213/compiler-fix-short-v1/native/jdrive/main/formal-cell-main-r0-jac-off/response-body-1-1.bin",
+      "member": "response-body-1-1.bin",
+      "sha256": "45bb42c2841c0c61c8df35f4494993b8807060d6d3db504c590f616ffe86e058",
+      "bytes": 192400
+    },
+    {
+      "original_path": "/dev/shm/visitweave-jdrive-reuse-20261213/compiler-fix-short-v1/native/jdrive/main/formal-cell-main-r0-jac-off/response-body-2-2.bin",
+      "member": "response-body-2-2.bin",
+      "sha256": "76d1466606f636460451a71ee7b52bda3514d13ca4214ee6b0ba65f0cd2346ce",
+      "bytes": 244026
+    },
+    {
+      "original_path": "/dev/shm/visitweave-jdrive-reuse-20261213/compiler-fix-short-v1/native/jdrive/main/formal-cell-main-r0-jac-off/response-body-2-3.bin",
+      "member": "response-body-2-3.bin",
+      "sha256": "cebb60dfce8227141a24bbd7b154fea14672488d260a2abe0e4f6275769dea6f",
+      "bytes": 244026
+    },
+    {
+      "original_path": "/dev/shm/visitweave-jdrive-reuse-20261213/compiler-fix-short-v1/native/jdrive/main/formal-cell-main-r0-jac-off/response-body-2-4.bin",
+      "member": "response-body-2-4.bin",
+      "sha256": "499f51bc48f9d0e5e9899e0af730a709bb2c13a1706541d9b81cd6c66cf8a47e",
+      "bytes": 244026
+    },
+    {
+      "original_path": "/dev/shm/visitweave-jdrive-reuse-20261213/compiler-fix-short-v1/native/jdrive/main/formal-cell-main-r0-jac-off/response-body-2-5.bin",
+      "member": "response-body-2-5.bin",
+      "sha256": "5b3f87a706433ee9f0d0851516bd348a286454cc3a8524e7659da4ff28a8ecaa",
+      "bytes": 244026
+    },
+    {
+      "original_path": "/dev/shm/visitweave-jdrive-reuse-20261213/compiler-fix-short-v1/native/jdrive/main/formal-cell-main-r0-jac-off/response-body-2-6.bin",
+      "member": "response-body-2-6.bin",
+      "sha256": "b5df27089bf116a1c36f8340dc25706365b1aa71434b93028e394502f01244b6",
+      "bytes": 244026
+    },
+    {
+      "original_path": "/dev/shm/visitweave-jdrive-reuse-20261213/compiler-fix-short-v1/native/jdrive/main/formal-cell-main-r0-jac-off/response-body-2-7.bin",
+      "member": "response-body-2-7.bin",
+      "sha256": "2b3bcb4a0f7a4c3deaf93d1d303210571786deed801d2b92ede77436229ef4a3",
+      "bytes": 244026
+    },
+    {
+      "original_path": "/dev/shm/visitweave-jdrive-reuse-20261213/compiler-fix-short-v1/native/jdrive/main/formal-cell-main-r0-jac-off/response-body-3-8.bin",
+      "member": "response-body-3-8.bin",
+      "sha256": "b1f9a813f65bbc304e23cf726790f8f3e2382aa70e6feae7b05e48f94c2fab4d",
+      "bytes": 192400
+    },
+    {
+      "original_path": "/dev/shm/visitweave-jdrive-reuse-20261213/compiler-fix-short-v1/native/jdrive/main/formal-cell-main-r0-jac-off/restart.json",
+      "member": "restart.json",
+      "sha256": "e47c294858c301e0da22dd8b0f3c7ef1f2dc7c78b4c8512171e07d1261418c93",
+      "bytes": 807
+    },
+    {
+      "original_path": "/dev/shm/visitweave-jdrive-reuse-20261213/compiler-fix-short-v1/native/jdrive/main/formal-cell-main-r0-jac-off/server-1-process-747767.events.jsonl",
+      "member": "server-1-process-747767.events.jsonl",
+      "sha256": "63cf705e356b42b4618dee90c4af1563d7ae96529f9024e0e2ee90c0fac338cf",
+      "bytes": 6335
+    },
+    {
+      "original_path": "/dev/shm/visitweave-jdrive-reuse-20261213/compiler-fix-short-v1/native/jdrive/main/formal-cell-main-r0-jac-off/server-1.log",
+      "member": "server-1.log",
+      "sha256": "8b29f161f2e14f26ed17b06a8368c283d9732004961470e4b8926f6fa3d3262b",
+      "bytes": 91799
+    },
+    {
+      "original_path": "/dev/shm/visitweave-jdrive-reuse-20261213/compiler-fix-short-v1/native/jdrive/main/formal-cell-main-r0-jac-off/server-2-process-747950.events.jsonl",
+      "member": "server-2-process-747950.events.jsonl",
+      "sha256": "6374470ef4ecfe89105870955a60331c4cbe841128097f9e1aabe9d0d3d18b40",
+      "bytes": 14812
+    },
+    {
+      "original_path": "/dev/shm/visitweave-jdrive-reuse-20261213/compiler-fix-short-v1/native/jdrive/main/formal-cell-main-r0-jac-off/server-2.log",
+      "member": "server-2.log",
+      "sha256": "8f02cef73933811fb17b0a8ac6bedb7bef8d2d8809744cd0f5a3b804acd28e9d",
+      "bytes": 281705
+    },
+    {
+      "original_path": "/dev/shm/visitweave-jdrive-reuse-20261213/compiler-fix-short-v1/native/jdrive/main/formal-cell-main-r0-jac-off/server-3-process-748171.events.jsonl",
+      "member": "server-3-process-748171.events.jsonl",
+      "sha256": "3881dab1a7859c55543c1ae8abe15774cde1120d35ef625c4c6ac9414a2c69dd",
+      "bytes": 4284
+    },
+    {
+      "original_path": "/dev/shm/visitweave-jdrive-reuse-20261213/compiler-fix-short-v1/native/jdrive/main/formal-cell-main-r0-jac-off/server-3.log",
+      "member": "server-3.log",
+      "sha256": "ccdc6b011b7fa1edc3d5cc502414699244bf0434a2b0a7514d6ca77b74cf417f",
+      "bytes": 91753
+    },
+    {
+      "original_path": "/dev/shm/visitweave-jdrive-reuse-20261213/compiler-fix-short-v1/native/jdrive/main/formal-cell-main-r0-jac-off/service-config-1.json",
+      "member": "service-config-1.json",
+      "sha256": "ab092f9630ded10d7dad08991fa3ab35489d6a36f48dd6c5062a3044db4a6e53",
+      "bytes": 207
+    },
+    {
+      "original_path": "/dev/shm/visitweave-jdrive-reuse-20261213/compiler-fix-short-v1/native/jdrive/main/formal-cell-main-r0-jac-off/service-config-2.json",
+      "member": "service-config-2.json",
+      "sha256": "ab092f9630ded10d7dad08991fa3ab35489d6a36f48dd6c5062a3044db4a6e53",
+      "bytes": 207
+    },
+    {
+      "original_path": "/dev/shm/visitweave-jdrive-reuse-20261213/compiler-fix-short-v1/native/jdrive/main/formal-cell-main-r0-jac-off/service-config-3.json",
+      "member": "service-config-3.json",
+      "sha256": "ab092f9630ded10d7dad08991fa3ab35489d6a36f48dd6c5062a3044db4a6e53",
+      "bytes": 207
+    },
+    {
+      "original_path": "/dev/shm/visitweave-jdrive-reuse-20261213/compiler-fix-short-v1/native/jdrive/main/formal-cell-main-r0-jac-off/summary.json",
+      "member": "summary.json",
+      "sha256": "c9bf7f28156bf67ce3263b96672a808977f56279c20535f4e2dac01d8d82ac7d",
+      "bytes": 17309
+    },
+    {
+      "original_path": "/dev/shm/visitweave-jdrive-reuse-20261213/compiler-fix-short-v1/native/jdrive/main/formal-cell-main-r0-jac-off/workflow-progress.json",
+      "member": "workflow-progress.json",
+      "sha256": "63bb844e1f56434220678a7515ab5710471e88cd878e85af12a44ef4b4d72e1c",
+      "bytes": 5123
+    }
+  ]
+}

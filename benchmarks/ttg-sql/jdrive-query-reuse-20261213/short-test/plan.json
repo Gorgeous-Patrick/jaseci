@@ -1,0 +1,83 @@
+{
+  "parent": {
+    "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-reformulator-suite-20261211/run-v1/source/plan.json",
+    "sha256": "a6dc21db395b7d3e255383e195c563f171949e5a10dc56b81d9280f360dffd45"
+  },
+  "runtime_plan": {
+    "path": "/dev/shm/visitweave-jdrive-reuse-20261213/compiler-fix-short-v1/source/plan.json",
+    "sha256": "e03f9c5e659264468f952483c831c42f2ef26af1a4c40b17bb40e188a537cc3c"
+  },
+  "harness": [
+    {
+      "path": "/home/baichuan/jaseci/reproduction/visitweave-jdrive-reuse-20261213/analyze.py",
+      "sha256": "bb0ea091e8fec81b5fb285d2adc0fe4e6cdef579f23260149f57c0f26576cfb9"
+    },
+    {
+      "path": "/home/baichuan/jaseci/reproduction/visitweave-jdrive-reuse-20261213/archive_agent.py",
+      "sha256": "fb0e14ed39dcb71a06b844c73e600ef022b26074851eeb32710ac457424fae84"
+    },
+    {
+      "path": "/home/baichuan/jaseci/reproduction/visitweave-jdrive-reuse-20261213/archive_cell.py",
+      "sha256": "2bf730a7832f295c8501f7fe369b58a63644d133b52c56bbaa5fb0b61d0ad599"
+    },
+    {
+      "path": "/home/baichuan/jaseci/reproduction/visitweave-jdrive-reuse-20261213/check_alias_fix.py",
+      "sha256": "0ca703dd07661c686930a46dbf1cf4ceb6271584173dbf804c202e389921a60c"
+    },
+    {
+      "path": "/home/baichuan/jaseci/reproduction/visitweave-jdrive-reuse-20261213/diagnose_fusion.py",
+      "sha256": "1856312b7ec4ef504eed297ef65b267c5cc4d36e648be418b5be49cc83d2f981"
+    },
+    {
+      "path": "/home/baichuan/jaseci/reproduction/visitweave-jdrive-reuse-20261213/experiment.py",
+      "sha256": "bcf12fbe6ebb27c996f6496a902f8deb2a0d72a7fe42fdaea558f9c487a2efdc"
+    },
+    {
+      "path": "/home/baichuan/jaseci/reproduction/visitweave-jdrive-reuse-20261213/jac_side.py",
+      "sha256": "c1424f1c9bf3e0b7a59278ea32caf18a4c6e1346c552b1f49b80aa2ce923082f"
+    },
+    {
+      "path": "/home/baichuan/jaseci/reproduction/visitweave-jdrive-reuse-20261213/remote_agent.py",
+      "sha256": "df00be5fe313636f399059c6ffe5c372afcc1a791145279eb18db93fc288076b"
+    },
+    {
+      "path": "/home/baichuan/jaseci/reproduction/visitweave-jdrive-reuse-20261213/remote_owned.py",
+      "sha256": "afeb16261dba3f704bce5e6a08f44750325b99bb5e63e0ddebf6ece5f8962d90"
+    },
+    {
+      "path": "/home/baichuan/jaseci/reproduction/visitweave-jdrive-reuse-20261213/short_fixed.py",
+      "sha256": "924902b4d5c1acafe7b68e1820fcff97338b489fcdb9435151361af30f0fc83c"
+    },
+    {
+      "path": "/home/baichuan/jaseci/reproduction/visitweave-jdrive-reuse-20261213/js/admin.js",
+      "sha256": "bf906e420f06f12efa913613bd89f9842826baf8df84ca0165ddb47305ead586"
+    },
+    {
+      "path": "/home/baichuan/jaseci/reproduction/visitweave-jdrive-reuse-20261213/js/monitor.js",
+      "sha256": "e819091aa5fcc8a6d1064d7a998abc4cffe6495420948142fca11bb2d4889f42"
+    }
+  ],
+  "runtime_changes": [
+    "jac/jaclang/runtime/ttg_output_tree.py"
+  ],
+  "counts": {
+    "pilot_cells": 3,
+    "main_cells": 9,
+    "main_processes_per_mode": 3,
+    "main_per_process": {
+      "cold": 1,
+      "warmup": 2,
+      "evaluation": 3
+    }
+  },
+  "resources": {
+    "new_root_bytes_cap": 419430400,
+    "tmpfs_free_floor": 268435456,
+    "cell_raw_cap": 134217728,
+    "cell_archive_cap": 33554432
+  },
+  "start": "2026-12-13T07:17:40.153717+00:00",
+  "pid": 740875,
+  "tmpfs_free_before": 736395264,
+  "DB_host": "clarity1"
+}

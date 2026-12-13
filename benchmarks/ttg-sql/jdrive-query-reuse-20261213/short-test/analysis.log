@@ -1,0 +1,50 @@
+{"arm": "jac-off", "repeat": 0, "mean_http_ms": 404.553188, "mean_drain_ms": 3.5849436666666668}
+{"arm": "jac-base-wait", "repeat": 0, "mean_http_ms": 110.66971699999999, "mean_drain_ms": 1.756627}
+{"arm": "jac-adaptive-wait", "repeat": 0, "mean_http_ms": 112.83418366666666, "mean_drain_ms": 1.7915013333333334}
+{"arm": "jac-base-wait", "repeat": 1, "mean_http_ms": 112.45852366666666, "mean_drain_ms": 1.7644806666666666}
+{"arm": "jac-adaptive-wait", "repeat": 1, "mean_http_ms": 110.669234, "mean_drain_ms": 1.8453006666666667}
+{"arm": "jac-off", "repeat": 1, "mean_http_ms": 405.5445873333333, "mean_drain_ms": 3.645905}
+{"arm": "jac-adaptive-wait", "repeat": 2, "mean_http_ms": 111.78801366666667, "mean_drain_ms": 1.8368090000000001}
+{"arm": "jac-off", "repeat": 2, "mean_http_ms": 399.78211699999997, "mean_drain_ms": 3.6165439999999998}
+{"arm": "jac-base-wait", "repeat": 2, "mean_http_ms": 110.92302000000001, "mean_drain_ms": 1.8007796666666667}
+{
+  "jac-adaptive-wait": {
+    "mean_ms": 111.76381044444445,
+    "process_means_ms": [
+      112.83418366666666,
+      110.669234,
+      111.78801366666667
+    ],
+    "min_ms": 110.669234,
+    "max_ms": 112.83418366666666,
+    "mean_drain_ms": 1.824537,
+    "vs_off_pct": -72.28721351119394,
+    "speedup_vs_off": 3.6084426241436485
+  },
+  "jac-base-wait": {
+    "mean_ms": 111.35042022222223,
+    "process_means_ms": [
+      110.66971699999999,
+      112.45852366666666,
+      110.92302000000001
+    ],
+    "min_ms": 110.66971699999999,
+    "max_ms": 112.45852366666666,
+    "mean_drain_ms": 1.7739624444444444,
+    "vs_off_pct": -72.38971712948906,
+    "speedup_vs_off": 3.6218390253004102
+  },
+  "jac-off": {
+    "mean_ms": 403.2932974444444,
+    "process_means_ms": [
+      404.553188,
+      405.5445873333333,
+      399.78211699999997
+    ],
+    "min_ms": 399.78211699999997,
+    "max_ms": 405.5445873333333,
+    "mean_drain_ms": 3.6157975555555555,
+    "vs_off_pct": 0.0,
+    "speedup_vs_off": 1.0
+  }
+}

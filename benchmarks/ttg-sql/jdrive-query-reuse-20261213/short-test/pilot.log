@@ -1,0 +1,3 @@
+{"completed": 1, "total": 3, "cell": "formal-cell-pilot-r0-jac-off", "passed": true}
+{"completed": 2, "total": 3, "cell": "formal-cell-pilot-r0-jac-base-wait", "passed": true}
+{"completed": 3, "total": 3, "cell": "formal-cell-pilot-r0-jac-adaptive-wait", "passed": true}

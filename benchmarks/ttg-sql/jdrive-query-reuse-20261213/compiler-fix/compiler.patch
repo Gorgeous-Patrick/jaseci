@@ -1,0 +1,78 @@
+--- before/ttg_output_tree.py
++++ after/ttg_output_tree.py
+@@ -60,6 +60,52 @@
+     return dict(hops=[[edge, target, direction]], predicates=predicates)
+ 
+ 
++def _traversal_read_aliases(items, suffix):
++    """Resolve single-definition local reads without rewriting the native AST.
++
++    Only top-level graph-query assignments used by a trailing visit qualify.
++    Every occurrence of their result must be the definition, a later loop
++    collection or a trailing visit target. Rebinding, escape, mutation, indexing
++    and conditional definitions therefore decline. The remaining loop/output
++    bodies still require the ordinary closed effect and runtime ownership proof.
++    """
++    from jaclang.compiler.frontend import unitree as u
++    wanted = {v.target.value for v in items[suffix:]
++              if isinstance(v.target, u.Name)}
++    bindings, definitions, allowed = {}, set(), set()
++    for index, stmt in enumerate(items[:suffix]):
++        if (isinstance(stmt, u.Assignment) and len(stmt.target) == 1
++                and isinstance(stmt.target[0], u.Name)
++                and stmt.target[0].value in wanted
++                and isinstance(stmt.value, u.EdgeRefTrailer)
++                and stmt.aug_op is None):
++            name = stmt.target[0].value
++            if name in bindings or name in ('here', 'self'):
++                raise ValueError('Traversal read alias is not single-definition')
++            bindings[name] = (index, stmt.value)
++            definitions.add(id(stmt)); allowed.add(id(stmt.target[0]))
++    if wanted - bindings.keys():
++        raise ValueError('Visit alias lacks an unconditional graph read')
++    for index, stmt in enumerate(items):
++        use = (stmt.collection if isinstance(stmt, u.InForStmt)
++               else stmt.target if index >= suffix and isinstance(stmt, u.VisitStmt)
++               else None)
++        if isinstance(use, u.Name) and use.value in bindings:
++            if index <= bindings[use.value][0]:
++                raise ValueError('Traversal read alias used before definition')
++            allowed.add(id(use))
++        for name in stmt.get_all_sub_nodes(u.Name):
++            if name.value in bindings and id(name) not in allowed:
++                raise ValueError('Traversal read alias is modified or escapes')
++
++    def resolve(node, allow_untyped_edge=False):
++        if isinstance(node, u.Name) and node.value in bindings:
++            node = bindings[node.value][1]
++        return path_spec(node, allow_untyped_edge=allow_untyped_edge)
++
++    return [s for s in items[:suffix] if id(s) not in definitions], resolve
++
++
+ def compile_effect_certificate(arch):
+     """Separate native outputs from the whole walker's deterministic reads.
+ 
+@@ -101,11 +147,12 @@
+             source_type = trigger(ability)
+             suffix = len(items)
+             while suffix and isinstance(items[suffix - 1], u.VisitStmt): suffix -= 1
++            output_items, read_path = _traversal_read_aliases(items, suffix)
+             visits = []
+             for visit in items[suffix:]:
+                 if visit.else_body is not None or visit.insert_loc is not None:
+                     raise ValueError('Conditional/reordered visit')
+-                spec = path_spec(visit.target, allow_untyped_edge=True)
++                spec = read_path(visit.target, allow_untyped_edge=True)
+                 if spec['hops'][0][1] not in types:
+                     raise ValueError('Traversal leaves certified dispatch closure')
+                 rule = dict(rule_id=len(rules), ability=ability.py_resolve_name(),
+@@ -121,7 +168,7 @@
+                 return rule
+             has_leaf = not visits and any(isinstance(s, u.Assignment)
+                 and isinstance(s.value, u.EdgeRefTrailer) for s in items)
+-            summary = summarize_output_statements(items[:suffix], _text, path_spec,
++            summary = summarize_output_statements(output_items, _text, read_path,
+                 {k: visits[0][k] for k in ('hops', 'predicates')} if len(visits) == 1 else None,
+                 leaf_access=leaf_access if has_leaf else None)
+             for name, fields in summary.get('leaf_fields', {}).items():

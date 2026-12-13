@@ -1,0 +1,123 @@
+{
+  "passed": true,
+  "study": "visitweave-jdrive-reuse-20261213",
+  "owner": "ee68818f-07ff-4bc3-8088-e15780b932bd",
+  "sample": "/dev/shm/visitweave-jdrive-reuse-20261213/compiler-fix-short-v1/native/jdrive/pilot/formal-cell-pilot-r0-jac-base-wait",
+  "archive": {
+    "remote_path": "/home/baichuan/.local/share/visitweave-jdrive-reuse-20261213-ee68818f/archives/formal-cell-pilot-r0-jac-base-wait-dca4bfa689404e9791b2a034b234b2ba.tar.gz",
+    "owner": "ee68818f-07ff-4bc3-8088-e15780b932bd",
+    "sha256": "ae57bc14ffe7208e6739ebd8ab94818afc1a4f36bdf900ae5e611759596a8bf6",
+    "bytes": 963373
+  },
+  "member_map": {
+    "path": "/dev/shm/visitweave-jdrive-reuse-20261213/compiler-fix-short-v1/native/jdrive/archives/pilot/formal-cell-pilot-r0-jac-base-wait/member-map.json",
+    "sha256": "0e7f1aef9f77e948ad29166ab2e6e3cb7de23dedc0e2e5a9fb7d6d6aeaba46d1",
+    "bytes": 11384
+  },
+  "summary_archive": {
+    "archive": {
+      "remote_path": "/home/baichuan/.local/share/visitweave-jdrive-reuse-20261213-ee68818f/archives/formal-cell-pilot-r0-jac-base-wait-dca4bfa689404e9791b2a034b234b2ba.tar.gz",
+      "owner": "ee68818f-07ff-4bc3-8088-e15780b932bd",
+      "sha256": "ae57bc14ffe7208e6739ebd8ab94818afc1a4f36bdf900ae5e611759596a8bf6",
+      "bytes": 963373
+    },
+    "original_path": "/dev/shm/visitweave-jdrive-reuse-20261213/compiler-fix-short-v1/native/jdrive/pilot/formal-cell-pilot-r0-jac-base-wait/summary.json",
+    "member": "summary.json",
+    "sha256": "003170dbfeee00dcecbdc5617f4a6ea09663fd2f29a167e2a3d591373603e5ea",
+    "bytes": 19985
+  },
+  "status": {
+    "path": "/dev/shm/visitweave-jdrive-reuse-20261213/compiler-fix-short-v1/native/jdrive/pilot/formal-cell-pilot-r0-jac-base-wait/summary-status.json",
+    "sha256": "dc7ed3ef8af7a80037fa3759480e3cce4ba99eba1c06240858a99f0f07f1154f",
+    "bytes": 5595
+  },
+  "remote_upload": {
+    "passed": true,
+    "action": "upload",
+    "owner": "ee68818f-07ff-4bc3-8088-e15780b932bd",
+    "path": "/home/baichuan/.local/share/visitweave-jdrive-reuse-20261213-ee68818f/archives/formal-cell-pilot-r0-jac-base-wait-dca4bfa689404e9791b2a034b234b2ba.tar.gz",
+    "sha256": "ae57bc14ffe7208e6739ebd8ab94818afc1a4f36bdf900ae5e611759596a8bf6",
+    "bytes": 963373,
+    "capacity": {
+      "owned_roots": 2,
+      "archive_bytes_before": 28912024,
+      "incoming_bytes": 963373,
+      "cumulative_cap": 2147483648,
+      "free_before": 16199000064,
+      "free_floor": 10737418240
+    }
+  },
+  "remote_full_readback": {
+    "passed": true,
+    "action": "verify",
+    "owner": "ee68818f-07ff-4bc3-8088-e15780b932bd",
+    "path": "/home/baichuan/.local/share/visitweave-jdrive-reuse-20261213-ee68818f/archives/formal-cell-pilot-r0-jac-base-wait-dca4bfa689404e9791b2a034b234b2ba.tar.gz",
+    "sha256": "ae57bc14ffe7208e6739ebd8ab94818afc1a4f36bdf900ae5e611759596a8bf6",
+    "bytes": 963373,
+    "member_count": 34,
+    "uncompressed_bytes": 7371942,
+    "full_member_readback": true
+  },
+  "independent_download": {
+    "passed": true,
+    "bytes": 963373,
+    "sha256": "ae57bc14ffe7208e6739ebd8ab94818afc1a4f36bdf900ae5e611759596a8bf6",
+    "independent_ssh_readback": true
+  },
+  "public_bytes": 7371942,
+  "release_paths": [
+    "/dev/shm/visitweave-jdrive-reuse-20261213/compiler-fix-short-v1/native/jdrive/pilot/formal-cell-pilot-r0-jac-base-wait/analyze.log",
+    "/dev/shm/visitweave-jdrive-reuse-20261213/compiler-fix-short-v1/native/jdrive/pilot/formal-cell-pilot-r0-jac-base-wait/block-evidence.json",
+    "/dev/shm/visitweave-jdrive-reuse-20261213/compiler-fix-short-v1/native/jdrive/pilot/formal-cell-pilot-r0-jac-base-wait/gil-proof-746167.jsonl",
+    "/dev/shm/visitweave-jdrive-reuse-20261213/compiler-fix-short-v1/native/jdrive/pilot/formal-cell-pilot-r0-jac-base-wait/gil-proof-746347.jsonl",
+    "/dev/shm/visitweave-jdrive-reuse-20261213/compiler-fix-short-v1/native/jdrive/pilot/formal-cell-pilot-r0-jac-base-wait/gil-proof-746519.jsonl",
+    "/dev/shm/visitweave-jdrive-reuse-20261213/compiler-fix-short-v1/native/jdrive/pilot/formal-cell-pilot-r0-jac-base-wait/http-raw.jsonl",
+    "/dev/shm/visitweave-jdrive-reuse-20261213/compiler-fix-short-v1/native/jdrive/pilot/formal-cell-pilot-r0-jac-base-wait/http-receipts.jsonl",
+    "/dev/shm/visitweave-jdrive-reuse-20261213/compiler-fix-short-v1/native/jdrive/pilot/formal-cell-pilot-r0-jac-base-wait/live-wire-1-746167.api.jsonl",
+    "/dev/shm/visitweave-jdrive-reuse-20261213/compiler-fix-short-v1/native/jdrive/pilot/formal-cell-pilot-r0-jac-base-wait/live-wire-1-746167.startup.json",
+    "/dev/shm/visitweave-jdrive-reuse-20261213/compiler-fix-short-v1/native/jdrive/pilot/formal-cell-pilot-r0-jac-base-wait/live-wire-2-746347.api.jsonl",
+    "/dev/shm/visitweave-jdrive-reuse-20261213/compiler-fix-short-v1/native/jdrive/pilot/formal-cell-pilot-r0-jac-base-wait/live-wire-2-746347.batch.jsonl",
+    "/dev/shm/visitweave-jdrive-reuse-20261213/compiler-fix-short-v1/native/jdrive/pilot/formal-cell-pilot-r0-jac-base-wait/live-wire-2-746347.startup.json",
+    "/dev/shm/visitweave-jdrive-reuse-20261213/compiler-fix-short-v1/native/jdrive/pilot/formal-cell-pilot-r0-jac-base-wait/live-wire-3-746519.api.jsonl",
+    "/dev/shm/visitweave-jdrive-reuse-20261213/compiler-fix-short-v1/native/jdrive/pilot/formal-cell-pilot-r0-jac-base-wait/live-wire-3-746519.startup.json",
+    "/dev/shm/visitweave-jdrive-reuse-20261213/compiler-fix-short-v1/native/jdrive/pilot/formal-cell-pilot-r0-jac-base-wait/metrics.json",
+    "/dev/shm/visitweave-jdrive-reuse-20261213/compiler-fix-short-v1/native/jdrive/pilot/formal-cell-pilot-r0-jac-base-wait/requests.json",
+    "/dev/shm/visitweave-jdrive-reuse-20261213/compiler-fix-short-v1/native/jdrive/pilot/formal-cell-pilot-r0-jac-base-wait/response-body-1-1.bin",
+    "/dev/shm/visitweave-jdrive-reuse-20261213/compiler-fix-short-v1/native/jdrive/pilot/formal-cell-pilot-r0-jac-base-wait/response-body-2-2.bin",
+    "/dev/shm/visitweave-jdrive-reuse-20261213/compiler-fix-short-v1/native/jdrive/pilot/formal-cell-pilot-r0-jac-base-wait/response-body-2-3.bin",
+    "/dev/shm/visitweave-jdrive-reuse-20261213/compiler-fix-short-v1/native/jdrive/pilot/formal-cell-pilot-r0-jac-base-wait/response-body-2-4.bin",
+    "/dev/shm/visitweave-jdrive-reuse-20261213/compiler-fix-short-v1/native/jdrive/pilot/formal-cell-pilot-r0-jac-base-wait/response-body-2-5.bin",
+    "/dev/shm/visitweave-jdrive-reuse-20261213/compiler-fix-short-v1/native/jdrive/pilot/formal-cell-pilot-r0-jac-base-wait/response-body-3-6.bin",
+    "/dev/shm/visitweave-jdrive-reuse-20261213/compiler-fix-short-v1/native/jdrive/pilot/formal-cell-pilot-r0-jac-base-wait/restart.json",
+    "/dev/shm/visitweave-jdrive-reuse-20261213/compiler-fix-short-v1/native/jdrive/pilot/formal-cell-pilot-r0-jac-base-wait/server-1-process-746167.events.jsonl",
+    "/dev/shm/visitweave-jdrive-reuse-20261213/compiler-fix-short-v1/native/jdrive/pilot/formal-cell-pilot-r0-jac-base-wait/server-1.log",
+    "/dev/shm/visitweave-jdrive-reuse-20261213/compiler-fix-short-v1/native/jdrive/pilot/formal-cell-pilot-r0-jac-base-wait/server-2-process-746347.events.jsonl",
+    "/dev/shm/visitweave-jdrive-reuse-20261213/compiler-fix-short-v1/native/jdrive/pilot/formal-cell-pilot-r0-jac-base-wait/server-2.log",
+    "/dev/shm/visitweave-jdrive-reuse-20261213/compiler-fix-short-v1/native/jdrive/pilot/formal-cell-pilot-r0-jac-base-wait/server-3-process-746519.events.jsonl",
+    "/dev/shm/visitweave-jdrive-reuse-20261213/compiler-fix-short-v1/native/jdrive/pilot/formal-cell-pilot-r0-jac-base-wait/server-3.log",
+    "/dev/shm/visitweave-jdrive-reuse-20261213/compiler-fix-short-v1/native/jdrive/pilot/formal-cell-pilot-r0-jac-base-wait/service-config-1.json",
+    "/dev/shm/visitweave-jdrive-reuse-20261213/compiler-fix-short-v1/native/jdrive/pilot/formal-cell-pilot-r0-jac-base-wait/service-config-2.json",
+    "/dev/shm/visitweave-jdrive-reuse-20261213/compiler-fix-short-v1/native/jdrive/pilot/formal-cell-pilot-r0-jac-base-wait/service-config-3.json",
+    "/dev/shm/visitweave-jdrive-reuse-20261213/compiler-fix-short-v1/native/jdrive/pilot/formal-cell-pilot-r0-jac-base-wait/summary.json",
+    "/dev/shm/visitweave-jdrive-reuse-20261213/compiler-fix-short-v1/native/jdrive/pilot/formal-cell-pilot-r0-jac-base-wait/workflow-progress.json"
+  ],
+  "local_archive": {
+    "path": "/dev/shm/visitweave-jdrive-reuse-20261213/compiler-fix-short-v1/native/jdrive/archives/pilot/formal-cell-pilot-r0-jac-base-wait/formal-cell-pilot-r0-jac-base-wait-dca4bfa689404e9791b2a034b234b2ba.tar.gz",
+    "sha256": "ae57bc14ffe7208e6739ebd8ab94818afc1a4f36bdf900ae5e611759596a8bf6",
+    "bytes": 963373
+  },
+  "started_monotonic": 5682762.873570022,
+  "utc": 1797146393.9957569,
+  "source": {
+    "archive_cell.py": {
+      "path": "/home/baichuan/jaseci/reproduction/visitweave-jdrive-reuse-20261213/archive_cell.py",
+      "sha256": "2bf730a7832f295c8501f7fe369b58a63644d133b52c56bbaa5fb0b61d0ad599",
+      "bytes": 9615
+    },
+    "archive_agent.py": {
+      "path": "/home/baichuan/jaseci/reproduction/visitweave-jdrive-reuse-20261213/archive_agent.py",
+      "sha256": "fb0e14ed39dcb71a06b844c73e600ef022b26074851eeb32710ac457424fae84",
+      "bytes": 4797
+    }
+  }
+}

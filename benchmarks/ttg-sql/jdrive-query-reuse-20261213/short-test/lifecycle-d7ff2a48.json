@@ -1,0 +1,132 @@
+{
+  "utc": "2026-12-13T07:23:08.089995+00:00",
+  "children": [
+    {
+      "pid": 747767,
+      "exit_code": 0
+    },
+    {
+      "pid": 747950,
+      "exit_code": 0
+    },
+    {
+      "pid": 748171,
+      "exit_code": 0
+    },
+    {
+      "pid": 748413,
+      "exit_code": 0
+    },
+    {
+      "pid": 748750,
+      "exit_code": 0
+    },
+    {
+      "pid": 749043,
+      "exit_code": 0
+    },
+    {
+      "pid": 749274,
+      "exit_code": 0
+    },
+    {
+      "pid": 749474,
+      "exit_code": 0
+    },
+    {
+      "pid": 749665,
+      "exit_code": 0
+    },
+    {
+      "pid": 749907,
+      "exit_code": 0
+    },
+    {
+      "pid": 750205,
+      "exit_code": 0
+    },
+    {
+      "pid": 750372,
+      "exit_code": 0
+    },
+    {
+      "pid": 751440,
+      "exit_code": 0
+    },
+    {
+      "pid": 751629,
+      "exit_code": 0
+    },
+    {
+      "pid": 751805,
+      "exit_code": 0
+    },
+    {
+      "pid": 752036,
+      "exit_code": 0
+    },
+    {
+      "pid": 752387,
+      "exit_code": 0
+    },
+    {
+      "pid": 752630,
+      "exit_code": 0
+    },
+    {
+      "pid": 752859,
+      "exit_code": 0
+    },
+    {
+      "pid": 753043,
+      "exit_code": 0
+    },
+    {
+      "pid": 753210,
+      "exit_code": 0
+    },
+    {
+      "pid": 753451,
+      "exit_code": 0
+    },
+    {
+      "pid": 753633,
+      "exit_code": 0
+    },
+    {
+      "pid": 754007,
+      "exit_code": 0
+    },
+    {
+      "pid": 754236,
+      "exit_code": 0
+    },
+    {
+      "pid": 754419,
+      "exit_code": 0
+    },
+    {
+      "pid": 754588,
+      "exit_code": 0
+    }
+  ],
+  "stopped": {
+    "passed": true,
+    "action": "stop",
+    "owner": "ee68818f-07ff-4bc3-8088-e15780b932bd",
+    "before": {
+      "pg_status": 3,
+      "pidfile_exists": false,
+      "pid": null,
+      "free_bytes": 16184496128
+    },
+    "after": {
+      "pg_status": 3,
+      "pidfile_exists": false,
+      "pid": null,
+      "free_bytes": 16184496128
+    }
+  },
+  "tunnel_exit": 0,
+  "guard_error": null
+}

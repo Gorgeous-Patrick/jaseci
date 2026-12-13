@@ -1,0 +1,24 @@
+{
+  "rows": [
+    {
+      "kind": "EdgeAnchor",
+      "arch_type": "Contains",
+      "arch_module": "server",
+      "n": 255
+    },
+    {
+      "kind": "NodeAnchor",
+      "arch_type": "Folder",
+      "arch_module": "server",
+      "n": 255
+    },
+    {
+      "kind": "NodeAnchor",
+      "arch_type": "Root",
+      "arch_module": "jaclang.runtime.archetype",
+      "n": 5
+    }
+  ],
+  "rowCount": 3,
+  "command": "SELECT"
+}

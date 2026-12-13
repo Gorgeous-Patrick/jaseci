@@ -1,0 +1,54 @@
+[
+  {
+    "stage": "prepare",
+    "pid": 741040,
+    "command": [
+      "/home/baichuan/.pyenv/versions/3.12.11/bin/python3",
+      "-B",
+      "/home/baichuan/jaseci/reproduction/visitweave-jdrive-reuse-20261213/experiment.py",
+      "prepare",
+      "--task",
+      "/dev/shm/visitweave-jdrive-reuse-20261213/compiler-fix-short-v1/native/jdrive",
+      "--case",
+      "jdrive255",
+      "--runtime-plan",
+      "/dev/shm/visitweave-jdrive-reuse-20261213/compiler-fix-short-v1/source/plan.json"
+    ],
+    "started": "2026-12-13T07:17:40.154112+00:00",
+    "log": "/dev/shm/visitweave-jdrive-reuse-20261213/compiler-fix-short-v1/prepare.log",
+    "exit_code": 0,
+    "finished": "2026-12-13T07:19:15.156052+00:00"
+  },
+  {
+    "stage": "pilot",
+    "pid": 744556,
+    "command": [
+      "/home/baichuan/.pyenv/versions/3.12.11/bin/python3",
+      "-B",
+      "/home/baichuan/jaseci/reproduction/visitweave-jdrive-reuse-20261213/experiment.py",
+      "pilot",
+      "--task",
+      "/dev/shm/visitweave-jdrive-reuse-20261213/compiler-fix-short-v1/native/jdrive"
+    ],
+    "started": "2026-12-13T07:19:15.966530+00:00",
+    "log": "/dev/shm/visitweave-jdrive-reuse-20261213/compiler-fix-short-v1/pilot.log",
+    "exit_code": 0,
+    "finished": "2026-12-13T07:20:15.968101+00:00"
+  },
+  {
+    "stage": "main",
+    "pid": 747711,
+    "command": [
+      "/home/baichuan/.pyenv/versions/3.12.11/bin/python3",
+      "-B",
+      "/home/baichuan/jaseci/reproduction/visitweave-jdrive-reuse-20261213/experiment.py",
+      "main",
+      "--task",
+      "/dev/shm/visitweave-jdrive-reuse-20261213/compiler-fix-short-v1/native/jdrive"
+    ],
+    "started": "2026-12-13T07:20:16.783582+00:00",
+    "log": "/dev/shm/visitweave-jdrive-reuse-20261213/compiler-fix-short-v1/main.log",
+    "exit_code": 0,
+    "finished": "2026-12-13T07:23:11.787160+00:00"
+  }
+]

@@ -1,0 +1,66 @@
+{
+  "passed": true,
+  "native_business_runs": 0,
+  "test_count": 62,
+  "sources": [
+    {
+      "path": "jac-ttg/jac/jaclang/runtime/ttg_output_tree.py",
+      "sha256": "20932b836be042217edc0d97eada1af229eef107af5f071b4f226dd25ad45605"
+    },
+    {
+      "path": "jac-ttg/jac/tests/runtimelib/test_ttg_output_tree_aliases.py",
+      "sha256": "fdc9e4cf1c8954e5ab6175e78682c46ccb558b6307a152f6e091737d461342ee"
+    },
+    {
+      "path": "reproduction/visitweave-jdrive-reuse-20261213/check_alias_fix.py",
+      "sha256": "0ca703dd07661c686930a46dbf1cf4ceb6271584173dbf804c202e389921a60c"
+    }
+  ],
+  "files": [
+    {
+      "path": "REPORT-zh.md",
+      "sha256": "b33ff9f3f08cd3a832ee406be1918b84d5375c3e226e53a7e7bf69de6b55f26e",
+      "bytes": 3803
+    },
+    {
+      "path": "compiler.patch",
+      "sha256": "04ca9693dd50cee2267b08c1134502a3a1c6d091047efd84fa534cd9b8899f47",
+      "bytes": 4179
+    },
+    {
+      "path": "jdrive-check.json",
+      "sha256": "c8ae0292852cbd0458f7562159a5545b524c34fd3a76e533f07ce1430ebd6e94",
+      "bytes": 10656
+    },
+    {
+      "path": "jdrive-check.log",
+      "sha256": "347accca51b8eb9e305460b17f3ce8da544e55deed5982026374c4d04cbbdeb2",
+      "bytes": 573
+    },
+    {
+      "path": "source/check_alias_fix.py",
+      "sha256": "0ca703dd07661c686930a46dbf1cf4ceb6271584173dbf804c202e389921a60c",
+      "bytes": 2502
+    },
+    {
+      "path": "source/test_ttg_output_tree_aliases.py",
+      "sha256": "fdc9e4cf1c8954e5ab6175e78682c46ccb558b6307a152f6e091737d461342ee",
+      "bytes": 5772
+    },
+    {
+      "path": "source/ttg_output_tree.py",
+      "sha256": "20932b836be042217edc0d97eada1af229eef107af5f071b4f226dd25ad45605",
+      "bytes": 46318
+    },
+    {
+      "path": "tests-v1-fixture-errors.log",
+      "sha256": "d66d1cbfe61db1c53b7e8102bebdf7ced729119101eaa5ad0ca2cf312e0b3f61",
+      "bytes": 13030
+    },
+    {
+      "path": "tests-v2.log",
+      "sha256": "96af49171bfddfdef74af495a5e4d19bc1f983ba9d86cc72e139a411cd856ca3",
+      "bytes": 10228
+    }
+  ]
+}

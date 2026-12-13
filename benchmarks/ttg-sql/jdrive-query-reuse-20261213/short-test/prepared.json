@@ -1,0 +1,122 @@
+{
+  "case_id": "jdrive255",
+  "database": "vwref_7889568db2d54633afd38ed3",
+  "prepared": {
+    "case": {
+      "case_id": "jdrive255",
+      "family": "current",
+      "scale": "255",
+      "parameters": {
+        "case_id": "jdrive255",
+        "app": "jdrive",
+        "walker": "VisibleFolderTree"
+      }
+    },
+    "source_dir": "/dev/shm/visitweave-jdrive-reuse-20261213/compiler-fix-short-v1/native/jdrive/formal-fixture-app",
+    "environment": {
+      "TTG_DATASET": "/dev/shm/visitweave-jdrive-reuse-20261213/compiler-fix-short-v1/native/jdrive/formal-fixture-app/dataset"
+    },
+    "fixture_metadata": {
+      "family": "current",
+      "counts": {
+        "domain_nodes": 255,
+        "directed_edges": 255
+      },
+      "fixture": {
+        "path": "/dev/shm/visitweave-jdrive-reuse-20261213/compiler-fix-short-v1/native/jdrive/formal-fixture-app/dataset/fixture.json",
+        "sha256": "e55a304d91779d3ed0a7b6f17a8245fc7483e90838610c915639f2e20b1d5b15"
+      },
+      "sources": [
+        {
+          "path": "/home/baichuan/jaseci/reproduction/ttg-app-performance/suite-final-20261030-v1/originals/jdrive/server.jac",
+          "sha256": "10a7f455d7ad63c44a05e7b3667d76f017f717968e6a89bae76cdcccd5859942"
+        },
+        {
+          "path": "/home/baichuan/jaseci/reproduction/ttg-app-performance/suite-final-20261030-v1/originals/jdrive/server.impl.jac",
+          "sha256": "0ffa9c18875036ed0eeabd40e59d94c076db7ea36601ed405be36477c2dac731"
+        },
+        {
+          "path": "/home/baichuan/jaseci/reproduction/ttg-probability-bench-20261202/app/native_seed.py",
+          "sha256": "106f1151fb341fe92bb10a4804e18adea3cc777d73c7abbaea313bd3e179d9ba"
+        }
+      ],
+      "fixture_helper": {
+        "path": "/home/baichuan/jaseci/reproduction/ttg-sqlblock-performance-20261203/jdrive_fixture.py",
+        "sha256": "062fc917012fd56a46d3c4cd77226a628e10d449b83348fd7c8156bfe603f891"
+      },
+      "oracle": {
+        "path": "/home/baichuan/jaseci/reproduction/ttg-probability-bench-20261202/oracle.py",
+        "sha256": "276459c4241a1557a27725f943043e241751cd58669765aceda64d64a32b8fb7"
+      },
+      "wire_oracle": {
+        "path": "/home/baichuan/jaseci/reproduction/ttg-sqlblock-regression-20261203/fixtures.py",
+        "sha256": "ad60b74f4b6d7256290d0d73e0fce74a15fa97d49661747774988a3c5780ef1f"
+      },
+      "setup_source": {
+        "path": "/home/baichuan/jaseci/reproduction/ttg-sqlblock-regression-20261203/prepare.py",
+        "sha256": "f8b376df20d76a59b96f7ac27f38fb60af81d31a8130dbc06a07004ee2844eb8"
+      },
+      "seed": 42,
+      "application_patch": {
+        "original": {
+          "path": "/dev/shm/visitweave-jdrive-reuse-20261213/compiler-fix-short-v1/native/jdrive/formal-fixture-app/server.impl.jac",
+          "sha256": "0ffa9c18875036ed0eeabd40e59d94c076db7ea36601ed405be36477c2dac731"
+        },
+        "patched": {
+          "path": "/dev/shm/visitweave-jdrive-reuse-20261213/compiler-fix-short-v1/native/jdrive/formal-fixture-app/server.impl.jac",
+          "sha256": "f706c9f25173a4013c63ca0df4a6bc39c4c3cbbc1b5dacdf84779af617ee5387"
+        },
+        "patch_source": {
+          "path": "/home/baichuan/jaseci/reproduction/visitweave-jdrive-reuse-20261213/app/server.impl.jac",
+          "sha256": "f706c9f25173a4013c63ca0df4a6bc39c4c3cbbc1b5dacdf84779af617ee5387"
+        },
+        "change": "Reuse one ordered child Access for bookkeeping and visit"
+      }
+    },
+    "operations": [
+      {
+        "op_id": "jdrive255/read",
+        "walker": "VisibleFolderTree",
+        "body": {},
+        "target_key": "folder:0"
+      }
+    ],
+    "reference_scope": "Existing independent oracles; runtime compiler coverage remains separately assessed"
+  },
+  "catalog": {
+    "path": "/dev/shm/visitweave-jdrive-reuse-20261213/compiler-fix-short-v1/native/jdrive/catalog.json",
+    "sha256": "d732aae3db2ab40baca7b8716bf9eefde43c793440d6afafd450a316f26458fc"
+  },
+  "configs": {
+    "off": "/dev/shm/visitweave-jdrive-reuse-20261213/compiler-fix-short-v1/native/jdrive/private/off.toml",
+    "base-wait": "/dev/shm/visitweave-jdrive-reuse-20261213/compiler-fix-short-v1/native/jdrive/private/base-wait.toml",
+    "adaptive-wait": "/dev/shm/visitweave-jdrive-reuse-20261213/compiler-fix-short-v1/native/jdrive/private/adaptive-wait.toml"
+  },
+  "version": {
+    "path": "/dev/shm/visitweave-jdrive-reuse-20261213/compiler-fix-short-v1/native/jdrive/version.json",
+    "sha256": "d870504bf67e309a4bec92442bde31355eca23e3fe75f82c59aa34dc1c72190a"
+  },
+  "fixture_seed": 42,
+  "visitweave_commit": "55e707b25de468329ed1a96618bed33056432915",
+  "runtime_diff": {
+    "path": "/dev/shm/visitweave-jdrive-reuse-20261213/compiler-fix-short-v1/source/compiler.patch",
+    "sha256": "04ca9693dd50cee2267b08c1134502a3a1c6d091047efd84fa534cd9b8899f47"
+  },
+  "arms": [
+    "jac-off",
+    "jac-base-wait",
+    "jac-adaptive-wait"
+  ],
+  "main_counts": {
+    "cold": 1,
+    "warmup": 2,
+    "evaluation": 3
+  },
+  "repeats": 3,
+  "cache": "New application/model/pool per cell; same fixture DB; task PG restart per cell; OS cache not flushed",
+  "runtime_freeze": {
+    "path": "/dev/shm/visitweave-jdrive-reuse-20261213/compiler-fix-short-v1/source/runtime-source.json",
+    "sha256": "4477e5ad25396baef14fe749ef22cf552a0ee81c3a3ab464344e9d5298b3c677"
+  },
+  "created": "2026-12-13T07:19:12.286737+00:00"
+}
