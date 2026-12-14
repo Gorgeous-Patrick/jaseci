@@ -1,0 +1,584 @@
+{
+  "passed": true,
+  "utc": 1797158074.8186584,
+  "counts": {
+    "pilot_workflows": 204,
+    "pilot_http": 600,
+    "pilot_cells": 51,
+    "main_workflows": 1683,
+    "main_http": 4950,
+    "main_cells": 153
+  },
+  "total": {
+    "cells": 204,
+    "workflows": 1887,
+    "http": 5550
+  },
+  "phase_counts": {
+    "pilot/cold": {
+      "workflows": 51,
+      "business_requests": 150
+    },
+    "pilot/warmup": {
+      "workflows": 51,
+      "business_requests": 150
+    },
+    "pilot/evaluation": {
+      "workflows": 102,
+      "business_requests": 300
+    },
+    "main/cold": {
+      "workflows": 153,
+      "business_requests": 450
+    },
+    "main/warmup": {
+      "workflows": 306,
+      "business_requests": 900
+    },
+    "main/evaluation": {
+      "workflows": 1224,
+      "business_requests": 3600
+    }
+  },
+  "source_files": 5248,
+  "all_sources_unchanged": true,
+  "owned_children": 629,
+  "all_owned_children_exit0": true,
+  "owners": [
+    {
+      "app": "daytrader",
+      "reservation": {
+        "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-plan-v1/native/daytrader/remote/reservation.json",
+        "sha256": "edf4b91ce54bbd18016a393d46a4e5f05ccff6bf9a51756868ee120282f7650f"
+      },
+      "state": {
+        "passed": true,
+        "action": "status",
+        "owner": "3b12c899-10b1-43f1-9c89-501efbd8c84b",
+        "root": "/home/baichuan/.local/share/visitweave-cyclic-full-20261213-3b12c899",
+        "port": 55436,
+        "pg_status": 3,
+        "pidfile_exists": false,
+        "pid": null,
+        "free_bytes": 14100312064
+      }
+    },
+    {
+      "app": "jdrive",
+      "reservation": {
+        "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-plan-v1/native/jdrive/remote/reservation.json",
+        "sha256": "93e36baf6d5c534452751f2bbc1cf7ca8326b99d2771ea43e897223bbf0ffff2"
+      },
+      "state": {
+        "passed": true,
+        "action": "status",
+        "owner": "3fa6b09c-286e-4b57-8f80-94fd0429f135",
+        "root": "/home/baichuan/.local/share/visitweave-cyclic-full-20261213-3fa6b09c",
+        "port": 55437,
+        "pg_status": 3,
+        "pidfile_exists": false,
+        "pid": null,
+        "free_bytes": 14100312064
+      }
+    },
+    {
+      "app": "watershed_reaches",
+      "reservation": {
+        "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-plan-v1/native/watershed_reaches/remote/reservation.json",
+        "sha256": "5d7a6bf92cba0e4c618d08dec17833324389a307f5898002df11529340c7187e"
+      },
+      "state": {
+        "passed": true,
+        "action": "status",
+        "owner": "81c961b7-4508-4987-a72e-7a3d0c790dcf",
+        "root": "/home/baichuan/.local/share/visitweave-cyclic-full-20261213-81c961b7",
+        "port": 55436,
+        "pg_status": 3,
+        "pidfile_exists": false,
+        "pid": null,
+        "free_bytes": 14100312064
+      }
+    },
+    {
+      "app": "assembly_bom",
+      "reservation": {
+        "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-plan-v1/native/assembly_bom/remote/reservation.json",
+        "sha256": "8e7d0f7488bcef9195298cf2a3a4be2f8e4cb6d8a0d0fd9a636f88fb6ee4dcde"
+      },
+      "state": {
+        "passed": true,
+        "action": "status",
+        "owner": "c2ded474-0eed-469e-a03c-a36f26debd96",
+        "root": "/home/baichuan/.local/share/visitweave-cyclic-full-20261213-c2ded474",
+        "port": 55437,
+        "pg_status": 3,
+        "pidfile_exists": false,
+        "pid": null,
+        "free_bytes": 14100307968
+      }
+    },
+    {
+      "app": "escalation_org",
+      "reservation": {
+        "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-plan-v1/native/escalation_org/remote/reservation.json",
+        "sha256": "d72d8c2b76afc1c8ea98623b36eb8131417406b6c7efb44c1028023544b1dfb3"
+      },
+      "state": {
+        "passed": true,
+        "action": "status",
+        "owner": "b32b8392-6504-47f4-8ced-1a9d67be6159",
+        "root": "/home/baichuan/.local/share/visitweave-cyclic-full-20261213-b32b8392",
+        "port": 55436,
+        "pg_status": 3,
+        "pidfile_exists": false,
+        "pid": null,
+        "free_bytes": 14100307968
+      }
+    },
+    {
+      "app": "curriculum_modules",
+      "reservation": {
+        "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-plan-v1/native/curriculum_modules/remote/reservation.json",
+        "sha256": "7c003637979b13fb860fb6d316c9bf48f354656de8bc6dcf7589e0a06420872f"
+      },
+      "state": {
+        "passed": true,
+        "action": "status",
+        "owner": "013b0c52-19f9-4b83-84a6-37d29338ad5d",
+        "root": "/home/baichuan/.local/share/visitweave-cyclic-full-20261213-013b0c52",
+        "port": 55437,
+        "pg_status": 3,
+        "pidfile_exists": false,
+        "pid": null,
+        "free_bytes": 14100307968
+      }
+    },
+    {
+      "app": "clinical_rounds",
+      "reservation": {
+        "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-plan-v1/native/clinical_rounds/remote/reservation.json",
+        "sha256": "cd58ce24d57a784d9784ed2d46722c8768af4b6bf474e14f7666b10f87a7f202"
+      },
+      "state": {
+        "passed": true,
+        "action": "status",
+        "owner": "2783d726-4087-4948-bf06-d76e85d5a9d2",
+        "root": "/home/baichuan/.local/share/visitweave-cyclic-full-20261213-2783d726",
+        "port": 55436,
+        "pg_status": 3,
+        "pidfile_exists": false,
+        "pid": null,
+        "free_bytes": 14100307968
+      }
+    },
+    {
+      "app": "supply_provenance",
+      "reservation": {
+        "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-plan-v1/native/supply_provenance/remote/reservation.json",
+        "sha256": "f97352b1988c76c36248a126454993f2fd0e9449b0f8d501fd2a3a4eda81abdc"
+      },
+      "state": {
+        "passed": true,
+        "action": "status",
+        "owner": "96bac420-47b3-47a6-9425-5478c85f7f2f",
+        "root": "/home/baichuan/.local/share/visitweave-cyclic-full-20261213-96bac420",
+        "port": 55437,
+        "pg_status": 3,
+        "pidfile_exists": false,
+        "pid": null,
+        "free_bytes": 14100307968
+      }
+    },
+    {
+      "app": "network_faults",
+      "reservation": {
+        "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-plan-v1/native/network_faults/remote/reservation.json",
+        "sha256": "bc2aeeca50881919b45ca72725f8b93586fa85adf67e2bb81fc637e116f116a2"
+      },
+      "state": {
+        "passed": true,
+        "action": "status",
+        "owner": "04fda2ae-06fa-4eb2-ae5e-c36786895340",
+        "root": "/home/baichuan/.local/share/visitweave-cyclic-full-20261213-04fda2ae",
+        "port": 55436,
+        "pg_status": 3,
+        "pidfile_exists": false,
+        "pid": null,
+        "free_bytes": 14100303872
+      }
+    },
+    {
+      "app": "legal_evidence",
+      "reservation": {
+        "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-plan-v1/native/legal_evidence/remote/reservation.json",
+        "sha256": "e1226de61b403f9971e88172470c01eaf06ef8270efa5f55d2cb52347047de61"
+      },
+      "state": {
+        "passed": true,
+        "action": "status",
+        "owner": "9e98f24f-2462-4680-8cfe-dc6e37065ecd",
+        "root": "/home/baichuan/.local/share/visitweave-cyclic-full-20261213-9e98f24f",
+        "port": 55437,
+        "pg_status": 3,
+        "pidfile_exists": false,
+        "pid": null,
+        "free_bytes": 14100303872
+      }
+    },
+    {
+      "app": "energy_distribution",
+      "reservation": {
+        "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-plan-v1/native/energy_distribution/remote/reservation.json",
+        "sha256": "d179b626a32c34e7a66e8d51ba42bcbacfa7502cd2e5fdcc163db5c616e5fc8e"
+      },
+      "state": {
+        "passed": true,
+        "action": "status",
+        "owner": "ae3503dd-2d61-45f8-983a-66f1906890c8",
+        "root": "/home/baichuan/.local/share/visitweave-cyclic-full-20261213-ae3503dd",
+        "port": 55436,
+        "pg_status": 3,
+        "pidfile_exists": false,
+        "pid": null,
+        "free_bytes": 14100303872
+      }
+    },
+    {
+      "app": "incident_causality",
+      "reservation": {
+        "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-plan-v1/native/incident_causality/remote/reservation.json",
+        "sha256": "60653347edfc832fa4b308071fe0699856b6254ccd864fc27fc905f28d36a1b9"
+      },
+      "state": {
+        "passed": true,
+        "action": "status",
+        "owner": "971f8dca-2fdd-45dd-86d3-efa81ba17bd8",
+        "root": "/home/baichuan/.local/share/visitweave-cyclic-full-20261213-971f8dca",
+        "port": 55437,
+        "pg_status": 3,
+        "pidfile_exists": false,
+        "pid": null,
+        "free_bytes": 14100303872
+      }
+    },
+    {
+      "app": "erpnext_cost_rollup",
+      "reservation": {
+        "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-plan-v1/native/erpnext_cost_rollup/remote/reservation.json",
+        "sha256": "296e55a4e5d6cc70a4612050d1fb76d51edb4d4ffac5a34ed3ecd6ab43fd99ab"
+      },
+      "state": {
+        "passed": true,
+        "action": "status",
+        "owner": "1f2903b3-738c-48e8-bcaa-a95abc42123a",
+        "root": "/home/baichuan/.local/share/visitweave-cyclic-full-20261213-1f2903b3",
+        "port": 55436,
+        "pg_status": 3,
+        "pidfile_exists": false,
+        "pid": null,
+        "free_bytes": 14100299776
+      }
+    },
+    {
+      "app": "openmrs_concept_set",
+      "reservation": {
+        "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-plan-v1/native/openmrs_concept_set/remote/reservation.json",
+        "sha256": "7e1f5b291b35e1865ea2af4f49e02e5f8039fa490111076d38c7fedaadf46b34"
+      },
+      "state": {
+        "passed": true,
+        "action": "status",
+        "owner": "07819d7a-a270-40f3-bb51-13274c41aeb6",
+        "root": "/home/baichuan/.local/share/visitweave-cyclic-full-20261213-07819d7a",
+        "port": 55437,
+        "pg_status": 3,
+        "pidfile_exists": false,
+        "pid": null,
+        "free_bytes": 14100295680
+      }
+    },
+    {
+      "app": "keycloak_attribute_inheritance",
+      "reservation": {
+        "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-plan-v1/native/keycloak_attribute_inheritance/remote/reservation.json",
+        "sha256": "0e8dec580e60f26e7a83301c46a419c0d2a3c77657cad1deaeb288abb421fc31"
+      },
+      "state": {
+        "passed": true,
+        "action": "status",
+        "owner": "a4ad7721-7203-4525-a701-de3f9597db4f",
+        "root": "/home/baichuan/.local/share/visitweave-cyclic-full-20261213-a4ad7721",
+        "port": 55436,
+        "pg_status": 3,
+        "pidfile_exists": false,
+        "pid": null,
+        "free_bytes": 14100295680
+      }
+    },
+    {
+      "app": "openfga_check",
+      "reservation": {
+        "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-plan-v1/native/openfga_check/remote/reservation.json",
+        "sha256": "18065d4f1733e6100bb43c6f5c760e3666f83a9977cc0d35226538429ec43160"
+      },
+      "state": {
+        "passed": true,
+        "action": "status",
+        "owner": "b0ad44ff-787c-4091-a1ea-dd585940d5e1",
+        "root": "/home/baichuan/.local/share/visitweave-cyclic-full-20261213-b0ad44ff",
+        "port": 55437,
+        "pg_status": 3,
+        "pidfile_exists": false,
+        "pid": null,
+        "free_bytes": 14100295680
+      }
+    },
+    {
+      "app": "atlas_lineage",
+      "reservation": {
+        "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-plan-v1/native/atlas_lineage/remote/reservation.json",
+        "sha256": "c44fa3e1f3e72d50db30ccb46ff281d251ee392ebb198432c9218eea1499dfdd"
+      },
+      "state": {
+        "passed": true,
+        "action": "status",
+        "owner": "06b1360b-3300-43b3-aa91-e6db6ca06110",
+        "root": "/home/baichuan/.local/share/visitweave-cyclic-full-20261213-06b1360b",
+        "port": 55436,
+        "pg_status": 3,
+        "pidfile_exists": false,
+        "pid": null,
+        "free_bytes": 14100295680
+      }
+    }
+  ],
+  "owner_status": {
+    "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-results-v1/owner-status.json",
+    "sha256": "8d12f852e7b2da1cdc0358a68591c37d6ef973f9ccd14ec32f0643e70b2e3180"
+  },
+  "lifecycle_refs": [
+    {
+      "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-plan-v1/native/daytrader/lifecycle-1244c9c9.json",
+      "sha256": "58097588bc2c292e3bbfbe215927dc546bef65f21c24ed4c72b1b7824d62e911"
+    },
+    {
+      "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-plan-v1/native/daytrader/lifecycle-e880a8d3.json",
+      "sha256": "69e859b6d3466982abee6c278a5f92d934a95b831c620f600ea80a406b53018c"
+    },
+    {
+      "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-plan-v1/native/daytrader/lifecycle-b9c84c40.json",
+      "sha256": "faa25d7587a85d3c775803cc62411a593164104152724d06f0a97369a1ba0a88"
+    },
+    {
+      "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-plan-v1/native/jdrive/lifecycle-4f93c768.json",
+      "sha256": "0f5beedd041416b1cf11a3979fccc089ac41abddfe0af221e2470432896d5dce"
+    },
+    {
+      "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-plan-v1/native/jdrive/lifecycle-ff0fc544.json",
+      "sha256": "d9f42e8d24f2dade30682052ab7f733f47e8f9005d1d6705a0d28452ff226913"
+    },
+    {
+      "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-plan-v1/native/jdrive/lifecycle-60de8a4f.json",
+      "sha256": "8116fc7a19e204199572502c03a7507c63b17a2fd14690e0a205a32cbb44d388"
+    },
+    {
+      "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-plan-v1/native/watershed_reaches/lifecycle-01dfa5c9.json",
+      "sha256": "bd1afbb48d6c6ae2401609350d13b48a8a2a3f994a77aaf5695e973be9588304"
+    },
+    {
+      "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-plan-v1/native/watershed_reaches/lifecycle-c27a930a.json",
+      "sha256": "7a999ae732b1e67852ce1fe919f56f388f782f855a68ab6deaf0d1ae017818b1"
+    },
+    {
+      "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-plan-v1/native/watershed_reaches/lifecycle-a91201e7.json",
+      "sha256": "9f8bb4c761b8c473d13bf4132c94feeb328c29e83009340abd6a1f4970cfc268"
+    },
+    {
+      "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-plan-v1/native/assembly_bom/lifecycle-8c6b5eb6.json",
+      "sha256": "9f1de6fa470f8e610ebb3787e8dd816f5adf049a775d9c1ee8485ad95620efd7"
+    },
+    {
+      "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-plan-v1/native/assembly_bom/lifecycle-fd4d5b98.json",
+      "sha256": "74a6d9dc3b2f049524797c3aebb262ebf75b512496ca2c96b0cbbf40976e7d56"
+    },
+    {
+      "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-plan-v1/native/assembly_bom/lifecycle-de03ff75.json",
+      "sha256": "479622c2bf0c2650e5872ba628d6e3052cc370379c32ab8108984286e41b3190"
+    },
+    {
+      "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-plan-v1/native/escalation_org/lifecycle-c57487e3.json",
+      "sha256": "7ab14e4e1aa76937cddcc05f53f32d669019a1c03eab728889f1f55475bb075c"
+    },
+    {
+      "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-plan-v1/native/escalation_org/lifecycle-e75526f6.json",
+      "sha256": "8585aebb119bfde0aa3494f43e3571b6a025ba69f72940a517d9248e39e8292d"
+    },
+    {
+      "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-plan-v1/native/escalation_org/lifecycle-89e830f2.json",
+      "sha256": "0df9e3f588f94c89433266f1ac5ecfa350ef94dfacc5c45cfb4a2a5a7d6edae7"
+    },
+    {
+      "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-plan-v1/native/curriculum_modules/lifecycle-e98482a7.json",
+      "sha256": "92da6e399781418dba04cd6fb31119944a9d9988eff715e0b5e16a59251a5262"
+    },
+    {
+      "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-plan-v1/native/curriculum_modules/lifecycle-a1dc0e4d.json",
+      "sha256": "2fc63ce43026f439b6e6dae283bb91764778413d608889358b940ecf7b9466b2"
+    },
+    {
+      "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-plan-v1/native/curriculum_modules/lifecycle-241eaff8.json",
+      "sha256": "3052663e18b0dfed261c706c756b08e903ef7d19db78a430ea1f45bb0fddcdbc"
+    },
+    {
+      "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-plan-v1/native/clinical_rounds/lifecycle-77f6c5ac.json",
+      "sha256": "e7eb4da9a11c0983c75b1608461704a387e6a3c385a4f932433ba4849e347992"
+    },
+    {
+      "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-plan-v1/native/clinical_rounds/lifecycle-5f92ae36.json",
+      "sha256": "dd53489d8005f8fbb6fcd1b60d336af13ddd663e44431454973fc09b0f7c85c7"
+    },
+    {
+      "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-plan-v1/native/clinical_rounds/lifecycle-079d2c7f.json",
+      "sha256": "89ab087ee5ade4c3070984a0e052cad4b7baa4736eb574166b93be2c052642ed"
+    },
+    {
+      "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-plan-v1/native/supply_provenance/lifecycle-4df0a3fe.json",
+      "sha256": "e484411009105454d062cb1a9db3f505002e2ad50e47dd6690078994f8e161e7"
+    },
+    {
+      "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-plan-v1/native/supply_provenance/lifecycle-da7802ec.json",
+      "sha256": "aa8c2d5a6a5f649af02f7adb6e08bca3163ff20faa5c0e421036b3c6a0fadfc7"
+    },
+    {
+      "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-plan-v1/native/supply_provenance/lifecycle-409995b6.json",
+      "sha256": "7897c35d71f59b850c1ac1c7cb1e08deb7f96fbe0edd1cd1fdf330826ced6ef0"
+    },
+    {
+      "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-plan-v1/native/network_faults/lifecycle-39565617.json",
+      "sha256": "fcce8fb45fdad47a06ac4a86daae0e815e06fa8318cdbf90dea40b21c1bd8798"
+    },
+    {
+      "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-plan-v1/native/network_faults/lifecycle-743b7e37.json",
+      "sha256": "0be35509ab2930b409f1425625f9329301b7ec4375249bc30fc99fe0985e3cdb"
+    },
+    {
+      "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-plan-v1/native/network_faults/lifecycle-25a8971a.json",
+      "sha256": "d35ae0ac0e1be51274e7f417216a47821ee3d1df95a2519b39cac5a450c3a396"
+    },
+    {
+      "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-plan-v1/native/legal_evidence/lifecycle-f21ded6c.json",
+      "sha256": "7bfb02e21f95ea714e87c6578f61f436c160d6161ec99de678cd0f0927766e34"
+    },
+    {
+      "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-plan-v1/native/legal_evidence/lifecycle-59ac7cd9.json",
+      "sha256": "c7fad01333871e63f42693c01d146ac6c2f52875e9d3af76d21c49ea8206f843"
+    },
+    {
+      "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-plan-v1/native/legal_evidence/lifecycle-6f0ff9a6.json",
+      "sha256": "881e63f7ad1f680b716995b57df5e58728347c31c833c8ec71b2c6f9d951b9ea"
+    },
+    {
+      "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-plan-v1/native/energy_distribution/lifecycle-cd996c19.json",
+      "sha256": "1da5eb11e99755f62593302050d46e29079a0bf40db244c7055a6d0514ba2c16"
+    },
+    {
+      "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-plan-v1/native/energy_distribution/lifecycle-9881e7f9.json",
+      "sha256": "39816162d0a1a7113fece6279d326fccde7efecae2265b5a100783336c337ca9"
+    },
+    {
+      "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-plan-v1/native/energy_distribution/lifecycle-34420764.json",
+      "sha256": "e817b1e4e320c540a8a3c065b72bd3145b10c5a21b76adaa3763764e15221eb7"
+    },
+    {
+      "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-plan-v1/native/incident_causality/lifecycle-fb86b8db.json",
+      "sha256": "18e2fb4befc8b30dc2bbaa93f7cb3a2e07fbeefedb12e69e4aff161d209d707c"
+    },
+    {
+      "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-plan-v1/native/incident_causality/lifecycle-1428f08d.json",
+      "sha256": "36dd339a906562c02bb9b99edf02124031bebd2aac4f93d574a2a15b4b7af0e9"
+    },
+    {
+      "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-plan-v1/native/incident_causality/lifecycle-a6db4f16.json",
+      "sha256": "15dd538ec704b87197099a2351899038824fae82f2923b6a31e740ce27f9df1f"
+    },
+    {
+      "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-plan-v1/native/erpnext_cost_rollup/lifecycle-e5b22e8d.json",
+      "sha256": "29ea5c514b3b26ffedb9c7064f7deaf20bfe31c831cd0f57627b81172c0b9137"
+    },
+    {
+      "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-plan-v1/native/erpnext_cost_rollup/lifecycle-5f9b72b3.json",
+      "sha256": "253597244cee5f3d5237d34346c4d3a77aa871fe26dd91101f0cb2f2f80625ee"
+    },
+    {
+      "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-plan-v1/native/erpnext_cost_rollup/lifecycle-42d7a617.json",
+      "sha256": "109eb374901005f0a82f5c70c9b006df7fd3b59810988a6c4e61063ae5371dfa"
+    },
+    {
+      "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-plan-v1/native/openmrs_concept_set/lifecycle-992a520d.json",
+      "sha256": "9b60b80f33fabb131dd1556629b8d0c88adb0a93c67cc2ad82d653ab097398f2"
+    },
+    {
+      "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-plan-v1/native/openmrs_concept_set/lifecycle-2f3a3e7e.json",
+      "sha256": "6c14676ea70a8b962f8d0cff6795d3842eeb96fda1d4a14f8456b6b0235b1a12"
+    },
+    {
+      "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-plan-v1/native/openmrs_concept_set/lifecycle-693e865e.json",
+      "sha256": "122b847ad4b036662c883497925e348f1296ed18a11f076a90c6c8fbbbe1fc78"
+    },
+    {
+      "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-plan-v1/native/keycloak_attribute_inheritance/lifecycle-f951e33a.json",
+      "sha256": "e97c4236c33d204ef3df85c6f165075edc0cd40b3c3fd2f93b7f41b79eb1736e"
+    },
+    {
+      "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-plan-v1/native/keycloak_attribute_inheritance/lifecycle-f2dccb5e.json",
+      "sha256": "ab204e9a670e6ae5bcf53e45bcf024bfe024eb8c65d1ff487575a6dde5e1bb88"
+    },
+    {
+      "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-plan-v1/native/keycloak_attribute_inheritance/lifecycle-2822ea90.json",
+      "sha256": "90878fdede949d73a0d14d15159e722844f2a84c96adbc675e60fcb024aa4241"
+    },
+    {
+      "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-plan-v1/native/openfga_check/lifecycle-015d1b18.json",
+      "sha256": "22ae9eaedf0da2b5044245f5bf42dcbd49f30aec13052c446e64a8ad5c24a17a"
+    },
+    {
+      "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-plan-v1/native/openfga_check/lifecycle-54e4a455.json",
+      "sha256": "1fb8d094ce3d174dd80822295c135d1ddb013a487e12d378d3cc867d9b615331"
+    },
+    {
+      "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-plan-v1/native/openfga_check/lifecycle-6b02ca7d.json",
+      "sha256": "25ba386305f6aef4fb71bbec1b40ad2d07e363bc8aedc0362f5f864145f0d05e"
+    },
+    {
+      "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-plan-v1/native/atlas_lineage/lifecycle-47a50fda.json",
+      "sha256": "c025c8c023f30a2ccc9152c0e7a2f7f1c2b8c2a254b8deafc0a76d3b8196469a"
+    },
+    {
+      "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-plan-v1/native/atlas_lineage/lifecycle-9c9fb502.json",
+      "sha256": "8987001a0114f1e3550ec4b4f6c337b0062d4b99e19486108fac010b5b98fdda"
+    },
+    {
+      "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-plan-v1/native/atlas_lineage/lifecycle-97771597.json",
+      "sha256": "67eebdbd398cf9c99cbc34a2b4724f73a231e6fd3241e9a702d338ff55f720f5"
+    }
+  ],
+  "archives": 204,
+  "archive_bytes": 634894532,
+  "cell_index": {
+    "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-results-v1/completed-cell-index.json",
+    "sha256": "41bec193af68b3da5c782aa0454705a13527ff96d1c75ab76c3ff9ce22fcb4bd"
+  },
+  "suite": {
+    "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-plan-v1/native/suite-index.json",
+    "sha256": "a5a94ebf4079f9a0a1ebd613dd1319a8e629d9c3d7e1bf0d09eca6384523af38"
+  },
+  "plan": {
+    "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-plan-v1/plan.json",
+    "sha256": "42f863c1e9cb8395e9f1889c6ada1761dc615b405f6f58008b4129f7cb69e11a"
+  },
+  "verifier": {
+    "path": "/home/baichuan/jaseci/reproduction/visitweave-cyclic-full-20261213/postprocess/verify_capture.py",
+    "sha256": "a06a7e7dcf9e719c4e0e18636204e8bcd8be36b2165c2f675105f2af8793cc20"
+  },
+  "performance_analysis_deferred": true
+}

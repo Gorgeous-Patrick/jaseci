@@ -1,0 +1,1723 @@
+{
+  "passed": true,
+  "index": {
+    "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-plan-v1/supplement-plan-v1-supplement/native/index.json",
+    "sha256": "5e339b042dbb10ece8c97a402a84c898008854396a4fc2d50fc618509e0d5bd4",
+    "bytes": 16346
+  },
+  "rows": [
+    {
+      "app": "daytrader",
+      "outputs": [
+        {
+          "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-plan-v1/supplement-plan-v1-supplement/native/counts/daytrader/off-counts.json",
+          "sha256": "ab158d8bd12c0c3b8b46b8149770a3ffc76e22fb694ee60213772bdedafbffc9"
+        },
+        {
+          "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-plan-v1/supplement-plan-v1-supplement/native/counts/daytrader/base-counts.json",
+          "sha256": "b037098823ae404fb23018cac58265f2b3f56cfd66ee566ac413ceedeaa3a853"
+        }
+      ],
+      "postcapture_analysis": null,
+      "workflow": {
+        "case_id": "daytrader/holdings100",
+        "app": "daytrader",
+        "scale": "holdings100",
+        "repeat_id": "dec12-count-0",
+        "process_id": 1250819,
+        "source_reuse_receipt_ref": {
+          "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-plan-v1/supplement-plan-v1-supplement/native/counts/daytrader/fixture-reuse.json",
+          "sha256": "650d7dd3c568243b8525c87de27ec4ec9dd09f7a7335c05d45de4c64fe6d59ca"
+        },
+        "workflow_id": "daytrader/holdings100::base::dec12-count-0",
+        "policy_mode": "base",
+        "fixture_sha256": "4be1a0f042db53d7f032fa8570295704f347bd3e377a2a441edee11dc0bb4cd6",
+        "input_fingerprint": "51f8c33cebaa81815eeedf91b5cbc12fa1e6b03fc6077490b02b8af9ebd5038b",
+        "business_source_roots": [
+          "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-plan-v1/native/daytrader/formal-fixture-app"
+        ],
+        "business_source_refs": [
+          {
+            "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-plan-v1/native/daytrader/formal-fixture-app/server.jac",
+            "sha256": "1bbf034d0f29e670600451d41fb8e9719bd22e6774254c41ab08967f8caf9269"
+          }
+        ],
+        "expected_operation_ids": [
+          "daytrader/holdings100::op-00"
+        ],
+        "ordered_operations": [
+          {
+            "operation_id": "daytrader/holdings100::op-00",
+            "source_op_id": "portfolio",
+            "ordinal": 0,
+            "walker": "PortfolioRead",
+            "body": {},
+            "target_key": null
+          }
+        ]
+      },
+      "refs": {
+        "raw": {
+          "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-plan-v1/supplement-plan-v1-supplement/native/counts/daytrader/formal-cell-fourfig-counts-r0-jac-base-wait/count-observer-raw-g2.json",
+          "sha256": "ffedd57ac594ac3b088d480a5c641c64ea82d136354168c851c6d20f7dce7bc7"
+        },
+        "receipt": {
+          "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-plan-v1/supplement-plan-v1-supplement/native/counts/daytrader/formal-cell-fourfig-counts-r0-jac-base-wait/workflow-controller-receipt.json",
+          "sha256": "111e0aae90996fdccb912b36b37e6c45bef71322133ff178f0a1c3a2e3cb09ad"
+        },
+        "analysis": {
+          "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-plan-v1/supplement-plan-v1-supplement/native/counts/daytrader/formal-cell-fourfig-counts-r0-jac-base-wait/count-analysis.json",
+          "sha256": "ac3fb23b025a34ebd782b354676d4067d449bbbd4c414be2df752662efb2c1e2"
+        },
+        "catalog": {
+          "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-plan-v1/supplement-plan-v1-supplement/native/counts/daytrader/count-catalog.json",
+          "sha256": "6a8b66c2a6294d1c9edf763f23c3c76f9aaede120bae56fbf7cef91c0dd86069"
+        },
+        "intra": {
+          "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-plan-v1/supplement-plan-v1-supplement/native/counts/daytrader/formal-cell-fourfig-counts-r0-jac-base-wait/strict-intra.json",
+          "sha256": "28e4f75190b87570ec619dd1c8c03dbd3790918ae3e2d366f5e17d1a109cedd1"
+        }
+      },
+      "mapping_error": null,
+      "entry_mapping_error": "AssertionError: "
+    },
+    {
+      "app": "jdrive",
+      "outputs": [
+        {
+          "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-plan-v1/supplement-plan-v1-supplement/native/counts/jdrive/off-counts.json",
+          "sha256": "186380fc50e23b4f2920de3d5469e76fd5b27b9250113841a52e338ab84fcc42"
+        },
+        {
+          "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-plan-v1/supplement-plan-v1-supplement/native/counts/jdrive/base-counts.json",
+          "sha256": "dea145f22c72b90028fb68297bee1c68dbc028173815d564bfe22d5cfd9ac12c"
+        }
+      ],
+      "postcapture_analysis": null,
+      "workflow": {
+        "case_id": "jdrive255",
+        "app": "current",
+        "scale": "255",
+        "repeat_id": "dec12-count-0",
+        "process_id": 1252364,
+        "source_reuse_receipt_ref": {
+          "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-plan-v1/supplement-plan-v1-supplement/native/counts/jdrive/fixture-reuse.json",
+          "sha256": "b62f0db3aa955dca58ef06b4df97c4ad2030a2cb0372fd5f0521e996dfda9709"
+        },
+        "workflow_id": "jdrive255::base::dec12-count-0",
+        "policy_mode": "base",
+        "fixture_sha256": "e55a304d91779d3ed0a7b6f17a8245fc7483e90838610c915639f2e20b1d5b15",
+        "input_fingerprint": "062a7c701576f3a3f43493b1e22bf74f7501fc17d773b8dea3aa3266dd08a568",
+        "business_source_roots": [
+          "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-plan-v1/native/jdrive/formal-fixture-app"
+        ],
+        "business_source_refs": [
+          {
+            "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-plan-v1/native/jdrive/formal-fixture-app/server.impl.jac",
+            "sha256": "f706c9f25173a4013c63ca0df4a6bc39c4c3cbbc1b5dacdf84779af617ee5387"
+          },
+          {
+            "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-plan-v1/native/jdrive/formal-fixture-app/server.jac",
+            "sha256": "5f65bee21d1a8a96eed28b5488151e99174ef7bc0e2280fe14d7a60dc94bdb5e"
+          }
+        ],
+        "expected_operation_ids": [
+          "jdrive255::op-00"
+        ],
+        "ordered_operations": [
+          {
+            "operation_id": "jdrive255::op-00",
+            "source_op_id": "jdrive255/read",
+            "ordinal": 0,
+            "walker": "VisibleFolderTree",
+            "body": {},
+            "target_key": "folder:0"
+          }
+        ]
+      },
+      "refs": {
+        "raw": {
+          "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-plan-v1/supplement-plan-v1-supplement/native/counts/jdrive/formal-cell-fourfig-counts-r0-jac-base-wait/count-observer-raw-g2.json",
+          "sha256": "058b2c74a64360eb97b3c2301a5abda05dca938dcca0a6fc64a83004b8a3bb50"
+        },
+        "receipt": {
+          "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-plan-v1/supplement-plan-v1-supplement/native/counts/jdrive/formal-cell-fourfig-counts-r0-jac-base-wait/workflow-controller-receipt.json",
+          "sha256": "101dedf9b5a222f7ecd3a8e59078f2b5539122343fcf0eea8d6bc7f507900570"
+        },
+        "analysis": {
+          "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-plan-v1/supplement-plan-v1-supplement/native/counts/jdrive/formal-cell-fourfig-counts-r0-jac-base-wait/count-analysis.json",
+          "sha256": "ea531dd3e89e61521b5f78ad2804f58723db14cf8f4e65bca8ac737ba88750b8"
+        },
+        "catalog": {
+          "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-plan-v1/supplement-plan-v1-supplement/native/counts/jdrive/count-catalog.json",
+          "sha256": "6517afedadce28477de08b0fb257ae55558bfbcbbf2360352c60d2390f627936"
+        },
+        "intra": {
+          "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-plan-v1/supplement-plan-v1-supplement/native/counts/jdrive/formal-cell-fourfig-counts-r0-jac-base-wait/strict-intra.json",
+          "sha256": "38a010cd23de45d0db94e92d5604ff2cb16918aa2edb22574e2e5d3147539015"
+        }
+      },
+      "mapping_error": null,
+      "entry_mapping_error": "AssertionError: "
+    },
+    {
+      "app": "watershed_reaches",
+      "outputs": [
+        {
+          "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-plan-v1/supplement-plan-v1-supplement/native/counts/watershed_reaches/off-counts.json",
+          "sha256": "a43501f2242ee3cb0b7659cb9984c4091cf319c49ab5a7702cf6c09b40b00141"
+        },
+        {
+          "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-plan-v1/supplement-plan-v1-supplement/native/counts/watershed_reaches/base-counts.json",
+          "sha256": "be120819bcb7fe9540178158eb392d8de3309376490d2c0e92b8bb9d55cce245"
+        }
+      ],
+      "postcapture_analysis": null,
+      "workflow": {
+        "case_id": "deep/watershed_reaches/larger",
+        "app": "watershed_reaches",
+        "scale": "larger",
+        "repeat_id": "dec12-count-0",
+        "process_id": 1254809,
+        "source_reuse_receipt_ref": {
+          "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-plan-v1/supplement-plan-v1-supplement/native/counts/watershed_reaches/fixture-reuse.json",
+          "sha256": "f62f28a084b9314eeeade7ac9fd5be216013ba1bdec8e287748fa0e7e10e4e42"
+        },
+        "workflow_id": "deep/watershed_reaches/larger::base::dec12-count-0",
+        "policy_mode": "base",
+        "fixture_sha256": "c9101eb6231966dfea2e55ba2df43cfd08adf50c9669277ad7a58b5274f7d166",
+        "input_fingerprint": "e5877adf9a174358c011933363967e871cac84b99320f5b76b4063c41492cb1e",
+        "business_source_roots": [
+          "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-plan-v1/native/watershed_reaches/formal-fixture-app"
+        ],
+        "business_source_refs": [
+          {
+            "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-plan-v1/native/watershed_reaches/formal-fixture-app/server.jac",
+            "sha256": "1af09cd5b60f2535f47b63e5732197f6aa7928e7860548da57a7823713cb11a2"
+          }
+        ],
+        "expected_operation_ids": [
+          "deep/watershed_reaches/larger::op-00",
+          "deep/watershed_reaches/larger::op-01",
+          "deep/watershed_reaches/larger::op-02"
+        ],
+        "ordered_operations": [
+          {
+            "operation_id": "deep/watershed_reaches/larger::op-00",
+            "source_op_id": "watershed_reaches-threshold-10",
+            "ordinal": 0,
+            "walker": "FlowAudit",
+            "body": {
+              "threshold": 10
+            },
+            "target_key": null
+          },
+          {
+            "operation_id": "deep/watershed_reaches/larger::op-01",
+            "source_op_id": "watershed_reaches-threshold-25",
+            "ordinal": 1,
+            "walker": "FlowAudit",
+            "body": {
+              "threshold": 25
+            },
+            "target_key": null
+          },
+          {
+            "operation_id": "deep/watershed_reaches/larger::op-02",
+            "source_op_id": "watershed_reaches-threshold-50",
+            "ordinal": 2,
+            "walker": "FlowAudit",
+            "body": {
+              "threshold": 50
+            },
+            "target_key": null
+          }
+        ]
+      },
+      "refs": {
+        "raw": {
+          "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-plan-v1/supplement-plan-v1-supplement/native/counts/watershed_reaches/formal-cell-fourfig-counts-r0-jac-base-wait/count-observer-raw-g2.json",
+          "sha256": "1f5c626d863dd72580a9ac48b4c44241316c4615400a03df3a2ed4f923e8e865"
+        },
+        "receipt": {
+          "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-plan-v1/supplement-plan-v1-supplement/native/counts/watershed_reaches/formal-cell-fourfig-counts-r0-jac-base-wait/workflow-controller-receipt.json",
+          "sha256": "a0921e7adf332a32bcfc6ebcd5662742d3697cc53ead43a75ec7449ec7b1c769"
+        },
+        "analysis": {
+          "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-plan-v1/supplement-plan-v1-supplement/native/counts/watershed_reaches/formal-cell-fourfig-counts-r0-jac-base-wait/count-analysis.json",
+          "sha256": "34fd560c716fe0a90cd7566c0751d6b81028e1a89a314d2b83a8e5d051c3e49a"
+        },
+        "catalog": {
+          "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-plan-v1/supplement-plan-v1-supplement/native/counts/watershed_reaches/count-catalog.json",
+          "sha256": "611d3c8c8d1d74a8c766724e42f8dc608a4bd47f68847035ce663b8ef6089073"
+        },
+        "intra": {
+          "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-plan-v1/supplement-plan-v1-supplement/native/counts/watershed_reaches/formal-cell-fourfig-counts-r0-jac-base-wait/strict-intra.json",
+          "sha256": "f7d7b1b8909229bea824c40c51bb55b30284847d558671973ca6ac1a5938628c"
+        }
+      },
+      "mapping_error": null,
+      "entry_mapping_error": "AssertionError: "
+    },
+    {
+      "app": "assembly_bom",
+      "outputs": [
+        {
+          "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-plan-v1/supplement-plan-v1-supplement/native/counts/assembly_bom/off-counts.json",
+          "sha256": "6182f078001ebd7fe6c0c1e4d577328574ffeb09a14b284ad0152b5fddea6da9"
+        },
+        {
+          "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-plan-v1/supplement-plan-v1-supplement/native/counts/assembly_bom/base-counts.json",
+          "sha256": "44c510cb09debcbbc5fadae442a7eeca6bf7b767ce7ccc88997b14bef7294dcc"
+        }
+      ],
+      "postcapture_analysis": null,
+      "workflow": {
+        "case_id": "deep/assembly_bom/larger",
+        "app": "assembly_bom",
+        "scale": "larger",
+        "repeat_id": "dec12-count-0",
+        "process_id": 1256162,
+        "source_reuse_receipt_ref": {
+          "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-plan-v1/supplement-plan-v1-supplement/native/counts/assembly_bom/fixture-reuse.json",
+          "sha256": "c0c66ca821f52729ff26251876a579e957bb54d6733413f7391f8bc7c10a4e13"
+        },
+        "workflow_id": "deep/assembly_bom/larger::base::dec12-count-0",
+        "policy_mode": "base",
+        "fixture_sha256": "80414c13cb41fc5cceac8e8e651de6b5bbc9ab3e3fbd64589f975894e947fb57",
+        "input_fingerprint": "4261c7238683ecafd35168e2b55fbe19452bb2e8abd81d9653001fc9fff818a1",
+        "business_source_roots": [
+          "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-plan-v1/native/assembly_bom/formal-fixture-app"
+        ],
+        "business_source_refs": [
+          {
+            "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-plan-v1/native/assembly_bom/formal-fixture-app/server.jac",
+            "sha256": "12641dc247f1887425eae4a71264c28295f6134faf04d9ee493f8613e80852cd"
+          }
+        ],
+        "expected_operation_ids": [
+          "deep/assembly_bom/larger::op-00",
+          "deep/assembly_bom/larger::op-01",
+          "deep/assembly_bom/larger::op-02"
+        ],
+        "ordered_operations": [
+          {
+            "operation_id": "deep/assembly_bom/larger::op-00",
+            "source_op_id": "assembly_bom-threshold-10",
+            "ordinal": 0,
+            "walker": "MaterialRollup",
+            "body": {
+              "threshold": 10
+            },
+            "target_key": null
+          },
+          {
+            "operation_id": "deep/assembly_bom/larger::op-01",
+            "source_op_id": "assembly_bom-threshold-25",
+            "ordinal": 1,
+            "walker": "MaterialRollup",
+            "body": {
+              "threshold": 25
+            },
+            "target_key": null
+          },
+          {
+            "operation_id": "deep/assembly_bom/larger::op-02",
+            "source_op_id": "assembly_bom-threshold-50",
+            "ordinal": 2,
+            "walker": "MaterialRollup",
+            "body": {
+              "threshold": 50
+            },
+            "target_key": null
+          }
+        ]
+      },
+      "refs": {
+        "raw": {
+          "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-plan-v1/supplement-plan-v1-supplement/native/counts/assembly_bom/formal-cell-fourfig-counts-r0-jac-base-wait/count-observer-raw-g2.json",
+          "sha256": "0969904763b537ecffcffb204aa9382b8936c58cba95bc2648f9816c85fcf162"
+        },
+        "receipt": {
+          "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-plan-v1/supplement-plan-v1-supplement/native/counts/assembly_bom/formal-cell-fourfig-counts-r0-jac-base-wait/workflow-controller-receipt.json",
+          "sha256": "c679505de23e756683f6d9fbdb29fbd394cc45109338af61194c17176bf89c7a"
+        },
+        "analysis": {
+          "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-plan-v1/supplement-plan-v1-supplement/native/counts/assembly_bom/formal-cell-fourfig-counts-r0-jac-base-wait/count-analysis.json",
+          "sha256": "b5d1551362a191037545482a8a9d0036d102079396543c8f40af2b07a6a5a140"
+        },
+        "catalog": {
+          "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-plan-v1/supplement-plan-v1-supplement/native/counts/assembly_bom/count-catalog.json",
+          "sha256": "4ed79493b912a247a4c7b1134821b88bf1207b41855bfa7347aeb0636d11784b"
+        },
+        "intra": {
+          "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-plan-v1/supplement-plan-v1-supplement/native/counts/assembly_bom/formal-cell-fourfig-counts-r0-jac-base-wait/strict-intra.json",
+          "sha256": "9fe6cb6c942b35da407be248cdb3e979ea56833df6d96f85ac37cf8e425ca576"
+        }
+      },
+      "mapping_error": null,
+      "entry_mapping_error": "AssertionError: "
+    },
+    {
+      "app": "escalation_org",
+      "outputs": [
+        {
+          "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-plan-v1/supplement-plan-v1-supplement/native/counts/escalation_org/off-counts.json",
+          "sha256": "647722bc19aa5094da3703cced4a42040f08997b0f1bf919d632ca9a43551fa7"
+        },
+        {
+          "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-plan-v1/supplement-plan-v1-supplement/native/counts/escalation_org/base-counts.json",
+          "sha256": "9c19e3ca6b4dc3bd422cc9118c90799063768049fc6d4398ac72db97e33d10b6"
+        }
+      ],
+      "postcapture_analysis": null,
+      "workflow": {
+        "case_id": "deep/escalation_org/larger",
+        "app": "escalation_org",
+        "scale": "larger",
+        "repeat_id": "dec12-count-0",
+        "process_id": 1257427,
+        "source_reuse_receipt_ref": {
+          "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-plan-v1/supplement-plan-v1-supplement/native/counts/escalation_org/fixture-reuse.json",
+          "sha256": "df816c57dcecc537187c40cf9f1610a2aa1505cde60d1377fcd1a26247f919a2"
+        },
+        "workflow_id": "deep/escalation_org/larger::base::dec12-count-0",
+        "policy_mode": "base",
+        "fixture_sha256": "01e2c88bbcc918194349366838cfed2f3a49423c1d9dc1862ef69dc640f19ba4",
+        "input_fingerprint": "514e65da6ded3878d95953df27773ed5c1cab7e76f97ec36941d5e959269f1c9",
+        "business_source_roots": [
+          "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-plan-v1/native/escalation_org/formal-fixture-app"
+        ],
+        "business_source_refs": [
+          {
+            "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-plan-v1/native/escalation_org/formal-fixture-app/server.jac",
+            "sha256": "32700a62c0f5e967f6a016ff87ece14cdefa739ace526b48eb5460f8b9e452e0"
+          }
+        ],
+        "expected_operation_ids": [
+          "deep/escalation_org/larger::op-00",
+          "deep/escalation_org/larger::op-01",
+          "deep/escalation_org/larger::op-02"
+        ],
+        "ordered_operations": [
+          {
+            "operation_id": "deep/escalation_org/larger::op-00",
+            "source_op_id": "escalation_org-threshold-10",
+            "ordinal": 0,
+            "walker": "BudgetReview",
+            "body": {
+              "threshold": 10
+            },
+            "target_key": null
+          },
+          {
+            "operation_id": "deep/escalation_org/larger::op-01",
+            "source_op_id": "escalation_org-threshold-25",
+            "ordinal": 1,
+            "walker": "BudgetReview",
+            "body": {
+              "threshold": 25
+            },
+            "target_key": null
+          },
+          {
+            "operation_id": "deep/escalation_org/larger::op-02",
+            "source_op_id": "escalation_org-threshold-50",
+            "ordinal": 2,
+            "walker": "BudgetReview",
+            "body": {
+              "threshold": 50
+            },
+            "target_key": null
+          }
+        ]
+      },
+      "refs": {
+        "raw": {
+          "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-plan-v1/supplement-plan-v1-supplement/native/counts/escalation_org/formal-cell-fourfig-counts-r0-jac-base-wait/count-observer-raw-g2.json",
+          "sha256": "5d9c2bfb6c42b0956b59663cfd7e9dbc7e866a367f93b077820b0cc3c28abdea"
+        },
+        "receipt": {
+          "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-plan-v1/supplement-plan-v1-supplement/native/counts/escalation_org/formal-cell-fourfig-counts-r0-jac-base-wait/workflow-controller-receipt.json",
+          "sha256": "02bc2a5036be48e92507e96129be41a0903712204bd6b4a4d2d81cdc71772f5f"
+        },
+        "analysis": {
+          "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-plan-v1/supplement-plan-v1-supplement/native/counts/escalation_org/formal-cell-fourfig-counts-r0-jac-base-wait/count-analysis.json",
+          "sha256": "9a62b348e195d0dedec50c867077471f5611b43e60d3e0261a77abaee3d6aed1"
+        },
+        "catalog": {
+          "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-plan-v1/supplement-plan-v1-supplement/native/counts/escalation_org/count-catalog.json",
+          "sha256": "462649edb19c7cfe2009e44af5b405e48136df573a3279974df9c5738976f0ae"
+        },
+        "intra": {
+          "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-plan-v1/supplement-plan-v1-supplement/native/counts/escalation_org/formal-cell-fourfig-counts-r0-jac-base-wait/strict-intra.json",
+          "sha256": "ec6a9aa8015847df787ab2dae9b2ed52d6dacfb54f7f9c1827505fd0175a976c"
+        }
+      },
+      "mapping_error": null,
+      "entry_mapping_error": "AssertionError: "
+    },
+    {
+      "app": "curriculum_modules",
+      "outputs": [
+        {
+          "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-plan-v1/supplement-plan-v1-supplement/native/counts/curriculum_modules/off-counts.json",
+          "sha256": "aea3bda287178e8f7898f7bb65d0fcf259a767daf08191c4a93fdd3bb8a6ca63"
+        },
+        {
+          "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-plan-v1/supplement-plan-v1-supplement/native/counts/curriculum_modules/base-counts.json",
+          "sha256": "59bd5a0053a7b4c510b71c10305ad673ea77b27969fae889a72218e2335a5ebc"
+        }
+      ],
+      "postcapture_analysis": null,
+      "workflow": {
+        "case_id": "deep/curriculum_modules/larger",
+        "app": "curriculum_modules",
+        "scale": "larger",
+        "repeat_id": "dec12-count-0",
+        "process_id": 1259632,
+        "source_reuse_receipt_ref": {
+          "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-plan-v1/supplement-plan-v1-supplement/native/counts/curriculum_modules/fixture-reuse.json",
+          "sha256": "75f5ba25555859adc633a8d3b6846f2bead73fc7221b3a397d0942d7eca0e3e6"
+        },
+        "workflow_id": "deep/curriculum_modules/larger::base::dec12-count-0",
+        "policy_mode": "base",
+        "fixture_sha256": "7fd8c3fa934ccf85f10a638431c7f8234f8fb2b318caf73eae662170b9c9c3ea",
+        "input_fingerprint": "c702e431eb8c590433aa0ec52386377c07d39965de05e8bbbd03bc813ce7894e",
+        "business_source_roots": [
+          "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-plan-v1/native/curriculum_modules/formal-fixture-app"
+        ],
+        "business_source_refs": [
+          {
+            "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-plan-v1/native/curriculum_modules/formal-fixture-app/server.jac",
+            "sha256": "725bb65419abefacdd30bd8bf829e52031041120e87fdfe7539963d5ad01ab89"
+          }
+        ],
+        "expected_operation_ids": [
+          "deep/curriculum_modules/larger::op-00",
+          "deep/curriculum_modules/larger::op-01",
+          "deep/curriculum_modules/larger::op-02"
+        ],
+        "ordered_operations": [
+          {
+            "operation_id": "deep/curriculum_modules/larger::op-00",
+            "source_op_id": "curriculum_modules-threshold-10",
+            "ordinal": 0,
+            "walker": "LearningPath",
+            "body": {
+              "threshold": 10
+            },
+            "target_key": null
+          },
+          {
+            "operation_id": "deep/curriculum_modules/larger::op-01",
+            "source_op_id": "curriculum_modules-threshold-25",
+            "ordinal": 1,
+            "walker": "LearningPath",
+            "body": {
+              "threshold": 25
+            },
+            "target_key": null
+          },
+          {
+            "operation_id": "deep/curriculum_modules/larger::op-02",
+            "source_op_id": "curriculum_modules-threshold-50",
+            "ordinal": 2,
+            "walker": "LearningPath",
+            "body": {
+              "threshold": 50
+            },
+            "target_key": null
+          }
+        ]
+      },
+      "refs": {
+        "raw": {
+          "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-plan-v1/supplement-plan-v1-supplement/native/counts/curriculum_modules/formal-cell-fourfig-counts-r0-jac-base-wait/count-observer-raw-g2.json",
+          "sha256": "ac6efcb8dbe0632aab5653ee35ad5b7ef7e18832602748ccc0fbe8108e48f376"
+        },
+        "receipt": {
+          "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-plan-v1/supplement-plan-v1-supplement/native/counts/curriculum_modules/formal-cell-fourfig-counts-r0-jac-base-wait/workflow-controller-receipt.json",
+          "sha256": "1ce02e5901c2a7f2e222d224b20cb5015d38337c0d6f0057cd616e2378ecaac5"
+        },
+        "analysis": {
+          "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-plan-v1/supplement-plan-v1-supplement/native/counts/curriculum_modules/formal-cell-fourfig-counts-r0-jac-base-wait/count-analysis.json",
+          "sha256": "34cf0c4f789d6a5b3676ccd13e3cc61175fd8af43d0d328d621b89aa2cf9358b"
+        },
+        "catalog": {
+          "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-plan-v1/supplement-plan-v1-supplement/native/counts/curriculum_modules/count-catalog.json",
+          "sha256": "c875855a5a0634b1516ab97ff21a1cb4dff35a52819c07729021aa4e17b4b571"
+        },
+        "intra": {
+          "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-plan-v1/supplement-plan-v1-supplement/native/counts/curriculum_modules/formal-cell-fourfig-counts-r0-jac-base-wait/strict-intra.json",
+          "sha256": "11ea7c662c487923c5c00a0684909c97c3e10744616b24cdfb784b4527a66d85"
+        }
+      },
+      "mapping_error": null,
+      "entry_mapping_error": "AssertionError: "
+    },
+    {
+      "app": "clinical_rounds",
+      "outputs": [
+        {
+          "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-plan-v1/supplement-plan-v1-supplement/native/counts/clinical_rounds/off-counts.json",
+          "sha256": "6de4c8cbf778212314eed683f7ca48e4a5486d4783e86cbeaa9fa59a3a9f65d0"
+        },
+        {
+          "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-plan-v1/supplement-plan-v1-supplement/native/counts/clinical_rounds/base-counts.json",
+          "sha256": "0c92b4f7800eacd5d1abcf0ee7a0ac5499a4bffbcb1f3c87353e8f0a77146c05"
+        }
+      ],
+      "postcapture_analysis": null,
+      "workflow": {
+        "case_id": "deep/clinical_rounds/larger",
+        "app": "clinical_rounds",
+        "scale": "larger",
+        "repeat_id": "dec12-count-0",
+        "process_id": 1260935,
+        "source_reuse_receipt_ref": {
+          "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-plan-v1/supplement-plan-v1-supplement/native/counts/clinical_rounds/fixture-reuse.json",
+          "sha256": "5513bad6425d54dec16f6f8955bf299bfbc16cda4deda6f870e06712f181a13b"
+        },
+        "workflow_id": "deep/clinical_rounds/larger::base::dec12-count-0",
+        "policy_mode": "base",
+        "fixture_sha256": "a2eb964916459c3d1d0c0205c5fdff6833e18c685007d3dd125984c30f91018c",
+        "input_fingerprint": "00610cdd8451187c905c76975d7f686afde3dc532c69d48ba3ea165ae0739e82",
+        "business_source_roots": [
+          "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-plan-v1/native/clinical_rounds/formal-fixture-app"
+        ],
+        "business_source_refs": [
+          {
+            "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-plan-v1/native/clinical_rounds/formal-fixture-app/server.jac",
+            "sha256": "e9e81d8ce9218320cf2b9eca60618827a1d8933dd3854651899a9a4a303040ca"
+          }
+        ],
+        "expected_operation_ids": [
+          "deep/clinical_rounds/larger::op-00",
+          "deep/clinical_rounds/larger::op-01",
+          "deep/clinical_rounds/larger::op-02"
+        ],
+        "ordered_operations": [
+          {
+            "operation_id": "deep/clinical_rounds/larger::op-00",
+            "source_op_id": "clinical_rounds-threshold-10",
+            "ordinal": 0,
+            "walker": "CareCensus",
+            "body": {
+              "threshold": 10
+            },
+            "target_key": null
+          },
+          {
+            "operation_id": "deep/clinical_rounds/larger::op-01",
+            "source_op_id": "clinical_rounds-threshold-25",
+            "ordinal": 1,
+            "walker": "CareCensus",
+            "body": {
+              "threshold": 25
+            },
+            "target_key": null
+          },
+          {
+            "operation_id": "deep/clinical_rounds/larger::op-02",
+            "source_op_id": "clinical_rounds-threshold-50",
+            "ordinal": 2,
+            "walker": "CareCensus",
+            "body": {
+              "threshold": 50
+            },
+            "target_key": null
+          }
+        ]
+      },
+      "refs": {
+        "raw": {
+          "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-plan-v1/supplement-plan-v1-supplement/native/counts/clinical_rounds/formal-cell-fourfig-counts-r0-jac-base-wait/count-observer-raw-g2.json",
+          "sha256": "0cc4de335ef92e9e97f4e3474385d7e3341959e3499721396c6699e8e7641fab"
+        },
+        "receipt": {
+          "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-plan-v1/supplement-plan-v1-supplement/native/counts/clinical_rounds/formal-cell-fourfig-counts-r0-jac-base-wait/workflow-controller-receipt.json",
+          "sha256": "ba86ffb10b43e29172a884c667b5eca80b611b6c197969605d44d9da9c4cfba0"
+        },
+        "analysis": {
+          "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-plan-v1/supplement-plan-v1-supplement/native/counts/clinical_rounds/formal-cell-fourfig-counts-r0-jac-base-wait/count-analysis.json",
+          "sha256": "2d17fd75dcbbe43be6ea153db943e365a13d442fc7b1c893769942ec8a209ced"
+        },
+        "catalog": {
+          "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-plan-v1/supplement-plan-v1-supplement/native/counts/clinical_rounds/count-catalog.json",
+          "sha256": "8159801c29617770624101a2048d366bdefdc2495fd0894b8273e85a169f988e"
+        },
+        "intra": {
+          "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-plan-v1/supplement-plan-v1-supplement/native/counts/clinical_rounds/formal-cell-fourfig-counts-r0-jac-base-wait/strict-intra.json",
+          "sha256": "cd5f4f9770ab304bc818e10c3ff586170ddef00c297e12a41a03b049471a2e85"
+        }
+      },
+      "mapping_error": null,
+      "entry_mapping_error": "AssertionError: "
+    },
+    {
+      "app": "supply_provenance",
+      "outputs": [
+        {
+          "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-plan-v1/supplement-plan-v1-supplement/native/counts/supply_provenance/off-counts.json",
+          "sha256": "642747efe99efa41311fd6084174d7a44cf8ce3b0372e01a327bb5377a65a334"
+        },
+        {
+          "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-plan-v1/supplement-plan-v1-supplement/native/counts/supply_provenance/base-counts.json",
+          "sha256": "ed423365c008bc5083777d387784865da75534540f75a783eab3e918117b5e62"
+        }
+      ],
+      "postcapture_analysis": null,
+      "workflow": {
+        "case_id": "deep/supply_provenance/larger",
+        "app": "supply_provenance",
+        "scale": "larger",
+        "repeat_id": "dec12-count-0",
+        "process_id": 1262201,
+        "source_reuse_receipt_ref": {
+          "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-plan-v1/supplement-plan-v1-supplement/native/counts/supply_provenance/fixture-reuse.json",
+          "sha256": "1894924021806f03094c2b8a61b612bcec51d9c9d7fde7f3855c617596a0c9b1"
+        },
+        "workflow_id": "deep/supply_provenance/larger::base::dec12-count-0",
+        "policy_mode": "base",
+        "fixture_sha256": "2610a02b6823c63cf6731606d7ae6077d2459466db8b7cbe342519598e0f5ae0",
+        "input_fingerprint": "1c3a45f7d9afefdaac6a17d8eedb6be1c30354e75b9aa65c3ed328e11e468c60",
+        "business_source_roots": [
+          "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-plan-v1/native/supply_provenance/formal-fixture-app"
+        ],
+        "business_source_refs": [
+          {
+            "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-plan-v1/native/supply_provenance/formal-fixture-app/server.jac",
+            "sha256": "744f9e8464831c34f8af691b6f64092a9b169c85842e9a448af972879c68be04"
+          }
+        ],
+        "expected_operation_ids": [
+          "deep/supply_provenance/larger::op-00",
+          "deep/supply_provenance/larger::op-01",
+          "deep/supply_provenance/larger::op-02"
+        ],
+        "ordered_operations": [
+          {
+            "operation_id": "deep/supply_provenance/larger::op-00",
+            "source_op_id": "supply_provenance-threshold-10",
+            "ordinal": 0,
+            "walker": "RecallTrace",
+            "body": {
+              "threshold": 10
+            },
+            "target_key": null
+          },
+          {
+            "operation_id": "deep/supply_provenance/larger::op-01",
+            "source_op_id": "supply_provenance-threshold-25",
+            "ordinal": 1,
+            "walker": "RecallTrace",
+            "body": {
+              "threshold": 25
+            },
+            "target_key": null
+          },
+          {
+            "operation_id": "deep/supply_provenance/larger::op-02",
+            "source_op_id": "supply_provenance-threshold-50",
+            "ordinal": 2,
+            "walker": "RecallTrace",
+            "body": {
+              "threshold": 50
+            },
+            "target_key": null
+          }
+        ]
+      },
+      "refs": {
+        "raw": {
+          "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-plan-v1/supplement-plan-v1-supplement/native/counts/supply_provenance/formal-cell-fourfig-counts-r0-jac-base-wait/count-observer-raw-g2.json",
+          "sha256": "4c242ee70b836fbae7eb94afc84d95e427bc0aed82d994a54f77980e0a59b31d"
+        },
+        "receipt": {
+          "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-plan-v1/supplement-plan-v1-supplement/native/counts/supply_provenance/formal-cell-fourfig-counts-r0-jac-base-wait/workflow-controller-receipt.json",
+          "sha256": "da8b3e6130d0f3164e675ab3f966eef2af3733d09ddd222aa0eea263dd71aac1"
+        },
+        "analysis": {
+          "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-plan-v1/supplement-plan-v1-supplement/native/counts/supply_provenance/formal-cell-fourfig-counts-r0-jac-base-wait/count-analysis.json",
+          "sha256": "341a82139d4fa9c35cd8a14cff2e251945af6100c50bccc60f1e77df6b90aece"
+        },
+        "catalog": {
+          "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-plan-v1/supplement-plan-v1-supplement/native/counts/supply_provenance/count-catalog.json",
+          "sha256": "50cdbade450b1491d37e6b20161cd9d9db5f9639c54da2fe2e11131b00463985"
+        },
+        "intra": {
+          "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-plan-v1/supplement-plan-v1-supplement/native/counts/supply_provenance/formal-cell-fourfig-counts-r0-jac-base-wait/strict-intra.json",
+          "sha256": "e3f7e2b7ec73bde72b9eff1936f4a2aad388741a6dc060a015a4de0a293003ab"
+        }
+      },
+      "mapping_error": null,
+      "entry_mapping_error": "AssertionError: "
+    },
+    {
+      "app": "network_faults",
+      "outputs": [
+        {
+          "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-plan-v1/supplement-plan-v1-supplement/native/counts/network_faults/off-counts.json",
+          "sha256": "83278f1a55a0150513decfd91e8ac8115489b06f83424d2114ede712d50997ff"
+        },
+        {
+          "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-plan-v1/supplement-plan-v1-supplement/native/counts/network_faults/base-counts.json",
+          "sha256": "4b79e5ff89f6cbd1c2c3fd9eabc18ffb6b07c397c651037cc622fc081411f2d8"
+        }
+      ],
+      "postcapture_analysis": null,
+      "workflow": {
+        "case_id": "deep/network_faults/larger",
+        "app": "network_faults",
+        "scale": "larger",
+        "repeat_id": "dec12-count-0",
+        "process_id": 1264218,
+        "source_reuse_receipt_ref": {
+          "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-plan-v1/supplement-plan-v1-supplement/native/counts/network_faults/fixture-reuse.json",
+          "sha256": "294cc13ed9e46b49e9ccb58294b7c679a862a84fac2db001412e4722bac9bf09"
+        },
+        "workflow_id": "deep/network_faults/larger::base::dec12-count-0",
+        "policy_mode": "base",
+        "fixture_sha256": "0395cfc3603218ad9a7ef36a63741d1dc707e4aa7f9aaf7ac27dd753419abcdd",
+        "input_fingerprint": "407543d532cb412a5caa63bee72af4936e4a7e5040508c71da3156216d2095f4",
+        "business_source_roots": [
+          "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-plan-v1/native/network_faults/formal-fixture-app"
+        ],
+        "business_source_refs": [
+          {
+            "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-plan-v1/native/network_faults/formal-fixture-app/server.jac",
+            "sha256": "ea1b3a93b4578a5712349be9e0b5c72dd543bf41e9d29f0e0426b1da6edd47ee"
+          }
+        ],
+        "expected_operation_ids": [
+          "deep/network_faults/larger::op-00",
+          "deep/network_faults/larger::op-01",
+          "deep/network_faults/larger::op-02"
+        ],
+        "ordered_operations": [
+          {
+            "operation_id": "deep/network_faults/larger::op-00",
+            "source_op_id": "network_faults-threshold-10",
+            "ordinal": 0,
+            "walker": "FaultSurvey",
+            "body": {
+              "threshold": 10
+            },
+            "target_key": null
+          },
+          {
+            "operation_id": "deep/network_faults/larger::op-01",
+            "source_op_id": "network_faults-threshold-25",
+            "ordinal": 1,
+            "walker": "FaultSurvey",
+            "body": {
+              "threshold": 25
+            },
+            "target_key": null
+          },
+          {
+            "operation_id": "deep/network_faults/larger::op-02",
+            "source_op_id": "network_faults-threshold-50",
+            "ordinal": 2,
+            "walker": "FaultSurvey",
+            "body": {
+              "threshold": 50
+            },
+            "target_key": null
+          }
+        ]
+      },
+      "refs": {
+        "raw": {
+          "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-plan-v1/supplement-plan-v1-supplement/native/counts/network_faults/formal-cell-fourfig-counts-r0-jac-base-wait/count-observer-raw-g2.json",
+          "sha256": "ce828bd92754ee6b64096ccb9b108df9a743c565c4a4a4eb771addebd83e1fc3"
+        },
+        "receipt": {
+          "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-plan-v1/supplement-plan-v1-supplement/native/counts/network_faults/formal-cell-fourfig-counts-r0-jac-base-wait/workflow-controller-receipt.json",
+          "sha256": "13f4ea46794285e1ff04e017ce5b9c9208ddbf1978ee2f9d7ead20e18e4f6728"
+        },
+        "analysis": {
+          "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-plan-v1/supplement-plan-v1-supplement/native/counts/network_faults/formal-cell-fourfig-counts-r0-jac-base-wait/count-analysis.json",
+          "sha256": "4c235f9f692c100b2080ef0dbcd2969be0bc4865dc768d572a78b2f907ce2f67"
+        },
+        "catalog": {
+          "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-plan-v1/supplement-plan-v1-supplement/native/counts/network_faults/count-catalog.json",
+          "sha256": "c8ea9825b4dc8b2dd3a65b28aaf001ee0e656c394484861af7c2fd8da9b429d8"
+        },
+        "intra": {
+          "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-plan-v1/supplement-plan-v1-supplement/native/counts/network_faults/formal-cell-fourfig-counts-r0-jac-base-wait/strict-intra.json",
+          "sha256": "ee1e4fc6c512bf5256a276cd74b7995254e7b8cd520943d3ef2c2e9d6309f878"
+        }
+      },
+      "mapping_error": null,
+      "entry_mapping_error": "AssertionError: "
+    },
+    {
+      "app": "legal_evidence",
+      "outputs": [
+        {
+          "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-plan-v1/supplement-plan-v1-supplement/native/counts/legal_evidence/off-counts.json",
+          "sha256": "7cdd1df1059efda1d803f1e06a37a50157193b8558ee9b7cfe43bd2cb13e0975"
+        },
+        {
+          "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-plan-v1/supplement-plan-v1-supplement/native/counts/legal_evidence/base-counts.json",
+          "sha256": "df5fb66f6d2f82b55bf63c5e4b52c6f50df9f98aad5cc4c0e3921a3cdf4a0a83"
+        }
+      ],
+      "postcapture_analysis": null,
+      "workflow": {
+        "case_id": "deep/legal_evidence/larger",
+        "app": "legal_evidence",
+        "scale": "larger",
+        "repeat_id": "dec12-count-0",
+        "process_id": 1265460,
+        "source_reuse_receipt_ref": {
+          "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-plan-v1/supplement-plan-v1-supplement/native/counts/legal_evidence/fixture-reuse.json",
+          "sha256": "c198677f76899d2f25f9c463d7cd18e591f8c713f63802af2ac12b1c6ca3e0fa"
+        },
+        "workflow_id": "deep/legal_evidence/larger::base::dec12-count-0",
+        "policy_mode": "base",
+        "fixture_sha256": "ec74453ef9d0b3ad090db1965b06376719c768b29413f971a632ca9c19585374",
+        "input_fingerprint": "d290489896d8feedb996a1cb9d5a767391f48c056c3b1590118208034495d570",
+        "business_source_roots": [
+          "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-plan-v1/native/legal_evidence/formal-fixture-app"
+        ],
+        "business_source_refs": [
+          {
+            "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-plan-v1/native/legal_evidence/formal-fixture-app/server.jac",
+            "sha256": "1b9ec2a957b39f9bbb15b2f7fa8bc55f82d1fb2a8185988b1f8ca95dfe1e7af0"
+          }
+        ],
+        "expected_operation_ids": [
+          "deep/legal_evidence/larger::op-00",
+          "deep/legal_evidence/larger::op-01",
+          "deep/legal_evidence/larger::op-02"
+        ],
+        "ordered_operations": [
+          {
+            "operation_id": "deep/legal_evidence/larger::op-00",
+            "source_op_id": "legal_evidence-threshold-10",
+            "ordinal": 0,
+            "walker": "EvidenceReview",
+            "body": {
+              "threshold": 10
+            },
+            "target_key": null
+          },
+          {
+            "operation_id": "deep/legal_evidence/larger::op-01",
+            "source_op_id": "legal_evidence-threshold-25",
+            "ordinal": 1,
+            "walker": "EvidenceReview",
+            "body": {
+              "threshold": 25
+            },
+            "target_key": null
+          },
+          {
+            "operation_id": "deep/legal_evidence/larger::op-02",
+            "source_op_id": "legal_evidence-threshold-50",
+            "ordinal": 2,
+            "walker": "EvidenceReview",
+            "body": {
+              "threshold": 50
+            },
+            "target_key": null
+          }
+        ]
+      },
+      "refs": {
+        "raw": {
+          "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-plan-v1/supplement-plan-v1-supplement/native/counts/legal_evidence/formal-cell-fourfig-counts-r0-jac-base-wait/count-observer-raw-g2.json",
+          "sha256": "564ca4cabb0ae2798a7fff8868a8bfa43a793df50d1800d5fc0bdc8150115898"
+        },
+        "receipt": {
+          "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-plan-v1/supplement-plan-v1-supplement/native/counts/legal_evidence/formal-cell-fourfig-counts-r0-jac-base-wait/workflow-controller-receipt.json",
+          "sha256": "1f6a3510abbc535a99d0ad17b6c2b42547e50b4e28842fb0a2ea29ea1cd58f23"
+        },
+        "analysis": {
+          "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-plan-v1/supplement-plan-v1-supplement/native/counts/legal_evidence/formal-cell-fourfig-counts-r0-jac-base-wait/count-analysis.json",
+          "sha256": "231fff0b55630a770a25168a38f9c34317e88cca6defd4f069752a0640831e16"
+        },
+        "catalog": {
+          "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-plan-v1/supplement-plan-v1-supplement/native/counts/legal_evidence/count-catalog.json",
+          "sha256": "6b7fef7b4ef3811291cd675cb0fcc28dc7a0d73097b4b1a75297912243241fa7"
+        },
+        "intra": {
+          "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-plan-v1/supplement-plan-v1-supplement/native/counts/legal_evidence/formal-cell-fourfig-counts-r0-jac-base-wait/strict-intra.json",
+          "sha256": "8ba62ffee8256fef883e43693972522704c02d09731703192a88aa45c2e83baf"
+        }
+      },
+      "mapping_error": null,
+      "entry_mapping_error": "AssertionError: "
+    },
+    {
+      "app": "energy_distribution",
+      "outputs": [
+        {
+          "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-plan-v1/supplement-plan-v1-supplement/native/counts/energy_distribution/off-counts.json",
+          "sha256": "b2397c90b9fb7b165c416b43e90b138ffa5caa130dce89f308ce51f7eb7f1854"
+        },
+        {
+          "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-plan-v1/supplement-plan-v1-supplement/native/counts/energy_distribution/base-counts.json",
+          "sha256": "16be1c472a5fcc1f07ca4f29a7a2a0ad7df3b2c082182d75cd83f46bcc9d95ad"
+        }
+      ],
+      "postcapture_analysis": null,
+      "workflow": {
+        "case_id": "deep/energy_distribution/larger",
+        "app": "energy_distribution",
+        "scale": "larger",
+        "repeat_id": "dec12-count-0",
+        "process_id": 1266854,
+        "source_reuse_receipt_ref": {
+          "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-plan-v1/supplement-plan-v1-supplement/native/counts/energy_distribution/fixture-reuse.json",
+          "sha256": "5bcf3631d1e1cbf5010b4e23088f4eeae74b12bd7e6245902cee3d4a174fcb22"
+        },
+        "workflow_id": "deep/energy_distribution/larger::base::dec12-count-0",
+        "policy_mode": "base",
+        "fixture_sha256": "30fa2ece0131235def726874a329f9e25d1e64857461b5e4bd0f30ee1c690552",
+        "input_fingerprint": "42952394022269731778cb31926ae069651e0b14c634c43a92f2de5b134f36ff",
+        "business_source_roots": [
+          "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-plan-v1/native/energy_distribution/formal-fixture-app"
+        ],
+        "business_source_refs": [
+          {
+            "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-plan-v1/native/energy_distribution/formal-fixture-app/server.jac",
+            "sha256": "c26028701d3a2d579d25fb9468d214e469b7b3e679f0d4bd0450458e251aa754"
+          }
+        ],
+        "expected_operation_ids": [
+          "deep/energy_distribution/larger::op-00",
+          "deep/energy_distribution/larger::op-01",
+          "deep/energy_distribution/larger::op-02"
+        ],
+        "ordered_operations": [
+          {
+            "operation_id": "deep/energy_distribution/larger::op-00",
+            "source_op_id": "energy_distribution-threshold-10",
+            "ordinal": 0,
+            "walker": "LoadBalance",
+            "body": {
+              "threshold": 10
+            },
+            "target_key": null
+          },
+          {
+            "operation_id": "deep/energy_distribution/larger::op-01",
+            "source_op_id": "energy_distribution-threshold-25",
+            "ordinal": 1,
+            "walker": "LoadBalance",
+            "body": {
+              "threshold": 25
+            },
+            "target_key": null
+          },
+          {
+            "operation_id": "deep/energy_distribution/larger::op-02",
+            "source_op_id": "energy_distribution-threshold-50",
+            "ordinal": 2,
+            "walker": "LoadBalance",
+            "body": {
+              "threshold": 50
+            },
+            "target_key": null
+          }
+        ]
+      },
+      "refs": {
+        "raw": {
+          "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-plan-v1/supplement-plan-v1-supplement/native/counts/energy_distribution/formal-cell-fourfig-counts-r0-jac-base-wait/count-observer-raw-g2.json",
+          "sha256": "692f209cdbd50eaf839ff49af48a039b2b676947c5d554a70407eba60f77dc95"
+        },
+        "receipt": {
+          "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-plan-v1/supplement-plan-v1-supplement/native/counts/energy_distribution/formal-cell-fourfig-counts-r0-jac-base-wait/workflow-controller-receipt.json",
+          "sha256": "cb26afa1044fe627b4c8618c3922b3623a29a4ebc1716bf81dbe68c55edef16a"
+        },
+        "analysis": {
+          "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-plan-v1/supplement-plan-v1-supplement/native/counts/energy_distribution/formal-cell-fourfig-counts-r0-jac-base-wait/count-analysis.json",
+          "sha256": "8796dfd52e3b7bf6cb0001ccc329b386807de854a0b99ccb5a51878e04faa94a"
+        },
+        "catalog": {
+          "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-plan-v1/supplement-plan-v1-supplement/native/counts/energy_distribution/count-catalog.json",
+          "sha256": "dda111e60677912ab0426712ee92c468e801816ac2347288314af2a956fbae66"
+        },
+        "intra": {
+          "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-plan-v1/supplement-plan-v1-supplement/native/counts/energy_distribution/formal-cell-fourfig-counts-r0-jac-base-wait/strict-intra.json",
+          "sha256": "6d55b502db328f249f829ef65fb6a153b1688dc68274030912634234ed0b0877"
+        }
+      },
+      "mapping_error": null,
+      "entry_mapping_error": "AssertionError: "
+    },
+    {
+      "app": "incident_causality",
+      "outputs": [
+        {
+          "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-plan-v1/supplement-plan-v1-supplement/native/counts/incident_causality/off-counts.json",
+          "sha256": "13c75fd0cb41e6fd34bb2fccbf0d2273c6abda564fe5c8a97fc15749751b9c01"
+        },
+        {
+          "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-plan-v1/supplement-plan-v1-supplement/native/counts/incident_causality/base-counts.json",
+          "sha256": "0fd0c045e51f213c18f4c92a0cca4c6d2e81f569df5ebff855ef288e7968e0fb"
+        }
+      ],
+      "postcapture_analysis": null,
+      "workflow": {
+        "case_id": "deep/incident_causality/larger",
+        "app": "incident_causality",
+        "scale": "larger",
+        "repeat_id": "dec12-count-0",
+        "process_id": 1268877,
+        "source_reuse_receipt_ref": {
+          "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-plan-v1/supplement-plan-v1-supplement/native/counts/incident_causality/fixture-reuse.json",
+          "sha256": "3cc11f8c39666a91497c524a90b6cd50ebe12893dbfafe3f881a661a7d48cbed"
+        },
+        "workflow_id": "deep/incident_causality/larger::base::dec12-count-0",
+        "policy_mode": "base",
+        "fixture_sha256": "a7480721d876c11f4302fa6994556b30f5d9741acd44661ad8ee7a018da4916a",
+        "input_fingerprint": "aa3126a96e62702c77f70ed6533e83eb114f2716d0ee7a557b7a91c2f9e5a3e2",
+        "business_source_roots": [
+          "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-plan-v1/native/incident_causality/formal-fixture-app"
+        ],
+        "business_source_refs": [
+          {
+            "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-plan-v1/native/incident_causality/formal-fixture-app/server.jac",
+            "sha256": "34fe5f6ac51060e1e6dc5ec93ccd2417285f79434ca99ed28a1083c8ab6a3577"
+          }
+        ],
+        "expected_operation_ids": [
+          "deep/incident_causality/larger::op-00",
+          "deep/incident_causality/larger::op-01",
+          "deep/incident_causality/larger::op-02"
+        ],
+        "ordered_operations": [
+          {
+            "operation_id": "deep/incident_causality/larger::op-00",
+            "source_op_id": "incident_causality-threshold-10",
+            "ordinal": 0,
+            "walker": "IncidentImpact",
+            "body": {
+              "threshold": 10
+            },
+            "target_key": null
+          },
+          {
+            "operation_id": "deep/incident_causality/larger::op-01",
+            "source_op_id": "incident_causality-threshold-25",
+            "ordinal": 1,
+            "walker": "IncidentImpact",
+            "body": {
+              "threshold": 25
+            },
+            "target_key": null
+          },
+          {
+            "operation_id": "deep/incident_causality/larger::op-02",
+            "source_op_id": "incident_causality-threshold-50",
+            "ordinal": 2,
+            "walker": "IncidentImpact",
+            "body": {
+              "threshold": 50
+            },
+            "target_key": null
+          }
+        ]
+      },
+      "refs": {
+        "raw": {
+          "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-plan-v1/supplement-plan-v1-supplement/native/counts/incident_causality/formal-cell-fourfig-counts-r0-jac-base-wait/count-observer-raw-g2.json",
+          "sha256": "e160c33b0c6bb8d9c5066ce8c6f27ea1b321b25857500d582ceff6105d95ec52"
+        },
+        "receipt": {
+          "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-plan-v1/supplement-plan-v1-supplement/native/counts/incident_causality/formal-cell-fourfig-counts-r0-jac-base-wait/workflow-controller-receipt.json",
+          "sha256": "dedd3f5863fd5b190ded8aebba73e94363617987fd0ce92f7986f6ca0f0f0df3"
+        },
+        "analysis": {
+          "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-plan-v1/supplement-plan-v1-supplement/native/counts/incident_causality/formal-cell-fourfig-counts-r0-jac-base-wait/count-analysis.json",
+          "sha256": "91d1368598988e110f75fd743f7aa44d262f954f2225619c04cf67cfb83b8172"
+        },
+        "catalog": {
+          "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-plan-v1/supplement-plan-v1-supplement/native/counts/incident_causality/count-catalog.json",
+          "sha256": "f03883bb432d91bc59a86703196ded3aee6a845dc166948de9fd49e1b9b50afe"
+        },
+        "intra": {
+          "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-plan-v1/supplement-plan-v1-supplement/native/counts/incident_causality/formal-cell-fourfig-counts-r0-jac-base-wait/strict-intra.json",
+          "sha256": "23798eaccb79957981b1213bcd9fbd884ad05481239cdb67afba8b94596b57f6"
+        }
+      },
+      "mapping_error": null,
+      "entry_mapping_error": "AssertionError: "
+    },
+    {
+      "app": "erpnext_cost_rollup",
+      "outputs": [
+        {
+          "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-plan-v1/supplement-plan-v1-supplement/native/counts/erpnext_cost_rollup/off-counts.json",
+          "sha256": "feba9c7b69f79b85a8e13dcb9181011c6c55dbb23f7c45cb918070808fe30acf"
+        },
+        {
+          "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-plan-v1/supplement-plan-v1-supplement/native/counts/erpnext_cost_rollup/base-counts.json",
+          "sha256": "40a2cff07e335c551c2b21ba7d99b3eeeb71d6d940104664286a05fd39605077"
+        }
+      ],
+      "postcapture_analysis": {
+        "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/four-figures-results-v1/counts-repaired/erpnext_cost_rollup/repaired-counts.json",
+        "sha256": "0f89ef1a621238c10cf40e6286a69b1a0308b2f0f402c81f08219daa3487e628",
+        "bytes": 14626
+      },
+      "workflow": {
+        "case_id": "erpnext_cost_rollup/larger",
+        "app": "erpnext_cost_rollup",
+        "scale": "larger",
+        "repeat_id": "dec12-count-0",
+        "process_id": 1270062,
+        "source_reuse_receipt_ref": {
+          "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-plan-v1/supplement-plan-v1-supplement/native/counts/erpnext_cost_rollup/fixture-reuse.json",
+          "sha256": "2f5e13b911c3e94f6ce4e4e216d3e14adeaf7e3644d7e8b1b814869994b82d41"
+        },
+        "workflow_id": "erpnext_cost_rollup/larger::base::dec12-count-0",
+        "policy_mode": "base",
+        "fixture_sha256": "9b66ae47d94a9a5d4f850763e4ed13780d366529af91f89d36c8c2d92031bc23",
+        "input_fingerprint": "92de299b484e83dec251528522ec1bfd8418a8d1e8e6fb9c2b42c043480c61cc",
+        "business_source_roots": [
+          "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-plan-v1/native/erpnext_cost_rollup/formal-fixture-app"
+        ],
+        "business_source_refs": [
+          {
+            "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-plan-v1/native/erpnext_cost_rollup/formal-fixture-app/server.jac",
+            "sha256": "f8b3fa8df528e859f2d3b381120acb0c88d575aa7b6ca983405af2979c7778bf"
+          }
+        ],
+        "expected_operation_ids": [
+          "erpnext_cost_rollup/larger::op-00",
+          "erpnext_cost_rollup/larger::op-01",
+          "erpnext_cost_rollup/larger::op-02"
+        ],
+        "ordered_operations": [
+          {
+            "operation_id": "erpnext_cost_rollup/larger::op-00",
+            "source_op_id": "root",
+            "ordinal": 0,
+            "walker": "CostRollup",
+            "body": {
+              "initial_cost": 3.0
+            },
+            "target_key": "bom:0"
+          },
+          {
+            "operation_id": "erpnext_cost_rollup/larger::op-01",
+            "source_op_id": "subassembly",
+            "ordinal": 1,
+            "walker": "CostRollup",
+            "body": {
+              "initial_cost": 0.0
+            },
+            "target_key": "bom:1"
+          },
+          {
+            "operation_id": "erpnext_cost_rollup/larger::op-02",
+            "source_op_id": "leaf",
+            "ordinal": 2,
+            "walker": "CostRollup",
+            "body": {
+              "initial_cost": 7.0
+            },
+            "target_key": "bom:6"
+          }
+        ]
+      },
+      "refs": {
+        "raw": {
+          "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-plan-v1/supplement-plan-v1-supplement/native/counts/erpnext_cost_rollup/formal-cell-fourfig-counts-r0-jac-base-wait/count-observer-raw-g2.json",
+          "sha256": "794e5021329ae2f8935f98437dcab1d4d0abe4488834eb4e49ab595db9f5679a"
+        },
+        "receipt": {
+          "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-plan-v1/supplement-plan-v1-supplement/native/counts/erpnext_cost_rollup/formal-cell-fourfig-counts-r0-jac-base-wait/workflow-controller-receipt.json",
+          "sha256": "4d75896ea87e1e21f4b4cb77a3dc0baf2208fde76a17f445b5f6c1c5a13549aa"
+        },
+        "analysis": {
+          "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/four-figures-results-v1/counts-repaired/erpnext_cost_rollup/count-analysis.json",
+          "sha256": "f3647d661f07de30030d460ae1ccc0f5ba9e12b740802e647d4255182c2ba4d0",
+          "bytes": 138347
+        },
+        "catalog": {
+          "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-plan-v1/supplement-plan-v1-supplement/native/counts/erpnext_cost_rollup/count-catalog.json",
+          "sha256": "09a5366638e133905ec1874c5574f23cd6d29aee8d25ad76fba6c7e29234f294"
+        },
+        "intra": {
+          "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/four-figures-results-v1/counts-repaired/erpnext_cost_rollup/strict-intra.json",
+          "sha256": "cb36ac14a2c0db122d8c2bbb399d98611cf273acaa3eee687f669c52d90fc75d",
+          "bytes": 339854
+        },
+        "nested_snapshot_compatibility": {
+          "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/four-figures-results-v1/counts-repaired/erpnext_cost_rollup/nested-snapshot-compatibility.json",
+          "sha256": "be24e2f960beb59a5d0fa87b4dd09d4f0ccaa6fd5da5004d7af81ea189787060",
+          "bytes": 421
+        }
+      },
+      "mapping_error": null,
+      "entry_mapping_error": "AssertionError: "
+    },
+    {
+      "app": "openmrs_concept_set",
+      "outputs": [
+        {
+          "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-plan-v1/supplement-plan-v1-supplement/native/counts/openmrs_concept_set/off-counts.json",
+          "sha256": "b01825067971b45260f0a0667577af8feadcf1bcc4fd4073e3c6e84e2ba40631"
+        },
+        {
+          "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-plan-v1/supplement-plan-v1-supplement/native/counts/openmrs_concept_set/base-counts.json",
+          "sha256": "d2acc2dbd177cc310f2fabf896a597bbb8c03fa572767b05597d97dc2864c15e"
+        }
+      ],
+      "postcapture_analysis": null,
+      "workflow": {
+        "case_id": "openmrs_concept_set/larger",
+        "app": "openmrs_concept_set",
+        "scale": "larger",
+        "repeat_id": "dec12-count-0",
+        "process_id": 1271484,
+        "source_reuse_receipt_ref": {
+          "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-plan-v1/supplement-plan-v1-supplement/native/counts/openmrs_concept_set/fixture-reuse.json",
+          "sha256": "53326be9898701f19bb28a8c7903ca48a353679dededb26190364010438dab1d"
+        },
+        "workflow_id": "openmrs_concept_set/larger::base::dec12-count-0",
+        "policy_mode": "base",
+        "fixture_sha256": "7cc53a3bae1c6d922f37eb2b6aaa4faa116da20515205803575b4136a1656341",
+        "input_fingerprint": "0a3d28f8e73a5f53e42401985810fe200f8afb78146ff140c3737e669f84a51a",
+        "business_source_roots": [
+          "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-plan-v1/native/openmrs_concept_set/formal-fixture-app"
+        ],
+        "business_source_refs": [
+          {
+            "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-plan-v1/native/openmrs_concept_set/formal-fixture-app/server.jac",
+            "sha256": "ce19afb28aeafd765cb2af1fe4b81e49dc07e355adb9b1eca12a7daf8bbe7192"
+          }
+        ],
+        "expected_operation_ids": [
+          "openmrs_concept_set/larger::op-00",
+          "openmrs_concept_set/larger::op-01",
+          "openmrs_concept_set/larger::op-02"
+        ],
+        "ordered_operations": [
+          {
+            "operation_id": "openmrs_concept_set/larger::op-00",
+            "source_op_id": "expand_root",
+            "ordinal": 0,
+            "walker": "ConceptSetRead",
+            "body": {},
+            "target_key": "set:0"
+          },
+          {
+            "operation_id": "openmrs_concept_set/larger::op-01",
+            "source_op_id": "expand_shared",
+            "ordinal": 1,
+            "walker": "ConceptSetRead",
+            "body": {},
+            "target_key": "set:1"
+          },
+          {
+            "operation_id": "openmrs_concept_set/larger::op-02",
+            "source_op_id": "expand_leaf",
+            "ordinal": 2,
+            "walker": "ConceptSetRead",
+            "body": {},
+            "target_key": "leaf:0"
+          }
+        ]
+      },
+      "refs": {
+        "raw": {
+          "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-plan-v1/supplement-plan-v1-supplement/native/counts/openmrs_concept_set/formal-cell-fourfig-counts-r0-jac-base-wait/count-observer-raw-g2.json",
+          "sha256": "c438f32071b2bcae95c7b841178ee4ed2d58a80621e38510fb4c26417afba889"
+        },
+        "receipt": {
+          "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-plan-v1/supplement-plan-v1-supplement/native/counts/openmrs_concept_set/formal-cell-fourfig-counts-r0-jac-base-wait/workflow-controller-receipt.json",
+          "sha256": "b99391a7bf0c7988f6fb398bd262ea015266393d6d67a0d853d5239cda8f6989"
+        },
+        "analysis": {
+          "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-plan-v1/supplement-plan-v1-supplement/native/counts/openmrs_concept_set/formal-cell-fourfig-counts-r0-jac-base-wait/count-analysis.json",
+          "sha256": "b7b1d6f3505f837ce2991de3b60f7f945520ce0cf763b689db5ac6e40ebe97e8"
+        },
+        "catalog": {
+          "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-plan-v1/supplement-plan-v1-supplement/native/counts/openmrs_concept_set/count-catalog.json",
+          "sha256": "bf2ff21836de87f9bcd2ab74e595a75a3a5fd1b8a59e8b998bfb208b703944f7"
+        },
+        "entries": {
+          "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-plan-v1/supplement-plan-v1-supplement/native/counts/openmrs_concept_set/formal-cell-fourfig-counts-r0-jac-base-wait/entry-analysis.json",
+          "sha256": "bec4bf968b3ade5a444fedf241920f1a486f214547df93487aa7a5b5ab53d1a1"
+        },
+        "intra": {
+          "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-plan-v1/supplement-plan-v1-supplement/native/counts/openmrs_concept_set/formal-cell-fourfig-counts-r0-jac-base-wait/strict-intra.json",
+          "sha256": "64c2dd7197e100538f5426feb661dd7709735d251df846c1643f4aec79d5b315"
+        }
+      },
+      "mapping_error": null,
+      "entry_mapping_error": null
+    },
+    {
+      "app": "keycloak_attribute_inheritance",
+      "outputs": [
+        {
+          "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-plan-v1/supplement-plan-v1-supplement/native/counts/keycloak_attribute_inheritance/off-counts.json",
+          "sha256": "551bbd03d6dfdbd1db380a154cfc8110f555c7c4ab7d8c454fd25624910e51c9"
+        },
+        {
+          "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-plan-v1/supplement-plan-v1-supplement/native/counts/keycloak_attribute_inheritance/base-counts.json",
+          "sha256": "5c918d250ec599787086587a2eb4226642c13a9d872a169431931254edd6dd83"
+        }
+      ],
+      "postcapture_analysis": {
+        "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/four-figures-results-v1/counts-repaired/keycloak_attribute_inheritance/repaired-counts.json",
+        "sha256": "6423dcf5916ca1fed86763d58fc439058328b3769233be327bfac3b00a8fc416",
+        "bytes": 94726
+      },
+      "workflow": {
+        "case_id": "keycloak_attribute_inheritance/larger",
+        "app": "keycloak_attribute_inheritance",
+        "scale": "larger",
+        "repeat_id": "dec12-count-0",
+        "process_id": 1273696,
+        "source_reuse_receipt_ref": {
+          "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-plan-v1/supplement-plan-v1-supplement/native/counts/keycloak_attribute_inheritance/fixture-reuse.json",
+          "sha256": "69e0e20695a580d9964b9838a65cc49a3c92225329dd49005974a0061726c3a3"
+        },
+        "workflow_id": "keycloak_attribute_inheritance/larger::base::dec12-count-0",
+        "policy_mode": "base",
+        "fixture_sha256": "5d0c02c06dd846afa4f8b2e6f501a2d384e54d5065f603d71b519bcb95e554a6",
+        "input_fingerprint": "3b44df2e99443c7922fe7c8a36b77bd468885a1eaad662c44b946909aaa82710",
+        "business_source_roots": [
+          "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-plan-v1/native/keycloak_attribute_inheritance/formal-fixture-app"
+        ],
+        "business_source_refs": [
+          {
+            "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-plan-v1/native/keycloak_attribute_inheritance/formal-fixture-app/server.jac",
+            "sha256": "55192e5ea25e1ff3814ae95495119028083ddcccdc40eb084db84c513b79f285"
+          }
+        ],
+        "expected_operation_ids": [
+          "keycloak_attribute_inheritance/larger::op-00",
+          "keycloak_attribute_inheritance/larger::op-01",
+          "keycloak_attribute_inheritance/larger::op-02",
+          "keycloak_attribute_inheritance/larger::op-03",
+          "keycloak_attribute_inheritance/larger::op-04"
+        ],
+        "ordered_operations": [
+          {
+            "operation_id": "keycloak_attribute_inheritance/larger::op-00",
+            "source_op_id": "local",
+            "ordinal": 0,
+            "walker": "AttributeRead",
+            "body": {
+              "attribute_name": "local",
+              "aggregate": false
+            },
+            "target_key": "user:0"
+          },
+          {
+            "operation_id": "keycloak_attribute_inheritance/larger::op-01",
+            "source_op_id": "near",
+            "ordinal": 1,
+            "walker": "AttributeRead",
+            "body": {
+              "attribute_name": "near",
+              "aggregate": false
+            },
+            "target_key": "user:0"
+          },
+          {
+            "operation_id": "keycloak_attribute_inheritance/larger::op-02",
+            "source_op_id": "distant",
+            "ordinal": 2,
+            "walker": "AttributeRead",
+            "body": {
+              "attribute_name": "distant",
+              "aggregate": false
+            },
+            "target_key": "user:0"
+          },
+          {
+            "operation_id": "keycloak_attribute_inheritance/larger::op-03",
+            "source_op_id": "absent",
+            "ordinal": 3,
+            "walker": "AttributeRead",
+            "body": {
+              "attribute_name": "absent",
+              "aggregate": false
+            },
+            "target_key": "user:0"
+          },
+          {
+            "operation_id": "keycloak_attribute_inheritance/larger::op-04",
+            "source_op_id": "aggregate",
+            "ordinal": 4,
+            "walker": "AttributeRead",
+            "body": {
+              "attribute_name": "shared",
+              "aggregate": true
+            },
+            "target_key": "user:0"
+          }
+        ]
+      },
+      "refs": {
+        "raw": {
+          "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-plan-v1/supplement-plan-v1-supplement/native/counts/keycloak_attribute_inheritance/formal-cell-fourfig-counts-r0-jac-base-wait/count-observer-raw-g2.json",
+          "sha256": "10ac464f47777aa66ddf12d6b033238fe046ffd8127f82015c78fa0ccb96db78"
+        },
+        "receipt": {
+          "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-plan-v1/supplement-plan-v1-supplement/native/counts/keycloak_attribute_inheritance/formal-cell-fourfig-counts-r0-jac-base-wait/workflow-controller-receipt.json",
+          "sha256": "61fe69a84ec7d2dc6cc5338d16794f606f5f9329badccebb51704ab23d53f1c5"
+        },
+        "analysis": {
+          "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-plan-v1/supplement-plan-v1-supplement/native/counts/keycloak_attribute_inheritance/formal-cell-fourfig-counts-r0-jac-base-wait/count-analysis.json",
+          "sha256": "fc8947a80cf67eb22ce11ac15e0d727d2af14c85bb6ab6dc0a45734e66f54ec6"
+        },
+        "catalog": {
+          "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-plan-v1/supplement-plan-v1-supplement/native/counts/keycloak_attribute_inheritance/count-catalog.json",
+          "sha256": "278ceb8d58dc933c617174372914c9d8d6fa41aa97efc3bf74a2549ae04f2d13"
+        },
+        "entries": {
+          "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/four-figures-results-v1/counts-repaired/keycloak_attribute_inheritance/entry-analysis.json",
+          "sha256": "541ba136f280ba8ec4c1a4a801c6e6fa5d48b3bf1c8f7a9e911d5a5b02ff7d6b",
+          "bytes": 3517755
+        },
+        "intra": {
+          "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/four-figures-results-v1/counts-repaired/keycloak_attribute_inheritance/strict-intra.json",
+          "sha256": "64388b3e1aef59049ec6917469ae20902a724cd725d9a06e172a2ceb9ae262d4",
+          "bytes": 789457
+        }
+      },
+      "mapping_error": "ValueError: runtime block snapshot is incomplete",
+      "entry_mapping_error": null
+    },
+    {
+      "app": "openfga_check",
+      "outputs": [
+        {
+          "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-plan-v1/supplement-plan-v1-supplement/native/counts/openfga_check/off-counts.json",
+          "sha256": "16cad9b5bb29c5b6f173cda27e6ec23a61bd98814ce8b4d63e264899c1408dbe"
+        },
+        {
+          "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-plan-v1/supplement-plan-v1-supplement/native/counts/openfga_check/base-counts.json",
+          "sha256": "acfb2aa59e11d91a6fd31f7af29c23384ff7ba2bd76076a55ad4f03376b07cc2"
+        }
+      ],
+      "postcapture_analysis": {
+        "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/four-figures-results-v1/counts-repaired/openfga_check/repaired-counts.json",
+        "sha256": "177ed19b5a1d7a8ed02703c1307fe1ac8dcd608a89d308799ce03ebef043aeb2",
+        "bytes": 16089
+      },
+      "workflow": {
+        "case_id": "openfga_check/larger",
+        "app": "openfga_check",
+        "scale": "larger",
+        "repeat_id": "dec12-count-0",
+        "process_id": 1275703,
+        "source_reuse_receipt_ref": {
+          "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-plan-v1/supplement-plan-v1-supplement/native/counts/openfga_check/fixture-reuse.json",
+          "sha256": "b2f7166ba984370a221ba220d08a3d3219e92b78866a4f611eaaae5d533700b3"
+        },
+        "workflow_id": "openfga_check/larger::base::dec12-count-0",
+        "policy_mode": "base",
+        "fixture_sha256": "53d4662203a7a37295fddfd6582f65f43d71262509f359fdc76206af4ef7c865",
+        "input_fingerprint": "58bed0444658ffa44987d3f37a9865f81d7dd09bdcbeb4c7935746204d88989b",
+        "business_source_roots": [
+          "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-plan-v1/native/openfga_check/formal-fixture-app"
+        ],
+        "business_source_refs": [
+          {
+            "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-plan-v1/native/openfga_check/formal-fixture-app/server.jac",
+            "sha256": "b621cc89f473d110e1d2a528b47d9cf34692c6a98e960c3ebac22dd4f4b63960"
+          }
+        ],
+        "expected_operation_ids": [
+          "openfga_check/larger::op-00",
+          "openfga_check/larger::op-01",
+          "openfga_check/larger::op-02",
+          "openfga_check/larger::op-03"
+        ],
+        "ordered_operations": [
+          {
+            "operation_id": "openfga_check/larger::op-00",
+            "source_op_id": "direct",
+            "ordinal": 0,
+            "walker": "PermissionCheck",
+            "body": {
+              "user": "alice",
+              "now": 100,
+              "max_depth": 32
+            },
+            "target_key": "obj:0"
+          },
+          {
+            "operation_id": "openfga_check/larger::op-01",
+            "source_op_id": "deep",
+            "ordinal": 1,
+            "walker": "PermissionCheck",
+            "body": {
+              "user": "bob",
+              "now": 100,
+              "max_depth": 32
+            },
+            "target_key": "obj:0"
+          },
+          {
+            "operation_id": "openfga_check/larger::op-02",
+            "source_op_id": "deny",
+            "ordinal": 2,
+            "walker": "PermissionCheck",
+            "body": {
+              "user": "nobody",
+              "now": 100,
+              "max_depth": 32
+            },
+            "target_key": "obj:0"
+          },
+          {
+            "operation_id": "openfga_check/larger::op-03",
+            "source_op_id": "expired",
+            "ordinal": 3,
+            "walker": "PermissionCheck",
+            "body": {
+              "user": "expired",
+              "now": 100,
+              "max_depth": 32
+            },
+            "target_key": "obj:0"
+          }
+        ]
+      },
+      "refs": {
+        "raw": {
+          "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-plan-v1/supplement-plan-v1-supplement/native/counts/openfga_check/formal-cell-fourfig-counts-r0-jac-base-wait/count-observer-raw-g2.json",
+          "sha256": "87014cc7976bfa8ff5fa4bdf60b73a75e7dc1b6077e0391353986477ce58d4fb"
+        },
+        "receipt": {
+          "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-plan-v1/supplement-plan-v1-supplement/native/counts/openfga_check/formal-cell-fourfig-counts-r0-jac-base-wait/workflow-controller-receipt.json",
+          "sha256": "384caf734608d4fa75c4f7da3d93eb2132c69a60f6aaf23ab87e77d91c0920b2"
+        },
+        "analysis": {
+          "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-plan-v1/supplement-plan-v1-supplement/native/counts/openfga_check/formal-cell-fourfig-counts-r0-jac-base-wait/count-analysis.json",
+          "sha256": "b389fe373b0d08ceca1b7a70446d0fa6abadafd5e9ede23568d1c3c1d3fe43a1"
+        },
+        "catalog": {
+          "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-plan-v1/supplement-plan-v1-supplement/native/counts/openfga_check/count-catalog.json",
+          "sha256": "bf1eb4d69890b4f1a6fde808b50298f76f52ddd373ce42359a892837f5b5eb1f"
+        },
+        "entries": {
+          "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/four-figures-results-v1/counts-repaired/openfga_check/entry-analysis.json",
+          "sha256": "e952799f9402d19e81609fc3bea24143e7ed5c8b49c97eefe9358ce1d55b8091",
+          "bytes": 7175099
+        },
+        "intra": {
+          "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/four-figures-results-v1/counts-repaired/openfga_check/strict-intra.json",
+          "sha256": "753119c982cd746bce4e8d4b5b2064b98139c8119440a810c5f38f5f8f37ca7d",
+          "bytes": 1376331
+        }
+      },
+      "mapping_error": null,
+      "entry_mapping_error": null
+    },
+    {
+      "app": "atlas_lineage",
+      "outputs": [
+        {
+          "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-plan-v1/supplement-plan-v1-supplement/native/counts/atlas_lineage/off-counts.json",
+          "sha256": "aa9ee1d2f792773a26e6768e032531524051854a837a102295b806958b7e51e6"
+        },
+        {
+          "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-plan-v1/supplement-plan-v1-supplement/native/counts/atlas_lineage/base-counts.json",
+          "sha256": "4be2522758a65989d1d13f215ed230506316d8b71750f560db69cdef060f3576"
+        }
+      ],
+      "postcapture_analysis": null,
+      "workflow": {
+        "case_id": "atlas_lineage/larger",
+        "app": "atlas_lineage",
+        "scale": "larger",
+        "repeat_id": "dec12-count-0",
+        "process_id": 1277172,
+        "source_reuse_receipt_ref": {
+          "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-plan-v1/supplement-plan-v1-supplement/native/counts/atlas_lineage/fixture-reuse.json",
+          "sha256": "fceebe1843a6c589e79bf884da5206f324d4ec87568ece715c98d6c65219bf6f"
+        },
+        "workflow_id": "atlas_lineage/larger::base::dec12-count-0",
+        "policy_mode": "base",
+        "fixture_sha256": "e6670e6c24a1a85b5a0cf7a0f5884ff5e4a32d5f443fc341b9e54eea91f5ccdb",
+        "input_fingerprint": "8bec27e4e89021a146de3f4e81d322d57c0d7fb99b334530a9e5ac34a5289e79",
+        "business_source_roots": [
+          "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-plan-v1/native/atlas_lineage/formal-fixture-app"
+        ],
+        "business_source_refs": [
+          {
+            "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-plan-v1/native/atlas_lineage/formal-fixture-app/server.jac",
+            "sha256": "1512b36a4487d96fe225efa80faaa5c64908c64ec6da2b501fec6503d55fd0f0"
+          }
+        ],
+        "expected_operation_ids": [
+          "atlas_lineage/larger::op-00",
+          "atlas_lineage/larger::op-01",
+          "atlas_lineage/larger::op-02"
+        ],
+        "ordered_operations": [
+          {
+            "operation_id": "atlas_lineage/larger::op-00",
+            "source_op_id": "cyclic_root",
+            "ordinal": 0,
+            "walker": "AtlasLineageRead",
+            "body": {},
+            "target_key": "dataset:main:0"
+          },
+          {
+            "operation_id": "atlas_lineage/larger::op-01",
+            "source_op_id": "alternate_scc",
+            "ordinal": 1,
+            "walker": "AtlasLineageRead",
+            "body": {},
+            "target_key": "dataset:alternate:0"
+          },
+          {
+            "operation_id": "atlas_lineage/larger::op-02",
+            "source_op_id": "isolated",
+            "ordinal": 2,
+            "walker": "AtlasLineageRead",
+            "body": {},
+            "target_key": "dataset:isolated"
+          }
+        ]
+      },
+      "refs": {
+        "raw": {
+          "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-plan-v1/supplement-plan-v1-supplement/native/counts/atlas_lineage/formal-cell-fourfig-counts-r0-jac-base-wait/count-observer-raw-g2.json",
+          "sha256": "bc8456dbd771e78bdeb22e7dda510a2cf16b305ad81390c8ed9420c6b97ccc82"
+        },
+        "receipt": {
+          "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-plan-v1/supplement-plan-v1-supplement/native/counts/atlas_lineage/formal-cell-fourfig-counts-r0-jac-base-wait/workflow-controller-receipt.json",
+          "sha256": "78d609f3e20d9084fe5c53b9fdfbbc50397ae8597b1101f9673c380e304f5b6b"
+        },
+        "analysis": {
+          "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-plan-v1/supplement-plan-v1-supplement/native/counts/atlas_lineage/formal-cell-fourfig-counts-r0-jac-base-wait/count-analysis.json",
+          "sha256": "1c156b20a5152737e814f2c62a5fe70275340327d548db4955f106666ef3b5fb"
+        },
+        "catalog": {
+          "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-plan-v1/supplement-plan-v1-supplement/native/counts/atlas_lineage/count-catalog.json",
+          "sha256": "4689e386b78377bbdfd1b7af2cf7d61bf2d48c29d7ce608c20d67e0801890e17"
+        },
+        "entries": {
+          "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-plan-v1/supplement-plan-v1-supplement/native/counts/atlas_lineage/formal-cell-fourfig-counts-r0-jac-base-wait/entry-analysis.json",
+          "sha256": "315220818e9dc290463b3b6da39005756e65543aad42ff82d01e06ba95e599b7"
+        },
+        "intra": {
+          "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-plan-v1/supplement-plan-v1-supplement/native/counts/atlas_lineage/formal-cell-fourfig-counts-r0-jac-base-wait/strict-intra.json",
+          "sha256": "8584ef01958a1a337daf4ff0b865930a73aec490ba30635660cd3724852352a2"
+        }
+      },
+      "mapping_error": null,
+      "entry_mapping_error": null
+    }
+  ],
+  "meaning": "Actual logical Access; strict same-invocation derived grouping; demand-linked dynamic blocks plus explicit singleton fallback. Not static templates or network exchanges."
+}

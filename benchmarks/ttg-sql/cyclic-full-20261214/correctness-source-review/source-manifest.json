@@ -1,0 +1,49 @@
+{
+  "scope": "Source audit and existing test receipts only; no new test execution or runtime edits",
+  "files": [
+    {
+      "path": "/home/baichuan/jaseci/jac-ttg/jac/jaclang/runtime/ttg_templates.jac",
+      "sha256": "53e8d89d5425453748265690ca0df783ee3b5f0fbbd9309e1c2cba4df9c98ea9"
+    },
+    {
+      "path": "/home/baichuan/jaseci/jac-ttg/jac/jaclang/runtime/ttg_access_plan.py",
+      "sha256": "272a6bf38abf2bb2bc1b9ad19f70b45af789f1be2eb8ddf0d1c124a8ceadd033"
+    },
+    {
+      "path": "/home/baichuan/jaseci/jac-ttg/jac/jaclang/runtime/ttg_output_tree.py",
+      "sha256": "f4f126f4fbbc6b4f37d0c35afeabdb298de43181000e5ac6edce484d93752383"
+    },
+    {
+      "path": "/home/baichuan/jaseci/jac-ttg/jac/jaclang/runtime/ttg_dependencies.jac",
+      "sha256": "1413f29bc317a08a848952aa1181dd2ef9917bcbb3a41d20d852f528603b8679"
+    },
+    {
+      "path": "/home/baichuan/jaseci/jac-ttg/jac/jaclang/runtime/ttg_recursive_call_rows.py",
+      "sha256": "dd3b54923c195dd6bfcf84a2e72e87f51f26b6c21ff1bb92ec6515774ae79327"
+    },
+    {
+      "path": "/home/baichuan/jaseci/jac-ttg/jac/jaclang/runtime/ttg_recursive_call_runtime.py",
+      "sha256": "c63a51bf5e645b8de1ecd794713af6dd7a0f3d51329177916feadfe32cf77b50"
+    },
+    {
+      "path": "/home/baichuan/jaseci/jac-ttg/jac/jaclang/runtime/ttg_visit_region_runtime.py",
+      "sha256": "7b6dc6ffb23e6b4cd18d5af796ecba6aa6bd85bbde06dcf87ca348c16ed7137c"
+    },
+    {
+      "path": "/home/baichuan/jaseci/jac-ttg/jac/jaclang/runtime/ttg_sqlblock.py",
+      "sha256": "27ae53fe5c7a09cb9ecede06a62f3199cc00ad294a08026b6d06778eb9fd52c4"
+    },
+    {
+      "path": "/home/baichuan/jaseci/jac-ttg/jac/jaclang/data/impl/query_planner.impl.jac",
+      "sha256": "e63e33740e26f8b81680be7db9081bfa59cd3196fa721a6b15d78490b4111565"
+    },
+    {
+      "path": "/home/baichuan/jaseci/jac-ttg/jac/jaclang/server/impl/session.impl.jac",
+      "sha256": "75069c62d2afc55015c99e2d0ac5f13806e3fcfb57ab331ec59f3dcf90d204df"
+    },
+    {
+      "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-correctness-obligations-20261214/REVIEW-zh.md",
+      "sha256": "9994ed926e16c24c0ec3b483c72dfba6f0ba3321207f599e4c2be2875f990357"
+    }
+  ]
+}

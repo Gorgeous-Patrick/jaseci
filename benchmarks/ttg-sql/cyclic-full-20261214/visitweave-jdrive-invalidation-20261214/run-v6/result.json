@@ -1,0 +1,313 @@
+{
+  "passed": true,
+  "cases": [
+    {
+      "counts": {},
+      "mode": "off",
+      "paths": [
+        "A",
+        "A/C"
+      ],
+      "names": [
+        "A",
+        "C"
+      ],
+      "access_after": [
+        "C"
+      ],
+      "database_B_trashed": "true"
+    },
+    {
+      "old_prefetch_contains_B": true,
+      "cache_size_before_write": 0,
+      "epoch_replaced": true,
+      "cache_size_after_write": 0,
+      "dirty_B": true,
+      "counts": {
+        "enqueued": 1,
+        "duplicate_skips": 1,
+        "queue_full": 0,
+        "stale": 1,
+        "completed": 0,
+        "published_paths": 0,
+        "published_payloads": 0,
+        "snapshot_exports": 1,
+        "native_declines": 1,
+        "worker_errors": 0,
+        "tree_proofs": 1,
+        "tree_publications": 0,
+        "tree_cache_paths": 0,
+        "tree_declines": 1,
+        "block_wait_enabled": true,
+        "block_wait_count": 0,
+        "block_wait_ns": 0,
+        "block_wait_ready": 0,
+        "block_wait_fallback": 0,
+        "sql_blocks": {
+          "version": 1,
+          "templates": [
+            {
+              "block_id": "tree:734210e2c90e15d6da11089b",
+              "stats_key": "efe92e8d353414de0ca0498fb1b557f5f5876f0b02de41e616e50f7ed3ae3699",
+              "source_key": "97e812ec1f666072ce7c302492d9e6b4f53065affcac777f3d42afecf25ba5ce",
+              "kind": "output_tree",
+              "certificate_key": "58050b971cdc606ae58a826fa718639b3ac2df9431f63842d764e9edebeb955b",
+              "member_ids": [
+                "0"
+              ],
+              "members": [
+                {
+                  "member_id": "0",
+                  "native_shape_key": "1f3983caa12a1ca65ef55c8f847ce285aec683519a1b439e5250d6f347bc28be",
+                  "required": true
+                }
+              ]
+            }
+          ],
+          "instances": [
+            {
+              "instance_id": "e17adb8bc45814f756732b1a3ac08e4147ba5104d82c068585d51b1dc6308e7e",
+              "block_id": "tree:734210e2c90e15d6da11089b",
+              "template_key": "efe92e8d353414de0ca0498fb1b557f5f5876f0b02de41e616e50f7ed3ae3699",
+              "scope_key": "5855993743504",
+              "origin": "6f1daa6c-1d07-41b3-bd50-e4476b8b9804",
+              "actor": "80639df5-ee7d-427c-8ac0-ca3799061e34",
+              "epoch_token": 5855991596160,
+              "member_ids": [
+                "0"
+              ],
+              "activations": [
+                {
+                  "origin": "6f1daa6c-1d07-41b3-bd50-e4476b8b9804",
+                  "member_ids": [
+                    "0"
+                  ]
+                }
+              ],
+              "dropped_entries": 0,
+              "coverage_origins": [],
+              "coverage_known": false
+            },
+            {
+              "instance_id": "775456b18c16fc0a0cdcd0bfbabcfec13b09ac8508c39fd0d57573b06f833220",
+              "block_id": "tree:734210e2c90e15d6da11089b",
+              "template_key": "efe92e8d353414de0ca0498fb1b557f5f5876f0b02de41e616e50f7ed3ae3699",
+              "scope_key": "5855993743504",
+              "origin": "6f1daa6c-1d07-41b3-bd50-e4476b8b9804",
+              "actor": "80639df5-ee7d-427c-8ac0-ca3799061e34",
+              "epoch_token": 5855869207680,
+              "member_ids": [
+                "0"
+              ],
+              "activations": [
+                {
+                  "origin": "6f1daa6c-1d07-41b3-bd50-e4476b8b9804",
+                  "member_ids": [
+                    "0"
+                  ]
+                }
+              ],
+              "dropped_entries": 0,
+              "coverage_origins": [],
+              "coverage_known": false
+            },
+            {
+              "instance_id": "6dc95afcc0842ffcc974fbc99a4f30df102b2f8467e7af7e4382e8e1e15152dc",
+              "block_id": "tree:734210e2c90e15d6da11089b",
+              "template_key": "efe92e8d353414de0ca0498fb1b557f5f5876f0b02de41e616e50f7ed3ae3699",
+              "scope_key": "5855993743504",
+              "origin": "3dae035b-b69d-44e5-b22e-0243cb2b54f7",
+              "actor": "80639df5-ee7d-427c-8ac0-ca3799061e34",
+              "epoch_token": 5855869212672,
+              "member_ids": [
+                "0"
+              ],
+              "activations": [
+                {
+                  "origin": "3dae035b-b69d-44e5-b22e-0243cb2b54f7",
+                  "member_ids": [
+                    "0"
+                  ]
+                },
+                {
+                  "origin": "3dae035b-b69d-44e5-b22e-0243cb2b54f7",
+                  "member_ids": [
+                    "0"
+                  ]
+                }
+              ],
+              "dropped_entries": 0,
+              "coverage_origins": [],
+              "coverage_known": false
+            }
+          ],
+          "truncated": false,
+          "dropped_bindings": 0,
+          "dropped_entries": 0,
+          "dropped_coverage": 0
+        }
+      },
+      "mode": "pending",
+      "paths": [
+        "A",
+        "A/C"
+      ],
+      "names": [
+        "A",
+        "C"
+      ],
+      "access_after": [
+        "C"
+      ],
+      "database_B_trashed": "true"
+    },
+    {
+      "old_prefetch_contains_B": true,
+      "cache_size_before_write": 9,
+      "epoch_replaced": true,
+      "cache_size_after_write": 0,
+      "dirty_B": true,
+      "counts": {
+        "enqueued": 1,
+        "duplicate_skips": 1,
+        "queue_full": 0,
+        "stale": 0,
+        "completed": 1,
+        "published_paths": 3,
+        "published_payloads": 0,
+        "snapshot_exports": 1,
+        "native_declines": 1,
+        "worker_errors": 0,
+        "tree_proofs": 1,
+        "tree_publications": 1,
+        "tree_cache_paths": 3,
+        "tree_declines": 1,
+        "block_wait_enabled": true,
+        "block_wait_count": 0,
+        "block_wait_ns": 0,
+        "block_wait_ready": 0,
+        "block_wait_fallback": 0,
+        "sql_blocks": {
+          "version": 1,
+          "templates": [
+            {
+              "block_id": "tree:734210e2c90e15d6da11089b",
+              "stats_key": "efe92e8d353414de0ca0498fb1b557f5f5876f0b02de41e616e50f7ed3ae3699",
+              "source_key": "97e812ec1f666072ce7c302492d9e6b4f53065affcac777f3d42afecf25ba5ce",
+              "kind": "output_tree",
+              "certificate_key": "58050b971cdc606ae58a826fa718639b3ac2df9431f63842d764e9edebeb955b",
+              "member_ids": [
+                "0"
+              ],
+              "members": [
+                {
+                  "member_id": "0",
+                  "native_shape_key": "1f3983caa12a1ca65ef55c8f847ce285aec683519a1b439e5250d6f347bc28be",
+                  "required": true
+                }
+              ]
+            }
+          ],
+          "instances": [
+            {
+              "instance_id": "bd22202a581ce92dfc7f9203ae2a9933cd59240333fadaec6918c7653c400e67",
+              "block_id": "tree:734210e2c90e15d6da11089b",
+              "template_key": "efe92e8d353414de0ca0498fb1b557f5f5876f0b02de41e616e50f7ed3ae3699",
+              "scope_key": "5855862708304",
+              "origin": "1e04850f-801b-4a10-892b-63512172f373",
+              "actor": "fb32269b-1dde-4efb-8ef8-1e940c3d66c8",
+              "epoch_token": 5855873038528,
+              "member_ids": [
+                "0"
+              ],
+              "activations": [
+                {
+                  "origin": "1e04850f-801b-4a10-892b-63512172f373",
+                  "member_ids": [
+                    "0"
+                  ]
+                }
+              ],
+              "dropped_entries": 0,
+              "coverage_origins": [
+                "14eb2f0e-46bb-4a54-9dc1-54317a3ed164",
+                "1e04850f-801b-4a10-892b-63512172f373",
+                "e652d918-a16b-413c-88fc-4e4935f0f3ef"
+              ],
+              "coverage_known": true
+            },
+            {
+              "instance_id": "52c9d6a887fbf5bd40efb7e3e94dbf88b44c26f3d406ede165c8cc4a06af5d59",
+              "block_id": "tree:734210e2c90e15d6da11089b",
+              "template_key": "efe92e8d353414de0ca0498fb1b557f5f5876f0b02de41e616e50f7ed3ae3699",
+              "scope_key": "5855862708304",
+              "origin": "1e04850f-801b-4a10-892b-63512172f373",
+              "actor": "fb32269b-1dde-4efb-8ef8-1e940c3d66c8",
+              "epoch_token": 5855873022656,
+              "member_ids": [
+                "0"
+              ],
+              "activations": [
+                {
+                  "origin": "1e04850f-801b-4a10-892b-63512172f373",
+                  "member_ids": [
+                    "0"
+                  ]
+                }
+              ],
+              "dropped_entries": 0,
+              "coverage_origins": [],
+              "coverage_known": false
+            },
+            {
+              "instance_id": "a69382d9cec6a49ac86c21b714ab75e374f4caa415f9762cefc702e0a09dec10",
+              "block_id": "tree:734210e2c90e15d6da11089b",
+              "template_key": "efe92e8d353414de0ca0498fb1b557f5f5876f0b02de41e616e50f7ed3ae3699",
+              "scope_key": "5855862708304",
+              "origin": "14eb2f0e-46bb-4a54-9dc1-54317a3ed164",
+              "actor": "fb32269b-1dde-4efb-8ef8-1e940c3d66c8",
+              "epoch_token": 5855873017664,
+              "member_ids": [
+                "0"
+              ],
+              "activations": [
+                {
+                  "origin": "14eb2f0e-46bb-4a54-9dc1-54317a3ed164",
+                  "member_ids": [
+                    "0"
+                  ]
+                },
+                {
+                  "origin": "14eb2f0e-46bb-4a54-9dc1-54317a3ed164",
+                  "member_ids": [
+                    "0"
+                  ]
+                }
+              ],
+              "dropped_entries": 0,
+              "coverage_origins": [],
+              "coverage_known": false
+            }
+          ],
+          "truncated": false,
+          "dropped_bindings": 0,
+          "dropped_entries": 0,
+          "dropped_coverage": 0
+        }
+      },
+      "mode": "published",
+      "paths": [
+        "A",
+        "A/C"
+      ],
+      "names": [
+        "A",
+        "C"
+      ],
+      "access_after": [
+        "C"
+      ],
+      "database_B_trashed": "true"
+    }
+  ]
+}

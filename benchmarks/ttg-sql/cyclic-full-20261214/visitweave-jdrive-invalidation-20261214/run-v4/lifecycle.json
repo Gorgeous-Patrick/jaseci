@@ -1,0 +1,53 @@
+{
+  "passed": false,
+  "command": [
+    "bash",
+    "/home/baichuan/jaseci/reproduction/ttg-continuation-performance/runtime.sh",
+    "-B",
+    "/home/baichuan/jaseci/reproduction/visitweave-jdrive-invalidation-20261214/bootstrap.py"
+  ],
+  "started": 1797217540.3021703,
+  "owner": "160ec284-a94c-458e-b9a7-5fd336ec2deb",
+  "source": {
+    "/home/baichuan/jaseci/reproduction/visitweave-jdrive-invalidation-20261214/bootstrap.py": "a646f7c5206b217d3b618cd949860f4cec0dbc5b246286e3cbee2f82ef3e1c3c",
+    "/home/baichuan/jaseci/reproduction/visitweave-jdrive-invalidation-20261214/check.jac": "b0dd60f1541b53c60072d959578a61db12800a6a8b3a8952fa4feb05ae2cba82",
+    "/home/baichuan/jaseci/reproduction/visitweave-jdrive-invalidation-20261214/server.jac": "66a95d1da7155e6186cceb1110ff02a7e15e3301f0008259922836c0b90981d9",
+    "/home/baichuan/jaseci/reproduction/visitweave-jdrive-invalidation-20261214/source-binding.json": "8603c92e955b8fb7d97a231667cf15c8425b4a60d7e6cfa94ab39c9f7ea7a103",
+    "/home/baichuan/jaseci/reproduction/visitweave-jdrive-invalidation-20261214/server.impl.jac": "8ab9104cf639b15539c541de37eadcdd009342d55f944d4e939b61f15900c8b0",
+    "/home/baichuan/jaseci/reproduction/visitweave-jdrive-invalidation-20261214/run.py": "1fc7ceb5aa91434d1c732c6b44dc09de9614d05e7fa6686ed48ee23d69d5a1a3"
+  },
+  "before": {
+    "passed": true,
+    "action": "status",
+    "owner": "160ec284-a94c-458e-b9a7-5fd336ec2deb",
+    "root": "/home/baichuan/.local/share/visitweave-cyclic-closure-20261213-160ec284",
+    "port": 55436,
+    "pg_status": 3,
+    "pidfile_exists": false,
+    "pid": null,
+    "free_bytes": 13916913664
+  },
+  "tunnel_pid": 3469069,
+  "child_pid": 3469074,
+  "exit_code": 1,
+  "stopped": {
+    "passed": true,
+    "action": "stop",
+    "owner": "160ec284-a94c-458e-b9a7-5fd336ec2deb",
+    "before": {
+      "pg_status": 0,
+      "pidfile_exists": true,
+      "pid": 2372274,
+      "free_bytes": 13915009024
+    },
+    "after": {
+      "pg_status": 3,
+      "pidfile_exists": false,
+      "pid": null,
+      "free_bytes": 13909131264
+    }
+  },
+  "children_exited": true,
+  "finished": 1797217544.3270605,
+  "source_after_passed": true
+}

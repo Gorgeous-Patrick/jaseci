@@ -1,0 +1,73 @@
+{
+  "passed": true,
+  "cases": 12,
+  "failed_attempts": 0,
+  "production_changed": false,
+  "files": [
+    {
+      "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-jdrive-edge-invalidation-20261214/README-zh.md",
+      "sha256": "a7fcce1a3b5dd61860d56211e64905f0081d8b98851bd519f648c7c2c85cfc5a",
+      "bytes": 2903
+    },
+    {
+      "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-jdrive-edge-invalidation-20261214/summary.json",
+      "sha256": "7b4796ec92a6d331fbd26529b2ae9d7f11926cbc6d0e826f3b15bdadcfe3cf3b",
+      "bytes": 4822
+    },
+    {
+      "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-jdrive-edge-invalidation-20261214/run-v1/result.json",
+      "sha256": "b884a92a3505f7fb51f1fbe9202ad9c7e71a1d56149b3cc8f6ead2e8982245da",
+      "bytes": 39905
+    },
+    {
+      "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-jdrive-edge-invalidation-20261214/run-v1/lifecycle.json",
+      "sha256": "0f63f2ea31559e400cca6b60d15dc31df66b87337c1bcdc65d7c88016dde00c5",
+      "bytes": 2197
+    },
+    {
+      "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-jdrive-edge-invalidation-20261214/run-v1/native.log",
+      "sha256": "481a07b4f547020d7e20dcf244b297e089565d2cfc53a4bfd2ba97b475f27f72",
+      "bytes": 3355
+    },
+    {
+      "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-jdrive-edge-invalidation-20261214/run-v1/started.json",
+      "sha256": "e6c4bd2f2afdceda897ec76f848599e4f82620757349378f5dec9f3e386e6d8a",
+      "bytes": 1720
+    },
+    {
+      "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-jdrive-edge-invalidation-20261214/run-v1/source/bootstrap.py",
+      "sha256": "75e407d1896889b41cb78c0f8b0a2fc75c9b914c235ea4380c30926e1d169df9",
+      "bytes": 734
+    },
+    {
+      "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-jdrive-edge-invalidation-20261214/run-v1/source/check.jac",
+      "sha256": "323fe00da8d0cc36bd14be923e6ef6e95ff082f7904f435b480784abf9e73772",
+      "bytes": 6156
+    },
+    {
+      "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-jdrive-edge-invalidation-20261214/run-v1/source/server.jac",
+      "sha256": "66a95d1da7155e6186cceb1110ff02a7e15e3301f0008259922836c0b90981d9",
+      "bytes": 643
+    },
+    {
+      "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-jdrive-edge-invalidation-20261214/run-v1/source/source-binding.json",
+      "sha256": "8603c92e955b8fb7d97a231667cf15c8425b4a60d7e6cfa94ab39c9f7ea7a103",
+      "bytes": 464
+    },
+    {
+      "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-jdrive-edge-invalidation-20261214/run-v1/source/server.impl.jac",
+      "sha256": "8ab9104cf639b15539c541de37eadcdd009342d55f944d4e939b61f15900c8b0",
+      "bytes": 855
+    },
+    {
+      "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-jdrive-edge-invalidation-20261214/run-v1/source/run.py",
+      "sha256": "31380864601bb761ee432e74a0dc623916680f75b8aeec5c9166aa4758ab5649",
+      "bytes": 3985
+    }
+  ],
+  "runtime_plan": {
+    "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-closure-20261213/source-v3-wait-default/plan.json",
+    "sha256": "275411703d9a769ad9649077a96dec0916e4a527c090fd89f6c577bdf11a489e",
+    "bytes": 15767
+  }
+}

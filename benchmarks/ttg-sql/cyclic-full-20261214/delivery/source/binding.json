@@ -1,0 +1,31 @@
+{
+  "base_commit": "9c95ea110d3edc1eb3112a05f8158be64abd3e4b",
+  "current_live_diff_equals_measured_patch": true,
+  "measured_patch": {
+    "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-closure-20261213/source-v3-wait-default/runtime.patch",
+    "sha256": "f8067690a4bde0d2b3d2799c6e71df7a3bcbdef43ee34a67ee1b6ea7236f0e62",
+    "bytes": 12135
+  },
+  "runtime_plan": {
+    "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-closure-20261213/source-v3-wait-default/plan.json",
+    "sha256": "275411703d9a769ad9649077a96dec0916e4a527c090fd89f6c577bdf11a489e",
+    "bytes": 15767
+  },
+  "full_plan": {
+    "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-plan-v1/plan.json",
+    "sha256": "42f863c1e9cb8395e9f1889c6ada1761dc615b405f6f58008b4129f7cb69e11a",
+    "bytes": 4959
+  },
+  "supplement_plan": {
+    "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/supplement-plan-v1/plan.json",
+    "sha256": "0a8d3398bb9ca4fce330fe9b1f588ee51db3a34fe37224d3f9ab39a300f4962f",
+    "bytes": 54863
+  },
+  "external_plan": {
+    "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/external-atlas-v1/plan.json",
+    "sha256": "90aa5548f8929d4f171ded7b2c6e86dde87bf24299d58b59b60b6e903f228b71",
+    "bytes": 9361
+  },
+  "source_snapshots_preserved": true,
+  "note": "Public derivative source/proofs only. Private database credentials are excluded. Full immutable source manifests and lossless remote archive maps remain at bound study paths."
+}

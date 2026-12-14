@@ -200,12 +200,22 @@ class BlockWaitTests(unittest.TestCase):
         self.assertIn(key, run.mem._query_cache)
         self.assertEqual(run.counts['block_wait_ready'], 1)
 
-    def test_toml_default_and_opt_in(self):
-        from jaclang.project.config import JacConfig
-        self.assertFalse(JacConfig.from_toml_str('[run]\n').run.ttg_block_wait)
+    def test_toml_default_enabled_and_explicit_override(self):
+        from jaclang.project.config import JacConfig, RunConfig
+        self.assertTrue(RunConfig().ttg_block_wait)
+        for text in ('', '[run]\n'):
+            self.assertTrue(JacConfig.from_toml_str(text).run.ttg_block_wait)
         for enabled in (False, True):
             cfg = JacConfig.from_toml_str('[run]\nttg_block_wait='+str(enabled).lower()+'\n')
             self.assertIs(cfg.run.ttg_block_wait, enabled)
+
+    def test_off_remains_inactive_with_default_wait_enabled(self):
+        from jaclang.project.config import JacConfig
+        from jaclang.runtime.ttg_dependency_prefetch import configured_dependency_prefetch
+        cfg = JacConfig.from_toml_str('[run]\nprefetching="none"\n')
+        self.assertTrue(cfg.run.ttg_block_wait)
+        with configured_dependency_prefetch(SimpleNamespace(), cfg) as run:
+            self.assertIsNone(run)
 
 
 if __name__ == '__main__':

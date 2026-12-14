@@ -1,0 +1,242 @@
+{
+  "passed": true,
+  "cases": [
+    {
+      "operation": "add",
+      "mode": "off",
+      "children": [
+        "C",
+        "B"
+      ],
+      "paths": [
+        "A",
+        "A/B",
+        "A/C"
+      ],
+      "old_prefetch_contains_B": null,
+      "cache_before": null,
+      "cache_after": null,
+      "epoch_replaced": null,
+      "stale": null,
+      "enqueued": null,
+      "worker_errors": null,
+      "AB_edges": 1,
+      "B_node_exists": true
+    },
+    {
+      "operation": "add",
+      "mode": "pending",
+      "children": [
+        "C",
+        "B"
+      ],
+      "paths": [
+        "A",
+        "A/B",
+        "A/C"
+      ],
+      "old_prefetch_contains_B": false,
+      "cache_before": 0,
+      "cache_after": 0,
+      "epoch_replaced": true,
+      "stale": 1,
+      "enqueued": 1,
+      "worker_errors": 0,
+      "AB_edges": 1,
+      "B_node_exists": true
+    },
+    {
+      "operation": "add",
+      "mode": "published",
+      "children": [
+        "C",
+        "B"
+      ],
+      "paths": [
+        "A",
+        "A/B",
+        "A/C"
+      ],
+      "old_prefetch_contains_B": false,
+      "cache_before": 6,
+      "cache_after": 0,
+      "epoch_replaced": true,
+      "stale": 0,
+      "enqueued": 1,
+      "worker_errors": 0,
+      "AB_edges": 1,
+      "B_node_exists": true
+    },
+    {
+      "operation": "delete",
+      "mode": "off",
+      "children": [
+        "C"
+      ],
+      "paths": [
+        "A",
+        "A/C"
+      ],
+      "old_prefetch_contains_B": null,
+      "cache_before": null,
+      "cache_after": null,
+      "epoch_replaced": null,
+      "stale": null,
+      "enqueued": null,
+      "worker_errors": null,
+      "AB_edges": 0,
+      "B_node_exists": true
+    },
+    {
+      "operation": "delete",
+      "mode": "pending",
+      "children": [
+        "C"
+      ],
+      "paths": [
+        "A",
+        "A/C"
+      ],
+      "old_prefetch_contains_B": true,
+      "cache_before": 0,
+      "cache_after": 0,
+      "epoch_replaced": true,
+      "stale": 1,
+      "enqueued": 1,
+      "worker_errors": 0,
+      "AB_edges": 0,
+      "B_node_exists": true
+    },
+    {
+      "operation": "delete",
+      "mode": "published",
+      "children": [
+        "C"
+      ],
+      "paths": [
+        "A",
+        "A/C"
+      ],
+      "old_prefetch_contains_B": true,
+      "cache_before": 9,
+      "cache_after": 0,
+      "epoch_replaced": true,
+      "stale": 0,
+      "enqueued": 1,
+      "worker_errors": 0,
+      "AB_edges": 0,
+      "B_node_exists": true
+    },
+    {
+      "operation": "add_from_empty",
+      "mode": "off",
+      "children": [
+        "B"
+      ],
+      "paths": [
+        "A",
+        "A/B"
+      ],
+      "old_prefetch_contains_B": null,
+      "cache_before": null,
+      "cache_after": null,
+      "epoch_replaced": null,
+      "stale": null,
+      "enqueued": null,
+      "worker_errors": null,
+      "AB_edges": 1,
+      "B_node_exists": true
+    },
+    {
+      "operation": "add_from_empty",
+      "mode": "pending",
+      "children": [
+        "B"
+      ],
+      "paths": [
+        "A",
+        "A/B"
+      ],
+      "old_prefetch_contains_B": false,
+      "cache_before": 0,
+      "cache_after": 0,
+      "epoch_replaced": true,
+      "stale": 1,
+      "enqueued": 1,
+      "worker_errors": 0,
+      "AB_edges": 1,
+      "B_node_exists": true
+    },
+    {
+      "operation": "add_from_empty",
+      "mode": "published",
+      "children": [
+        "B"
+      ],
+      "paths": [
+        "A",
+        "A/B"
+      ],
+      "old_prefetch_contains_B": false,
+      "cache_before": 3,
+      "cache_after": 0,
+      "epoch_replaced": true,
+      "stale": 0,
+      "enqueued": 1,
+      "worker_errors": 0,
+      "AB_edges": 1,
+      "B_node_exists": true
+    },
+    {
+      "operation": "delete_last",
+      "mode": "off",
+      "children": [],
+      "paths": [
+        "A"
+      ],
+      "old_prefetch_contains_B": null,
+      "cache_before": null,
+      "cache_after": null,
+      "epoch_replaced": null,
+      "stale": null,
+      "enqueued": null,
+      "worker_errors": null,
+      "AB_edges": 0,
+      "B_node_exists": true
+    },
+    {
+      "operation": "delete_last",
+      "mode": "pending",
+      "children": [],
+      "paths": [
+        "A"
+      ],
+      "old_prefetch_contains_B": true,
+      "cache_before": 0,
+      "cache_after": 0,
+      "epoch_replaced": true,
+      "stale": 1,
+      "enqueued": 1,
+      "worker_errors": 0,
+      "AB_edges": 0,
+      "B_node_exists": true
+    },
+    {
+      "operation": "delete_last",
+      "mode": "published",
+      "children": [],
+      "paths": [
+        "A"
+      ],
+      "old_prefetch_contains_B": true,
+      "cache_before": 6,
+      "cache_after": 0,
+      "epoch_replaced": true,
+      "stale": 0,
+      "enqueued": 1,
+      "worker_errors": 0,
+      "AB_edges": 0,
+      "B_node_exists": true
+    }
+  ]
+}

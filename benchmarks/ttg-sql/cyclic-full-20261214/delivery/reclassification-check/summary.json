@@ -1,0 +1,2153 @@
+{
+  "passed": true,
+  "unit": "Observed PostgreSQL protocol exchanges (ReadyForQuery), not packet-measured RTT",
+  "phase": "evaluation",
+  "aggregation": "sum requests within workflow; mean declared evaluation workflows per process; equal mean3 processes; preserve per-bar batches",
+  "adaptive_wait": true,
+  "apps": [
+    "daytrader",
+    "jdrive",
+    "watershed_reaches",
+    "assembly_bom",
+    "escalation_org",
+    "curriculum_modules",
+    "clinical_rounds",
+    "supply_provenance",
+    "network_faults",
+    "legal_evidence",
+    "energy_distribution",
+    "incident_causality",
+    "erpnext_cost_rollup",
+    "openmrs_concept_set",
+    "keycloak_attribute_inheritance",
+    "openfga_check",
+    "atlas_lineage"
+  ],
+  "arms": [
+    "sequelize",
+    "reformulator",
+    "jac-off",
+    "jac-base-wait",
+    "jac-adaptive-wait"
+  ],
+  "rows": [
+    {
+      "app": "daytrader",
+      "arm": "sequelize",
+      "status": "measured",
+      "n_processes": 3,
+      "id": 0,
+      "payload": 0,
+      "combined": 101,
+      "control": 2,
+      "ready_messages": 103,
+      "minimum": 103,
+      "maximum": 103,
+      "process_totals": [
+        103,
+        103,
+        103
+      ],
+      "source_batch": "Dec11 initial comparison daytrader-v2",
+      "evaluation_workflows_per_process": 8,
+      "measurement_origin": "historical JS reference",
+      "source": {
+        "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/four-figures-results-v1/external-bundle/historical-exchanges.jsonl",
+        "sha256": "5531fa30b6d70d87fedc5be1e960e722deb42e276d8f132854013e4ef7d5930d"
+      },
+      "compatibility": {
+        "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/four-figures-results-v1/external-bundle/compatibility/daytrader.json",
+        "sha256": "917a3c7f294e99cec7f5c5855c23db6706728716af8c7de5f0148c69ef92fc1d"
+      }
+    },
+    {
+      "app": "daytrader",
+      "arm": "reformulator",
+      "status": "measured",
+      "n_processes": 3,
+      "id": 0,
+      "payload": 0,
+      "combined": 2,
+      "control": 2,
+      "ready_messages": 4,
+      "minimum": 4,
+      "maximum": 4,
+      "process_totals": [
+        4,
+        4,
+        4
+      ],
+      "source_batch": "Dec11 initial comparison daytrader-v2",
+      "evaluation_workflows_per_process": 8,
+      "measurement_origin": "historical JS reference",
+      "source": {
+        "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/four-figures-results-v1/external-bundle/historical-exchanges.jsonl",
+        "sha256": "5531fa30b6d70d87fedc5be1e960e722deb42e276d8f132854013e4ef7d5930d"
+      },
+      "compatibility": {
+        "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/four-figures-results-v1/external-bundle/compatibility/daytrader.json",
+        "sha256": "917a3c7f294e99cec7f5c5855c23db6706728716af8c7de5f0148c69ef92fc1d"
+      }
+    },
+    {
+      "app": "daytrader",
+      "arm": "jac-off",
+      "status": "measured",
+      "n_processes": 3,
+      "id": 101,
+      "payload": 54,
+      "combined": 0,
+      "control": 8,
+      "ready_messages": 163,
+      "minimum": 163,
+      "maximum": 163,
+      "process_totals": [
+        163,
+        163,
+        163
+      ],
+      "source_batch": "visitweave-cyclic-full-20261213 full-plan-v1",
+      "evaluation_workflows_per_process": 8,
+      "measurement_origin": "current Jac",
+      "source": {
+        "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/four-figures-results-v1/jac-exchanges/exchanges.jsonl",
+        "sha256": "d4ded33339a1a1e109fd20d4bc58a574d6342cca3b18de2ed3cf513679726f6a"
+      }
+    },
+    {
+      "app": "daytrader",
+      "arm": "jac-base-wait",
+      "status": "measured",
+      "n_processes": 3,
+      "id": 0,
+      "payload": 4,
+      "combined": 1,
+      "control": 9,
+      "ready_messages": 14,
+      "minimum": 14,
+      "maximum": 14,
+      "process_totals": [
+        14,
+        14,
+        14
+      ],
+      "source_batch": "visitweave-cyclic-full-20261213 full-plan-v1",
+      "evaluation_workflows_per_process": 8,
+      "measurement_origin": "current Jac",
+      "source": {
+        "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/four-figures-results-v1/jac-exchanges/exchanges.jsonl",
+        "sha256": "d4ded33339a1a1e109fd20d4bc58a574d6342cca3b18de2ed3cf513679726f6a"
+      }
+    },
+    {
+      "app": "daytrader",
+      "arm": "jac-adaptive-wait",
+      "status": "measured",
+      "n_processes": 3,
+      "id": 0,
+      "payload": 4,
+      "combined": 1,
+      "control": 9,
+      "ready_messages": 14,
+      "minimum": 14,
+      "maximum": 14,
+      "process_totals": [
+        14,
+        14,
+        14
+      ],
+      "source_batch": "visitweave-cyclic-full-20261213 full-plan-v1",
+      "evaluation_workflows_per_process": 8,
+      "measurement_origin": "current Jac",
+      "source": {
+        "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/four-figures-results-v1/jac-exchanges/exchanges.jsonl",
+        "sha256": "d4ded33339a1a1e109fd20d4bc58a574d6342cca3b18de2ed3cf513679726f6a"
+      }
+    },
+    {
+      "app": "jdrive",
+      "arm": "sequelize",
+      "status": "measured",
+      "n_processes": 3,
+      "id": 0,
+      "payload": 1,
+      "combined": 193,
+      "control": 2,
+      "ready_messages": 196,
+      "minimum": 196,
+      "maximum": 196,
+      "process_totals": [
+        196,
+        196,
+        196
+      ],
+      "source_batch": "Dec11 initial comparison jdrive-v1",
+      "evaluation_workflows_per_process": 8,
+      "measurement_origin": "historical JS reference",
+      "source": {
+        "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/four-figures-results-v1/external-bundle/historical-exchanges.jsonl",
+        "sha256": "5531fa30b6d70d87fedc5be1e960e722deb42e276d8f132854013e4ef7d5930d"
+      },
+      "compatibility": {
+        "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/four-figures-results-v1/external-bundle/compatibility/jdrive.json",
+        "sha256": "efd129adad39979462a009c77a992796efdc772de2062e1faf25e6e7203ba20a"
+      }
+    },
+    {
+      "app": "jdrive",
+      "arm": "reformulator",
+      "status": "measured",
+      "n_processes": 3,
+      "id": 0,
+      "payload": 1,
+      "combined": 193,
+      "control": 2,
+      "ready_messages": 196,
+      "minimum": 196,
+      "maximum": 196,
+      "process_totals": [
+        196,
+        196,
+        196
+      ],
+      "source_batch": "Dec11 initial comparison jdrive-v1",
+      "evaluation_workflows_per_process": 8,
+      "measurement_origin": "historical JS reference",
+      "source": {
+        "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/four-figures-results-v1/external-bundle/historical-exchanges.jsonl",
+        "sha256": "5531fa30b6d70d87fedc5be1e960e722deb42e276d8f132854013e4ef7d5930d"
+      },
+      "compatibility": {
+        "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/four-figures-results-v1/external-bundle/compatibility/jdrive.json",
+        "sha256": "efd129adad39979462a009c77a992796efdc772de2062e1faf25e6e7203ba20a"
+      }
+    },
+    {
+      "app": "jdrive",
+      "arm": "jac-off",
+      "status": "measured",
+      "n_processes": 3,
+      "id": 193,
+      "payload": 101,
+      "combined": 0,
+      "control": 8,
+      "ready_messages": 302,
+      "minimum": 302,
+      "maximum": 302,
+      "process_totals": [
+        302,
+        302,
+        302
+      ],
+      "source_batch": "visitweave-cyclic-full-20261213 full-plan-v1",
+      "evaluation_workflows_per_process": 8,
+      "measurement_origin": "current Jac",
+      "source": {
+        "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/four-figures-results-v1/jac-exchanges/exchanges.jsonl",
+        "sha256": "d4ded33339a1a1e109fd20d4bc58a574d6342cca3b18de2ed3cf513679726f6a"
+      }
+    },
+    {
+      "app": "jdrive",
+      "arm": "jac-base-wait",
+      "status": "measured",
+      "n_processes": 3,
+      "id": 0,
+      "payload": 5,
+      "combined": 1,
+      "control": 9,
+      "ready_messages": 15,
+      "minimum": 15,
+      "maximum": 15,
+      "process_totals": [
+        15,
+        15,
+        15
+      ],
+      "source_batch": "visitweave-cyclic-full-20261213 full-plan-v1",
+      "evaluation_workflows_per_process": 8,
+      "measurement_origin": "current Jac",
+      "source": {
+        "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/four-figures-results-v1/jac-exchanges/exchanges.jsonl",
+        "sha256": "d4ded33339a1a1e109fd20d4bc58a574d6342cca3b18de2ed3cf513679726f6a"
+      }
+    },
+    {
+      "app": "jdrive",
+      "arm": "jac-adaptive-wait",
+      "status": "measured",
+      "n_processes": 3,
+      "id": 0,
+      "payload": 5,
+      "combined": 1,
+      "control": 9,
+      "ready_messages": 15,
+      "minimum": 15,
+      "maximum": 15,
+      "process_totals": [
+        15,
+        15,
+        15
+      ],
+      "source_batch": "visitweave-cyclic-full-20261213 full-plan-v1",
+      "evaluation_workflows_per_process": 8,
+      "measurement_origin": "current Jac",
+      "source": {
+        "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/four-figures-results-v1/jac-exchanges/exchanges.jsonl",
+        "sha256": "d4ded33339a1a1e109fd20d4bc58a574d6342cca3b18de2ed3cf513679726f6a"
+      }
+    },
+    {
+      "app": "watershed_reaches",
+      "arm": "sequelize",
+      "status": "measured",
+      "n_processes": 3,
+      "id": 0,
+      "payload": 0,
+      "combined": 2352,
+      "control": 6,
+      "ready_messages": 2358,
+      "minimum": 2358,
+      "maximum": 2358,
+      "process_totals": [
+        2358,
+        2358,
+        2358
+      ],
+      "source_batch": "Dec12 original 14-app wait comparison; unchanged JS",
+      "evaluation_workflows_per_process": 8,
+      "measurement_origin": "historical JS reference",
+      "source": {
+        "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/four-figures-results-v1/external-bundle/historical-exchanges.jsonl",
+        "sha256": "5531fa30b6d70d87fedc5be1e960e722deb42e276d8f132854013e4ef7d5930d"
+      },
+      "compatibility": {
+        "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/four-figures-results-v1/external-bundle/compatibility/watershed_reaches.json",
+        "sha256": "fc40c3c9e230054f31e037046162cbdfd234f8f41f1583546ecc384841d8a366"
+      }
+    },
+    {
+      "app": "watershed_reaches",
+      "arm": "reformulator",
+      "status": "no_valid_transformation",
+      "n_processes": 0,
+      "id": null,
+      "payload": null,
+      "combined": null,
+      "control": null,
+      "ready_messages": null,
+      "minimum": null,
+      "maximum": null,
+      "process_totals": []
+    },
+    {
+      "app": "watershed_reaches",
+      "arm": "jac-off",
+      "status": "measured",
+      "n_processes": 3,
+      "id": 2352,
+      "payload": 1281,
+      "combined": 0,
+      "control": 24,
+      "ready_messages": 3657,
+      "minimum": 3657,
+      "maximum": 3657,
+      "process_totals": [
+        3657,
+        3657,
+        3657
+      ],
+      "source_batch": "visitweave-cyclic-full-20261213 full-plan-v1",
+      "evaluation_workflows_per_process": 8,
+      "measurement_origin": "current Jac",
+      "source": {
+        "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/four-figures-results-v1/jac-exchanges/exchanges.jsonl",
+        "sha256": "d4ded33339a1a1e109fd20d4bc58a574d6342cca3b18de2ed3cf513679726f6a"
+      }
+    },
+    {
+      "app": "watershed_reaches",
+      "arm": "jac-base-wait",
+      "status": "measured",
+      "n_processes": 3,
+      "id": 0,
+      "payload": 12,
+      "combined": 3,
+      "control": 27,
+      "ready_messages": 42,
+      "minimum": 42,
+      "maximum": 42,
+      "process_totals": [
+        42,
+        42,
+        42
+      ],
+      "source_batch": "visitweave-cyclic-full-20261213 full-plan-v1",
+      "evaluation_workflows_per_process": 8,
+      "measurement_origin": "current Jac",
+      "source": {
+        "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/four-figures-results-v1/jac-exchanges/exchanges.jsonl",
+        "sha256": "d4ded33339a1a1e109fd20d4bc58a574d6342cca3b18de2ed3cf513679726f6a"
+      }
+    },
+    {
+      "app": "watershed_reaches",
+      "arm": "jac-adaptive-wait",
+      "status": "measured",
+      "n_processes": 3,
+      "id": 0,
+      "payload": 12,
+      "combined": 3,
+      "control": 27,
+      "ready_messages": 42,
+      "minimum": 42,
+      "maximum": 42,
+      "process_totals": [
+        42,
+        42,
+        42
+      ],
+      "source_batch": "visitweave-cyclic-full-20261213 full-plan-v1",
+      "evaluation_workflows_per_process": 8,
+      "measurement_origin": "current Jac",
+      "source": {
+        "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/four-figures-results-v1/jac-exchanges/exchanges.jsonl",
+        "sha256": "d4ded33339a1a1e109fd20d4bc58a574d6342cca3b18de2ed3cf513679726f6a"
+      }
+    },
+    {
+      "app": "assembly_bom",
+      "arm": "sequelize",
+      "status": "measured",
+      "n_processes": 3,
+      "id": 0,
+      "payload": 0,
+      "combined": 1149,
+      "control": 6,
+      "ready_messages": 1155,
+      "minimum": 1155,
+      "maximum": 1155,
+      "process_totals": [
+        1155,
+        1155,
+        1155
+      ],
+      "source_batch": "Dec12 original 14-app wait comparison; unchanged JS",
+      "evaluation_workflows_per_process": 8,
+      "measurement_origin": "historical JS reference",
+      "source": {
+        "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/four-figures-results-v1/external-bundle/historical-exchanges.jsonl",
+        "sha256": "5531fa30b6d70d87fedc5be1e960e722deb42e276d8f132854013e4ef7d5930d"
+      },
+      "compatibility": {
+        "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/four-figures-results-v1/external-bundle/compatibility/assembly_bom.json",
+        "sha256": "279bd3554963006414beaf352553867e34745d1a77ebd984530450cdce0ffab8"
+      }
+    },
+    {
+      "app": "assembly_bom",
+      "arm": "reformulator",
+      "status": "no_valid_transformation",
+      "n_processes": 0,
+      "id": null,
+      "payload": null,
+      "combined": null,
+      "control": null,
+      "ready_messages": null,
+      "minimum": null,
+      "maximum": null,
+      "process_totals": []
+    },
+    {
+      "app": "assembly_bom",
+      "arm": "jac-off",
+      "status": "measured",
+      "n_processes": 3,
+      "id": 1149,
+      "payload": 585,
+      "combined": 0,
+      "control": 24,
+      "ready_messages": 1758,
+      "minimum": 1758,
+      "maximum": 1758,
+      "process_totals": [
+        1758,
+        1758,
+        1758
+      ],
+      "source_batch": "visitweave-cyclic-full-20261213 full-plan-v1",
+      "evaluation_workflows_per_process": 8,
+      "measurement_origin": "current Jac",
+      "source": {
+        "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/four-figures-results-v1/jac-exchanges/exchanges.jsonl",
+        "sha256": "d4ded33339a1a1e109fd20d4bc58a574d6342cca3b18de2ed3cf513679726f6a"
+      }
+    },
+    {
+      "app": "assembly_bom",
+      "arm": "jac-base-wait",
+      "status": "measured",
+      "n_processes": 3,
+      "id": 0,
+      "payload": 12,
+      "combined": 3,
+      "control": 27,
+      "ready_messages": 42,
+      "minimum": 42,
+      "maximum": 42,
+      "process_totals": [
+        42,
+        42,
+        42
+      ],
+      "source_batch": "visitweave-cyclic-full-20261213 full-plan-v1",
+      "evaluation_workflows_per_process": 8,
+      "measurement_origin": "current Jac",
+      "source": {
+        "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/four-figures-results-v1/jac-exchanges/exchanges.jsonl",
+        "sha256": "d4ded33339a1a1e109fd20d4bc58a574d6342cca3b18de2ed3cf513679726f6a"
+      }
+    },
+    {
+      "app": "assembly_bom",
+      "arm": "jac-adaptive-wait",
+      "status": "measured",
+      "n_processes": 3,
+      "id": 0,
+      "payload": 12,
+      "combined": 3,
+      "control": 27,
+      "ready_messages": 42,
+      "minimum": 42,
+      "maximum": 42,
+      "process_totals": [
+        42,
+        42,
+        42
+      ],
+      "source_batch": "visitweave-cyclic-full-20261213 full-plan-v1",
+      "evaluation_workflows_per_process": 8,
+      "measurement_origin": "current Jac",
+      "source": {
+        "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/four-figures-results-v1/jac-exchanges/exchanges.jsonl",
+        "sha256": "d4ded33339a1a1e109fd20d4bc58a574d6342cca3b18de2ed3cf513679726f6a"
+      }
+    },
+    {
+      "app": "escalation_org",
+      "arm": "sequelize",
+      "status": "measured",
+      "n_processes": 3,
+      "id": 0,
+      "payload": 0,
+      "combined": 291,
+      "control": 6,
+      "ready_messages": 297,
+      "minimum": 297,
+      "maximum": 297,
+      "process_totals": [
+        297,
+        297,
+        297
+      ],
+      "source_batch": "Dec12 original 14-app wait comparison; unchanged JS",
+      "evaluation_workflows_per_process": 8,
+      "measurement_origin": "historical JS reference",
+      "source": {
+        "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/four-figures-results-v1/external-bundle/historical-exchanges.jsonl",
+        "sha256": "5531fa30b6d70d87fedc5be1e960e722deb42e276d8f132854013e4ef7d5930d"
+      },
+      "compatibility": {
+        "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/four-figures-results-v1/external-bundle/compatibility/escalation_org.json",
+        "sha256": "31bd2dcd2db502bcf7da69d1cbba0ea08802fc5ff414ba3f667d145b92149add"
+      }
+    },
+    {
+      "app": "escalation_org",
+      "arm": "reformulator",
+      "status": "no_valid_transformation",
+      "n_processes": 0,
+      "id": null,
+      "payload": null,
+      "combined": null,
+      "control": null,
+      "ready_messages": null,
+      "minimum": null,
+      "maximum": null,
+      "process_totals": []
+    },
+    {
+      "app": "escalation_org",
+      "arm": "jac-off",
+      "status": "measured",
+      "n_processes": 3,
+      "id": 291,
+      "payload": 297,
+      "combined": 0,
+      "control": 24,
+      "ready_messages": 612,
+      "minimum": 612,
+      "maximum": 612,
+      "process_totals": [
+        612,
+        612,
+        612
+      ],
+      "source_batch": "visitweave-cyclic-full-20261213 full-plan-v1",
+      "evaluation_workflows_per_process": 8,
+      "measurement_origin": "current Jac",
+      "source": {
+        "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/four-figures-results-v1/jac-exchanges/exchanges.jsonl",
+        "sha256": "d4ded33339a1a1e109fd20d4bc58a574d6342cca3b18de2ed3cf513679726f6a"
+      }
+    },
+    {
+      "app": "escalation_org",
+      "arm": "jac-base-wait",
+      "status": "measured",
+      "n_processes": 3,
+      "id": 0,
+      "payload": 12,
+      "combined": 3,
+      "control": 27,
+      "ready_messages": 42,
+      "minimum": 42,
+      "maximum": 42,
+      "process_totals": [
+        42,
+        42,
+        42
+      ],
+      "source_batch": "visitweave-cyclic-full-20261213 full-plan-v1",
+      "evaluation_workflows_per_process": 8,
+      "measurement_origin": "current Jac",
+      "source": {
+        "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/four-figures-results-v1/jac-exchanges/exchanges.jsonl",
+        "sha256": "d4ded33339a1a1e109fd20d4bc58a574d6342cca3b18de2ed3cf513679726f6a"
+      }
+    },
+    {
+      "app": "escalation_org",
+      "arm": "jac-adaptive-wait",
+      "status": "measured",
+      "n_processes": 3,
+      "id": 0,
+      "payload": 12,
+      "combined": 3,
+      "control": 27,
+      "ready_messages": 42,
+      "minimum": 42,
+      "maximum": 42,
+      "process_totals": [
+        42,
+        42,
+        42
+      ],
+      "source_batch": "visitweave-cyclic-full-20261213 full-plan-v1",
+      "evaluation_workflows_per_process": 8,
+      "measurement_origin": "current Jac",
+      "source": {
+        "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/four-figures-results-v1/jac-exchanges/exchanges.jsonl",
+        "sha256": "d4ded33339a1a1e109fd20d4bc58a574d6342cca3b18de2ed3cf513679726f6a"
+      }
+    },
+    {
+      "app": "curriculum_modules",
+      "arm": "sequelize",
+      "status": "measured",
+      "n_processes": 3,
+      "id": 0,
+      "payload": 0,
+      "combined": 1377,
+      "control": 6,
+      "ready_messages": 1383,
+      "minimum": 1383,
+      "maximum": 1383,
+      "process_totals": [
+        1383,
+        1383,
+        1383
+      ],
+      "source_batch": "Dec12 original 14-app wait comparison; unchanged JS",
+      "evaluation_workflows_per_process": 8,
+      "measurement_origin": "historical JS reference",
+      "source": {
+        "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/four-figures-results-v1/external-bundle/historical-exchanges.jsonl",
+        "sha256": "5531fa30b6d70d87fedc5be1e960e722deb42e276d8f132854013e4ef7d5930d"
+      },
+      "compatibility": {
+        "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/four-figures-results-v1/external-bundle/compatibility/curriculum_modules.json",
+        "sha256": "e29427582def49376aa53d7bed02c28283bbbb831bb653e4610c9ed8bfa91222"
+      }
+    },
+    {
+      "app": "curriculum_modules",
+      "arm": "reformulator",
+      "status": "no_valid_transformation",
+      "n_processes": 0,
+      "id": null,
+      "payload": null,
+      "combined": null,
+      "control": null,
+      "ready_messages": null,
+      "minimum": null,
+      "maximum": null,
+      "process_totals": []
+    },
+    {
+      "app": "curriculum_modules",
+      "arm": "jac-off",
+      "status": "measured",
+      "n_processes": 3,
+      "id": 1377,
+      "payload": 1218,
+      "combined": 0,
+      "control": 24,
+      "ready_messages": 2619,
+      "minimum": 2619,
+      "maximum": 2619,
+      "process_totals": [
+        2619,
+        2619,
+        2619
+      ],
+      "source_batch": "visitweave-cyclic-full-20261213 full-plan-v1",
+      "evaluation_workflows_per_process": 8,
+      "measurement_origin": "current Jac",
+      "source": {
+        "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/four-figures-results-v1/jac-exchanges/exchanges.jsonl",
+        "sha256": "d4ded33339a1a1e109fd20d4bc58a574d6342cca3b18de2ed3cf513679726f6a"
+      }
+    },
+    {
+      "app": "curriculum_modules",
+      "arm": "jac-base-wait",
+      "status": "measured",
+      "n_processes": 3,
+      "id": 0,
+      "payload": 12,
+      "combined": 3,
+      "control": 27,
+      "ready_messages": 42,
+      "minimum": 42,
+      "maximum": 42,
+      "process_totals": [
+        42,
+        42,
+        42
+      ],
+      "source_batch": "visitweave-cyclic-full-20261213 full-plan-v1",
+      "evaluation_workflows_per_process": 8,
+      "measurement_origin": "current Jac",
+      "source": {
+        "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/four-figures-results-v1/jac-exchanges/exchanges.jsonl",
+        "sha256": "d4ded33339a1a1e109fd20d4bc58a574d6342cca3b18de2ed3cf513679726f6a"
+      }
+    },
+    {
+      "app": "curriculum_modules",
+      "arm": "jac-adaptive-wait",
+      "status": "measured",
+      "n_processes": 3,
+      "id": 0,
+      "payload": 12,
+      "combined": 3,
+      "control": 27,
+      "ready_messages": 42,
+      "minimum": 42,
+      "maximum": 42,
+      "process_totals": [
+        42,
+        42,
+        42
+      ],
+      "source_batch": "visitweave-cyclic-full-20261213 full-plan-v1",
+      "evaluation_workflows_per_process": 8,
+      "measurement_origin": "current Jac",
+      "source": {
+        "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/four-figures-results-v1/jac-exchanges/exchanges.jsonl",
+        "sha256": "d4ded33339a1a1e109fd20d4bc58a574d6342cca3b18de2ed3cf513679726f6a"
+      }
+    },
+    {
+      "app": "clinical_rounds",
+      "arm": "sequelize",
+      "status": "measured",
+      "n_processes": 3,
+      "id": 0,
+      "payload": 0,
+      "combined": 432,
+      "control": 6,
+      "ready_messages": 438,
+      "minimum": 438,
+      "maximum": 438,
+      "process_totals": [
+        438,
+        438,
+        438
+      ],
+      "source_batch": "Dec12 original 14-app wait comparison; unchanged JS",
+      "evaluation_workflows_per_process": 8,
+      "measurement_origin": "historical JS reference",
+      "source": {
+        "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/four-figures-results-v1/external-bundle/historical-exchanges.jsonl",
+        "sha256": "5531fa30b6d70d87fedc5be1e960e722deb42e276d8f132854013e4ef7d5930d"
+      },
+      "compatibility": {
+        "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/four-figures-results-v1/external-bundle/compatibility/clinical_rounds.json",
+        "sha256": "0f7ede0cec471c55cd9cdc1509e964822174b90158295c5aec18e6aee8a62db2"
+      }
+    },
+    {
+      "app": "clinical_rounds",
+      "arm": "reformulator",
+      "status": "no_valid_transformation",
+      "n_processes": 0,
+      "id": null,
+      "payload": null,
+      "combined": null,
+      "control": null,
+      "ready_messages": null,
+      "minimum": null,
+      "maximum": null,
+      "process_totals": []
+    },
+    {
+      "app": "clinical_rounds",
+      "arm": "jac-off",
+      "status": "measured",
+      "n_processes": 3,
+      "id": 432,
+      "payload": 438,
+      "combined": 0,
+      "control": 24,
+      "ready_messages": 894,
+      "minimum": 894,
+      "maximum": 894,
+      "process_totals": [
+        894,
+        894,
+        894
+      ],
+      "source_batch": "visitweave-cyclic-full-20261213 full-plan-v1",
+      "evaluation_workflows_per_process": 8,
+      "measurement_origin": "current Jac",
+      "source": {
+        "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/four-figures-results-v1/jac-exchanges/exchanges.jsonl",
+        "sha256": "d4ded33339a1a1e109fd20d4bc58a574d6342cca3b18de2ed3cf513679726f6a"
+      }
+    },
+    {
+      "app": "clinical_rounds",
+      "arm": "jac-base-wait",
+      "status": "measured",
+      "n_processes": 3,
+      "id": 0,
+      "payload": 12,
+      "combined": 3,
+      "control": 27,
+      "ready_messages": 42,
+      "minimum": 42,
+      "maximum": 42,
+      "process_totals": [
+        42,
+        42,
+        42
+      ],
+      "source_batch": "visitweave-cyclic-full-20261213 full-plan-v1",
+      "evaluation_workflows_per_process": 8,
+      "measurement_origin": "current Jac",
+      "source": {
+        "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/four-figures-results-v1/jac-exchanges/exchanges.jsonl",
+        "sha256": "d4ded33339a1a1e109fd20d4bc58a574d6342cca3b18de2ed3cf513679726f6a"
+      }
+    },
+    {
+      "app": "clinical_rounds",
+      "arm": "jac-adaptive-wait",
+      "status": "measured",
+      "n_processes": 3,
+      "id": 0,
+      "payload": 12,
+      "combined": 3,
+      "control": 27,
+      "ready_messages": 42,
+      "minimum": 42,
+      "maximum": 42,
+      "process_totals": [
+        42,
+        42,
+        42
+      ],
+      "source_batch": "visitweave-cyclic-full-20261213 full-plan-v1",
+      "evaluation_workflows_per_process": 8,
+      "measurement_origin": "current Jac",
+      "source": {
+        "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/four-figures-results-v1/jac-exchanges/exchanges.jsonl",
+        "sha256": "d4ded33339a1a1e109fd20d4bc58a574d6342cca3b18de2ed3cf513679726f6a"
+      }
+    },
+    {
+      "app": "supply_provenance",
+      "arm": "sequelize",
+      "status": "measured",
+      "n_processes": 3,
+      "id": 0,
+      "payload": 0,
+      "combined": 1515,
+      "control": 6,
+      "ready_messages": 1521,
+      "minimum": 1521,
+      "maximum": 1521,
+      "process_totals": [
+        1521,
+        1521,
+        1521
+      ],
+      "source_batch": "Dec12 original 14-app wait comparison; unchanged JS",
+      "evaluation_workflows_per_process": 8,
+      "measurement_origin": "historical JS reference",
+      "source": {
+        "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/four-figures-results-v1/external-bundle/historical-exchanges.jsonl",
+        "sha256": "5531fa30b6d70d87fedc5be1e960e722deb42e276d8f132854013e4ef7d5930d"
+      },
+      "compatibility": {
+        "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/four-figures-results-v1/external-bundle/compatibility/supply_provenance.json",
+        "sha256": "16130f6217ee6ba2b92e68708f9064ea963446b1c883330d9a9af70666693137"
+      }
+    },
+    {
+      "app": "supply_provenance",
+      "arm": "reformulator",
+      "status": "no_valid_transformation",
+      "n_processes": 0,
+      "id": null,
+      "payload": null,
+      "combined": null,
+      "control": null,
+      "ready_messages": null,
+      "minimum": null,
+      "maximum": null,
+      "process_totals": []
+    },
+    {
+      "app": "supply_provenance",
+      "arm": "jac-off",
+      "status": "measured",
+      "n_processes": 3,
+      "id": 1515,
+      "payload": 1290,
+      "combined": 0,
+      "control": 24,
+      "ready_messages": 2829,
+      "minimum": 2829,
+      "maximum": 2829,
+      "process_totals": [
+        2829,
+        2829,
+        2829
+      ],
+      "source_batch": "visitweave-cyclic-full-20261213 full-plan-v1",
+      "evaluation_workflows_per_process": 8,
+      "measurement_origin": "current Jac",
+      "source": {
+        "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/four-figures-results-v1/jac-exchanges/exchanges.jsonl",
+        "sha256": "d4ded33339a1a1e109fd20d4bc58a574d6342cca3b18de2ed3cf513679726f6a"
+      }
+    },
+    {
+      "app": "supply_provenance",
+      "arm": "jac-base-wait",
+      "status": "measured",
+      "n_processes": 3,
+      "id": 0,
+      "payload": 12,
+      "combined": 3,
+      "control": 27,
+      "ready_messages": 42,
+      "minimum": 42,
+      "maximum": 42,
+      "process_totals": [
+        42,
+        42,
+        42
+      ],
+      "source_batch": "visitweave-cyclic-full-20261213 full-plan-v1",
+      "evaluation_workflows_per_process": 8,
+      "measurement_origin": "current Jac",
+      "source": {
+        "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/four-figures-results-v1/jac-exchanges/exchanges.jsonl",
+        "sha256": "d4ded33339a1a1e109fd20d4bc58a574d6342cca3b18de2ed3cf513679726f6a"
+      }
+    },
+    {
+      "app": "supply_provenance",
+      "arm": "jac-adaptive-wait",
+      "status": "measured",
+      "n_processes": 3,
+      "id": 0,
+      "payload": 12,
+      "combined": 3,
+      "control": 27,
+      "ready_messages": 42,
+      "minimum": 42,
+      "maximum": 42,
+      "process_totals": [
+        42,
+        42,
+        42
+      ],
+      "source_batch": "visitweave-cyclic-full-20261213 full-plan-v1",
+      "evaluation_workflows_per_process": 8,
+      "measurement_origin": "current Jac",
+      "source": {
+        "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/four-figures-results-v1/jac-exchanges/exchanges.jsonl",
+        "sha256": "d4ded33339a1a1e109fd20d4bc58a574d6342cca3b18de2ed3cf513679726f6a"
+      }
+    },
+    {
+      "app": "network_faults",
+      "arm": "sequelize",
+      "status": "measured",
+      "n_processes": 3,
+      "id": 0,
+      "payload": 0,
+      "combined": 693,
+      "control": 6,
+      "ready_messages": 699,
+      "minimum": 699,
+      "maximum": 699,
+      "process_totals": [
+        699,
+        699,
+        699
+      ],
+      "source_batch": "Dec12 original 14-app wait comparison; unchanged JS",
+      "evaluation_workflows_per_process": 8,
+      "measurement_origin": "historical JS reference",
+      "source": {
+        "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/four-figures-results-v1/external-bundle/historical-exchanges.jsonl",
+        "sha256": "5531fa30b6d70d87fedc5be1e960e722deb42e276d8f132854013e4ef7d5930d"
+      },
+      "compatibility": {
+        "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/four-figures-results-v1/external-bundle/compatibility/network_faults.json",
+        "sha256": "cf69f9ebb6efb81f71753d32c4bf5ebf6df4f8ba7141dec8a1d3169fa5400449"
+      }
+    },
+    {
+      "app": "network_faults",
+      "arm": "reformulator",
+      "status": "no_valid_transformation",
+      "n_processes": 0,
+      "id": null,
+      "payload": null,
+      "combined": null,
+      "control": null,
+      "ready_messages": null,
+      "minimum": null,
+      "maximum": null,
+      "process_totals": []
+    },
+    {
+      "app": "network_faults",
+      "arm": "jac-off",
+      "status": "measured",
+      "n_processes": 3,
+      "id": 693,
+      "payload": 528,
+      "combined": 0,
+      "control": 24,
+      "ready_messages": 1245,
+      "minimum": 1245,
+      "maximum": 1245,
+      "process_totals": [
+        1245,
+        1245,
+        1245
+      ],
+      "source_batch": "visitweave-cyclic-full-20261213 full-plan-v1",
+      "evaluation_workflows_per_process": 8,
+      "measurement_origin": "current Jac",
+      "source": {
+        "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/four-figures-results-v1/jac-exchanges/exchanges.jsonl",
+        "sha256": "d4ded33339a1a1e109fd20d4bc58a574d6342cca3b18de2ed3cf513679726f6a"
+      }
+    },
+    {
+      "app": "network_faults",
+      "arm": "jac-base-wait",
+      "status": "measured",
+      "n_processes": 3,
+      "id": 0,
+      "payload": 12,
+      "combined": 3,
+      "control": 27,
+      "ready_messages": 42,
+      "minimum": 42,
+      "maximum": 42,
+      "process_totals": [
+        42,
+        42,
+        42
+      ],
+      "source_batch": "visitweave-cyclic-full-20261213 full-plan-v1",
+      "evaluation_workflows_per_process": 8,
+      "measurement_origin": "current Jac",
+      "source": {
+        "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/four-figures-results-v1/jac-exchanges/exchanges.jsonl",
+        "sha256": "d4ded33339a1a1e109fd20d4bc58a574d6342cca3b18de2ed3cf513679726f6a"
+      }
+    },
+    {
+      "app": "network_faults",
+      "arm": "jac-adaptive-wait",
+      "status": "measured",
+      "n_processes": 3,
+      "id": 0,
+      "payload": 12,
+      "combined": 3,
+      "control": 27,
+      "ready_messages": 42,
+      "minimum": 42,
+      "maximum": 42,
+      "process_totals": [
+        42,
+        42,
+        42
+      ],
+      "source_batch": "visitweave-cyclic-full-20261213 full-plan-v1",
+      "evaluation_workflows_per_process": 8,
+      "measurement_origin": "current Jac",
+      "source": {
+        "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/four-figures-results-v1/jac-exchanges/exchanges.jsonl",
+        "sha256": "d4ded33339a1a1e109fd20d4bc58a574d6342cca3b18de2ed3cf513679726f6a"
+      }
+    },
+    {
+      "app": "legal_evidence",
+      "arm": "sequelize",
+      "status": "measured",
+      "n_processes": 3,
+      "id": 0,
+      "payload": 0,
+      "combined": 1041,
+      "control": 6,
+      "ready_messages": 1047,
+      "minimum": 1047,
+      "maximum": 1047,
+      "process_totals": [
+        1047,
+        1047,
+        1047
+      ],
+      "source_batch": "Dec12 original 14-app wait comparison; unchanged JS",
+      "evaluation_workflows_per_process": 8,
+      "measurement_origin": "historical JS reference",
+      "source": {
+        "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/four-figures-results-v1/external-bundle/historical-exchanges.jsonl",
+        "sha256": "5531fa30b6d70d87fedc5be1e960e722deb42e276d8f132854013e4ef7d5930d"
+      },
+      "compatibility": {
+        "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/four-figures-results-v1/external-bundle/compatibility/legal_evidence.json",
+        "sha256": "5ff6a4c03abdcb88f06c5cd645a4e47b53b7fdaa9b36fcbe21a0771f26193b2d"
+      }
+    },
+    {
+      "app": "legal_evidence",
+      "arm": "reformulator",
+      "status": "no_valid_transformation",
+      "n_processes": 0,
+      "id": null,
+      "payload": null,
+      "combined": null,
+      "control": null,
+      "ready_messages": null,
+      "minimum": null,
+      "maximum": null,
+      "process_totals": []
+    },
+    {
+      "app": "legal_evidence",
+      "arm": "jac-off",
+      "status": "measured",
+      "n_processes": 3,
+      "id": 1041,
+      "payload": 888,
+      "combined": 0,
+      "control": 24,
+      "ready_messages": 1953,
+      "minimum": 1953,
+      "maximum": 1953,
+      "process_totals": [
+        1953,
+        1953,
+        1953
+      ],
+      "source_batch": "visitweave-cyclic-full-20261213 full-plan-v1",
+      "evaluation_workflows_per_process": 8,
+      "measurement_origin": "current Jac",
+      "source": {
+        "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/four-figures-results-v1/jac-exchanges/exchanges.jsonl",
+        "sha256": "d4ded33339a1a1e109fd20d4bc58a574d6342cca3b18de2ed3cf513679726f6a"
+      }
+    },
+    {
+      "app": "legal_evidence",
+      "arm": "jac-base-wait",
+      "status": "measured",
+      "n_processes": 3,
+      "id": 0,
+      "payload": 12,
+      "combined": 3,
+      "control": 27,
+      "ready_messages": 42,
+      "minimum": 42,
+      "maximum": 42,
+      "process_totals": [
+        42,
+        42,
+        42
+      ],
+      "source_batch": "visitweave-cyclic-full-20261213 full-plan-v1",
+      "evaluation_workflows_per_process": 8,
+      "measurement_origin": "current Jac",
+      "source": {
+        "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/four-figures-results-v1/jac-exchanges/exchanges.jsonl",
+        "sha256": "d4ded33339a1a1e109fd20d4bc58a574d6342cca3b18de2ed3cf513679726f6a"
+      }
+    },
+    {
+      "app": "legal_evidence",
+      "arm": "jac-adaptive-wait",
+      "status": "measured",
+      "n_processes": 3,
+      "id": 0,
+      "payload": 12,
+      "combined": 3,
+      "control": 27,
+      "ready_messages": 42,
+      "minimum": 42,
+      "maximum": 42,
+      "process_totals": [
+        42,
+        42,
+        42
+      ],
+      "source_batch": "visitweave-cyclic-full-20261213 full-plan-v1",
+      "evaluation_workflows_per_process": 8,
+      "measurement_origin": "current Jac",
+      "source": {
+        "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/four-figures-results-v1/jac-exchanges/exchanges.jsonl",
+        "sha256": "d4ded33339a1a1e109fd20d4bc58a574d6342cca3b18de2ed3cf513679726f6a"
+      }
+    },
+    {
+      "app": "energy_distribution",
+      "arm": "sequelize",
+      "status": "measured",
+      "n_processes": 3,
+      "id": 0,
+      "payload": 0,
+      "combined": 1776,
+      "control": 6,
+      "ready_messages": 1782,
+      "minimum": 1782,
+      "maximum": 1782,
+      "process_totals": [
+        1782,
+        1782,
+        1782
+      ],
+      "source_batch": "Dec12 original 14-app wait comparison; unchanged JS",
+      "evaluation_workflows_per_process": 8,
+      "measurement_origin": "historical JS reference",
+      "source": {
+        "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/four-figures-results-v1/external-bundle/historical-exchanges.jsonl",
+        "sha256": "5531fa30b6d70d87fedc5be1e960e722deb42e276d8f132854013e4ef7d5930d"
+      },
+      "compatibility": {
+        "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/four-figures-results-v1/external-bundle/compatibility/energy_distribution.json",
+        "sha256": "dd6ce7d6939221298672b2216926b1afdcdc67bc0f858a7df79f899351916b67"
+      }
+    },
+    {
+      "app": "energy_distribution",
+      "arm": "reformulator",
+      "status": "no_valid_transformation",
+      "n_processes": 0,
+      "id": null,
+      "payload": null,
+      "combined": null,
+      "control": null,
+      "ready_messages": null,
+      "minimum": null,
+      "maximum": null,
+      "process_totals": []
+    },
+    {
+      "app": "energy_distribution",
+      "arm": "jac-off",
+      "status": "measured",
+      "n_processes": 3,
+      "id": 1776,
+      "payload": 1449,
+      "combined": 0,
+      "control": 24,
+      "ready_messages": 3249,
+      "minimum": 3249,
+      "maximum": 3249,
+      "process_totals": [
+        3249,
+        3249,
+        3249
+      ],
+      "source_batch": "visitweave-cyclic-full-20261213 full-plan-v1",
+      "evaluation_workflows_per_process": 8,
+      "measurement_origin": "current Jac",
+      "source": {
+        "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/four-figures-results-v1/jac-exchanges/exchanges.jsonl",
+        "sha256": "d4ded33339a1a1e109fd20d4bc58a574d6342cca3b18de2ed3cf513679726f6a"
+      }
+    },
+    {
+      "app": "energy_distribution",
+      "arm": "jac-base-wait",
+      "status": "measured",
+      "n_processes": 3,
+      "id": 0,
+      "payload": 12,
+      "combined": 3,
+      "control": 27,
+      "ready_messages": 42,
+      "minimum": 42,
+      "maximum": 42,
+      "process_totals": [
+        42,
+        42,
+        42
+      ],
+      "source_batch": "visitweave-cyclic-full-20261213 full-plan-v1",
+      "evaluation_workflows_per_process": 8,
+      "measurement_origin": "current Jac",
+      "source": {
+        "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/four-figures-results-v1/jac-exchanges/exchanges.jsonl",
+        "sha256": "d4ded33339a1a1e109fd20d4bc58a574d6342cca3b18de2ed3cf513679726f6a"
+      }
+    },
+    {
+      "app": "energy_distribution",
+      "arm": "jac-adaptive-wait",
+      "status": "measured",
+      "n_processes": 3,
+      "id": 0,
+      "payload": 12,
+      "combined": 3,
+      "control": 27,
+      "ready_messages": 42,
+      "minimum": 42,
+      "maximum": 42,
+      "process_totals": [
+        42,
+        42,
+        42
+      ],
+      "source_batch": "visitweave-cyclic-full-20261213 full-plan-v1",
+      "evaluation_workflows_per_process": 8,
+      "measurement_origin": "current Jac",
+      "source": {
+        "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/four-figures-results-v1/jac-exchanges/exchanges.jsonl",
+        "sha256": "d4ded33339a1a1e109fd20d4bc58a574d6342cca3b18de2ed3cf513679726f6a"
+      }
+    },
+    {
+      "app": "incident_causality",
+      "arm": "sequelize",
+      "status": "measured",
+      "n_processes": 3,
+      "id": 0,
+      "payload": 0,
+      "combined": 678,
+      "control": 6,
+      "ready_messages": 684,
+      "minimum": 684,
+      "maximum": 684,
+      "process_totals": [
+        684,
+        684,
+        684
+      ],
+      "source_batch": "Dec12 original 14-app wait comparison; unchanged JS",
+      "evaluation_workflows_per_process": 8,
+      "measurement_origin": "historical JS reference",
+      "source": {
+        "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/four-figures-results-v1/external-bundle/historical-exchanges.jsonl",
+        "sha256": "5531fa30b6d70d87fedc5be1e960e722deb42e276d8f132854013e4ef7d5930d"
+      },
+      "compatibility": {
+        "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/four-figures-results-v1/external-bundle/compatibility/incident_causality.json",
+        "sha256": "7604eaf14f2ebfa6c72691121085eedbddeaa8398276693af35de5fe010aa399"
+      }
+    },
+    {
+      "app": "incident_causality",
+      "arm": "reformulator",
+      "status": "no_valid_transformation",
+      "n_processes": 0,
+      "id": null,
+      "payload": null,
+      "combined": null,
+      "control": null,
+      "ready_messages": null,
+      "minimum": null,
+      "maximum": null,
+      "process_totals": []
+    },
+    {
+      "app": "incident_causality",
+      "arm": "jac-off",
+      "status": "measured",
+      "n_processes": 3,
+      "id": 678,
+      "payload": 492,
+      "combined": 0,
+      "control": 24,
+      "ready_messages": 1194,
+      "minimum": 1194,
+      "maximum": 1194,
+      "process_totals": [
+        1194,
+        1194,
+        1194
+      ],
+      "source_batch": "visitweave-cyclic-full-20261213 full-plan-v1",
+      "evaluation_workflows_per_process": 8,
+      "measurement_origin": "current Jac",
+      "source": {
+        "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/four-figures-results-v1/jac-exchanges/exchanges.jsonl",
+        "sha256": "d4ded33339a1a1e109fd20d4bc58a574d6342cca3b18de2ed3cf513679726f6a"
+      }
+    },
+    {
+      "app": "incident_causality",
+      "arm": "jac-base-wait",
+      "status": "measured",
+      "n_processes": 3,
+      "id": 0,
+      "payload": 12,
+      "combined": 3,
+      "control": 27,
+      "ready_messages": 42,
+      "minimum": 42,
+      "maximum": 42,
+      "process_totals": [
+        42,
+        42,
+        42
+      ],
+      "source_batch": "visitweave-cyclic-full-20261213 full-plan-v1",
+      "evaluation_workflows_per_process": 8,
+      "measurement_origin": "current Jac",
+      "source": {
+        "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/four-figures-results-v1/jac-exchanges/exchanges.jsonl",
+        "sha256": "d4ded33339a1a1e109fd20d4bc58a574d6342cca3b18de2ed3cf513679726f6a"
+      }
+    },
+    {
+      "app": "incident_causality",
+      "arm": "jac-adaptive-wait",
+      "status": "measured",
+      "n_processes": 3,
+      "id": 0,
+      "payload": 12,
+      "combined": 3,
+      "control": 27,
+      "ready_messages": 42,
+      "minimum": 42,
+      "maximum": 42,
+      "process_totals": [
+        42,
+        42,
+        42
+      ],
+      "source_batch": "visitweave-cyclic-full-20261213 full-plan-v1",
+      "evaluation_workflows_per_process": 8,
+      "measurement_origin": "current Jac",
+      "source": {
+        "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/four-figures-results-v1/jac-exchanges/exchanges.jsonl",
+        "sha256": "d4ded33339a1a1e109fd20d4bc58a574d6342cca3b18de2ed3cf513679726f6a"
+      }
+    },
+    {
+      "app": "erpnext_cost_rollup",
+      "arm": "sequelize",
+      "status": "measured",
+      "n_processes": 3,
+      "id": 0,
+      "payload": 3,
+      "combined": 1107,
+      "control": 6,
+      "ready_messages": 1116,
+      "minimum": 1116,
+      "maximum": 1116,
+      "process_totals": [
+        1116,
+        1116,
+        1116
+      ],
+      "source_batch": "Dec12 original 14-app wait comparison; unchanged JS",
+      "evaluation_workflows_per_process": 8,
+      "measurement_origin": "historical JS reference",
+      "source": {
+        "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/four-figures-results-v1/external-bundle/historical-exchanges.jsonl",
+        "sha256": "5531fa30b6d70d87fedc5be1e960e722deb42e276d8f132854013e4ef7d5930d"
+      },
+      "compatibility": {
+        "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/four-figures-results-v1/external-bundle/compatibility/erpnext_cost_rollup.json",
+        "sha256": "0f0f674a80d69d57e7af89e5ead050aee8c70518530851f1c62865dc4db7a59a"
+      }
+    },
+    {
+      "app": "erpnext_cost_rollup",
+      "arm": "reformulator",
+      "status": "measured",
+      "n_processes": 3,
+      "id": 0,
+      "payload": 3,
+      "combined": 892,
+      "control": 6,
+      "ready_messages": 901,
+      "minimum": 901,
+      "maximum": 901,
+      "process_totals": [
+        901,
+        901,
+        901
+      ],
+      "source_batch": "Dec12 original 14-app wait comparison; unchanged JS",
+      "evaluation_workflows_per_process": 8,
+      "measurement_origin": "historical JS reference",
+      "source": {
+        "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/four-figures-results-v1/external-bundle/historical-exchanges.jsonl",
+        "sha256": "5531fa30b6d70d87fedc5be1e960e722deb42e276d8f132854013e4ef7d5930d"
+      },
+      "compatibility": {
+        "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/four-figures-results-v1/external-bundle/compatibility/erpnext_cost_rollup.json",
+        "sha256": "0f0f674a80d69d57e7af89e5ead050aee8c70518530851f1c62865dc4db7a59a"
+      }
+    },
+    {
+      "app": "erpnext_cost_rollup",
+      "arm": "jac-off",
+      "status": "measured",
+      "n_processes": 3,
+      "id": 1107,
+      "payload": 676,
+      "combined": 0,
+      "control": 24,
+      "ready_messages": 1807,
+      "minimum": 1807,
+      "maximum": 1807,
+      "process_totals": [
+        1807,
+        1807,
+        1807
+      ],
+      "source_batch": "visitweave-cyclic-full-20261213 full-plan-v1",
+      "evaluation_workflows_per_process": 8,
+      "measurement_origin": "current Jac",
+      "source": {
+        "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/four-figures-results-v1/jac-exchanges/exchanges.jsonl",
+        "sha256": "d4ded33339a1a1e109fd20d4bc58a574d6342cca3b18de2ed3cf513679726f6a"
+      }
+    },
+    {
+      "app": "erpnext_cost_rollup",
+      "arm": "jac-base-wait",
+      "status": "measured",
+      "n_processes": 3,
+      "id": 84.04166666666667,
+      "payload": 80.16666666666667,
+      "combined": 3,
+      "control": 27,
+      "ready_messages": 194.20833333333334,
+      "minimum": 189.875,
+      "maximum": 201.625,
+      "process_totals": [
+        191.125,
+        201.625,
+        189.875
+      ],
+      "source_batch": "visitweave-cyclic-full-20261213 full-plan-v1",
+      "evaluation_workflows_per_process": 8,
+      "measurement_origin": "current Jac",
+      "source": {
+        "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/four-figures-results-v1/jac-exchanges/exchanges.jsonl",
+        "sha256": "d4ded33339a1a1e109fd20d4bc58a574d6342cca3b18de2ed3cf513679726f6a"
+      }
+    },
+    {
+      "app": "erpnext_cost_rollup",
+      "arm": "jac-adaptive-wait",
+      "status": "measured",
+      "n_processes": 3,
+      "id": 81.95833333333333,
+      "payload": 78.375,
+      "combined": 3,
+      "control": 27,
+      "ready_messages": 190.33333333333334,
+      "minimum": 188,
+      "maximum": 193.375,
+      "process_totals": [
+        189.625,
+        188,
+        193.375
+      ],
+      "source_batch": "visitweave-cyclic-full-20261213 full-plan-v1",
+      "evaluation_workflows_per_process": 8,
+      "measurement_origin": "current Jac",
+      "source": {
+        "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/four-figures-results-v1/jac-exchanges/exchanges.jsonl",
+        "sha256": "d4ded33339a1a1e109fd20d4bc58a574d6342cca3b18de2ed3cf513679726f6a"
+      }
+    },
+    {
+      "app": "openmrs_concept_set",
+      "arm": "sequelize",
+      "status": "measured",
+      "n_processes": 3,
+      "id": 0,
+      "payload": 3,
+      "combined": 1531,
+      "control": 6,
+      "ready_messages": 1540,
+      "minimum": 1540,
+      "maximum": 1540,
+      "process_totals": [
+        1540,
+        1540,
+        1540
+      ],
+      "source_batch": "Dec12 original 14-app wait comparison; unchanged JS",
+      "evaluation_workflows_per_process": 8,
+      "measurement_origin": "historical JS reference",
+      "source": {
+        "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/four-figures-results-v1/external-bundle/historical-exchanges.jsonl",
+        "sha256": "5531fa30b6d70d87fedc5be1e960e722deb42e276d8f132854013e4ef7d5930d"
+      },
+      "compatibility": {
+        "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/four-figures-results-v1/external-bundle/compatibility/openmrs_concept_set.json",
+        "sha256": "70343d318720d7bb0a8bf03e6cc78a0b50c356ee56291e58a610afc19dcfe7e0"
+      }
+    },
+    {
+      "app": "openmrs_concept_set",
+      "arm": "reformulator",
+      "status": "measured",
+      "n_processes": 3,
+      "id": 0,
+      "payload": 3,
+      "combined": 768,
+      "control": 6,
+      "ready_messages": 777,
+      "minimum": 777,
+      "maximum": 777,
+      "process_totals": [
+        777,
+        777,
+        777
+      ],
+      "source_batch": "Dec12 original 14-app wait comparison; unchanged JS",
+      "evaluation_workflows_per_process": 8,
+      "measurement_origin": "historical JS reference",
+      "source": {
+        "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/four-figures-results-v1/external-bundle/historical-exchanges.jsonl",
+        "sha256": "5531fa30b6d70d87fedc5be1e960e722deb42e276d8f132854013e4ef7d5930d"
+      },
+      "compatibility": {
+        "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/four-figures-results-v1/external-bundle/compatibility/openmrs_concept_set.json",
+        "sha256": "70343d318720d7bb0a8bf03e6cc78a0b50c356ee56291e58a610afc19dcfe7e0"
+      }
+    },
+    {
+      "app": "openmrs_concept_set",
+      "arm": "jac-off",
+      "status": "measured",
+      "n_processes": 3,
+      "id": 1531,
+      "payload": 1539,
+      "combined": 0,
+      "control": 24,
+      "ready_messages": 3094,
+      "minimum": 3094,
+      "maximum": 3094,
+      "process_totals": [
+        3094,
+        3094,
+        3094
+      ],
+      "source_batch": "visitweave-cyclic-full-20261213 full-plan-v1",
+      "evaluation_workflows_per_process": 8,
+      "measurement_origin": "current Jac",
+      "source": {
+        "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/four-figures-results-v1/jac-exchanges/exchanges.jsonl",
+        "sha256": "d4ded33339a1a1e109fd20d4bc58a574d6342cca3b18de2ed3cf513679726f6a"
+      }
+    },
+    {
+      "app": "openmrs_concept_set",
+      "arm": "jac-base-wait",
+      "status": "measured",
+      "n_processes": 3,
+      "id": 1317.0,
+      "payload": 1564.875,
+      "combined": 240.375,
+      "control": 28,
+      "ready_messages": 3150.25,
+      "minimum": 3146.875,
+      "maximum": 3153.75,
+      "process_totals": [
+        3146.875,
+        3153.75,
+        3150.125
+      ],
+      "source_batch": "visitweave-cyclic-full-20261213 full-plan-v1",
+      "evaluation_workflows_per_process": 8,
+      "measurement_origin": "current Jac",
+      "source": {
+        "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/four-figures-results-v1/jac-exchanges/exchanges.jsonl",
+        "sha256": "d4ded33339a1a1e109fd20d4bc58a574d6342cca3b18de2ed3cf513679726f6a"
+      }
+    },
+    {
+      "app": "openmrs_concept_set",
+      "arm": "jac-adaptive-wait",
+      "status": "measured",
+      "n_processes": 3,
+      "id": 151.33333333333334,
+      "payload": 164.33333333333334,
+      "combined": 2.0416666666666665,
+      "control": 27.041666666666668,
+      "ready_messages": 344.75,
+      "minimum": 333,
+      "maximum": 360.5,
+      "process_totals": [
+        333,
+        340.75,
+        360.5
+      ],
+      "source_batch": "visitweave-cyclic-full-20261213 full-plan-v1",
+      "evaluation_workflows_per_process": 8,
+      "measurement_origin": "current Jac",
+      "source": {
+        "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/four-figures-results-v1/jac-exchanges/exchanges.jsonl",
+        "sha256": "d4ded33339a1a1e109fd20d4bc58a574d6342cca3b18de2ed3cf513679726f6a"
+      }
+    },
+    {
+      "app": "keycloak_attribute_inheritance",
+      "arm": "sequelize",
+      "status": "measured",
+      "n_processes": 3,
+      "id": 0,
+      "payload": 5,
+      "combined": 1647,
+      "control": 10,
+      "ready_messages": 1662,
+      "minimum": 1662,
+      "maximum": 1662,
+      "process_totals": [
+        1662,
+        1662,
+        1662
+      ],
+      "source_batch": "Dec12 Keycloak request-cache matched",
+      "evaluation_workflows_per_process": 3,
+      "measurement_origin": "historical JS reference",
+      "source": {
+        "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/four-figures-results-v1/external-bundle/historical-exchanges.jsonl",
+        "sha256": "5531fa30b6d70d87fedc5be1e960e722deb42e276d8f132854013e4ef7d5930d"
+      },
+      "compatibility": {
+        "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/four-figures-results-v1/external-bundle/compatibility/keycloak_attribute_inheritance.json",
+        "sha256": "12d3f703b0c5c2b6ee0efc03a43f87106f85692e539766da39d6b31b7b9b31c9"
+      }
+    },
+    {
+      "app": "keycloak_attribute_inheritance",
+      "arm": "reformulator",
+      "status": "measured",
+      "n_processes": 3,
+      "id": 0,
+      "payload": 5,
+      "combined": 1647,
+      "control": 10,
+      "ready_messages": 1662,
+      "minimum": 1662,
+      "maximum": 1662,
+      "process_totals": [
+        1662,
+        1662,
+        1662
+      ],
+      "source_batch": "Dec12 Keycloak request-cache matched",
+      "evaluation_workflows_per_process": 3,
+      "measurement_origin": "historical JS reference",
+      "source": {
+        "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/four-figures-results-v1/external-bundle/historical-exchanges.jsonl",
+        "sha256": "5531fa30b6d70d87fedc5be1e960e722deb42e276d8f132854013e4ef7d5930d"
+      },
+      "compatibility": {
+        "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/four-figures-results-v1/external-bundle/compatibility/keycloak_attribute_inheritance.json",
+        "sha256": "12d3f703b0c5c2b6ee0efc03a43f87106f85692e539766da39d6b31b7b9b31c9"
+      }
+    },
+    {
+      "app": "keycloak_attribute_inheritance",
+      "arm": "jac-off",
+      "status": "measured",
+      "n_processes": 3,
+      "id": 1647,
+      "payload": 840,
+      "combined": 0,
+      "control": 40,
+      "ready_messages": 2527,
+      "minimum": 2527,
+      "maximum": 2527,
+      "process_totals": [
+        2527,
+        2527,
+        2527
+      ],
+      "source_batch": "visitweave-cyclic-full-20261213 full-plan-v1",
+      "evaluation_workflows_per_process": 8,
+      "measurement_origin": "current Jac",
+      "source": {
+        "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/four-figures-results-v1/jac-exchanges/exchanges.jsonl",
+        "sha256": "d4ded33339a1a1e109fd20d4bc58a574d6342cca3b18de2ed3cf513679726f6a"
+      }
+    },
+    {
+      "app": "keycloak_attribute_inheritance",
+      "arm": "jac-base-wait",
+      "status": "measured",
+      "n_processes": 3,
+      "id": 1647,
+      "payload": 844.125,
+      "combined": 284.4166666666667,
+      "control": 324.2916666666667,
+      "ready_messages": 3099.8333333333335,
+      "minimum": 3099.5,
+      "maximum": 3100.25,
+      "process_totals": [
+        3099.75,
+        3100.25,
+        3099.5
+      ],
+      "source_batch": "visitweave-cyclic-full-20261213 full-plan-v1",
+      "evaluation_workflows_per_process": 8,
+      "measurement_origin": "current Jac",
+      "source": {
+        "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/four-figures-results-v1/jac-exchanges/exchanges.jsonl",
+        "sha256": "d4ded33339a1a1e109fd20d4bc58a574d6342cca3b18de2ed3cf513679726f6a"
+      }
+    },
+    {
+      "app": "keycloak_attribute_inheritance",
+      "arm": "jac-adaptive-wait",
+      "status": "measured",
+      "n_processes": 3,
+      "id": 508.6666666666667,
+      "payload": 291.375,
+      "combined": 14,
+      "control": 44,
+      "ready_messages": 858.0416666666666,
+      "minimum": 856,
+      "maximum": 860.625,
+      "process_totals": [
+        860.625,
+        856,
+        857.5
+      ],
+      "source_batch": "visitweave-cyclic-full-20261213 full-plan-v1",
+      "evaluation_workflows_per_process": 8,
+      "measurement_origin": "current Jac",
+      "source": {
+        "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/four-figures-results-v1/jac-exchanges/exchanges.jsonl",
+        "sha256": "d4ded33339a1a1e109fd20d4bc58a574d6342cca3b18de2ed3cf513679726f6a"
+      }
+    },
+    {
+      "app": "openfga_check",
+      "arm": "sequelize",
+      "status": "measured",
+      "n_processes": 3,
+      "id": 0,
+      "payload": 4,
+      "combined": 2693,
+      "control": 8,
+      "ready_messages": 2705,
+      "minimum": 2705,
+      "maximum": 2705,
+      "process_totals": [
+        2705,
+        2705,
+        2705
+      ],
+      "source_batch": "Dec12 OpenFGA request-cache matched",
+      "evaluation_workflows_per_process": 8,
+      "measurement_origin": "historical JS reference",
+      "source": {
+        "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/four-figures-results-v1/external-bundle/historical-exchanges.jsonl",
+        "sha256": "5531fa30b6d70d87fedc5be1e960e722deb42e276d8f132854013e4ef7d5930d"
+      },
+      "compatibility": {
+        "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/four-figures-results-v1/external-bundle/compatibility/openfga_check.json",
+        "sha256": "bde60e67cf0b95ecb5417bdf703079f9d932ac0c552f035b6ad901b2cc3ac7d9"
+      }
+    },
+    {
+      "app": "openfga_check",
+      "arm": "reformulator",
+      "status": "measured",
+      "n_processes": 3,
+      "id": 0,
+      "payload": 4,
+      "combined": 2693,
+      "control": 8,
+      "ready_messages": 2705,
+      "minimum": 2705,
+      "maximum": 2705,
+      "process_totals": [
+        2705,
+        2705,
+        2705
+      ],
+      "source_batch": "Dec12 OpenFGA request-cache matched",
+      "evaluation_workflows_per_process": 8,
+      "measurement_origin": "historical JS reference",
+      "source": {
+        "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/four-figures-results-v1/external-bundle/historical-exchanges.jsonl",
+        "sha256": "5531fa30b6d70d87fedc5be1e960e722deb42e276d8f132854013e4ef7d5930d"
+      },
+      "compatibility": {
+        "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/four-figures-results-v1/external-bundle/compatibility/openfga_check.json",
+        "sha256": "bde60e67cf0b95ecb5417bdf703079f9d932ac0c552f035b6ad901b2cc3ac7d9"
+      }
+    },
+    {
+      "app": "openfga_check",
+      "arm": "jac-off",
+      "status": "measured",
+      "n_processes": 3,
+      "id": 2693,
+      "payload": 1557,
+      "combined": 0,
+      "control": 32,
+      "ready_messages": 4282,
+      "minimum": 4282,
+      "maximum": 4282,
+      "process_totals": [
+        4282,
+        4282,
+        4282
+      ],
+      "source_batch": "visitweave-cyclic-full-20261213 full-plan-v1",
+      "evaluation_workflows_per_process": 8,
+      "measurement_origin": "current Jac",
+      "source": {
+        "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/four-figures-results-v1/jac-exchanges/exchanges.jsonl",
+        "sha256": "d4ded33339a1a1e109fd20d4bc58a574d6342cca3b18de2ed3cf513679726f6a"
+      }
+    },
+    {
+      "app": "openfga_check",
+      "arm": "jac-base-wait",
+      "status": "measured",
+      "n_processes": 3,
+      "id": 2693,
+      "payload": 1557,
+      "combined": 0,
+      "control": 32,
+      "ready_messages": 4282,
+      "minimum": 4282,
+      "maximum": 4282,
+      "process_totals": [
+        4282,
+        4282,
+        4282
+      ],
+      "source_batch": "visitweave-cyclic-full-20261213 full-plan-v1",
+      "evaluation_workflows_per_process": 8,
+      "measurement_origin": "current Jac",
+      "source": {
+        "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/four-figures-results-v1/jac-exchanges/exchanges.jsonl",
+        "sha256": "d4ded33339a1a1e109fd20d4bc58a574d6342cca3b18de2ed3cf513679726f6a"
+      }
+    },
+    {
+      "app": "openfga_check",
+      "arm": "jac-adaptive-wait",
+      "status": "measured",
+      "n_processes": 3,
+      "id": 504.4583333333333,
+      "payload": 100.20833333333333,
+      "combined": 3.9583333333333335,
+      "control": 36.958333333333336,
+      "ready_messages": 645.5833333333334,
+      "minimum": 644,
+      "maximum": 646.625,
+      "process_totals": [
+        646.125,
+        644,
+        646.625
+      ],
+      "source_batch": "visitweave-cyclic-full-20261213 full-plan-v1",
+      "evaluation_workflows_per_process": 8,
+      "measurement_origin": "current Jac",
+      "source": {
+        "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/four-figures-results-v1/jac-exchanges/exchanges.jsonl",
+        "sha256": "d4ded33339a1a1e109fd20d4bc58a574d6342cca3b18de2ed3cf513679726f6a"
+      }
+    },
+    {
+      "app": "atlas_lineage",
+      "arm": "sequelize",
+      "status": "measured",
+      "n_processes": 3,
+      "id": 0,
+      "payload": 3,
+      "combined": 193,
+      "control": 6,
+      "ready_messages": 202,
+      "minimum": 202,
+      "maximum": 202,
+      "process_totals": [
+        202,
+        202,
+        202
+      ],
+      "source_batch": "visitweave-cyclic-external-20261213 external-atlas-v1",
+      "evaluation_workflows_per_process": 8,
+      "measurement_origin": "independent current Atlas JS reference",
+      "source": {
+        "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/four-figures-results-v1/external-bundle/atlas-exchanges.jsonl",
+        "sha256": "ba707c4f441ad3403c4827cd47d1b6dbf1afd33b9dbc3477bbc4dae5814e1251"
+      },
+      "compatibility": {
+        "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/four-figures-results-v1/external-bundle/compatibility/atlas_lineage.json",
+        "sha256": "3b3e7c5666a5ccaa2ce20a3efba2fe03d9c3cff8cf759fa076c5f3e8abc7c93f"
+      }
+    },
+    {
+      "app": "atlas_lineage",
+      "arm": "reformulator",
+      "status": "measured",
+      "n_processes": 3,
+      "id": 0,
+      "payload": 3,
+      "combined": 193,
+      "control": 6,
+      "ready_messages": 202,
+      "minimum": 202,
+      "maximum": 202,
+      "process_totals": [
+        202,
+        202,
+        202
+      ],
+      "source_batch": "visitweave-cyclic-external-20261213 external-atlas-v1",
+      "evaluation_workflows_per_process": 8,
+      "measurement_origin": "independent current Atlas JS reference",
+      "source": {
+        "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/four-figures-results-v1/external-bundle/atlas-exchanges.jsonl",
+        "sha256": "ba707c4f441ad3403c4827cd47d1b6dbf1afd33b9dbc3477bbc4dae5814e1251"
+      },
+      "compatibility": {
+        "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/four-figures-results-v1/external-bundle/compatibility/atlas_lineage.json",
+        "sha256": "3b3e7c5666a5ccaa2ce20a3efba2fe03d9c3cff8cf759fa076c5f3e8abc7c93f"
+      }
+    },
+    {
+      "app": "atlas_lineage",
+      "arm": "jac-off",
+      "status": "measured",
+      "n_processes": 3,
+      "id": 193,
+      "payload": 394,
+      "combined": 0,
+      "control": 24,
+      "ready_messages": 611,
+      "minimum": 611,
+      "maximum": 611,
+      "process_totals": [
+        611,
+        611,
+        611
+      ],
+      "source_batch": "visitweave-cyclic-full-20261213 full-plan-v1",
+      "evaluation_workflows_per_process": 8,
+      "measurement_origin": "current Jac",
+      "source": {
+        "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/four-figures-results-v1/jac-exchanges/exchanges.jsonl",
+        "sha256": "d4ded33339a1a1e109fd20d4bc58a574d6342cca3b18de2ed3cf513679726f6a"
+      }
+    },
+    {
+      "app": "atlas_lineage",
+      "arm": "jac-base-wait",
+      "status": "measured",
+      "n_processes": 3,
+      "id": 193,
+      "payload": 394,
+      "combined": 0,
+      "control": 24,
+      "ready_messages": 611,
+      "minimum": 611,
+      "maximum": 611,
+      "process_totals": [
+        611,
+        611,
+        611
+      ],
+      "source_batch": "visitweave-cyclic-full-20261213 full-plan-v1",
+      "evaluation_workflows_per_process": 8,
+      "measurement_origin": "current Jac",
+      "source": {
+        "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/four-figures-results-v1/jac-exchanges/exchanges.jsonl",
+        "sha256": "d4ded33339a1a1e109fd20d4bc58a574d6342cca3b18de2ed3cf513679726f6a"
+      }
+    },
+    {
+      "app": "atlas_lineage",
+      "arm": "jac-adaptive-wait",
+      "status": "measured",
+      "n_processes": 3,
+      "id": 193,
+      "payload": 394,
+      "combined": 0,
+      "control": 24,
+      "ready_messages": 611,
+      "minimum": 611,
+      "maximum": 611,
+      "process_totals": [
+        611,
+        611,
+        611
+      ],
+      "source_batch": "visitweave-cyclic-full-20261213 full-plan-v1",
+      "evaluation_workflows_per_process": 8,
+      "measurement_origin": "current Jac",
+      "source": {
+        "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/four-figures-results-v1/jac-exchanges/exchanges.jsonl",
+        "sha256": "d4ded33339a1a1e109fd20d4bc58a574d6342cca3b18de2ed3cf513679726f6a"
+      }
+    }
+  ],
+  "cells": 225,
+  "requests": 5130,
+  "workflows": 1770,
+  "unknown_sql": 0,
+  "matched_prior_groups": 0,
+  "source_sha256": "cd27ea029e11444fef3c3f16086a361aaaf2f1e2518675bbf0a43f8de02b86bf",
+  "registry_sha256": "99e98d712111bd7cab8813aaebde3e54ae5436263a57c59fa5a5628a6392f8eb"
+}

@@ -1,0 +1,821 @@
+[
+  {
+    "cell": {
+      "case_id": "atlas_lineage/larger",
+      "repeat": 0,
+      "arm": "jac-off"
+    },
+    "shapes": {
+      "134927e4ca475a542d51d9e6a72a3d5a572904d05006aca2c0b877fd1052cdf2": [
+        "SELECT doc FROM identity_users WHERE user_id = :u"
+      ],
+      "53ef58ec3dc9a78eb01ff56b208f80f194fe04bd88bb7cb288539b8c009682b6": [
+        "BEGIN ISOLATION LEVEL REPEATABLE READ READ ONLY"
+      ],
+      "a0638c189659c07f266e321d6c36a60d91ce27268dd30729a16aeb7a5da5a19e": [
+        "SET LOCAL lock_timeout = '?'"
+      ],
+      "135a61843e58ad3f20e89e68101894d49d38db331e4275683e0984e646fc0099": [
+        "SELECT a.id, a.kind, a.arch_type, a.arch_module, a.fingerprint, a.root_id, a.src, a.dst, a.undirected, a.props, a.version, CASE WHEN a.kind = '?' THEN (SELECT string_agg(e.id::text, '?' ORDER BY e.seq, e.id) FROM anchors e WHERE e.src = a.id OR e.dst = a.id) END FROM anchors a WHERE a.id = ANY(CAST(:ids AS uuid[]))"
+      ],
+      "b5ebd36b71681fd771c510154b4e05b74e0a2fe6419080a98aaf3848a5d19744": [
+        "COMMIT"
+      ],
+      "6c26ce258c3ed1d8721f1d10e6e9bc9211f9c865fe3b3e612188825fd7f4418f": [
+        "BEGIN ISOLATION LEVEL SERIALIZABLE"
+      ],
+      "dcda11ef9803b0254039197ac9a6ca5e8938faef1e78e111414ac98894169cd2": [
+        "SELECT n1.id, e1.id FROM unnest(CAST(:origin AS uuid[])) WITH ORDINALITY AS f0(id, ord) LEFT JOIN anchors s1 ON s1.id = f0.id JOIN anchors e1 ON e1.kind = '?' AND (e1.dst = f0.id OR (e1.undirected AND e1.src = f0.id)) AND (e1.arch_type = :h1et OR e1.arch_type IN (SELECT type_name FROM graph_types WHERE ancestor = :h1et)) JOIN anchors n1 ON n1.id = CASE WHEN e1.src = f0.id THEN e1.dst ELSE e1.src END AND n1.kind = '?' AND (n1.root_id = CAST(:h1amu AS uuid) OR (n1.props->'?'->>'?')::int > -1 OR (n1.props->'?'->'?'->'?') ? CAST(:h1amt AS text) OR EXISTS (SELECT 1 FROM anchors ge WHERE ge.kind = '?' AND ge.src = CAST(:h1amu AS uuid) AND (n1.props->'?'->'?'->'?') ? CAST(ge.dst AS text))) ORDER BY f0.ord, e1.seq, e1.id"
+      ],
+      "c1599c48410aa7fc5e527b7458cbec9e466c52e0849c7523fe73ecca86f7988c": [
+        "SELECT n1.id, e1.id FROM unnest(CAST(:origin AS uuid[])) WITH ORDINALITY AS f0(id, ord) LEFT JOIN anchors s1 ON s1.id = f0.id JOIN anchors e1 ON e1.kind = '?' AND (e1.src = f0.id OR (e1.undirected AND e1.dst = f0.id)) AND (e1.arch_type = :h1et OR e1.arch_type IN (SELECT type_name FROM graph_types WHERE ancestor = :h1et)) JOIN anchors n1 ON n1.id = CASE WHEN e1.src = f0.id THEN e1.dst ELSE e1.src END AND n1.kind = '?' AND (n1.root_id = CAST(:h1amu AS uuid) OR (n1.props->'?'->>'?')::int > -1 OR (n1.props->'?'->'?'->'?') ? CAST(:h1amt AS text) OR EXISTS (SELECT 1 FROM anchors ge WHERE ge.kind = '?' AND ge.src = CAST(:h1amu AS uuid) AND (n1.props->'?'->'?'->'?') ? CAST(ge.dst AS text))) ORDER BY f0.ord, e1.seq, e1.id"
+      ],
+      "e7e44eb02739b633c7b3ff1c93620a7f904e097b81e62a964b167ba5a236607d": [
+        "DISCARD ALL"
+      ]
+    },
+    "exchanges_per_workflow": {
+      "134927e4ca475a542d51d9e6a72a3d5a572904d05006aca2c0b877fd1052cdf2": 3.0,
+      "53ef58ec3dc9a78eb01ff56b208f80f194fe04bd88bb7cb288539b8c009682b6": 3.0,
+      "a0638c189659c07f266e321d6c36a60d91ce27268dd30729a16aeb7a5da5a19e": 6.0,
+      "135a61843e58ad3f20e89e68101894d49d38db331e4275683e0984e646fc0099": 394.0,
+      "b5ebd36b71681fd771c510154b4e05b74e0a2fe6419080a98aaf3848a5d19744": 6.0,
+      "6c26ce258c3ed1d8721f1d10e6e9bc9211f9c865fe3b3e612188825fd7f4418f": 3.0,
+      "dcda11ef9803b0254039197ac9a6ca5e8938faef1e78e111414ac98894169cd2": 81.0,
+      "c1599c48410aa7fc5e527b7458cbec9e466c52e0849c7523fe73ecca86f7988c": 112.0,
+      "e7e44eb02739b633c7b3ff1c93620a7f904e097b81e62a964b167ba5a236607d": 3.0
+    },
+    "examples": {
+      "134927e4ca475a542d51d9e6a72a3d5a572904d05006aca2c0b877fd1052cdf2": {
+        "member": "live-wire-2-1229742.api.jsonl",
+        "line": 1853
+      },
+      "53ef58ec3dc9a78eb01ff56b208f80f194fe04bd88bb7cb288539b8c009682b6": {
+        "member": "live-wire-2-1229742.api.jsonl",
+        "line": 1854
+      },
+      "a0638c189659c07f266e321d6c36a60d91ce27268dd30729a16aeb7a5da5a19e": {
+        "member": "live-wire-2-1229742.api.jsonl",
+        "line": 1855
+      },
+      "135a61843e58ad3f20e89e68101894d49d38db331e4275683e0984e646fc0099": {
+        "member": "live-wire-2-1229742.api.jsonl",
+        "line": 1856
+      },
+      "b5ebd36b71681fd771c510154b4e05b74e0a2fe6419080a98aaf3848a5d19744": {
+        "member": "live-wire-2-1229742.api.jsonl",
+        "line": 1858
+      },
+      "6c26ce258c3ed1d8721f1d10e6e9bc9211f9c865fe3b3e612188825fd7f4418f": {
+        "member": "live-wire-2-1229742.api.jsonl",
+        "line": 1859
+      },
+      "dcda11ef9803b0254039197ac9a6ca5e8938faef1e78e111414ac98894169cd2": {
+        "member": "live-wire-2-1229742.api.jsonl",
+        "line": 1863
+      },
+      "c1599c48410aa7fc5e527b7458cbec9e466c52e0849c7523fe73ecca86f7988c": {
+        "member": "live-wire-2-1229742.api.jsonl",
+        "line": 1868
+      },
+      "e7e44eb02739b633c7b3ff1c93620a7f904e097b81e62a964b167ba5a236607d": {
+        "member": "live-wire-2-1229742.api.jsonl",
+        "line": 2343
+      }
+    },
+    "archive": {
+      "remote_path": "/home/baichuan/.local/share/visitweave-cyclic-full-20261213-06b1360b/archives/formal-cell-main-r0-jac-off-ee6d9777835942ea8b360ca464455e8e.tar.gz",
+      "owner": "06b1360b-3300-43b3-aa91-e6db6ca06110",
+      "sha256": "5b5df7b44cec8b7081ced42b2799fd7ab8d2d0ce94157e809d069384b2fb3cde",
+      "bytes": 2123615
+    }
+  },
+  {
+    "cell": {
+      "case_id": "atlas_lineage/larger",
+      "repeat": 0,
+      "arm": "jac-base-wait"
+    },
+    "shapes": {
+      "134927e4ca475a542d51d9e6a72a3d5a572904d05006aca2c0b877fd1052cdf2": [
+        "SELECT doc FROM identity_users WHERE user_id = :u"
+      ],
+      "53ef58ec3dc9a78eb01ff56b208f80f194fe04bd88bb7cb288539b8c009682b6": [
+        "BEGIN ISOLATION LEVEL REPEATABLE READ READ ONLY"
+      ],
+      "a0638c189659c07f266e321d6c36a60d91ce27268dd30729a16aeb7a5da5a19e": [
+        "SET LOCAL lock_timeout = '?'"
+      ],
+      "135a61843e58ad3f20e89e68101894d49d38db331e4275683e0984e646fc0099": [
+        "SELECT a.id, a.kind, a.arch_type, a.arch_module, a.fingerprint, a.root_id, a.src, a.dst, a.undirected, a.props, a.version, CASE WHEN a.kind = '?' THEN (SELECT string_agg(e.id::text, '?' ORDER BY e.seq, e.id) FROM anchors e WHERE e.src = a.id OR e.dst = a.id) END FROM anchors a WHERE a.id = ANY(CAST(:ids AS uuid[]))"
+      ],
+      "b5ebd36b71681fd771c510154b4e05b74e0a2fe6419080a98aaf3848a5d19744": [
+        "COMMIT"
+      ],
+      "6c26ce258c3ed1d8721f1d10e6e9bc9211f9c865fe3b3e612188825fd7f4418f": [
+        "BEGIN ISOLATION LEVEL SERIALIZABLE"
+      ],
+      "dcda11ef9803b0254039197ac9a6ca5e8938faef1e78e111414ac98894169cd2": [
+        "SELECT n1.id, e1.id FROM unnest(CAST(:origin AS uuid[])) WITH ORDINALITY AS f0(id, ord) LEFT JOIN anchors s1 ON s1.id = f0.id JOIN anchors e1 ON e1.kind = '?' AND (e1.dst = f0.id OR (e1.undirected AND e1.src = f0.id)) AND (e1.arch_type = :h1et OR e1.arch_type IN (SELECT type_name FROM graph_types WHERE ancestor = :h1et)) JOIN anchors n1 ON n1.id = CASE WHEN e1.src = f0.id THEN e1.dst ELSE e1.src END AND n1.kind = '?' AND (n1.root_id = CAST(:h1amu AS uuid) OR (n1.props->'?'->>'?')::int > -1 OR (n1.props->'?'->'?'->'?') ? CAST(:h1amt AS text) OR EXISTS (SELECT 1 FROM anchors ge WHERE ge.kind = '?' AND ge.src = CAST(:h1amu AS uuid) AND (n1.props->'?'->'?'->'?') ? CAST(ge.dst AS text))) ORDER BY f0.ord, e1.seq, e1.id"
+      ],
+      "c1599c48410aa7fc5e527b7458cbec9e466c52e0849c7523fe73ecca86f7988c": [
+        "SELECT n1.id, e1.id FROM unnest(CAST(:origin AS uuid[])) WITH ORDINALITY AS f0(id, ord) LEFT JOIN anchors s1 ON s1.id = f0.id JOIN anchors e1 ON e1.kind = '?' AND (e1.src = f0.id OR (e1.undirected AND e1.dst = f0.id)) AND (e1.arch_type = :h1et OR e1.arch_type IN (SELECT type_name FROM graph_types WHERE ancestor = :h1et)) JOIN anchors n1 ON n1.id = CASE WHEN e1.src = f0.id THEN e1.dst ELSE e1.src END AND n1.kind = '?' AND (n1.root_id = CAST(:h1amu AS uuid) OR (n1.props->'?'->>'?')::int > -1 OR (n1.props->'?'->'?'->'?') ? CAST(:h1amt AS text) OR EXISTS (SELECT 1 FROM anchors ge WHERE ge.kind = '?' AND ge.src = CAST(:h1amu AS uuid) AND (n1.props->'?'->'?'->'?') ? CAST(ge.dst AS text))) ORDER BY f0.ord, e1.seq, e1.id"
+      ],
+      "e7e44eb02739b633c7b3ff1c93620a7f904e097b81e62a964b167ba5a236607d": [
+        "DISCARD ALL"
+      ]
+    },
+    "exchanges_per_workflow": {
+      "134927e4ca475a542d51d9e6a72a3d5a572904d05006aca2c0b877fd1052cdf2": 3.0,
+      "53ef58ec3dc9a78eb01ff56b208f80f194fe04bd88bb7cb288539b8c009682b6": 3.0,
+      "a0638c189659c07f266e321d6c36a60d91ce27268dd30729a16aeb7a5da5a19e": 6.0,
+      "135a61843e58ad3f20e89e68101894d49d38db331e4275683e0984e646fc0099": 394.0,
+      "b5ebd36b71681fd771c510154b4e05b74e0a2fe6419080a98aaf3848a5d19744": 6.0,
+      "6c26ce258c3ed1d8721f1d10e6e9bc9211f9c865fe3b3e612188825fd7f4418f": 3.0,
+      "dcda11ef9803b0254039197ac9a6ca5e8938faef1e78e111414ac98894169cd2": 81.0,
+      "c1599c48410aa7fc5e527b7458cbec9e466c52e0849c7523fe73ecca86f7988c": 112.0,
+      "e7e44eb02739b633c7b3ff1c93620a7f904e097b81e62a964b167ba5a236607d": 3.0
+    },
+    "examples": {
+      "134927e4ca475a542d51d9e6a72a3d5a572904d05006aca2c0b877fd1052cdf2": {
+        "member": "live-wire-2-1230583.api.jsonl",
+        "line": 1853
+      },
+      "53ef58ec3dc9a78eb01ff56b208f80f194fe04bd88bb7cb288539b8c009682b6": {
+        "member": "live-wire-2-1230583.api.jsonl",
+        "line": 1854
+      },
+      "a0638c189659c07f266e321d6c36a60d91ce27268dd30729a16aeb7a5da5a19e": {
+        "member": "live-wire-2-1230583.api.jsonl",
+        "line": 1855
+      },
+      "135a61843e58ad3f20e89e68101894d49d38db331e4275683e0984e646fc0099": {
+        "member": "live-wire-2-1230583.api.jsonl",
+        "line": 1856
+      },
+      "b5ebd36b71681fd771c510154b4e05b74e0a2fe6419080a98aaf3848a5d19744": {
+        "member": "live-wire-2-1230583.api.jsonl",
+        "line": 1858
+      },
+      "6c26ce258c3ed1d8721f1d10e6e9bc9211f9c865fe3b3e612188825fd7f4418f": {
+        "member": "live-wire-2-1230583.api.jsonl",
+        "line": 1859
+      },
+      "dcda11ef9803b0254039197ac9a6ca5e8938faef1e78e111414ac98894169cd2": {
+        "member": "live-wire-2-1230583.api.jsonl",
+        "line": 1863
+      },
+      "c1599c48410aa7fc5e527b7458cbec9e466c52e0849c7523fe73ecca86f7988c": {
+        "member": "live-wire-2-1230583.api.jsonl",
+        "line": 1868
+      },
+      "e7e44eb02739b633c7b3ff1c93620a7f904e097b81e62a964b167ba5a236607d": {
+        "member": "live-wire-2-1230583.api.jsonl",
+        "line": 2343
+      }
+    },
+    "archive": {
+      "remote_path": "/home/baichuan/.local/share/visitweave-cyclic-full-20261213-06b1360b/archives/formal-cell-main-r0-jac-base-wait-22b9b155824143879cb21ca8557e8115.tar.gz",
+      "owner": "06b1360b-3300-43b3-aa91-e6db6ca06110",
+      "sha256": "4cbf37d0745a89fd5da845a0b4f003a23883837df1a173838426816f2410ee4d",
+      "bytes": 2168190
+    }
+  },
+  {
+    "cell": {
+      "case_id": "atlas_lineage/larger",
+      "repeat": 0,
+      "arm": "jac-adaptive-wait"
+    },
+    "shapes": {
+      "134927e4ca475a542d51d9e6a72a3d5a572904d05006aca2c0b877fd1052cdf2": [
+        "SELECT doc FROM identity_users WHERE user_id = :u"
+      ],
+      "53ef58ec3dc9a78eb01ff56b208f80f194fe04bd88bb7cb288539b8c009682b6": [
+        "BEGIN ISOLATION LEVEL REPEATABLE READ READ ONLY"
+      ],
+      "a0638c189659c07f266e321d6c36a60d91ce27268dd30729a16aeb7a5da5a19e": [
+        "SET LOCAL lock_timeout = '?'"
+      ],
+      "135a61843e58ad3f20e89e68101894d49d38db331e4275683e0984e646fc0099": [
+        "SELECT a.id, a.kind, a.arch_type, a.arch_module, a.fingerprint, a.root_id, a.src, a.dst, a.undirected, a.props, a.version, CASE WHEN a.kind = '?' THEN (SELECT string_agg(e.id::text, '?' ORDER BY e.seq, e.id) FROM anchors e WHERE e.src = a.id OR e.dst = a.id) END FROM anchors a WHERE a.id = ANY(CAST(:ids AS uuid[]))"
+      ],
+      "b5ebd36b71681fd771c510154b4e05b74e0a2fe6419080a98aaf3848a5d19744": [
+        "COMMIT"
+      ],
+      "6c26ce258c3ed1d8721f1d10e6e9bc9211f9c865fe3b3e612188825fd7f4418f": [
+        "BEGIN ISOLATION LEVEL SERIALIZABLE"
+      ],
+      "dcda11ef9803b0254039197ac9a6ca5e8938faef1e78e111414ac98894169cd2": [
+        "SELECT n1.id, e1.id FROM unnest(CAST(:origin AS uuid[])) WITH ORDINALITY AS f0(id, ord) LEFT JOIN anchors s1 ON s1.id = f0.id JOIN anchors e1 ON e1.kind = '?' AND (e1.dst = f0.id OR (e1.undirected AND e1.src = f0.id)) AND (e1.arch_type = :h1et OR e1.arch_type IN (SELECT type_name FROM graph_types WHERE ancestor = :h1et)) JOIN anchors n1 ON n1.id = CASE WHEN e1.src = f0.id THEN e1.dst ELSE e1.src END AND n1.kind = '?' AND (n1.root_id = CAST(:h1amu AS uuid) OR (n1.props->'?'->>'?')::int > -1 OR (n1.props->'?'->'?'->'?') ? CAST(:h1amt AS text) OR EXISTS (SELECT 1 FROM anchors ge WHERE ge.kind = '?' AND ge.src = CAST(:h1amu AS uuid) AND (n1.props->'?'->'?'->'?') ? CAST(ge.dst AS text))) ORDER BY f0.ord, e1.seq, e1.id"
+      ],
+      "c1599c48410aa7fc5e527b7458cbec9e466c52e0849c7523fe73ecca86f7988c": [
+        "SELECT n1.id, e1.id FROM unnest(CAST(:origin AS uuid[])) WITH ORDINALITY AS f0(id, ord) LEFT JOIN anchors s1 ON s1.id = f0.id JOIN anchors e1 ON e1.kind = '?' AND (e1.src = f0.id OR (e1.undirected AND e1.dst = f0.id)) AND (e1.arch_type = :h1et OR e1.arch_type IN (SELECT type_name FROM graph_types WHERE ancestor = :h1et)) JOIN anchors n1 ON n1.id = CASE WHEN e1.src = f0.id THEN e1.dst ELSE e1.src END AND n1.kind = '?' AND (n1.root_id = CAST(:h1amu AS uuid) OR (n1.props->'?'->>'?')::int > -1 OR (n1.props->'?'->'?'->'?') ? CAST(:h1amt AS text) OR EXISTS (SELECT 1 FROM anchors ge WHERE ge.kind = '?' AND ge.src = CAST(:h1amu AS uuid) AND (n1.props->'?'->'?'->'?') ? CAST(ge.dst AS text))) ORDER BY f0.ord, e1.seq, e1.id"
+      ],
+      "e7e44eb02739b633c7b3ff1c93620a7f904e097b81e62a964b167ba5a236607d": [
+        "DISCARD ALL"
+      ]
+    },
+    "exchanges_per_workflow": {
+      "134927e4ca475a542d51d9e6a72a3d5a572904d05006aca2c0b877fd1052cdf2": 3.0,
+      "53ef58ec3dc9a78eb01ff56b208f80f194fe04bd88bb7cb288539b8c009682b6": 3.0,
+      "a0638c189659c07f266e321d6c36a60d91ce27268dd30729a16aeb7a5da5a19e": 6.0,
+      "135a61843e58ad3f20e89e68101894d49d38db331e4275683e0984e646fc0099": 394.0,
+      "b5ebd36b71681fd771c510154b4e05b74e0a2fe6419080a98aaf3848a5d19744": 6.0,
+      "6c26ce258c3ed1d8721f1d10e6e9bc9211f9c865fe3b3e612188825fd7f4418f": 3.0,
+      "dcda11ef9803b0254039197ac9a6ca5e8938faef1e78e111414ac98894169cd2": 81.0,
+      "c1599c48410aa7fc5e527b7458cbec9e466c52e0849c7523fe73ecca86f7988c": 112.0,
+      "e7e44eb02739b633c7b3ff1c93620a7f904e097b81e62a964b167ba5a236607d": 3.0
+    },
+    "examples": {
+      "134927e4ca475a542d51d9e6a72a3d5a572904d05006aca2c0b877fd1052cdf2": {
+        "member": "live-wire-2-1231276.api.jsonl",
+        "line": 1853
+      },
+      "53ef58ec3dc9a78eb01ff56b208f80f194fe04bd88bb7cb288539b8c009682b6": {
+        "member": "live-wire-2-1231276.api.jsonl",
+        "line": 1854
+      },
+      "a0638c189659c07f266e321d6c36a60d91ce27268dd30729a16aeb7a5da5a19e": {
+        "member": "live-wire-2-1231276.api.jsonl",
+        "line": 1855
+      },
+      "135a61843e58ad3f20e89e68101894d49d38db331e4275683e0984e646fc0099": {
+        "member": "live-wire-2-1231276.api.jsonl",
+        "line": 1856
+      },
+      "b5ebd36b71681fd771c510154b4e05b74e0a2fe6419080a98aaf3848a5d19744": {
+        "member": "live-wire-2-1231276.api.jsonl",
+        "line": 1858
+      },
+      "6c26ce258c3ed1d8721f1d10e6e9bc9211f9c865fe3b3e612188825fd7f4418f": {
+        "member": "live-wire-2-1231276.api.jsonl",
+        "line": 1859
+      },
+      "dcda11ef9803b0254039197ac9a6ca5e8938faef1e78e111414ac98894169cd2": {
+        "member": "live-wire-2-1231276.api.jsonl",
+        "line": 1863
+      },
+      "c1599c48410aa7fc5e527b7458cbec9e466c52e0849c7523fe73ecca86f7988c": {
+        "member": "live-wire-2-1231276.api.jsonl",
+        "line": 1868
+      },
+      "e7e44eb02739b633c7b3ff1c93620a7f904e097b81e62a964b167ba5a236607d": {
+        "member": "live-wire-2-1231276.api.jsonl",
+        "line": 2343
+      }
+    },
+    "archive": {
+      "remote_path": "/home/baichuan/.local/share/visitweave-cyclic-full-20261213-06b1360b/archives/formal-cell-main-r0-jac-adaptive-wait-587767da9d3241cea09888f12e4e6c72.tar.gz",
+      "owner": "06b1360b-3300-43b3-aa91-e6db6ca06110",
+      "sha256": "a70b047b068121610b7a381810a13bf01c0c9a13c8bbd4e298c0d59281626350",
+      "bytes": 2152358
+    }
+  },
+  {
+    "cell": {
+      "case_id": "atlas_lineage/larger",
+      "repeat": 1,
+      "arm": "jac-base-wait"
+    },
+    "shapes": {
+      "134927e4ca475a542d51d9e6a72a3d5a572904d05006aca2c0b877fd1052cdf2": [
+        "SELECT doc FROM identity_users WHERE user_id = :u"
+      ],
+      "53ef58ec3dc9a78eb01ff56b208f80f194fe04bd88bb7cb288539b8c009682b6": [
+        "BEGIN ISOLATION LEVEL REPEATABLE READ READ ONLY"
+      ],
+      "a0638c189659c07f266e321d6c36a60d91ce27268dd30729a16aeb7a5da5a19e": [
+        "SET LOCAL lock_timeout = '?'"
+      ],
+      "135a61843e58ad3f20e89e68101894d49d38db331e4275683e0984e646fc0099": [
+        "SELECT a.id, a.kind, a.arch_type, a.arch_module, a.fingerprint, a.root_id, a.src, a.dst, a.undirected, a.props, a.version, CASE WHEN a.kind = '?' THEN (SELECT string_agg(e.id::text, '?' ORDER BY e.seq, e.id) FROM anchors e WHERE e.src = a.id OR e.dst = a.id) END FROM anchors a WHERE a.id = ANY(CAST(:ids AS uuid[]))"
+      ],
+      "b5ebd36b71681fd771c510154b4e05b74e0a2fe6419080a98aaf3848a5d19744": [
+        "COMMIT"
+      ],
+      "6c26ce258c3ed1d8721f1d10e6e9bc9211f9c865fe3b3e612188825fd7f4418f": [
+        "BEGIN ISOLATION LEVEL SERIALIZABLE"
+      ],
+      "dcda11ef9803b0254039197ac9a6ca5e8938faef1e78e111414ac98894169cd2": [
+        "SELECT n1.id, e1.id FROM unnest(CAST(:origin AS uuid[])) WITH ORDINALITY AS f0(id, ord) LEFT JOIN anchors s1 ON s1.id = f0.id JOIN anchors e1 ON e1.kind = '?' AND (e1.dst = f0.id OR (e1.undirected AND e1.src = f0.id)) AND (e1.arch_type = :h1et OR e1.arch_type IN (SELECT type_name FROM graph_types WHERE ancestor = :h1et)) JOIN anchors n1 ON n1.id = CASE WHEN e1.src = f0.id THEN e1.dst ELSE e1.src END AND n1.kind = '?' AND (n1.root_id = CAST(:h1amu AS uuid) OR (n1.props->'?'->>'?')::int > -1 OR (n1.props->'?'->'?'->'?') ? CAST(:h1amt AS text) OR EXISTS (SELECT 1 FROM anchors ge WHERE ge.kind = '?' AND ge.src = CAST(:h1amu AS uuid) AND (n1.props->'?'->'?'->'?') ? CAST(ge.dst AS text))) ORDER BY f0.ord, e1.seq, e1.id"
+      ],
+      "c1599c48410aa7fc5e527b7458cbec9e466c52e0849c7523fe73ecca86f7988c": [
+        "SELECT n1.id, e1.id FROM unnest(CAST(:origin AS uuid[])) WITH ORDINALITY AS f0(id, ord) LEFT JOIN anchors s1 ON s1.id = f0.id JOIN anchors e1 ON e1.kind = '?' AND (e1.src = f0.id OR (e1.undirected AND e1.dst = f0.id)) AND (e1.arch_type = :h1et OR e1.arch_type IN (SELECT type_name FROM graph_types WHERE ancestor = :h1et)) JOIN anchors n1 ON n1.id = CASE WHEN e1.src = f0.id THEN e1.dst ELSE e1.src END AND n1.kind = '?' AND (n1.root_id = CAST(:h1amu AS uuid) OR (n1.props->'?'->>'?')::int > -1 OR (n1.props->'?'->'?'->'?') ? CAST(:h1amt AS text) OR EXISTS (SELECT 1 FROM anchors ge WHERE ge.kind = '?' AND ge.src = CAST(:h1amu AS uuid) AND (n1.props->'?'->'?'->'?') ? CAST(ge.dst AS text))) ORDER BY f0.ord, e1.seq, e1.id"
+      ],
+      "e7e44eb02739b633c7b3ff1c93620a7f904e097b81e62a964b167ba5a236607d": [
+        "DISCARD ALL"
+      ]
+    },
+    "exchanges_per_workflow": {
+      "134927e4ca475a542d51d9e6a72a3d5a572904d05006aca2c0b877fd1052cdf2": 3.0,
+      "53ef58ec3dc9a78eb01ff56b208f80f194fe04bd88bb7cb288539b8c009682b6": 3.0,
+      "a0638c189659c07f266e321d6c36a60d91ce27268dd30729a16aeb7a5da5a19e": 6.0,
+      "135a61843e58ad3f20e89e68101894d49d38db331e4275683e0984e646fc0099": 394.0,
+      "b5ebd36b71681fd771c510154b4e05b74e0a2fe6419080a98aaf3848a5d19744": 6.0,
+      "6c26ce258c3ed1d8721f1d10e6e9bc9211f9c865fe3b3e612188825fd7f4418f": 3.0,
+      "dcda11ef9803b0254039197ac9a6ca5e8938faef1e78e111414ac98894169cd2": 81.0,
+      "c1599c48410aa7fc5e527b7458cbec9e466c52e0849c7523fe73ecca86f7988c": 112.0,
+      "e7e44eb02739b633c7b3ff1c93620a7f904e097b81e62a964b167ba5a236607d": 3.0
+    },
+    "examples": {
+      "134927e4ca475a542d51d9e6a72a3d5a572904d05006aca2c0b877fd1052cdf2": {
+        "member": "live-wire-2-1232950.api.jsonl",
+        "line": 1853
+      },
+      "53ef58ec3dc9a78eb01ff56b208f80f194fe04bd88bb7cb288539b8c009682b6": {
+        "member": "live-wire-2-1232950.api.jsonl",
+        "line": 1854
+      },
+      "a0638c189659c07f266e321d6c36a60d91ce27268dd30729a16aeb7a5da5a19e": {
+        "member": "live-wire-2-1232950.api.jsonl",
+        "line": 1855
+      },
+      "135a61843e58ad3f20e89e68101894d49d38db331e4275683e0984e646fc0099": {
+        "member": "live-wire-2-1232950.api.jsonl",
+        "line": 1856
+      },
+      "b5ebd36b71681fd771c510154b4e05b74e0a2fe6419080a98aaf3848a5d19744": {
+        "member": "live-wire-2-1232950.api.jsonl",
+        "line": 1858
+      },
+      "6c26ce258c3ed1d8721f1d10e6e9bc9211f9c865fe3b3e612188825fd7f4418f": {
+        "member": "live-wire-2-1232950.api.jsonl",
+        "line": 1859
+      },
+      "dcda11ef9803b0254039197ac9a6ca5e8938faef1e78e111414ac98894169cd2": {
+        "member": "live-wire-2-1232950.api.jsonl",
+        "line": 1863
+      },
+      "c1599c48410aa7fc5e527b7458cbec9e466c52e0849c7523fe73ecca86f7988c": {
+        "member": "live-wire-2-1232950.api.jsonl",
+        "line": 1868
+      },
+      "e7e44eb02739b633c7b3ff1c93620a7f904e097b81e62a964b167ba5a236607d": {
+        "member": "live-wire-2-1232950.api.jsonl",
+        "line": 2343
+      }
+    },
+    "archive": {
+      "remote_path": "/home/baichuan/.local/share/visitweave-cyclic-full-20261213-06b1360b/archives/formal-cell-main-r1-jac-base-wait-47c915900779409c869ba5c701467ba7.tar.gz",
+      "owner": "06b1360b-3300-43b3-aa91-e6db6ca06110",
+      "sha256": "ce90cb1d6e2af4457ade1dd273a88d613be8059df126dce763ff0518c507ce78",
+      "bytes": 2161033
+    }
+  },
+  {
+    "cell": {
+      "case_id": "atlas_lineage/larger",
+      "repeat": 1,
+      "arm": "jac-adaptive-wait"
+    },
+    "shapes": {
+      "134927e4ca475a542d51d9e6a72a3d5a572904d05006aca2c0b877fd1052cdf2": [
+        "SELECT doc FROM identity_users WHERE user_id = :u"
+      ],
+      "53ef58ec3dc9a78eb01ff56b208f80f194fe04bd88bb7cb288539b8c009682b6": [
+        "BEGIN ISOLATION LEVEL REPEATABLE READ READ ONLY"
+      ],
+      "a0638c189659c07f266e321d6c36a60d91ce27268dd30729a16aeb7a5da5a19e": [
+        "SET LOCAL lock_timeout = '?'"
+      ],
+      "135a61843e58ad3f20e89e68101894d49d38db331e4275683e0984e646fc0099": [
+        "SELECT a.id, a.kind, a.arch_type, a.arch_module, a.fingerprint, a.root_id, a.src, a.dst, a.undirected, a.props, a.version, CASE WHEN a.kind = '?' THEN (SELECT string_agg(e.id::text, '?' ORDER BY e.seq, e.id) FROM anchors e WHERE e.src = a.id OR e.dst = a.id) END FROM anchors a WHERE a.id = ANY(CAST(:ids AS uuid[]))"
+      ],
+      "b5ebd36b71681fd771c510154b4e05b74e0a2fe6419080a98aaf3848a5d19744": [
+        "COMMIT"
+      ],
+      "6c26ce258c3ed1d8721f1d10e6e9bc9211f9c865fe3b3e612188825fd7f4418f": [
+        "BEGIN ISOLATION LEVEL SERIALIZABLE"
+      ],
+      "dcda11ef9803b0254039197ac9a6ca5e8938faef1e78e111414ac98894169cd2": [
+        "SELECT n1.id, e1.id FROM unnest(CAST(:origin AS uuid[])) WITH ORDINALITY AS f0(id, ord) LEFT JOIN anchors s1 ON s1.id = f0.id JOIN anchors e1 ON e1.kind = '?' AND (e1.dst = f0.id OR (e1.undirected AND e1.src = f0.id)) AND (e1.arch_type = :h1et OR e1.arch_type IN (SELECT type_name FROM graph_types WHERE ancestor = :h1et)) JOIN anchors n1 ON n1.id = CASE WHEN e1.src = f0.id THEN e1.dst ELSE e1.src END AND n1.kind = '?' AND (n1.root_id = CAST(:h1amu AS uuid) OR (n1.props->'?'->>'?')::int > -1 OR (n1.props->'?'->'?'->'?') ? CAST(:h1amt AS text) OR EXISTS (SELECT 1 FROM anchors ge WHERE ge.kind = '?' AND ge.src = CAST(:h1amu AS uuid) AND (n1.props->'?'->'?'->'?') ? CAST(ge.dst AS text))) ORDER BY f0.ord, e1.seq, e1.id"
+      ],
+      "c1599c48410aa7fc5e527b7458cbec9e466c52e0849c7523fe73ecca86f7988c": [
+        "SELECT n1.id, e1.id FROM unnest(CAST(:origin AS uuid[])) WITH ORDINALITY AS f0(id, ord) LEFT JOIN anchors s1 ON s1.id = f0.id JOIN anchors e1 ON e1.kind = '?' AND (e1.src = f0.id OR (e1.undirected AND e1.dst = f0.id)) AND (e1.arch_type = :h1et OR e1.arch_type IN (SELECT type_name FROM graph_types WHERE ancestor = :h1et)) JOIN anchors n1 ON n1.id = CASE WHEN e1.src = f0.id THEN e1.dst ELSE e1.src END AND n1.kind = '?' AND (n1.root_id = CAST(:h1amu AS uuid) OR (n1.props->'?'->>'?')::int > -1 OR (n1.props->'?'->'?'->'?') ? CAST(:h1amt AS text) OR EXISTS (SELECT 1 FROM anchors ge WHERE ge.kind = '?' AND ge.src = CAST(:h1amu AS uuid) AND (n1.props->'?'->'?'->'?') ? CAST(ge.dst AS text))) ORDER BY f0.ord, e1.seq, e1.id"
+      ],
+      "e7e44eb02739b633c7b3ff1c93620a7f904e097b81e62a964b167ba5a236607d": [
+        "DISCARD ALL"
+      ]
+    },
+    "exchanges_per_workflow": {
+      "134927e4ca475a542d51d9e6a72a3d5a572904d05006aca2c0b877fd1052cdf2": 3.0,
+      "53ef58ec3dc9a78eb01ff56b208f80f194fe04bd88bb7cb288539b8c009682b6": 3.0,
+      "a0638c189659c07f266e321d6c36a60d91ce27268dd30729a16aeb7a5da5a19e": 6.0,
+      "135a61843e58ad3f20e89e68101894d49d38db331e4275683e0984e646fc0099": 394.0,
+      "b5ebd36b71681fd771c510154b4e05b74e0a2fe6419080a98aaf3848a5d19744": 6.0,
+      "6c26ce258c3ed1d8721f1d10e6e9bc9211f9c865fe3b3e612188825fd7f4418f": 3.0,
+      "dcda11ef9803b0254039197ac9a6ca5e8938faef1e78e111414ac98894169cd2": 81.0,
+      "c1599c48410aa7fc5e527b7458cbec9e466c52e0849c7523fe73ecca86f7988c": 112.0,
+      "e7e44eb02739b633c7b3ff1c93620a7f904e097b81e62a964b167ba5a236607d": 3.0
+    },
+    "examples": {
+      "134927e4ca475a542d51d9e6a72a3d5a572904d05006aca2c0b877fd1052cdf2": {
+        "member": "live-wire-2-1233683.api.jsonl",
+        "line": 1853
+      },
+      "53ef58ec3dc9a78eb01ff56b208f80f194fe04bd88bb7cb288539b8c009682b6": {
+        "member": "live-wire-2-1233683.api.jsonl",
+        "line": 1854
+      },
+      "a0638c189659c07f266e321d6c36a60d91ce27268dd30729a16aeb7a5da5a19e": {
+        "member": "live-wire-2-1233683.api.jsonl",
+        "line": 1855
+      },
+      "135a61843e58ad3f20e89e68101894d49d38db331e4275683e0984e646fc0099": {
+        "member": "live-wire-2-1233683.api.jsonl",
+        "line": 1856
+      },
+      "b5ebd36b71681fd771c510154b4e05b74e0a2fe6419080a98aaf3848a5d19744": {
+        "member": "live-wire-2-1233683.api.jsonl",
+        "line": 1858
+      },
+      "6c26ce258c3ed1d8721f1d10e6e9bc9211f9c865fe3b3e612188825fd7f4418f": {
+        "member": "live-wire-2-1233683.api.jsonl",
+        "line": 1859
+      },
+      "dcda11ef9803b0254039197ac9a6ca5e8938faef1e78e111414ac98894169cd2": {
+        "member": "live-wire-2-1233683.api.jsonl",
+        "line": 1863
+      },
+      "c1599c48410aa7fc5e527b7458cbec9e466c52e0849c7523fe73ecca86f7988c": {
+        "member": "live-wire-2-1233683.api.jsonl",
+        "line": 1868
+      },
+      "e7e44eb02739b633c7b3ff1c93620a7f904e097b81e62a964b167ba5a236607d": {
+        "member": "live-wire-2-1233683.api.jsonl",
+        "line": 2343
+      }
+    },
+    "archive": {
+      "remote_path": "/home/baichuan/.local/share/visitweave-cyclic-full-20261213-06b1360b/archives/formal-cell-main-r1-jac-adaptive-wait-67b6280757c541b09de5f82632a598ea.tar.gz",
+      "owner": "06b1360b-3300-43b3-aa91-e6db6ca06110",
+      "sha256": "6fdd38db37fd79d9694b92b356205b04caf8f03f53b0825d2549597e228b2861",
+      "bytes": 2150385
+    }
+  },
+  {
+    "cell": {
+      "case_id": "atlas_lineage/larger",
+      "repeat": 1,
+      "arm": "jac-off"
+    },
+    "shapes": {
+      "134927e4ca475a542d51d9e6a72a3d5a572904d05006aca2c0b877fd1052cdf2": [
+        "SELECT doc FROM identity_users WHERE user_id = :u"
+      ],
+      "53ef58ec3dc9a78eb01ff56b208f80f194fe04bd88bb7cb288539b8c009682b6": [
+        "BEGIN ISOLATION LEVEL REPEATABLE READ READ ONLY"
+      ],
+      "a0638c189659c07f266e321d6c36a60d91ce27268dd30729a16aeb7a5da5a19e": [
+        "SET LOCAL lock_timeout = '?'"
+      ],
+      "135a61843e58ad3f20e89e68101894d49d38db331e4275683e0984e646fc0099": [
+        "SELECT a.id, a.kind, a.arch_type, a.arch_module, a.fingerprint, a.root_id, a.src, a.dst, a.undirected, a.props, a.version, CASE WHEN a.kind = '?' THEN (SELECT string_agg(e.id::text, '?' ORDER BY e.seq, e.id) FROM anchors e WHERE e.src = a.id OR e.dst = a.id) END FROM anchors a WHERE a.id = ANY(CAST(:ids AS uuid[]))"
+      ],
+      "b5ebd36b71681fd771c510154b4e05b74e0a2fe6419080a98aaf3848a5d19744": [
+        "COMMIT"
+      ],
+      "6c26ce258c3ed1d8721f1d10e6e9bc9211f9c865fe3b3e612188825fd7f4418f": [
+        "BEGIN ISOLATION LEVEL SERIALIZABLE"
+      ],
+      "dcda11ef9803b0254039197ac9a6ca5e8938faef1e78e111414ac98894169cd2": [
+        "SELECT n1.id, e1.id FROM unnest(CAST(:origin AS uuid[])) WITH ORDINALITY AS f0(id, ord) LEFT JOIN anchors s1 ON s1.id = f0.id JOIN anchors e1 ON e1.kind = '?' AND (e1.dst = f0.id OR (e1.undirected AND e1.src = f0.id)) AND (e1.arch_type = :h1et OR e1.arch_type IN (SELECT type_name FROM graph_types WHERE ancestor = :h1et)) JOIN anchors n1 ON n1.id = CASE WHEN e1.src = f0.id THEN e1.dst ELSE e1.src END AND n1.kind = '?' AND (n1.root_id = CAST(:h1amu AS uuid) OR (n1.props->'?'->>'?')::int > -1 OR (n1.props->'?'->'?'->'?') ? CAST(:h1amt AS text) OR EXISTS (SELECT 1 FROM anchors ge WHERE ge.kind = '?' AND ge.src = CAST(:h1amu AS uuid) AND (n1.props->'?'->'?'->'?') ? CAST(ge.dst AS text))) ORDER BY f0.ord, e1.seq, e1.id"
+      ],
+      "c1599c48410aa7fc5e527b7458cbec9e466c52e0849c7523fe73ecca86f7988c": [
+        "SELECT n1.id, e1.id FROM unnest(CAST(:origin AS uuid[])) WITH ORDINALITY AS f0(id, ord) LEFT JOIN anchors s1 ON s1.id = f0.id JOIN anchors e1 ON e1.kind = '?' AND (e1.src = f0.id OR (e1.undirected AND e1.dst = f0.id)) AND (e1.arch_type = :h1et OR e1.arch_type IN (SELECT type_name FROM graph_types WHERE ancestor = :h1et)) JOIN anchors n1 ON n1.id = CASE WHEN e1.src = f0.id THEN e1.dst ELSE e1.src END AND n1.kind = '?' AND (n1.root_id = CAST(:h1amu AS uuid) OR (n1.props->'?'->>'?')::int > -1 OR (n1.props->'?'->'?'->'?') ? CAST(:h1amt AS text) OR EXISTS (SELECT 1 FROM anchors ge WHERE ge.kind = '?' AND ge.src = CAST(:h1amu AS uuid) AND (n1.props->'?'->'?'->'?') ? CAST(ge.dst AS text))) ORDER BY f0.ord, e1.seq, e1.id"
+      ],
+      "e7e44eb02739b633c7b3ff1c93620a7f904e097b81e62a964b167ba5a236607d": [
+        "DISCARD ALL"
+      ]
+    },
+    "exchanges_per_workflow": {
+      "134927e4ca475a542d51d9e6a72a3d5a572904d05006aca2c0b877fd1052cdf2": 3.0,
+      "53ef58ec3dc9a78eb01ff56b208f80f194fe04bd88bb7cb288539b8c009682b6": 3.0,
+      "a0638c189659c07f266e321d6c36a60d91ce27268dd30729a16aeb7a5da5a19e": 6.0,
+      "135a61843e58ad3f20e89e68101894d49d38db331e4275683e0984e646fc0099": 394.0,
+      "b5ebd36b71681fd771c510154b4e05b74e0a2fe6419080a98aaf3848a5d19744": 6.0,
+      "6c26ce258c3ed1d8721f1d10e6e9bc9211f9c865fe3b3e612188825fd7f4418f": 3.0,
+      "dcda11ef9803b0254039197ac9a6ca5e8938faef1e78e111414ac98894169cd2": 81.0,
+      "c1599c48410aa7fc5e527b7458cbec9e466c52e0849c7523fe73ecca86f7988c": 112.0,
+      "e7e44eb02739b633c7b3ff1c93620a7f904e097b81e62a964b167ba5a236607d": 3.0
+    },
+    "examples": {
+      "134927e4ca475a542d51d9e6a72a3d5a572904d05006aca2c0b877fd1052cdf2": {
+        "member": "live-wire-2-1234397.api.jsonl",
+        "line": 1853
+      },
+      "53ef58ec3dc9a78eb01ff56b208f80f194fe04bd88bb7cb288539b8c009682b6": {
+        "member": "live-wire-2-1234397.api.jsonl",
+        "line": 1854
+      },
+      "a0638c189659c07f266e321d6c36a60d91ce27268dd30729a16aeb7a5da5a19e": {
+        "member": "live-wire-2-1234397.api.jsonl",
+        "line": 1855
+      },
+      "135a61843e58ad3f20e89e68101894d49d38db331e4275683e0984e646fc0099": {
+        "member": "live-wire-2-1234397.api.jsonl",
+        "line": 1856
+      },
+      "b5ebd36b71681fd771c510154b4e05b74e0a2fe6419080a98aaf3848a5d19744": {
+        "member": "live-wire-2-1234397.api.jsonl",
+        "line": 1858
+      },
+      "6c26ce258c3ed1d8721f1d10e6e9bc9211f9c865fe3b3e612188825fd7f4418f": {
+        "member": "live-wire-2-1234397.api.jsonl",
+        "line": 1859
+      },
+      "dcda11ef9803b0254039197ac9a6ca5e8938faef1e78e111414ac98894169cd2": {
+        "member": "live-wire-2-1234397.api.jsonl",
+        "line": 1863
+      },
+      "c1599c48410aa7fc5e527b7458cbec9e466c52e0849c7523fe73ecca86f7988c": {
+        "member": "live-wire-2-1234397.api.jsonl",
+        "line": 1868
+      },
+      "e7e44eb02739b633c7b3ff1c93620a7f904e097b81e62a964b167ba5a236607d": {
+        "member": "live-wire-2-1234397.api.jsonl",
+        "line": 2343
+      }
+    },
+    "archive": {
+      "remote_path": "/home/baichuan/.local/share/visitweave-cyclic-full-20261213-06b1360b/archives/formal-cell-main-r1-jac-off-5b2f8264bf8446be9736e8084430b708.tar.gz",
+      "owner": "06b1360b-3300-43b3-aa91-e6db6ca06110",
+      "sha256": "1f2c7fd9767b53d7afa6db03e24935a3411e5b02631061373d15cdbbe17c3574",
+      "bytes": 2123042
+    }
+  },
+  {
+    "cell": {
+      "case_id": "atlas_lineage/larger",
+      "repeat": 2,
+      "arm": "jac-adaptive-wait"
+    },
+    "shapes": {
+      "134927e4ca475a542d51d9e6a72a3d5a572904d05006aca2c0b877fd1052cdf2": [
+        "SELECT doc FROM identity_users WHERE user_id = :u"
+      ],
+      "53ef58ec3dc9a78eb01ff56b208f80f194fe04bd88bb7cb288539b8c009682b6": [
+        "BEGIN ISOLATION LEVEL REPEATABLE READ READ ONLY"
+      ],
+      "a0638c189659c07f266e321d6c36a60d91ce27268dd30729a16aeb7a5da5a19e": [
+        "SET LOCAL lock_timeout = '?'"
+      ],
+      "135a61843e58ad3f20e89e68101894d49d38db331e4275683e0984e646fc0099": [
+        "SELECT a.id, a.kind, a.arch_type, a.arch_module, a.fingerprint, a.root_id, a.src, a.dst, a.undirected, a.props, a.version, CASE WHEN a.kind = '?' THEN (SELECT string_agg(e.id::text, '?' ORDER BY e.seq, e.id) FROM anchors e WHERE e.src = a.id OR e.dst = a.id) END FROM anchors a WHERE a.id = ANY(CAST(:ids AS uuid[]))"
+      ],
+      "b5ebd36b71681fd771c510154b4e05b74e0a2fe6419080a98aaf3848a5d19744": [
+        "COMMIT"
+      ],
+      "6c26ce258c3ed1d8721f1d10e6e9bc9211f9c865fe3b3e612188825fd7f4418f": [
+        "BEGIN ISOLATION LEVEL SERIALIZABLE"
+      ],
+      "dcda11ef9803b0254039197ac9a6ca5e8938faef1e78e111414ac98894169cd2": [
+        "SELECT n1.id, e1.id FROM unnest(CAST(:origin AS uuid[])) WITH ORDINALITY AS f0(id, ord) LEFT JOIN anchors s1 ON s1.id = f0.id JOIN anchors e1 ON e1.kind = '?' AND (e1.dst = f0.id OR (e1.undirected AND e1.src = f0.id)) AND (e1.arch_type = :h1et OR e1.arch_type IN (SELECT type_name FROM graph_types WHERE ancestor = :h1et)) JOIN anchors n1 ON n1.id = CASE WHEN e1.src = f0.id THEN e1.dst ELSE e1.src END AND n1.kind = '?' AND (n1.root_id = CAST(:h1amu AS uuid) OR (n1.props->'?'->>'?')::int > -1 OR (n1.props->'?'->'?'->'?') ? CAST(:h1amt AS text) OR EXISTS (SELECT 1 FROM anchors ge WHERE ge.kind = '?' AND ge.src = CAST(:h1amu AS uuid) AND (n1.props->'?'->'?'->'?') ? CAST(ge.dst AS text))) ORDER BY f0.ord, e1.seq, e1.id"
+      ],
+      "c1599c48410aa7fc5e527b7458cbec9e466c52e0849c7523fe73ecca86f7988c": [
+        "SELECT n1.id, e1.id FROM unnest(CAST(:origin AS uuid[])) WITH ORDINALITY AS f0(id, ord) LEFT JOIN anchors s1 ON s1.id = f0.id JOIN anchors e1 ON e1.kind = '?' AND (e1.src = f0.id OR (e1.undirected AND e1.dst = f0.id)) AND (e1.arch_type = :h1et OR e1.arch_type IN (SELECT type_name FROM graph_types WHERE ancestor = :h1et)) JOIN anchors n1 ON n1.id = CASE WHEN e1.src = f0.id THEN e1.dst ELSE e1.src END AND n1.kind = '?' AND (n1.root_id = CAST(:h1amu AS uuid) OR (n1.props->'?'->>'?')::int > -1 OR (n1.props->'?'->'?'->'?') ? CAST(:h1amt AS text) OR EXISTS (SELECT 1 FROM anchors ge WHERE ge.kind = '?' AND ge.src = CAST(:h1amu AS uuid) AND (n1.props->'?'->'?'->'?') ? CAST(ge.dst AS text))) ORDER BY f0.ord, e1.seq, e1.id"
+      ],
+      "e7e44eb02739b633c7b3ff1c93620a7f904e097b81e62a964b167ba5a236607d": [
+        "DISCARD ALL"
+      ]
+    },
+    "exchanges_per_workflow": {
+      "134927e4ca475a542d51d9e6a72a3d5a572904d05006aca2c0b877fd1052cdf2": 3.0,
+      "53ef58ec3dc9a78eb01ff56b208f80f194fe04bd88bb7cb288539b8c009682b6": 3.0,
+      "a0638c189659c07f266e321d6c36a60d91ce27268dd30729a16aeb7a5da5a19e": 6.0,
+      "135a61843e58ad3f20e89e68101894d49d38db331e4275683e0984e646fc0099": 394.0,
+      "b5ebd36b71681fd771c510154b4e05b74e0a2fe6419080a98aaf3848a5d19744": 6.0,
+      "6c26ce258c3ed1d8721f1d10e6e9bc9211f9c865fe3b3e612188825fd7f4418f": 3.0,
+      "dcda11ef9803b0254039197ac9a6ca5e8938faef1e78e111414ac98894169cd2": 81.0,
+      "c1599c48410aa7fc5e527b7458cbec9e466c52e0849c7523fe73ecca86f7988c": 112.0,
+      "e7e44eb02739b633c7b3ff1c93620a7f904e097b81e62a964b167ba5a236607d": 3.0
+    },
+    "examples": {
+      "134927e4ca475a542d51d9e6a72a3d5a572904d05006aca2c0b877fd1052cdf2": {
+        "member": "live-wire-2-1235412.api.jsonl",
+        "line": 1853
+      },
+      "53ef58ec3dc9a78eb01ff56b208f80f194fe04bd88bb7cb288539b8c009682b6": {
+        "member": "live-wire-2-1235412.api.jsonl",
+        "line": 1854
+      },
+      "a0638c189659c07f266e321d6c36a60d91ce27268dd30729a16aeb7a5da5a19e": {
+        "member": "live-wire-2-1235412.api.jsonl",
+        "line": 1855
+      },
+      "135a61843e58ad3f20e89e68101894d49d38db331e4275683e0984e646fc0099": {
+        "member": "live-wire-2-1235412.api.jsonl",
+        "line": 1856
+      },
+      "b5ebd36b71681fd771c510154b4e05b74e0a2fe6419080a98aaf3848a5d19744": {
+        "member": "live-wire-2-1235412.api.jsonl",
+        "line": 1858
+      },
+      "6c26ce258c3ed1d8721f1d10e6e9bc9211f9c865fe3b3e612188825fd7f4418f": {
+        "member": "live-wire-2-1235412.api.jsonl",
+        "line": 1859
+      },
+      "dcda11ef9803b0254039197ac9a6ca5e8938faef1e78e111414ac98894169cd2": {
+        "member": "live-wire-2-1235412.api.jsonl",
+        "line": 1863
+      },
+      "c1599c48410aa7fc5e527b7458cbec9e466c52e0849c7523fe73ecca86f7988c": {
+        "member": "live-wire-2-1235412.api.jsonl",
+        "line": 1868
+      },
+      "e7e44eb02739b633c7b3ff1c93620a7f904e097b81e62a964b167ba5a236607d": {
+        "member": "live-wire-2-1235412.api.jsonl",
+        "line": 2343
+      }
+    },
+    "archive": {
+      "remote_path": "/home/baichuan/.local/share/visitweave-cyclic-full-20261213-06b1360b/archives/formal-cell-main-r2-jac-adaptive-wait-db26ba25eaaf4d2e88c4e0107d3d0ad2.tar.gz",
+      "owner": "06b1360b-3300-43b3-aa91-e6db6ca06110",
+      "sha256": "63713ce6f309ba81cc6d5f3fc321f19cb9ec79621dcbeb82a66547fc01c9afb1",
+      "bytes": 2151564
+    }
+  },
+  {
+    "cell": {
+      "case_id": "atlas_lineage/larger",
+      "repeat": 2,
+      "arm": "jac-off"
+    },
+    "shapes": {
+      "134927e4ca475a542d51d9e6a72a3d5a572904d05006aca2c0b877fd1052cdf2": [
+        "SELECT doc FROM identity_users WHERE user_id = :u"
+      ],
+      "53ef58ec3dc9a78eb01ff56b208f80f194fe04bd88bb7cb288539b8c009682b6": [
+        "BEGIN ISOLATION LEVEL REPEATABLE READ READ ONLY"
+      ],
+      "a0638c189659c07f266e321d6c36a60d91ce27268dd30729a16aeb7a5da5a19e": [
+        "SET LOCAL lock_timeout = '?'"
+      ],
+      "135a61843e58ad3f20e89e68101894d49d38db331e4275683e0984e646fc0099": [
+        "SELECT a.id, a.kind, a.arch_type, a.arch_module, a.fingerprint, a.root_id, a.src, a.dst, a.undirected, a.props, a.version, CASE WHEN a.kind = '?' THEN (SELECT string_agg(e.id::text, '?' ORDER BY e.seq, e.id) FROM anchors e WHERE e.src = a.id OR e.dst = a.id) END FROM anchors a WHERE a.id = ANY(CAST(:ids AS uuid[]))"
+      ],
+      "b5ebd36b71681fd771c510154b4e05b74e0a2fe6419080a98aaf3848a5d19744": [
+        "COMMIT"
+      ],
+      "6c26ce258c3ed1d8721f1d10e6e9bc9211f9c865fe3b3e612188825fd7f4418f": [
+        "BEGIN ISOLATION LEVEL SERIALIZABLE"
+      ],
+      "dcda11ef9803b0254039197ac9a6ca5e8938faef1e78e111414ac98894169cd2": [
+        "SELECT n1.id, e1.id FROM unnest(CAST(:origin AS uuid[])) WITH ORDINALITY AS f0(id, ord) LEFT JOIN anchors s1 ON s1.id = f0.id JOIN anchors e1 ON e1.kind = '?' AND (e1.dst = f0.id OR (e1.undirected AND e1.src = f0.id)) AND (e1.arch_type = :h1et OR e1.arch_type IN (SELECT type_name FROM graph_types WHERE ancestor = :h1et)) JOIN anchors n1 ON n1.id = CASE WHEN e1.src = f0.id THEN e1.dst ELSE e1.src END AND n1.kind = '?' AND (n1.root_id = CAST(:h1amu AS uuid) OR (n1.props->'?'->>'?')::int > -1 OR (n1.props->'?'->'?'->'?') ? CAST(:h1amt AS text) OR EXISTS (SELECT 1 FROM anchors ge WHERE ge.kind = '?' AND ge.src = CAST(:h1amu AS uuid) AND (n1.props->'?'->'?'->'?') ? CAST(ge.dst AS text))) ORDER BY f0.ord, e1.seq, e1.id"
+      ],
+      "c1599c48410aa7fc5e527b7458cbec9e466c52e0849c7523fe73ecca86f7988c": [
+        "SELECT n1.id, e1.id FROM unnest(CAST(:origin AS uuid[])) WITH ORDINALITY AS f0(id, ord) LEFT JOIN anchors s1 ON s1.id = f0.id JOIN anchors e1 ON e1.kind = '?' AND (e1.src = f0.id OR (e1.undirected AND e1.dst = f0.id)) AND (e1.arch_type = :h1et OR e1.arch_type IN (SELECT type_name FROM graph_types WHERE ancestor = :h1et)) JOIN anchors n1 ON n1.id = CASE WHEN e1.src = f0.id THEN e1.dst ELSE e1.src END AND n1.kind = '?' AND (n1.root_id = CAST(:h1amu AS uuid) OR (n1.props->'?'->>'?')::int > -1 OR (n1.props->'?'->'?'->'?') ? CAST(:h1amt AS text) OR EXISTS (SELECT 1 FROM anchors ge WHERE ge.kind = '?' AND ge.src = CAST(:h1amu AS uuid) AND (n1.props->'?'->'?'->'?') ? CAST(ge.dst AS text))) ORDER BY f0.ord, e1.seq, e1.id"
+      ],
+      "e7e44eb02739b633c7b3ff1c93620a7f904e097b81e62a964b167ba5a236607d": [
+        "DISCARD ALL"
+      ]
+    },
+    "exchanges_per_workflow": {
+      "134927e4ca475a542d51d9e6a72a3d5a572904d05006aca2c0b877fd1052cdf2": 3.0,
+      "53ef58ec3dc9a78eb01ff56b208f80f194fe04bd88bb7cb288539b8c009682b6": 3.0,
+      "a0638c189659c07f266e321d6c36a60d91ce27268dd30729a16aeb7a5da5a19e": 6.0,
+      "135a61843e58ad3f20e89e68101894d49d38db331e4275683e0984e646fc0099": 394.0,
+      "b5ebd36b71681fd771c510154b4e05b74e0a2fe6419080a98aaf3848a5d19744": 6.0,
+      "6c26ce258c3ed1d8721f1d10e6e9bc9211f9c865fe3b3e612188825fd7f4418f": 3.0,
+      "dcda11ef9803b0254039197ac9a6ca5e8938faef1e78e111414ac98894169cd2": 81.0,
+      "c1599c48410aa7fc5e527b7458cbec9e466c52e0849c7523fe73ecca86f7988c": 112.0,
+      "e7e44eb02739b633c7b3ff1c93620a7f904e097b81e62a964b167ba5a236607d": 3.0
+    },
+    "examples": {
+      "134927e4ca475a542d51d9e6a72a3d5a572904d05006aca2c0b877fd1052cdf2": {
+        "member": "live-wire-2-1236127.api.jsonl",
+        "line": 1853
+      },
+      "53ef58ec3dc9a78eb01ff56b208f80f194fe04bd88bb7cb288539b8c009682b6": {
+        "member": "live-wire-2-1236127.api.jsonl",
+        "line": 1854
+      },
+      "a0638c189659c07f266e321d6c36a60d91ce27268dd30729a16aeb7a5da5a19e": {
+        "member": "live-wire-2-1236127.api.jsonl",
+        "line": 1855
+      },
+      "135a61843e58ad3f20e89e68101894d49d38db331e4275683e0984e646fc0099": {
+        "member": "live-wire-2-1236127.api.jsonl",
+        "line": 1856
+      },
+      "b5ebd36b71681fd771c510154b4e05b74e0a2fe6419080a98aaf3848a5d19744": {
+        "member": "live-wire-2-1236127.api.jsonl",
+        "line": 1858
+      },
+      "6c26ce258c3ed1d8721f1d10e6e9bc9211f9c865fe3b3e612188825fd7f4418f": {
+        "member": "live-wire-2-1236127.api.jsonl",
+        "line": 1859
+      },
+      "dcda11ef9803b0254039197ac9a6ca5e8938faef1e78e111414ac98894169cd2": {
+        "member": "live-wire-2-1236127.api.jsonl",
+        "line": 1863
+      },
+      "c1599c48410aa7fc5e527b7458cbec9e466c52e0849c7523fe73ecca86f7988c": {
+        "member": "live-wire-2-1236127.api.jsonl",
+        "line": 1868
+      },
+      "e7e44eb02739b633c7b3ff1c93620a7f904e097b81e62a964b167ba5a236607d": {
+        "member": "live-wire-2-1236127.api.jsonl",
+        "line": 2343
+      }
+    },
+    "archive": {
+      "remote_path": "/home/baichuan/.local/share/visitweave-cyclic-full-20261213-06b1360b/archives/formal-cell-main-r2-jac-off-76fe808c169f4385995e98aa665c0b5c.tar.gz",
+      "owner": "06b1360b-3300-43b3-aa91-e6db6ca06110",
+      "sha256": "f5bd6456754c14364298fa68642a7577f077a0ed7a03e4bd85fe3603324373bf",
+      "bytes": 2124255
+    }
+  },
+  {
+    "cell": {
+      "case_id": "atlas_lineage/larger",
+      "repeat": 2,
+      "arm": "jac-base-wait"
+    },
+    "shapes": {
+      "134927e4ca475a542d51d9e6a72a3d5a572904d05006aca2c0b877fd1052cdf2": [
+        "SELECT doc FROM identity_users WHERE user_id = :u"
+      ],
+      "53ef58ec3dc9a78eb01ff56b208f80f194fe04bd88bb7cb288539b8c009682b6": [
+        "BEGIN ISOLATION LEVEL REPEATABLE READ READ ONLY"
+      ],
+      "a0638c189659c07f266e321d6c36a60d91ce27268dd30729a16aeb7a5da5a19e": [
+        "SET LOCAL lock_timeout = '?'"
+      ],
+      "135a61843e58ad3f20e89e68101894d49d38db331e4275683e0984e646fc0099": [
+        "SELECT a.id, a.kind, a.arch_type, a.arch_module, a.fingerprint, a.root_id, a.src, a.dst, a.undirected, a.props, a.version, CASE WHEN a.kind = '?' THEN (SELECT string_agg(e.id::text, '?' ORDER BY e.seq, e.id) FROM anchors e WHERE e.src = a.id OR e.dst = a.id) END FROM anchors a WHERE a.id = ANY(CAST(:ids AS uuid[]))"
+      ],
+      "b5ebd36b71681fd771c510154b4e05b74e0a2fe6419080a98aaf3848a5d19744": [
+        "COMMIT"
+      ],
+      "6c26ce258c3ed1d8721f1d10e6e9bc9211f9c865fe3b3e612188825fd7f4418f": [
+        "BEGIN ISOLATION LEVEL SERIALIZABLE"
+      ],
+      "dcda11ef9803b0254039197ac9a6ca5e8938faef1e78e111414ac98894169cd2": [
+        "SELECT n1.id, e1.id FROM unnest(CAST(:origin AS uuid[])) WITH ORDINALITY AS f0(id, ord) LEFT JOIN anchors s1 ON s1.id = f0.id JOIN anchors e1 ON e1.kind = '?' AND (e1.dst = f0.id OR (e1.undirected AND e1.src = f0.id)) AND (e1.arch_type = :h1et OR e1.arch_type IN (SELECT type_name FROM graph_types WHERE ancestor = :h1et)) JOIN anchors n1 ON n1.id = CASE WHEN e1.src = f0.id THEN e1.dst ELSE e1.src END AND n1.kind = '?' AND (n1.root_id = CAST(:h1amu AS uuid) OR (n1.props->'?'->>'?')::int > -1 OR (n1.props->'?'->'?'->'?') ? CAST(:h1amt AS text) OR EXISTS (SELECT 1 FROM anchors ge WHERE ge.kind = '?' AND ge.src = CAST(:h1amu AS uuid) AND (n1.props->'?'->'?'->'?') ? CAST(ge.dst AS text))) ORDER BY f0.ord, e1.seq, e1.id"
+      ],
+      "c1599c48410aa7fc5e527b7458cbec9e466c52e0849c7523fe73ecca86f7988c": [
+        "SELECT n1.id, e1.id FROM unnest(CAST(:origin AS uuid[])) WITH ORDINALITY AS f0(id, ord) LEFT JOIN anchors s1 ON s1.id = f0.id JOIN anchors e1 ON e1.kind = '?' AND (e1.src = f0.id OR (e1.undirected AND e1.dst = f0.id)) AND (e1.arch_type = :h1et OR e1.arch_type IN (SELECT type_name FROM graph_types WHERE ancestor = :h1et)) JOIN anchors n1 ON n1.id = CASE WHEN e1.src = f0.id THEN e1.dst ELSE e1.src END AND n1.kind = '?' AND (n1.root_id = CAST(:h1amu AS uuid) OR (n1.props->'?'->>'?')::int > -1 OR (n1.props->'?'->'?'->'?') ? CAST(:h1amt AS text) OR EXISTS (SELECT 1 FROM anchors ge WHERE ge.kind = '?' AND ge.src = CAST(:h1amu AS uuid) AND (n1.props->'?'->'?'->'?') ? CAST(ge.dst AS text))) ORDER BY f0.ord, e1.seq, e1.id"
+      ],
+      "e7e44eb02739b633c7b3ff1c93620a7f904e097b81e62a964b167ba5a236607d": [
+        "DISCARD ALL"
+      ]
+    },
+    "exchanges_per_workflow": {
+      "134927e4ca475a542d51d9e6a72a3d5a572904d05006aca2c0b877fd1052cdf2": 3.0,
+      "53ef58ec3dc9a78eb01ff56b208f80f194fe04bd88bb7cb288539b8c009682b6": 3.0,
+      "a0638c189659c07f266e321d6c36a60d91ce27268dd30729a16aeb7a5da5a19e": 6.0,
+      "135a61843e58ad3f20e89e68101894d49d38db331e4275683e0984e646fc0099": 394.0,
+      "b5ebd36b71681fd771c510154b4e05b74e0a2fe6419080a98aaf3848a5d19744": 6.0,
+      "6c26ce258c3ed1d8721f1d10e6e9bc9211f9c865fe3b3e612188825fd7f4418f": 3.0,
+      "dcda11ef9803b0254039197ac9a6ca5e8938faef1e78e111414ac98894169cd2": 81.0,
+      "c1599c48410aa7fc5e527b7458cbec9e466c52e0849c7523fe73ecca86f7988c": 112.0,
+      "e7e44eb02739b633c7b3ff1c93620a7f904e097b81e62a964b167ba5a236607d": 3.0
+    },
+    "examples": {
+      "134927e4ca475a542d51d9e6a72a3d5a572904d05006aca2c0b877fd1052cdf2": {
+        "member": "live-wire-2-1237769.api.jsonl",
+        "line": 1853
+      },
+      "53ef58ec3dc9a78eb01ff56b208f80f194fe04bd88bb7cb288539b8c009682b6": {
+        "member": "live-wire-2-1237769.api.jsonl",
+        "line": 1854
+      },
+      "a0638c189659c07f266e321d6c36a60d91ce27268dd30729a16aeb7a5da5a19e": {
+        "member": "live-wire-2-1237769.api.jsonl",
+        "line": 1855
+      },
+      "135a61843e58ad3f20e89e68101894d49d38db331e4275683e0984e646fc0099": {
+        "member": "live-wire-2-1237769.api.jsonl",
+        "line": 1856
+      },
+      "b5ebd36b71681fd771c510154b4e05b74e0a2fe6419080a98aaf3848a5d19744": {
+        "member": "live-wire-2-1237769.api.jsonl",
+        "line": 1858
+      },
+      "6c26ce258c3ed1d8721f1d10e6e9bc9211f9c865fe3b3e612188825fd7f4418f": {
+        "member": "live-wire-2-1237769.api.jsonl",
+        "line": 1859
+      },
+      "dcda11ef9803b0254039197ac9a6ca5e8938faef1e78e111414ac98894169cd2": {
+        "member": "live-wire-2-1237769.api.jsonl",
+        "line": 1863
+      },
+      "c1599c48410aa7fc5e527b7458cbec9e466c52e0849c7523fe73ecca86f7988c": {
+        "member": "live-wire-2-1237769.api.jsonl",
+        "line": 1868
+      },
+      "e7e44eb02739b633c7b3ff1c93620a7f904e097b81e62a964b167ba5a236607d": {
+        "member": "live-wire-2-1237769.api.jsonl",
+        "line": 2343
+      }
+    },
+    "archive": {
+      "remote_path": "/home/baichuan/.local/share/visitweave-cyclic-full-20261213-06b1360b/archives/formal-cell-main-r2-jac-base-wait-cd2d8f250c0b412f91d2ace02b916630.tar.gz",
+      "owner": "06b1360b-3300-43b3-aa91-e6db6ca06110",
+      "sha256": "391b9b6710d4ebfb9a91c6be1e1af8a0fa2c645d0c7ab11b362b1b26880e435e",
+      "bytes": 2169323
+    }
+  }
+]

@@ -1,0 +1,21 @@
+{
+  "passed": true,
+  "source": {
+    "path": "/home/baichuan/jaseci/reproduction/visitweave-atlas-diagnosis-20261214/analyze.py",
+    "sha256": "d2de9a5bfd2c688e6bb366fade1b3444b920a441c123d1dde162a02bf3306e30"
+  },
+  "files": [
+    {
+      "path": "project-notes/measurements/visitweave-atlas-diagnosis-20261214/results-v1/processes.csv",
+      "sha256": "dbe70da75b10641529b28acf661a70ee1277a449dd64b8eb738682caf74e2849"
+    },
+    {
+      "path": "project-notes/measurements/visitweave-atlas-diagnosis-20261214/results-v1/sql-shapes.json",
+      "sha256": "4bcb5dd91954164440fcf8b963de806289080e7b20263833d2bec73ff8ec2d7c"
+    },
+    {
+      "path": "project-notes/measurements/visitweave-atlas-diagnosis-20261214/results-v1/summary.json",
+      "sha256": "f0705bdabde4080204a6f57f2a3392d6b183ac7f5fa20094edbabd71e9c1b975"
+    }
+  ]
+}

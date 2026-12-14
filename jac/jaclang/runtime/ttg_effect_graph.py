@@ -2,7 +2,8 @@
 
 Only graph reads run here. Output statements remain in the native walker. The
 recursive UNION deduplicates fetch origins, never native visits or reports.
-Unknown dispatch, incomplete branches and cycles decline the whole publication.
+Unknown dispatch and incomplete branches decline the whole publication. Cycles
+are valid read closures; native traversal and its termination remain unchanged.
 """
 import json
 from uuid import UUID
@@ -245,17 +246,13 @@ def validate_graph_rows(cert, rows, bindings, origin, max_rows):
             edges[uid].extend(p[0] for p in pairs)
     if set(types) != {origin} | {v for vs in edges.values() for v in vs}:
         raise ValueError('Missing or foreign effect graph origin')
-    grey, black, stack = set(), set(), [(origin, False)]
+    reached, stack = set(), [origin]
     while stack:
-        uid, leaving = stack.pop()
-        if leaving:
-            grey.remove(uid); black.add(uid); continue
-        if uid in grey:
-            raise ValueError('Effect graph cycle')
-        if uid in black:
+        uid = stack.pop()
+        if uid in reached:
             continue
-        grey.add(uid); stack.append((uid, True))
-        stack.extend((target, False) for target in reversed(edges[uid]))
-    if black != set(types):
+        reached.add(uid)
+        stack.extend(reversed(edges[uid]))
+    if reached != set(types):
         raise ValueError('Disconnected effect graph')
     return groups, types

@@ -1,0 +1,411 @@
+{
+  "views": {
+    "vw_rf_om_concept": {
+      "category": "payload",
+      "definition": "SELECT c.id,c.root_id AS owner_id,c.props->'archetype'->>'key' AS key,\n (c.props->'archetype'->>'is_set')::boolean AS is_set,\n (c.props->'archetype'->>'retired')::boolean AS retired\nFROM anchors c WHERE c.kind='NodeAnchor' AND c.arch_type='Concept'",
+      "source": "reproduction/visitweave-reformulator-suite-20261211/ports/openmrs_concept_set/views.sql"
+    },
+    "vw_rf_om_membership": {
+      "category": "combined",
+      "definition": "SELECT e.id AS edge_id,e.src AS parent_id,m.root_id AS owner_id,m.id,\n m.props->'archetype'->>'key' AS key,\n (m.props->'archetype'->>'sort_weight')::integer AS sort_weight\nFROM anchors e JOIN anchors m ON m.id=e.dst\nWHERE e.kind='EdgeAnchor' AND e.arch_type='HasMember' AND NOT e.undirected\n AND m.kind='NodeAnchor' AND m.arch_type='ConceptMember' AND e.root_id=m.root_id",
+      "source": "reproduction/visitweave-reformulator-suite-20261211/ports/openmrs_concept_set/views.sql"
+    },
+    "vw_rf_om_member_concept": {
+      "category": "combined",
+      "definition": "SELECT e.id AS edge_id,e.src AS member_id,c.*\nFROM anchors e JOIN vw_rf_om_concept c ON c.id=e.dst\nWHERE e.kind='EdgeAnchor' AND e.arch_type='MemberConcept' AND NOT e.undirected\n AND e.root_id=c.owner_id",
+      "source": "reproduction/visitweave-reformulator-suite-20261211/ports/openmrs_concept_set/views.sql"
+    },
+    "vw_erp_bom": {
+      "category": "payload",
+      "definition": "SELECT n.id,\n n.root_id AS owner_id,\n n.props->'archetype'->>'key' AS key,\n (n.props->'archetype'->>'operating_cost')::double precision AS operating_cost,\n (n.props->'archetype'->>'quantity')::double precision AS quantity\nFROM anchors n\nWHERE n.kind='NodeAnchor' AND n.arch_type='BOM'",
+      "source": "reproduction/visitweave-reformulator-suite-20261211/ports/erpnext_cost_rollup/views.sql"
+    },
+    "vw_erp_item": {
+      "category": "combined",
+      "definition": "SELECT n.id,\n n.root_id AS owner_id,\n e.id AS edge_id,\n e.src AS parent_id,\n e.seq,\n n.props->'archetype'->>'key' AS key,\n (n.props->'archetype'->>'stock_qty')::double precision AS stock_qty,\n (n.props->'archetype'->>'docstatus')::integer AS docstatus,\n (n.props->'archetype'->>'position')::integer AS position\nFROM anchors e JOIN anchors n ON n.id=e.dst\nWHERE n.kind='NodeAnchor' AND n.arch_type='BOMItem' AND e.kind='EdgeAnchor' AND e.arch_type='HasItem' AND NOT e.undirected AND e.root_id=n.root_id",
+      "source": "reproduction/visitweave-reformulator-suite-20261211/ports/erpnext_cost_rollup/views.sql"
+    },
+    "vw_erp_child": {
+      "category": "combined",
+      "definition": "SELECT n.id,\n n.root_id AS owner_id,\n e.id AS edge_id,\n e.src AS parent_id,\n e.seq,\n n.props->'archetype'->>'key' AS key,\n (n.props->'archetype'->>'operating_cost')::double precision AS operating_cost,\n (n.props->'archetype'->>'quantity')::double precision AS quantity\nFROM anchors e JOIN anchors n ON n.id=e.dst\nWHERE n.kind='NodeAnchor' AND n.arch_type='BOM' AND e.kind='EdgeAnchor' AND e.arch_type='SubAssembly' AND NOT e.undirected AND e.root_id=n.root_id",
+      "source": "reproduction/visitweave-reformulator-suite-20261211/ports/erpnext_cost_rollup/views.sql"
+    },
+    "vw_rf_kc_user": {
+      "category": "payload",
+      "definition": "SELECT u.id,u.root_id AS owner_id,u.props->'archetype'->>'key' AS key\nFROM anchors u WHERE u.kind='NodeAnchor' AND u.arch_type='UserAccount'",
+      "source": "reproduction/visitweave-reformulator-suite-20261211/ports/keycloak_attribute_inheritance/views.sql"
+    },
+    "vw_rf_kc_attribute": {
+      "category": "combined",
+      "definition": "SELECT e.id AS edge_id,e.src AS parent_id,a.root_id AS owner_id,a.id,\n a.props->'archetype'->>'key' AS key,a.props->'archetype'->>'name' AS name,\n a.props->'archetype'->>'value' AS value,\n (a.props->'archetype'->>'position')::integer AS position\nFROM anchors e JOIN anchors a ON a.id=e.dst\nWHERE e.kind='EdgeAnchor' AND e.arch_type='HasAttribute' AND NOT e.undirected\n AND a.kind='NodeAnchor' AND a.arch_type='Attribute' AND e.root_id=a.root_id",
+      "source": "reproduction/visitweave-reformulator-suite-20261211/ports/keycloak_attribute_inheritance/views.sql"
+    },
+    "vw_rf_kc_group": {
+      "category": "payload",
+      "definition": "SELECT g.id,g.root_id AS owner_id,g.props->'archetype'->>'key' AS key,\n (g.props->'archetype'->>'port_order')::integer AS port_order,\n g.props->'archetype'->>'parent_key' AS parent_key\nFROM anchors g WHERE g.kind='NodeAnchor' AND g.arch_type='Group'",
+      "source": "reproduction/visitweave-reformulator-suite-20261211/ports/keycloak_attribute_inheritance/views.sql"
+    },
+    "vw_rf_kc_member_group": {
+      "category": "combined",
+      "definition": "SELECT e.id AS edge_id,e.src AS user_id,g.*\nFROM anchors e JOIN vw_rf_kc_group g ON g.id=e.dst\nWHERE e.kind='EdgeAnchor' AND e.arch_type='MemberOf' AND NOT e.undirected\n AND e.root_id=g.owner_id",
+      "source": "reproduction/visitweave-reformulator-suite-20261211/ports/keycloak_attribute_inheritance/views.sql"
+    },
+    "vw_rf_kc_parent_group": {
+      "category": "combined",
+      "definition": "SELECT e.id AS edge_id,e.src AS child_id,g.*\nFROM anchors e JOIN vw_rf_kc_group g ON g.id=e.dst\nWHERE e.kind='EdgeAnchor' AND e.arch_type='ParentGroup' AND NOT e.undirected\n AND e.root_id=g.owner_id",
+      "source": "reproduction/visitweave-reformulator-suite-20261211/ports/keycloak_attribute_inheritance/views.sql"
+    },
+    "vw_fga_object": {
+      "category": "payload",
+      "definition": "SELECT n.id,\n n.root_id AS owner_id,\n n.props->'archetype'->>'key' AS key,\n n.props->'archetype'->>'kind' AS kind\nFROM anchors n\nWHERE n.kind='NodeAnchor' AND n.arch_type='PermissionObject'",
+      "source": "reproduction/visitweave-reformulator-suite-20261211/ports/openfga_check/views.sql"
+    },
+    "vw_fga_grant": {
+      "category": "combined",
+      "definition": "SELECT n.id,\n n.root_id AS owner_id,\n e.id AS edge_id,\n e.src AS parent_id,\n e.seq,\n n.props->'archetype'->>'key' AS key,\n n.props->'archetype'->>'subject' AS subject,\n (n.props->'archetype'->>'not_before')::integer AS not_before,\n (n.props->'archetype'->>'expires')::integer AS expires\nFROM anchors e JOIN anchors n ON n.id=e.dst\nWHERE n.kind='NodeAnchor' AND n.arch_type='DirectGrant' AND e.kind='EdgeAnchor' AND e.arch_type='HasGrant' AND NOT e.undirected AND e.root_id=n.root_id",
+      "source": "reproduction/visitweave-reformulator-suite-20261211/ports/openfga_check/views.sql"
+    },
+    "vw_fga_tuple": {
+      "category": "combined",
+      "definition": "SELECT n.id,\n n.root_id AS owner_id,\n e.id AS edge_id,\n e.src AS parent_id,\n e.seq,\n n.props->'archetype'->>'key' AS key,\n n.props->'archetype'->>'relation' AS relation,\n (n.props->'archetype'->>'position')::integer AS position,\n (n.props->'archetype'->>'not_before')::integer AS not_before,\n (n.props->'archetype'->>'expires')::integer AS expires\nFROM anchors e JOIN anchors n ON n.id=e.dst\nWHERE n.kind='NodeAnchor' AND n.arch_type='UsersetTuple' AND e.kind='EdgeAnchor' AND e.arch_type='HasUserset' AND NOT e.undirected AND e.root_id=n.root_id",
+      "source": "reproduction/visitweave-reformulator-suite-20261211/ports/openfga_check/views.sql"
+    },
+    "vw_fga_target": {
+      "category": "combined",
+      "definition": "SELECT n.id,\n n.root_id AS owner_id,\n e.id AS edge_id,\n e.src AS parent_id,\n e.seq,\n n.props->'archetype'->>'key' AS key,\n n.props->'archetype'->>'kind' AS kind\nFROM anchors e JOIN anchors n ON n.id=e.dst\nWHERE n.kind='NodeAnchor' AND n.arch_type='PermissionObject' AND e.kind='EdgeAnchor' AND e.arch_type='TupleTarget' AND NOT e.undirected AND e.root_id=n.root_id",
+      "source": "reproduction/visitweave-reformulator-suite-20261211/ports/openfga_check/views.sql"
+    },
+    "vw_ext_assembly_bom_rootchildren": {
+      "category": "combined",
+      "definition": "SELECT n.id,e.id AS edge_id,e.src AS parent_id,n.root_id AS owner_id,e.seq,\n n.props->'archetype'->>'key' AS key,\n (n.props->'archetype'->>'level')::integer AS level,\n n.arch_type AS node_type,(n.props->'archetype'->>'overhead')::integer AS overhead,\n (n.props->'archetype'->>'released')::boolean AS released\nFROM anchors e JOIN anchors n ON n.id=e.dst\nWHERE e.kind='EdgeAnchor' AND NOT e.undirected AND n.kind='NodeAnchor'\n AND n.arch_type='Part' AND e.root_id=n.root_id",
+      "source": "reproduction/visitweave-reformulator-suite-20261211/ports/deep/assembly_bom/views.sql"
+    },
+    "vw_ext_assembly_bom_subassemblychildren": {
+      "category": "combined",
+      "definition": "SELECT n.id,e.id AS edge_id,e.src AS parent_id,n.root_id AS owner_id,e.seq,\n n.props->'archetype'->>'key' AS key,\n (n.props->'archetype'->>'level')::integer AS level,\n n.arch_type AS node_type,(n.props->'archetype'->>'overhead')::integer AS overhead,\n (n.props->'archetype'->>'released')::boolean AS released\nFROM anchors e JOIN anchors n ON n.id=e.dst\nWHERE e.kind='EdgeAnchor' AND NOT e.undirected AND n.kind='NodeAnchor'\n AND n.arch_type='Part' AND e.root_id=n.root_id AND e.arch_type='Subassembly'",
+      "source": "reproduction/visitweave-reformulator-suite-20261211/ports/deep/assembly_bom/views.sql"
+    },
+    "vw_ext_assembly_bom_consumeschildren": {
+      "category": "combined",
+      "definition": "SELECT n.id,e.id AS edge_id,e.src AS parent_id,n.root_id AS owner_id,e.seq,\n n.props->'archetype'->>'key' AS key,\n (n.props->'archetype'->>'level')::integer AS level,\n n.arch_type AS node_type,(n.props->'archetype'->>'mass')::integer AS mass,\n (n.props->'archetype'->>'available')::boolean AS available\nFROM anchors e JOIN anchors n ON n.id=e.dst\nWHERE e.kind='EdgeAnchor' AND NOT e.undirected AND n.kind='NodeAnchor'\n AND n.arch_type='Material' AND e.root_id=n.root_id AND e.arch_type='Consumes'",
+      "source": "reproduction/visitweave-reformulator-suite-20261211/ports/deep/assembly_bom/views.sql"
+    },
+    "vw_ext_clinical_rounds_rootchildren": {
+      "category": "combined",
+      "definition": "SELECT n.id,e.id AS edge_id,e.src AS parent_id,n.root_id AS owner_id,e.seq,\n n.props->'archetype'->>'key' AS key,\n (n.props->'archetype'->>'level')::integer AS level,\n n.arch_type AS node_type,(n.props->'archetype'->>'capacity')::integer AS capacity,\n (n.props->'archetype'->>'operational')::boolean AS operational\nFROM anchors e JOIN anchors n ON n.id=e.dst\nWHERE e.kind='EdgeAnchor' AND NOT e.undirected AND n.kind='NodeAnchor'\n AND n.arch_type='Clinic' AND e.root_id=n.root_id",
+      "source": "reproduction/visitweave-reformulator-suite-20261211/ports/deep/clinical_rounds/views.sql"
+    },
+    "vw_ext_clinical_rounds_haswardchildren": {
+      "category": "combined",
+      "definition": "SELECT n.id,e.id AS edge_id,e.src AS parent_id,n.root_id AS owner_id,e.seq,\n n.props->'archetype'->>'key' AS key,\n (n.props->'archetype'->>'level')::integer AS level,\n n.arch_type AS node_type,(n.props->'archetype'->>'beds')::integer AS beds,\n (n.props->'archetype'->>'accepting')::boolean AS accepting\nFROM anchors e JOIN anchors n ON n.id=e.dst\nWHERE e.kind='EdgeAnchor' AND NOT e.undirected AND n.kind='NodeAnchor'\n AND n.arch_type='Ward' AND e.root_id=n.root_id AND e.arch_type='HasWard'",
+      "source": "reproduction/visitweave-reformulator-suite-20261211/ports/deep/clinical_rounds/views.sql"
+    },
+    "vw_ext_clinical_rounds_subwardchildren": {
+      "category": "combined",
+      "definition": "SELECT n.id,e.id AS edge_id,e.src AS parent_id,n.root_id AS owner_id,e.seq,\n n.props->'archetype'->>'key' AS key,\n (n.props->'archetype'->>'level')::integer AS level,\n n.arch_type AS node_type,(n.props->'archetype'->>'beds')::integer AS beds,\n (n.props->'archetype'->>'accepting')::boolean AS accepting\nFROM anchors e JOIN anchors n ON n.id=e.dst\nWHERE e.kind='EdgeAnchor' AND NOT e.undirected AND n.kind='NodeAnchor'\n AND n.arch_type='Ward' AND e.root_id=n.root_id AND e.arch_type='Subward'",
+      "source": "reproduction/visitweave-reformulator-suite-20261211/ports/deep/clinical_rounds/views.sql"
+    },
+    "vw_ext_clinical_rounds_hasroomchildren": {
+      "category": "combined",
+      "definition": "SELECT n.id,e.id AS edge_id,e.src AS parent_id,n.root_id AS owner_id,e.seq,\n n.props->'archetype'->>'key' AS key,\n (n.props->'archetype'->>'level')::integer AS level,\n n.arch_type AS node_type,(n.props->'archetype'->>'capacity')::integer AS capacity,\n (n.props->'archetype'->>'open')::boolean AS open\nFROM anchors e JOIN anchors n ON n.id=e.dst\nWHERE e.kind='EdgeAnchor' AND NOT e.undirected AND n.kind='NodeAnchor'\n AND n.arch_type='Room' AND e.root_id=n.root_id AND e.arch_type='HasRoom'",
+      "source": "reproduction/visitweave-reformulator-suite-20261211/ports/deep/clinical_rounds/views.sql"
+    },
+    "vw_ext_clinical_rounds_houseschildren": {
+      "category": "combined",
+      "definition": "SELECT n.id,e.id AS edge_id,e.src AS parent_id,n.root_id AS owner_id,e.seq,\n n.props->'archetype'->>'key' AS key,\n (n.props->'archetype'->>'level')::integer AS level,\n n.arch_type AS node_type,(n.props->'archetype'->>'acuity')::integer AS acuity,\n (n.props->'archetype'->>'admitted')::boolean AS admitted\nFROM anchors e JOIN anchors n ON n.id=e.dst\nWHERE e.kind='EdgeAnchor' AND NOT e.undirected AND n.kind='NodeAnchor'\n AND n.arch_type='Patient' AND e.root_id=n.root_id AND e.arch_type='Houses'",
+      "source": "reproduction/visitweave-reformulator-suite-20261211/ports/deep/clinical_rounds/views.sql"
+    },
+    "vw_ext_clinical_rounds_hastestchildren": {
+      "category": "combined",
+      "definition": "SELECT n.id,e.id AS edge_id,e.src AS parent_id,n.root_id AS owner_id,e.seq,\n n.props->'archetype'->>'key' AS key,\n (n.props->'archetype'->>'level')::integer AS level,\n n.arch_type AS node_type,(n.props->'archetype'->>'reading')::integer AS reading,\n (n.props->'archetype'->>'valid')::boolean AS valid\nFROM anchors e JOIN anchors n ON n.id=e.dst\nWHERE e.kind='EdgeAnchor' AND NOT e.undirected AND n.kind='NodeAnchor'\n AND n.arch_type='Test' AND e.root_id=n.root_id AND e.arch_type='HasTest'",
+      "source": "reproduction/visitweave-reformulator-suite-20261211/ports/deep/clinical_rounds/views.sql"
+    },
+    "vw_ext_curriculum_modules_rootchildren": {
+      "category": "combined",
+      "definition": "SELECT n.id,e.id AS edge_id,e.src AS parent_id,n.root_id AS owner_id,e.seq,\n n.props->'archetype'->>'key' AS key,\n (n.props->'archetype'->>'level')::integer AS level,\n n.arch_type AS node_type,(n.props->'archetype'->>'hours')::integer AS hours,\n (n.props->'archetype'->>'published')::boolean AS published\nFROM anchors e JOIN anchors n ON n.id=e.dst\nWHERE e.kind='EdgeAnchor' AND NOT e.undirected AND n.kind='NodeAnchor'\n AND n.arch_type='Module' AND e.root_id=n.root_id",
+      "source": "reproduction/visitweave-reformulator-suite-20261211/ports/deep/curriculum_modules/views.sql"
+    },
+    "vw_ext_curriculum_modules_submodulechildren": {
+      "category": "combined",
+      "definition": "SELECT n.id,e.id AS edge_id,e.src AS parent_id,n.root_id AS owner_id,e.seq,\n n.props->'archetype'->>'key' AS key,\n (n.props->'archetype'->>'level')::integer AS level,\n n.arch_type AS node_type,(n.props->'archetype'->>'hours')::integer AS hours,\n (n.props->'archetype'->>'published')::boolean AS published\nFROM anchors e JOIN anchors n ON n.id=e.dst\nWHERE e.kind='EdgeAnchor' AND NOT e.undirected AND n.kind='NodeAnchor'\n AND n.arch_type='Module' AND e.root_id=n.root_id AND e.arch_type='Submodule'",
+      "source": "reproduction/visitweave-reformulator-suite-20261211/ports/deep/curriculum_modules/views.sql"
+    },
+    "vw_ext_curriculum_modules_teacheschildren": {
+      "category": "combined",
+      "definition": "SELECT n.id,e.id AS edge_id,e.src AS parent_id,n.root_id AS owner_id,e.seq,\n n.props->'archetype'->>'key' AS key,\n (n.props->'archetype'->>'level')::integer AS level,\n n.arch_type AS node_type,(n.props->'archetype'->>'minutes')::integer AS minutes,\n (n.props->'archetype'->>'released')::boolean AS released\nFROM anchors e JOIN anchors n ON n.id=e.dst\nWHERE e.kind='EdgeAnchor' AND NOT e.undirected AND n.kind='NodeAnchor'\n AND n.arch_type='Lesson' AND e.root_id=n.root_id AND e.arch_type='Teaches'",
+      "source": "reproduction/visitweave-reformulator-suite-20261211/ports/deep/curriculum_modules/views.sql"
+    },
+    "vw_ext_curriculum_modules_practiceschildren": {
+      "category": "combined",
+      "definition": "SELECT n.id,e.id AS edge_id,e.src AS parent_id,n.root_id AS owner_id,e.seq,\n n.props->'archetype'->>'key' AS key,\n (n.props->'archetype'->>'level')::integer AS level,\n n.arch_type AS node_type,(n.props->'archetype'->>'points')::integer AS points,\n (n.props->'archetype'->>'enabled')::boolean AS enabled\nFROM anchors e JOIN anchors n ON n.id=e.dst\nWHERE e.kind='EdgeAnchor' AND NOT e.undirected AND n.kind='NodeAnchor'\n AND n.arch_type='Exercise' AND e.root_id=n.root_id AND e.arch_type='Practices'",
+      "source": "reproduction/visitweave-reformulator-suite-20261211/ports/deep/curriculum_modules/views.sql"
+    },
+    "vw_ext_energy_distribution_rootchildren": {
+      "category": "combined",
+      "definition": "SELECT n.id,e.id AS edge_id,e.src AS parent_id,n.root_id AS owner_id,e.seq,\n n.props->'archetype'->>'key' AS key,\n (n.props->'archetype'->>'level')::integer AS level,\n n.arch_type AS node_type,(n.props->'archetype'->>'capacity')::integer AS capacity,\n (n.props->'archetype'->>'energized')::boolean AS energized\nFROM anchors e JOIN anchors n ON n.id=e.dst\nWHERE e.kind='EdgeAnchor' AND NOT e.undirected AND n.kind='NodeAnchor'\n AND n.arch_type='Substation' AND e.root_id=n.root_id",
+      "source": "reproduction/visitweave-reformulator-suite-20261211/ports/deep/energy_distribution/views.sql"
+    },
+    "vw_ext_energy_distribution_feedslinechildren": {
+      "category": "combined",
+      "definition": "SELECT n.id,e.id AS edge_id,e.src AS parent_id,n.root_id AS owner_id,e.seq,\n n.props->'archetype'->>'key' AS key,\n (n.props->'archetype'->>'level')::integer AS level,\n n.arch_type AS node_type,(n.props->'archetype'->>'loss')::integer AS loss,\n (n.props->'archetype'->>'closed')::boolean AS closed\nFROM anchors e JOIN anchors n ON n.id=e.dst\nWHERE e.kind='EdgeAnchor' AND NOT e.undirected AND n.kind='NodeAnchor'\n AND n.arch_type='Feeder' AND e.root_id=n.root_id AND e.arch_type='FeedsLine'",
+      "source": "reproduction/visitweave-reformulator-suite-20261211/ports/deep/energy_distribution/views.sql"
+    },
+    "vw_ext_energy_distribution_supplieschildren": {
+      "category": "combined",
+      "definition": "SELECT n.id,e.id AS edge_id,e.src AS parent_id,n.root_id AS owner_id,e.seq,\n n.props->'archetype'->>'key' AS key,\n (n.props->'archetype'->>'level')::integer AS level,\n n.arch_type AS node_type,(n.props->'archetype'->>'capacity')::integer AS capacity,\n (n.props->'archetype'->>'energized')::boolean AS energized\nFROM anchors e JOIN anchors n ON n.id=e.dst\nWHERE e.kind='EdgeAnchor' AND NOT e.undirected AND n.kind='NodeAnchor'\n AND n.arch_type='Substation' AND e.root_id=n.root_id AND e.arch_type='Supplies'",
+      "source": "reproduction/visitweave-reformulator-suite-20261211/ports/deep/energy_distribution/views.sql"
+    },
+    "vw_ext_energy_distribution_measureschildren": {
+      "category": "combined",
+      "definition": "SELECT n.id,e.id AS edge_id,e.src AS parent_id,n.root_id AS owner_id,e.seq,\n n.props->'archetype'->>'key' AS key,\n (n.props->'archetype'->>'level')::integer AS level,\n n.arch_type AS node_type,(n.props->'archetype'->>'demand')::integer AS demand,\n (n.props->'archetype'->>'connected')::boolean AS connected\nFROM anchors e JOIN anchors n ON n.id=e.dst\nWHERE e.kind='EdgeAnchor' AND NOT e.undirected AND n.kind='NodeAnchor'\n AND n.arch_type='Meter' AND e.root_id=n.root_id AND e.arch_type='Measures'",
+      "source": "reproduction/visitweave-reformulator-suite-20261211/ports/deep/energy_distribution/views.sql"
+    },
+    "vw_ext_escalation_org_rootchildren": {
+      "category": "combined",
+      "definition": "SELECT n.id,e.id AS edge_id,e.src AS parent_id,n.root_id AS owner_id,e.seq,\n n.props->'archetype'->>'key' AS key,\n (n.props->'archetype'->>'level')::integer AS level,\n n.arch_type AS node_type,(n.props->'archetype'->>'allocation')::integer AS allocation,\n (n.props->'archetype'->>'approved')::boolean AS approved\nFROM anchors e JOIN anchors n ON n.id=e.dst\nWHERE e.kind='EdgeAnchor' AND NOT e.undirected AND n.kind='NodeAnchor'\n AND n.arch_type='Team' AND e.root_id=n.root_id",
+      "source": "reproduction/visitweave-reformulator-suite-20261211/ports/deep/escalation_org/views.sql"
+    },
+    "vw_ext_escalation_org_delegateschildren": {
+      "category": "combined",
+      "definition": "SELECT n.id,e.id AS edge_id,e.src AS parent_id,n.root_id AS owner_id,e.seq,\n n.props->'archetype'->>'key' AS key,\n (n.props->'archetype'->>'level')::integer AS level,\n n.arch_type AS node_type,(n.props->'archetype'->>'allocation')::integer AS allocation,\n (n.props->'archetype'->>'approved')::boolean AS approved\nFROM anchors e JOIN anchors n ON n.id=e.dst\nWHERE e.kind='EdgeAnchor' AND NOT e.undirected AND n.kind='NodeAnchor'\n AND n.arch_type='Team' AND e.root_id=n.root_id AND e.arch_type='Delegates'",
+      "source": "reproduction/visitweave-reformulator-suite-20261211/ports/deep/escalation_org/views.sql"
+    },
+    "vw_ext_escalation_org_employschildren": {
+      "category": "combined",
+      "definition": "SELECT n.id,e.id AS edge_id,e.src AS parent_id,n.root_id AS owner_id,e.seq,\n n.props->'archetype'->>'key' AS key,\n (n.props->'archetype'->>'level')::integer AS level,\n n.arch_type AS node_type,(n.props->'archetype'->>'salary')::integer AS salary,\n (n.props->'archetype'->>'employed')::boolean AS employed\nFROM anchors e JOIN anchors n ON n.id=e.dst\nWHERE e.kind='EdgeAnchor' AND NOT e.undirected AND n.kind='NodeAnchor'\n AND n.arch_type='Staff' AND e.root_id=n.root_id AND e.arch_type='Employs'",
+      "source": "reproduction/visitweave-reformulator-suite-20261211/ports/deep/escalation_org/views.sql"
+    },
+    "vw_ext_incident_causality_rootchildren": {
+      "category": "combined",
+      "definition": "SELECT n.id,e.id AS edge_id,e.src AS parent_id,n.root_id AS owner_id,e.seq,\n n.props->'archetype'->>'key' AS key,\n (n.props->'archetype'->>'level')::integer AS level,\n n.arch_type AS node_type,(n.props->'archetype'->>'severity')::integer AS severity,\n (n.props->'archetype'->>'active')::boolean AS active\nFROM anchors e JOIN anchors n ON n.id=e.dst\nWHERE e.kind='EdgeAnchor' AND NOT e.undirected AND n.kind='NodeAnchor'\n AND n.arch_type='Incident' AND e.root_id=n.root_id",
+      "source": "reproduction/visitweave-reformulator-suite-20261211/ports/deep/incident_causality/views.sql"
+    },
+    "vw_ext_incident_causality_requireschildren": {
+      "category": "combined",
+      "definition": "SELECT n.id,e.id AS edge_id,e.src AS parent_id,n.root_id AS owner_id,e.seq,\n n.props->'archetype'->>'key' AS key,\n (n.props->'archetype'->>'level')::integer AS level,\n n.arch_type AS node_type,(n.props->'archetype'->>'effort')::integer AS effort,\n (n.props->'archetype'->>'required')::boolean AS required\nFROM anchors e JOIN anchors n ON n.id=e.dst\nWHERE e.kind='EdgeAnchor' AND NOT e.undirected AND n.kind='NodeAnchor'\n AND n.arch_type='Task' AND e.root_id=n.root_id AND e.arch_type='Requires'",
+      "source": "reproduction/visitweave-reformulator-suite-20261211/ports/deep/incident_causality/views.sql"
+    },
+    "vw_ext_incident_causality_subtaskchildren": {
+      "category": "combined",
+      "definition": "SELECT n.id,e.id AS edge_id,e.src AS parent_id,n.root_id AS owner_id,e.seq,\n n.props->'archetype'->>'key' AS key,\n (n.props->'archetype'->>'level')::integer AS level,\n n.arch_type AS node_type,(n.props->'archetype'->>'effort')::integer AS effort,\n (n.props->'archetype'->>'required')::boolean AS required\nFROM anchors e JOIN anchors n ON n.id=e.dst\nWHERE e.kind='EdgeAnchor' AND NOT e.undirected AND n.kind='NodeAnchor'\n AND n.arch_type='Task' AND e.root_id=n.root_id AND e.arch_type='Subtask'",
+      "source": "reproduction/visitweave-reformulator-suite-20261211/ports/deep/incident_causality/views.sql"
+    },
+    "vw_ext_incident_causality_checkschildren": {
+      "category": "combined",
+      "definition": "SELECT n.id,e.id AS edge_id,e.src AS parent_id,n.root_id AS owner_id,e.seq,\n n.props->'archetype'->>'key' AS key,\n (n.props->'archetype'->>'level')::integer AS level,\n n.arch_type AS node_type,(n.props->'archetype'->>'failures')::integer AS failures,\n (n.props->'archetype'->>'applicable')::boolean AS applicable\nFROM anchors e JOIN anchors n ON n.id=e.dst\nWHERE e.kind='EdgeAnchor' AND NOT e.undirected AND n.kind='NodeAnchor'\n AND n.arch_type='Checkpoint' AND e.root_id=n.root_id AND e.arch_type='Checks'",
+      "source": "reproduction/visitweave-reformulator-suite-20261211/ports/deep/incident_causality/views.sql"
+    },
+    "vw_ext_incident_causality_recordschildren": {
+      "category": "combined",
+      "definition": "SELECT n.id,e.id AS edge_id,e.src AS parent_id,n.root_id AS owner_id,e.seq,\n n.props->'archetype'->>'key' AS key,\n (n.props->'archetype'->>'level')::integer AS level,\n n.arch_type AS node_type,(n.props->'archetype'->>'minutes')::integer AS minutes,\n (n.props->'archetype'->>'confirmed')::boolean AS confirmed\nFROM anchors e JOIN anchors n ON n.id=e.dst\nWHERE e.kind='EdgeAnchor' AND NOT e.undirected AND n.kind='NodeAnchor'\n AND n.arch_type='Event' AND e.root_id=n.root_id AND e.arch_type='Records'",
+      "source": "reproduction/visitweave-reformulator-suite-20261211/ports/deep/incident_causality/views.sql"
+    },
+    "vw_ext_incident_causality_correctivechildren": {
+      "category": "combined",
+      "definition": "SELECT n.id,e.id AS edge_id,e.src AS parent_id,n.root_id AS owner_id,e.seq,\n n.props->'archetype'->>'key' AS key,\n (n.props->'archetype'->>'level')::integer AS level,\n n.arch_type AS node_type,(n.props->'archetype'->>'effort')::integer AS effort,\n (n.props->'archetype'->>'required')::boolean AS required\nFROM anchors e JOIN anchors n ON n.id=e.dst\nWHERE e.kind='EdgeAnchor' AND NOT e.undirected AND n.kind='NodeAnchor'\n AND n.arch_type='Task' AND e.root_id=n.root_id AND e.arch_type='Corrective'",
+      "source": "reproduction/visitweave-reformulator-suite-20261211/ports/deep/incident_causality/views.sql"
+    },
+    "vw_ext_legal_evidence_rootchildren": {
+      "category": "combined",
+      "definition": "SELECT n.id,e.id AS edge_id,e.src AS parent_id,n.root_id AS owner_id,e.seq,\n n.props->'archetype'->>'key' AS key,\n (n.props->'archetype'->>'level')::integer AS level,\n n.arch_type AS node_type,(n.props->'archetype'->>'disputed')::integer AS disputed,\n (n.props->'archetype'->>'open')::boolean AS open\nFROM anchors e JOIN anchors n ON n.id=e.dst\nWHERE e.kind='EdgeAnchor' AND NOT e.undirected AND n.kind='NodeAnchor'\n AND n.arch_type='Case' AND e.root_id=n.root_id",
+      "source": "reproduction/visitweave-reformulator-suite-20261211/ports/deep/legal_evidence/views.sql"
+    },
+    "vw_ext_legal_evidence_scheduleschildren": {
+      "category": "combined",
+      "definition": "SELECT n.id,e.id AS edge_id,e.src AS parent_id,n.root_id AS owner_id,e.seq,\n n.props->'archetype'->>'key' AS key,\n (n.props->'archetype'->>'level')::integer AS level,\n n.arch_type AS node_type,(n.props->'archetype'->>'minutes')::integer AS minutes,\n (n.props->'archetype'->>'held')::boolean AS held\nFROM anchors e JOIN anchors n ON n.id=e.dst\nWHERE e.kind='EdgeAnchor' AND NOT e.undirected AND n.kind='NodeAnchor'\n AND n.arch_type='Hearing' AND e.root_id=n.root_id AND e.arch_type='Schedules'",
+      "source": "reproduction/visitweave-reformulator-suite-20261211/ports/deep/legal_evidence/views.sql"
+    },
+    "vw_ext_legal_evidence_presentschildren": {
+      "category": "combined",
+      "definition": "SELECT n.id,e.id AS edge_id,e.src AS parent_id,n.root_id AS owner_id,e.seq,\n n.props->'archetype'->>'key' AS key,\n (n.props->'archetype'->>'level')::integer AS level,\n n.arch_type AS node_type,(n.props->'archetype'->>'weight')::integer AS weight,\n (n.props->'archetype'->>'admissible')::boolean AS admissible\nFROM anchors e JOIN anchors n ON n.id=e.dst\nWHERE e.kind='EdgeAnchor' AND NOT e.undirected AND n.kind='NodeAnchor'\n AND n.arch_type='Exhibit' AND e.root_id=n.root_id AND e.arch_type='Presents'",
+      "source": "reproduction/visitweave-reformulator-suite-20261211/ports/deep/legal_evidence/views.sql"
+    },
+    "vw_ext_legal_evidence_supportedbychildren": {
+      "category": "combined",
+      "definition": "SELECT n.id,e.id AS edge_id,e.src AS parent_id,n.root_id AS owner_id,e.seq,\n n.props->'archetype'->>'key' AS key,\n (n.props->'archetype'->>'level')::integer AS level,\n n.arch_type AS node_type,(n.props->'archetype'->>'authority')::integer AS authority,\n (n.props->'archetype'->>'accepted')::boolean AS accepted\nFROM anchors e JOIN anchors n ON n.id=e.dst\nWHERE e.kind='EdgeAnchor' AND NOT e.undirected AND n.kind='NodeAnchor'\n AND n.arch_type='Citation' AND e.root_id=n.root_id AND e.arch_type='SupportedBy'",
+      "source": "reproduction/visitweave-reformulator-suite-20261211/ports/deep/legal_evidence/views.sql"
+    },
+    "vw_ext_legal_evidence_citescasechildren": {
+      "category": "combined",
+      "definition": "SELECT n.id,e.id AS edge_id,e.src AS parent_id,n.root_id AS owner_id,e.seq,\n n.props->'archetype'->>'key' AS key,\n (n.props->'archetype'->>'level')::integer AS level,\n n.arch_type AS node_type,(n.props->'archetype'->>'disputed')::integer AS disputed,\n (n.props->'archetype'->>'open')::boolean AS open\nFROM anchors e JOIN anchors n ON n.id=e.dst\nWHERE e.kind='EdgeAnchor' AND NOT e.undirected AND n.kind='NodeAnchor'\n AND n.arch_type='Case' AND e.root_id=n.root_id AND e.arch_type='CitesCase'",
+      "source": "reproduction/visitweave-reformulator-suite-20261211/ports/deep/legal_evidence/views.sql"
+    },
+    "vw_ext_network_faults_rootchildren": {
+      "category": "combined",
+      "definition": "SELECT n.id,e.id AS edge_id,e.src AS parent_id,n.root_id AS owner_id,e.seq,\n n.props->'archetype'->>'key' AS key,\n (n.props->'archetype'->>'level')::integer AS level,\n n.arch_type AS node_type,(n.props->'archetype'->>'power')::integer AS power,\n (n.props->'archetype'->>'online')::boolean AS online\nFROM anchors e JOIN anchors n ON n.id=e.dst\nWHERE e.kind='EdgeAnchor' AND NOT e.undirected AND n.kind='NodeAnchor'\n AND n.arch_type='Site' AND e.root_id=n.root_id",
+      "source": "reproduction/visitweave-reformulator-suite-20261211/ports/deep/network_faults/views.sql"
+    },
+    "vw_ext_network_faults_hasrackchildren": {
+      "category": "combined",
+      "definition": "SELECT n.id,e.id AS edge_id,e.src AS parent_id,n.root_id AS owner_id,e.seq,\n n.props->'archetype'->>'key' AS key,\n (n.props->'archetype'->>'level')::integer AS level,\n n.arch_type AS node_type,(n.props->'archetype'->>'load')::integer AS load,\n (n.props->'archetype'->>'powered')::boolean AS powered\nFROM anchors e JOIN anchors n ON n.id=e.dst\nWHERE e.kind='EdgeAnchor' AND NOT e.undirected AND n.kind='NodeAnchor'\n AND n.arch_type='Rack' AND e.root_id=n.root_id AND e.arch_type='HasRack'",
+      "source": "reproduction/visitweave-reformulator-suite-20261211/ports/deep/network_faults/views.sql"
+    },
+    "vw_ext_network_faults_hasdevicechildren": {
+      "category": "combined",
+      "definition": "SELECT n.id,e.id AS edge_id,e.src AS parent_id,n.root_id AS owner_id,e.seq,\n n.props->'archetype'->>'key' AS key,\n (n.props->'archetype'->>'level')::integer AS level,\n n.arch_type AS node_type,(n.props->'archetype'->>'risk')::integer AS risk,\n (n.props->'archetype'->>'online')::boolean AS online\nFROM anchors e JOIN anchors n ON n.id=e.dst\nWHERE e.kind='EdgeAnchor' AND NOT e.undirected AND n.kind='NodeAnchor'\n AND n.arch_type='Device' AND e.root_id=n.root_id AND e.arch_type='HasDevice'",
+      "source": "reproduction/visitweave-reformulator-suite-20261211/ports/deep/network_faults/views.sql"
+    },
+    "vw_ext_network_faults_uplinkchildren": {
+      "category": "combined",
+      "definition": "SELECT n.id,e.id AS edge_id,e.src AS parent_id,n.root_id AS owner_id,e.seq,\n n.props->'archetype'->>'key' AS key,\n (n.props->'archetype'->>'level')::integer AS level,\n n.arch_type AS node_type,(n.props->'archetype'->>'latency')::integer AS latency,\n (n.props->'archetype'->>'up')::boolean AS up\nFROM anchors e JOIN anchors n ON n.id=e.dst\nWHERE e.kind='EdgeAnchor' AND NOT e.undirected AND n.kind='NodeAnchor'\n AND n.arch_type='Link' AND e.root_id=n.root_id AND e.arch_type='Uplink'",
+      "source": "reproduction/visitweave-reformulator-suite-20261211/ports/deep/network_faults/views.sql"
+    },
+    "vw_ext_network_faults_reacheschildren": {
+      "category": "combined",
+      "definition": "SELECT n.id,e.id AS edge_id,e.src AS parent_id,n.root_id AS owner_id,e.seq,\n n.props->'archetype'->>'key' AS key,\n (n.props->'archetype'->>'level')::integer AS level,\n n.arch_type AS node_type,(n.props->'archetype'->>'power')::integer AS power,\n (n.props->'archetype'->>'online')::boolean AS online\nFROM anchors e JOIN anchors n ON n.id=e.dst\nWHERE e.kind='EdgeAnchor' AND NOT e.undirected AND n.kind='NodeAnchor'\n AND n.arch_type='Site' AND e.root_id=n.root_id AND e.arch_type='Reaches'",
+      "source": "reproduction/visitweave-reformulator-suite-20261211/ports/deep/network_faults/views.sql"
+    },
+    "vw_ext_supply_provenance_rootchildren": {
+      "category": "combined",
+      "definition": "SELECT n.id,e.id AS edge_id,e.src AS parent_id,n.root_id AS owner_id,e.seq,\n n.props->'archetype'->>'key' AS key,\n (n.props->'archetype'->>'level')::integer AS level,\n n.arch_type AS node_type,(n.props->'archetype'->>'units')::integer AS units,\n (n.props->'archetype'->>'released')::boolean AS released\nFROM anchors e JOIN anchors n ON n.id=e.dst\nWHERE e.kind='EdgeAnchor' AND NOT e.undirected AND n.kind='NodeAnchor'\n AND n.arch_type='Batch' AND e.root_id=n.root_id",
+      "source": "reproduction/visitweave-reformulator-suite-20261211/ports/deep/supply_provenance/views.sql"
+    },
+    "vw_ext_supply_provenance_producedbychildren": {
+      "category": "combined",
+      "definition": "SELECT n.id,e.id AS edge_id,e.src AS parent_id,n.root_id AS owner_id,e.seq,\n n.props->'archetype'->>'key' AS key,\n (n.props->'archetype'->>'level')::integer AS level,\n n.arch_type AS node_type,(n.props->'archetype'->>'energy')::integer AS energy,\n (n.props->'archetype'->>'approved')::boolean AS approved\nFROM anchors e JOIN anchors n ON n.id=e.dst\nWHERE e.kind='EdgeAnchor' AND NOT e.undirected AND n.kind='NodeAnchor'\n AND n.arch_type='Process' AND e.root_id=n.root_id AND e.arch_type='ProducedBy'",
+      "source": "reproduction/visitweave-reformulator-suite-20261211/ports/deep/supply_provenance/views.sql"
+    },
+    "vw_ext_supply_provenance_certifiedbychildren": {
+      "category": "combined",
+      "definition": "SELECT n.id,e.id AS edge_id,e.src AS parent_id,n.root_id AS owner_id,e.seq,\n n.props->'archetype'->>'key' AS key,\n (n.props->'archetype'->>'level')::integer AS level,\n n.arch_type AS node_type,(n.props->'archetype'->>'score')::integer AS score,\n (n.props->'archetype'->>'valid')::boolean AS valid\nFROM anchors e JOIN anchors n ON n.id=e.dst\nWHERE e.kind='EdgeAnchor' AND NOT e.undirected AND n.kind='NodeAnchor'\n AND n.arch_type='Certificate' AND e.root_id=n.root_id AND e.arch_type='CertifiedBy'",
+      "source": "reproduction/visitweave-reformulator-suite-20261211/ports/deep/supply_provenance/views.sql"
+    },
+    "vw_ext_supply_provenance_usesinputchildren": {
+      "category": "combined",
+      "definition": "SELECT n.id,e.id AS edge_id,e.src AS parent_id,n.root_id AS owner_id,e.seq,\n n.props->'archetype'->>'key' AS key,\n (n.props->'archetype'->>'level')::integer AS level,\n n.arch_type AS node_type,(n.props->'archetype'->>'volume')::integer AS volume,\n (n.props->'archetype'->>'usable')::boolean AS usable\nFROM anchors e JOIN anchors n ON n.id=e.dst\nWHERE e.kind='EdgeAnchor' AND NOT e.undirected AND n.kind='NodeAnchor'\n AND n.arch_type='Input' AND e.root_id=n.root_id AND e.arch_type='UsesInput'",
+      "source": "reproduction/visitweave-reformulator-suite-20261211/ports/deep/supply_provenance/views.sql"
+    },
+    "vw_ext_supply_provenance_frombatchchildren": {
+      "category": "combined",
+      "definition": "SELECT n.id,e.id AS edge_id,e.src AS parent_id,n.root_id AS owner_id,e.seq,\n n.props->'archetype'->>'key' AS key,\n (n.props->'archetype'->>'level')::integer AS level,\n n.arch_type AS node_type,(n.props->'archetype'->>'units')::integer AS units,\n (n.props->'archetype'->>'released')::boolean AS released\nFROM anchors e JOIN anchors n ON n.id=e.dst\nWHERE e.kind='EdgeAnchor' AND NOT e.undirected AND n.kind='NodeAnchor'\n AND n.arch_type='Batch' AND e.root_id=n.root_id AND e.arch_type='FromBatch'",
+      "source": "reproduction/visitweave-reformulator-suite-20261211/ports/deep/supply_provenance/views.sql"
+    },
+    "vw_ext_watershed_reaches_rootchildren": {
+      "category": "combined",
+      "definition": "SELECT n.id,e.id AS edge_id,e.src AS parent_id,n.root_id AS owner_id,e.seq,\n n.props->'archetype'->>'key' AS key,\n (n.props->'archetype'->>'level')::integer AS level,\n n.arch_type AS node_type,(n.props->'archetype'->>'flow')::integer AS flow,\n (n.props->'archetype'->>'open')::boolean AS open\nFROM anchors e JOIN anchors n ON n.id=e.dst\nWHERE e.kind='EdgeAnchor' AND NOT e.undirected AND n.kind='NodeAnchor'\n AND n.arch_type='Reach' AND e.root_id=n.root_id",
+      "source": "reproduction/visitweave-reformulator-suite-20261211/ports/deep/watershed_reaches/views.sql"
+    },
+    "vw_ext_watershed_reaches_feedschildren": {
+      "category": "combined",
+      "definition": "SELECT n.id,e.id AS edge_id,e.src AS parent_id,n.root_id AS owner_id,e.seq,\n n.props->'archetype'->>'key' AS key,\n (n.props->'archetype'->>'level')::integer AS level,\n n.arch_type AS node_type,(n.props->'archetype'->>'flow')::integer AS flow,\n (n.props->'archetype'->>'open')::boolean AS open\nFROM anchors e JOIN anchors n ON n.id=e.dst\nWHERE e.kind='EdgeAnchor' AND NOT e.undirected AND n.kind='NodeAnchor'\n AND n.arch_type='Reach' AND e.root_id=n.root_id AND e.arch_type='Feeds'",
+      "source": "reproduction/visitweave-reformulator-suite-20261211/ports/deep/watershed_reaches/views.sql"
+    },
+    "vw_holding": {
+      "category": "combined",
+      "definition": "SELECT h.id, e.src AS account_id, e.seq, e.id AS edge_id,\n (h.props->'archetype'->>'holding_id')::integer AS holding_id,\n (h.props->'archetype'->>'quantity')::integer AS quantity,\n (h.props->'archetype'->>'purchase_price_cents')::integer AS purchase_price_cents,\n h.props->'archetype'->>'purchase_date' AS purchase_date,\n h.props->'archetype'->>'quote_symbol' AS quote_symbol\nFROM anchors e JOIN anchors h ON h.id=e.dst\nWHERE e.kind='EdgeAnchor' AND e.arch_type='OwnsHolding' AND NOT e.undirected\n AND h.kind='NodeAnchor' AND h.arch_type='Holding'\n AND e.root_id=h.root_id AND e.src=h.root_id",
+      "source": "/home/baichuan/jaseci/reproduction/visitweave-reformulator-20261211/views.sql",
+      "source_sha256": "9316d845a3eb7790314c64e2895742a6bf0a49e3d67058aa67d15ac141e81434"
+    },
+    "vw_quote_for_holding": {
+      "category": "combined",
+      "definition": "SELECT e.id AS edge_id, e.src AS holding_id, q.root_id AS owner_id, q.id AS quote_id,\n q.props->'archetype'->>'symbol' AS symbol,\n q.props->'archetype'->>'company_name' AS company_name,\n (q.props->'archetype'->>'price_cents')::integer AS price_cents,\n (q.props->'archetype'->>'open_cents')::integer AS open_cents,\n (q.props->'archetype'->>'low_cents')::integer AS low_cents,\n (q.props->'archetype'->>'high_cents')::integer AS high_cents,\n (q.props->'archetype'->>'change_cents')::integer AS change_cents,\n (q.props->'archetype'->>'volume')::integer AS volume\nFROM anchors e JOIN anchors q ON q.id=e.dst\nWHERE e.kind='EdgeAnchor' AND e.arch_type='QuotedBy' AND NOT e.undirected\n AND q.kind='NodeAnchor' AND q.arch_type='Quote' AND e.root_id=q.root_id",
+      "source": "/home/baichuan/jaseci/reproduction/visitweave-reformulator-20261211/views.sql",
+      "source_sha256": "9316d845a3eb7790314c64e2895742a6bf0a49e3d67058aa67d15ac141e81434"
+    },
+    "vw_folder": {
+      "category": "payload",
+      "definition": "SELECT f.id,f.root_id AS owner_id,\n f.props->'archetype'->>'name' AS name,\n f.props->'archetype'->>'created_at' AS created_at,\n f.props->'archetype'->>'updated_at' AS updated_at,\n (f.props->'archetype'->>'trashed')::boolean AS trashed\nFROM anchors f WHERE f.kind='NodeAnchor' AND f.arch_type='Folder'",
+      "source": "/home/baichuan/jaseci/reproduction/visitweave-reformulator-20261211/views.sql",
+      "source_sha256": "9316d845a3eb7790314c64e2895742a6bf0a49e3d67058aa67d15ac141e81434"
+    },
+    "vw_child_folder": {
+      "category": "combined",
+      "definition": "SELECT e.id AS edge_id,e.src AS parent_id,f.owner_id,f.id,e.seq,\n f.name,f.created_at,f.updated_at,f.trashed\nFROM anchors e JOIN vw_folder f ON f.id=e.dst\nWHERE e.kind='EdgeAnchor' AND e.arch_type='Contains' AND NOT e.undirected\n AND e.root_id=f.owner_id",
+      "source": "/home/baichuan/jaseci/reproduction/visitweave-reformulator-20261211/views.sql",
+      "source_sha256": "9316d845a3eb7790314c64e2895742a6bf0a49e3d67058aa67d15ac141e81434"
+    },
+    "vw_atlas_dataset": {
+      "category": "payload",
+      "reason": "Root dataset lookup returns node identity and business fields from one NodeAnchor; it does not discover a relationship endpoint.",
+      "definition": "CREATE VIEW vw_atlas_dataset AS\nSELECT n.id, n.root_id AS owner_id,\n n.props->'archetype'->>'key' AS key, n.props->'archetype'->>'guid' AS guid,\n n.props->'archetype'->>'type_name' AS type_name, n.props->'archetype'->>'name' AS name,\n n.props->'archetype'->>'qualified_name' AS qualified_name, n.props->'archetype'->>'status' AS status\nFROM anchors n WHERE n.kind='NodeAnchor' AND n.arch_type='AtlasDataset' AND n.arch_module='server';",
+      "source": "/home/baichuan/jaseci/reproduction/visitweave-cyclic-external-20261213/port-dfs/views.sql",
+      "source_sha256": "f55fe6aaf29e9e1873425b23d8fa85dafabdf72d863f526308f8fe86decf368f"
+    },
+    "vw_atlas_input": {
+      "category": "combined",
+      "reason": "Incoming ProcessInput relationship discovery returns edge identity/properties plus discovered process identity and business payload in the same row.",
+      "definition": "CREATE VIEW vw_atlas_input AS\nSELECT n.id, n.root_id AS owner_id, e.id AS edge_id, e.dst AS parent_id, e.seq,\n e.props->'archetype'->>'guid' AS relationship_guid,\n e.props->'archetype'->>'process_guid' AS process_guid,\n e.props->'archetype'->>'dataset_guid' AS dataset_guid,\n n.props->'archetype'->>'key' AS key, n.props->'archetype'->>'guid' AS guid,\n n.props->'archetype'->>'type_name' AS type_name, n.props->'archetype'->>'name' AS name,\n n.props->'archetype'->>'qualified_name' AS qualified_name, n.props->'archetype'->>'status' AS status\nFROM anchors e JOIN anchors n ON n.id=e.src JOIN anchors d ON d.id=e.dst\nWHERE e.kind='EdgeAnchor' AND e.arch_type='AtlasProcessInput' AND e.arch_module='server'\n AND NOT e.undirected AND n.kind='NodeAnchor' AND n.arch_type='AtlasProcess' AND n.arch_module='server'\n AND d.kind='NodeAnchor' AND d.arch_type='AtlasDataset' AND d.arch_module='server'\n AND e.root_id=n.root_id AND d.root_id=n.root_id;",
+      "source": "/home/baichuan/jaseci/reproduction/visitweave-cyclic-external-20261213/port-dfs/views.sql",
+      "source_sha256": "f55fe6aaf29e9e1873425b23d8fa85dafabdf72d863f526308f8fe86decf368f"
+    },
+    "vw_atlas_output": {
+      "category": "combined",
+      "reason": "Outgoing ProcessOutput relationship discovery returns edge identity/properties plus discovered dataset identity and business payload in the same row.",
+      "definition": "CREATE VIEW vw_atlas_output AS\nSELECT n.id, n.root_id AS owner_id, e.id AS edge_id, e.src AS parent_id, e.seq,\n e.props->'archetype'->>'guid' AS relationship_guid,\n e.props->'archetype'->>'process_guid' AS process_guid,\n e.props->'archetype'->>'dataset_guid' AS dataset_guid,\n n.props->'archetype'->>'key' AS key, n.props->'archetype'->>'guid' AS guid,\n n.props->'archetype'->>'type_name' AS type_name, n.props->'archetype'->>'name' AS name,\n n.props->'archetype'->>'qualified_name' AS qualified_name, n.props->'archetype'->>'status' AS status\nFROM anchors e JOIN anchors n ON n.id=e.dst JOIN anchors p ON p.id=e.src\nWHERE e.kind='EdgeAnchor' AND e.arch_type='AtlasProcessOutput' AND e.arch_module='server'\n AND NOT e.undirected AND n.kind='NodeAnchor' AND n.arch_type='AtlasDataset' AND n.arch_module='server'\n AND p.kind='NodeAnchor' AND p.arch_type='AtlasProcess' AND p.arch_module='server'\n AND e.root_id=n.root_id AND p.root_id=n.root_id;",
+      "source": "/home/baichuan/jaseci/reproduction/visitweave-cyclic-external-20261213/port-dfs/views.sql",
+      "source_sha256": "f55fe6aaf29e9e1873425b23d8fa85dafabdf72d863f526308f8fe86decf368f"
+    }
+  },
+  "sources": [
+    {
+      "path": "reproduction/visitweave-reformulator-suite-20261211/ports/openmrs_concept_set/views.sql",
+      "sha256": "039bc19da3eb8723efc1a5ee633d0721f2faee1f5bd438c828a2230736ddea60"
+    },
+    {
+      "path": "reproduction/visitweave-reformulator-suite-20261211/ports/erpnext_cost_rollup/views.sql",
+      "sha256": "e766950b55eb2b4fa983189d9b2fe4acc6a1a96b66be12ae9a8d85b9593f2f8b"
+    },
+    {
+      "path": "reproduction/visitweave-reformulator-suite-20261211/ports/keycloak_attribute_inheritance/views.sql",
+      "sha256": "27a1d8c3d452c65c6e39b113bd1e088204b39388a92cdbc4918cf2f09d5d80eb"
+    },
+    {
+      "path": "reproduction/visitweave-reformulator-suite-20261211/ports/openfga_check/views.sql",
+      "sha256": "2bf297839c7f1aef27c567b74b5275d180c96eb09f58f2983d27936d1c13f9dd"
+    },
+    {
+      "path": "reproduction/visitweave-reformulator-suite-20261211/ports/deep/assembly_bom/views.sql",
+      "sha256": "92e0d4a8da2e55cc99f994bdb28869a88b8c998b16b2bc5398826b1dbbbd8fd0"
+    },
+    {
+      "path": "reproduction/visitweave-reformulator-suite-20261211/ports/deep/clinical_rounds/views.sql",
+      "sha256": "8042c0cdcfe1cb9e9503a99e5f660ca427908339b9ad68d9885afd57b469d21e"
+    },
+    {
+      "path": "reproduction/visitweave-reformulator-suite-20261211/ports/deep/curriculum_modules/views.sql",
+      "sha256": "f33d25352072b5c1dd83736a82f1ef95b61f7685f91f7a4c34784dedec140f70"
+    },
+    {
+      "path": "reproduction/visitweave-reformulator-suite-20261211/ports/deep/energy_distribution/views.sql",
+      "sha256": "32976b0b9cf66d53233034f37814567d70115159a46436a2f8a36c35587ea2e9"
+    },
+    {
+      "path": "reproduction/visitweave-reformulator-suite-20261211/ports/deep/escalation_org/views.sql",
+      "sha256": "0a0d309c44f33529b5aa65e47986bccf997fae608dfea6ef0995ff946c61b211"
+    },
+    {
+      "path": "reproduction/visitweave-reformulator-suite-20261211/ports/deep/incident_causality/views.sql",
+      "sha256": "c8a9f2fe4ad2254efb6eff65bf1f960fdc6d5e59c22a3eacc540324c8d45fa03"
+    },
+    {
+      "path": "reproduction/visitweave-reformulator-suite-20261211/ports/deep/legal_evidence/views.sql",
+      "sha256": "1e93d7d4f953e28e16a8c452e25b7f58d08ee84a2fd6a3533a984317f088979d"
+    },
+    {
+      "path": "reproduction/visitweave-reformulator-suite-20261211/ports/deep/network_faults/views.sql",
+      "sha256": "4c2605dffae6a053a83bce0c8ed5b457f2ee27c5454287569a93de0f54423007"
+    },
+    {
+      "path": "reproduction/visitweave-reformulator-suite-20261211/ports/deep/supply_provenance/views.sql",
+      "sha256": "2f88227c5eb6b3146bc607a78e3fa55efd342a5e15e026cc37bffa38ae816d83"
+    },
+    {
+      "path": "reproduction/visitweave-reformulator-suite-20261211/ports/deep/watershed_reaches/views.sql",
+      "sha256": "ca6c1124614a22de0aff773e8b274b104bb42f3f0cf7ff2da20380bc6046325d"
+    }
+  ],
+  "composition_source": {
+    "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-openfga-cache-matched-20261212/postprocess/view-semantics.json",
+    "sha256": "78cbffbf3686fe589a46f0befaa447fb83a4b90fe1fe84f89e4cb3f086fdda61"
+  },
+  "composition_sources": [
+    {
+      "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-four-figures-20261212/exchanges/composed-v3/view-semantics.json",
+      "sha256": "a5f975ea5fdf2943fc00ea107c16b728c2353dfd9fc0872d4e96f5e2be3d253e"
+    },
+    {
+      "path": "/home/baichuan/jaseci/reproduction/visitweave-cyclic-external-20261213/views-dfs-reviewed.json",
+      "sha256": "4220751cfcf18e34be64f58bececa06b07f52ec29ed4437787df2a42048b802b"
+    }
+  ]
+}

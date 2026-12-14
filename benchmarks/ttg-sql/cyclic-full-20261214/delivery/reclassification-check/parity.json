@@ -1,0 +1,31 @@
+{
+  "passed": true,
+  "measured_groups": 75,
+  "na_groups": 10,
+  "all_measured_numeric_fields_exact": [
+    "id",
+    "payload",
+    "combined",
+    "control",
+    "ready_messages",
+    "minimum",
+    "maximum",
+    "process_totals",
+    "n_processes"
+  ],
+  "unknown_sql": 0,
+  "canonical": {
+    "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/delivery-v1/evidence/current-database-exchanges.json",
+    "sha256": "fbb551b495e99441e31f771cf4f5e9e137bbd3db53e718d05613ff16703c81b3"
+  },
+  "automatic_reclassification": {
+    "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/delivery-v1/reclassification-check/summary.json",
+    "sha256": "70dc9aa3624efeb95b442f27ecbff855427b5d51d8d56451f9f566c1cfcc5030"
+  },
+  "script": {
+    "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/delivery-v1/scripts/plot_database_exchanges.py",
+    "sha256": "086f213af31c7c16852383a5eb270fbdc5a8f32c5f98d8db7e3ef79bed0ac3cb"
+  },
+  "actual_exit_code": 0,
+  "na_note": "The standalone classifier generic no_valid_transformation is supplemented by canonical semantic_invalid evidence; plotting loads canonical statuses. No missing/invalid bar treated as zero."
+}

@@ -1,0 +1,38 @@
+[
+  {
+    "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-plan-v1/supplement-plan-v1-supplement/native/prediction/openmrs_concept_set/prediction-r0-compact.json",
+    "sha256": "21477919b0de6266d2bb79c09d90f3a71cd4a6bda2577c32cc109d84f65f4246"
+  },
+  {
+    "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-plan-v1/supplement-plan-v1-supplement/native/prediction/openmrs_concept_set/prediction-r1-compact.json",
+    "sha256": "3f4ab382ae4cced78e055fdc29dc2773a4710a16e42b34014097d1e2b10720e0"
+  },
+  {
+    "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-plan-v1/supplement-plan-v1-supplement/native/prediction/openmrs_concept_set/prediction-r2-compact.json",
+    "sha256": "92c09f6d5d7284da74184eade535d28708736894afacd139dcf00157963c2d4c"
+  },
+  {
+    "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-plan-v1/supplement-plan-v1-supplement/native/prediction/keycloak_attribute_inheritance/prediction-r0-compact.json",
+    "sha256": "dff6fd256eb8200e7574c87c14a6ea1fde1772677601a7d1063a650bc66e35cf"
+  },
+  {
+    "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-plan-v1/supplement-plan-v1-supplement/native/prediction/keycloak_attribute_inheritance/prediction-r1-compact.json",
+    "sha256": "34b920965aad82366ed5581e99e8329810a9aea25ce8e28839ebd2778dfd4d7e"
+  },
+  {
+    "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-plan-v1/supplement-plan-v1-supplement/native/prediction/keycloak_attribute_inheritance/prediction-r2-compact.json",
+    "sha256": "b80e7e415a0a86c17be0a173f807a8d14d8028763111dfa138360737a06ce626"
+  },
+  {
+    "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-plan-v1/supplement-plan-v1-supplement/native/prediction/openfga_check/prediction-r0-compact.json",
+    "sha256": "846b9e57626182624e4c38c13eb2c272048e9e2f94d34a46b05cf681f21a2194"
+  },
+  {
+    "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-plan-v1/supplement-plan-v1-supplement/native/prediction/openfga_check/prediction-r1-compact.json",
+    "sha256": "f8181612d9d5dfe87a33cff974d84dcb0a062526ee6e010bc83d40797e487362"
+  },
+  {
+    "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-plan-v1/supplement-plan-v1-supplement/native/prediction/openfga_check/prediction-r2-compact.json",
+    "sha256": "2fd37d42e26190219e0c471568b0ea8efe55494ef08577ba5744e1a52c19ef7a"
+  }
+]

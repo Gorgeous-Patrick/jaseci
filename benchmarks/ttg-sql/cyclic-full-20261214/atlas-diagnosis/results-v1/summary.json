@@ -1,0 +1,649 @@
+{
+  "scope": "Saved main evaluation only; 9 independent processes, 72 workflows, 216 HTTP",
+  "modes": [
+    {
+      "mode": "off",
+      "n_processes": 3,
+      "http_process_means_ms": [
+        734.92367075,
+        750.415462375,
+        744.233307125
+      ],
+      "http_ms": 743.1908134166666,
+      "single_api_wall_ms": 575.7939384583334,
+      "outside_api_residual_ms": 167.3968749583333,
+      "post_response_drain_control_ms": 7.949317458333333,
+      "sql_sent": 611.0,
+      "ready_cycles": 611.0,
+      "native_declines": 0.0,
+      "enqueued": 0.0,
+      "snapshot_exports": 0.0,
+      "published_paths": 0.0,
+      "block_wait_count": 0.0,
+      "worker_errors": 0.0,
+      "percent_vs_off": 0.0
+    },
+    {
+      "mode": "base",
+      "n_processes": 3,
+      "http_process_means_ms": [
+        772.258154375,
+        806.3728086250001,
+        748.932382625
+      ],
+      "http_ms": 775.8544485416667,
+      "single_api_wall_ms": 576.8968886666667,
+      "outside_api_residual_ms": 198.95755987500002,
+      "post_response_drain_control_ms": 8.115384083333334,
+      "sql_sent": 611.0,
+      "ready_cycles": 611.0,
+      "native_declines": 426.0,
+      "enqueued": 0.0,
+      "snapshot_exports": 0.0,
+      "published_paths": 0.0,
+      "block_wait_count": 0.0,
+      "worker_errors": 0.0,
+      "percent_vs_off": 4.395053670649629
+    },
+    {
+      "mode": "adaptive",
+      "n_processes": 3,
+      "http_process_means_ms": [
+        783.89681725,
+        784.50717275,
+        801.282086
+      ],
+      "http_ms": 789.8953586666667,
+      "single_api_wall_ms": 590.998291125,
+      "outside_api_residual_ms": 198.8970675416667,
+      "post_response_drain_control_ms": 8.131660041666667,
+      "sql_sent": 611.0,
+      "ready_cycles": 611.0,
+      "native_declines": 426.0,
+      "enqueued": 0.0,
+      "snapshot_exports": 0.0,
+      "published_paths": 0.0,
+      "block_wait_count": 0.0,
+      "worker_errors": 0.0,
+      "percent_vs_off": 6.284327578712312
+    }
+  ],
+  "processes": [
+    {
+      "mode": "off",
+      "repeat": 0,
+      "evaluation_workflows": 8,
+      "http_ms": 734.92367075,
+      "single_api_wall_ms": 575.474717625,
+      "outside_api_residual_ms": 159.448953125,
+      "post_response_drain_control_ms": 7.994890375,
+      "sql_sent": 611.0,
+      "ready_cycles": 611.0,
+      "native_declines": 0.0,
+      "enqueued": 0.0,
+      "snapshot_exports": 0.0,
+      "published_paths": 0.0,
+      "block_wait_count": 0.0,
+      "worker_errors": 0.0
+    },
+    {
+      "mode": "off",
+      "repeat": 1,
+      "evaluation_workflows": 8,
+      "http_ms": 750.415462375,
+      "single_api_wall_ms": 578.649387625,
+      "outside_api_residual_ms": 171.76607474999992,
+      "post_response_drain_control_ms": 7.926087,
+      "sql_sent": 611.0,
+      "ready_cycles": 611.0,
+      "native_declines": 0.0,
+      "enqueued": 0.0,
+      "snapshot_exports": 0.0,
+      "published_paths": 0.0,
+      "block_wait_count": 0.0,
+      "worker_errors": 0.0
+    },
+    {
+      "mode": "off",
+      "repeat": 2,
+      "evaluation_workflows": 8,
+      "http_ms": 744.233307125,
+      "single_api_wall_ms": 573.257710125,
+      "outside_api_residual_ms": 170.975597,
+      "post_response_drain_control_ms": 7.926975,
+      "sql_sent": 611.0,
+      "ready_cycles": 611.0,
+      "native_declines": 0.0,
+      "enqueued": 0.0,
+      "snapshot_exports": 0.0,
+      "published_paths": 0.0,
+      "block_wait_count": 0.0,
+      "worker_errors": 0.0
+    },
+    {
+      "mode": "base",
+      "repeat": 0,
+      "evaluation_workflows": 8,
+      "http_ms": 772.258154375,
+      "single_api_wall_ms": 564.080994375,
+      "outside_api_residual_ms": 208.17715999999996,
+      "post_response_drain_control_ms": 8.26342775,
+      "sql_sent": 611.0,
+      "ready_cycles": 611.0,
+      "native_declines": 426.0,
+      "enqueued": 0.0,
+      "snapshot_exports": 0.0,
+      "published_paths": 0.0,
+      "block_wait_count": 0.0,
+      "worker_errors": 0.0
+    },
+    {
+      "mode": "base",
+      "repeat": 1,
+      "evaluation_workflows": 8,
+      "http_ms": 806.3728086250001,
+      "single_api_wall_ms": 603.6805165,
+      "outside_api_residual_ms": 202.6922921250001,
+      "post_response_drain_control_ms": 8.026235125,
+      "sql_sent": 611.0,
+      "ready_cycles": 611.0,
+      "native_declines": 426.0,
+      "enqueued": 0.0,
+      "snapshot_exports": 0.0,
+      "published_paths": 0.0,
+      "block_wait_count": 0.0,
+      "worker_errors": 0.0
+    },
+    {
+      "mode": "base",
+      "repeat": 2,
+      "evaluation_workflows": 8,
+      "http_ms": 748.932382625,
+      "single_api_wall_ms": 562.929155125,
+      "outside_api_residual_ms": 186.00322749999998,
+      "post_response_drain_control_ms": 8.056489375,
+      "sql_sent": 611.0,
+      "ready_cycles": 611.0,
+      "native_declines": 426.0,
+      "enqueued": 0.0,
+      "snapshot_exports": 0.0,
+      "published_paths": 0.0,
+      "block_wait_count": 0.0,
+      "worker_errors": 0.0
+    },
+    {
+      "mode": "adaptive",
+      "repeat": 0,
+      "evaluation_workflows": 8,
+      "http_ms": 783.89681725,
+      "single_api_wall_ms": 587.744901,
+      "outside_api_residual_ms": 196.15191625,
+      "post_response_drain_control_ms": 8.24744375,
+      "sql_sent": 611.0,
+      "ready_cycles": 611.0,
+      "native_declines": 426.0,
+      "enqueued": 0.0,
+      "snapshot_exports": 0.0,
+      "published_paths": 0.0,
+      "block_wait_count": 0.0,
+      "worker_errors": 0.0
+    },
+    {
+      "mode": "adaptive",
+      "repeat": 1,
+      "evaluation_workflows": 8,
+      "http_ms": 784.50717275,
+      "single_api_wall_ms": 587.612497125,
+      "outside_api_residual_ms": 196.894675625,
+      "post_response_drain_control_ms": 8.059961625,
+      "sql_sent": 611.0,
+      "ready_cycles": 611.0,
+      "native_declines": 426.0,
+      "enqueued": 0.0,
+      "snapshot_exports": 0.0,
+      "published_paths": 0.0,
+      "block_wait_count": 0.0,
+      "worker_errors": 0.0
+    },
+    {
+      "mode": "adaptive",
+      "repeat": 2,
+      "evaluation_workflows": 8,
+      "http_ms": 801.282086,
+      "single_api_wall_ms": 597.63747525,
+      "outside_api_residual_ms": 203.64461075000008,
+      "post_response_drain_control_ms": 8.08757475,
+      "sql_sent": 611.0,
+      "ready_cycles": 611.0,
+      "native_declines": 426.0,
+      "enqueued": 0.0,
+      "snapshot_exports": 0.0,
+      "published_paths": 0.0,
+      "block_wait_count": 0.0,
+      "worker_errors": 0.0
+    }
+  ],
+  "operations": [
+    {
+      "mode": "off",
+      "repeat": 0,
+      "operation": "cyclic_root",
+      "http_ms": 632.502080625,
+      "single_api_wall_ms": 501.714007,
+      "sql_sent": 491,
+      "purpose_counts": {
+        "identity": 1,
+        "ordinary_path": 160,
+        "other_control": 5,
+        "payload": 323,
+        "transaction_begin": 2
+      }
+    },
+    {
+      "mode": "off",
+      "repeat": 0,
+      "operation": "alternate_scc",
+      "http_ms": 93.284843375,
+      "single_api_wall_ms": 67.733175,
+      "sql_sent": 107,
+      "purpose_counts": {
+        "identity": 1,
+        "ordinary_path": 32,
+        "other_control": 5,
+        "payload": 67,
+        "transaction_begin": 2
+      }
+    },
+    {
+      "mode": "off",
+      "repeat": 0,
+      "operation": "isolated",
+      "http_ms": 9.13674675,
+      "single_api_wall_ms": 6.0275356250000005,
+      "sql_sent": 13,
+      "purpose_counts": {
+        "identity": 1,
+        "ordinary_path": 1,
+        "other_control": 5,
+        "payload": 4,
+        "transaction_begin": 2
+      }
+    },
+    {
+      "mode": "off",
+      "repeat": 1,
+      "operation": "cyclic_root",
+      "http_ms": 649.23749175,
+      "single_api_wall_ms": 506.35470475,
+      "sql_sent": 491,
+      "purpose_counts": {
+        "identity": 1,
+        "ordinary_path": 160,
+        "other_control": 5,
+        "payload": 323,
+        "transaction_begin": 2
+      }
+    },
+    {
+      "mode": "off",
+      "repeat": 1,
+      "operation": "alternate_scc",
+      "http_ms": 91.50027225,
+      "single_api_wall_ms": 65.853333125,
+      "sql_sent": 107,
+      "purpose_counts": {
+        "identity": 1,
+        "ordinary_path": 32,
+        "other_control": 5,
+        "payload": 67,
+        "transaction_begin": 2
+      }
+    },
+    {
+      "mode": "off",
+      "repeat": 1,
+      "operation": "isolated",
+      "http_ms": 9.677698375,
+      "single_api_wall_ms": 6.4413497500000005,
+      "sql_sent": 13,
+      "purpose_counts": {
+        "identity": 1,
+        "ordinary_path": 1,
+        "other_control": 5,
+        "payload": 4,
+        "transaction_begin": 2
+      }
+    },
+    {
+      "mode": "off",
+      "repeat": 2,
+      "operation": "cyclic_root",
+      "http_ms": 642.450954,
+      "single_api_wall_ms": 499.77967975,
+      "sql_sent": 491,
+      "purpose_counts": {
+        "identity": 1,
+        "ordinary_path": 160,
+        "other_control": 5,
+        "payload": 323,
+        "transaction_begin": 2
+      }
+    },
+    {
+      "mode": "off",
+      "repeat": 2,
+      "operation": "alternate_scc",
+      "http_ms": 92.087583,
+      "single_api_wall_ms": 66.95187225,
+      "sql_sent": 107,
+      "purpose_counts": {
+        "identity": 1,
+        "ordinary_path": 32,
+        "other_control": 5,
+        "payload": 67,
+        "transaction_begin": 2
+      }
+    },
+    {
+      "mode": "off",
+      "repeat": 2,
+      "operation": "isolated",
+      "http_ms": 9.694770125,
+      "single_api_wall_ms": 6.526158125,
+      "sql_sent": 13,
+      "purpose_counts": {
+        "identity": 1,
+        "ordinary_path": 1,
+        "other_control": 5,
+        "payload": 4,
+        "transaction_begin": 2
+      }
+    },
+    {
+      "mode": "base",
+      "repeat": 0,
+      "operation": "cyclic_root",
+      "http_ms": 666.61983675,
+      "single_api_wall_ms": 490.6576275,
+      "sql_sent": 491,
+      "purpose_counts": {
+        "identity": 1,
+        "ordinary_path": 160,
+        "other_control": 5,
+        "payload": 323,
+        "transaction_begin": 2
+      }
+    },
+    {
+      "mode": "base",
+      "repeat": 0,
+      "operation": "alternate_scc",
+      "http_ms": 95.287640375,
+      "single_api_wall_ms": 67.38538125,
+      "sql_sent": 107,
+      "purpose_counts": {
+        "identity": 1,
+        "ordinary_path": 32,
+        "other_control": 5,
+        "payload": 67,
+        "transaction_begin": 2
+      }
+    },
+    {
+      "mode": "base",
+      "repeat": 0,
+      "operation": "isolated",
+      "http_ms": 10.35067725,
+      "single_api_wall_ms": 6.037985625,
+      "sql_sent": 13,
+      "purpose_counts": {
+        "identity": 1,
+        "ordinary_path": 1,
+        "other_control": 5,
+        "payload": 4,
+        "transaction_begin": 2
+      }
+    },
+    {
+      "mode": "base",
+      "repeat": 1,
+      "operation": "cyclic_root",
+      "http_ms": 694.5255565,
+      "single_api_wall_ms": 524.401228625,
+      "sql_sent": 491,
+      "purpose_counts": {
+        "identity": 1,
+        "ordinary_path": 160,
+        "other_control": 5,
+        "payload": 323,
+        "transaction_begin": 2
+      }
+    },
+    {
+      "mode": "base",
+      "repeat": 1,
+      "operation": "alternate_scc",
+      "http_ms": 95.950889375,
+      "single_api_wall_ms": 67.8042595,
+      "sql_sent": 107,
+      "purpose_counts": {
+        "identity": 1,
+        "ordinary_path": 32,
+        "other_control": 5,
+        "payload": 67,
+        "transaction_begin": 2
+      }
+    },
+    {
+      "mode": "base",
+      "repeat": 1,
+      "operation": "isolated",
+      "http_ms": 15.89636275,
+      "single_api_wall_ms": 11.475028375,
+      "sql_sent": 13,
+      "purpose_counts": {
+        "identity": 1,
+        "ordinary_path": 1,
+        "other_control": 5,
+        "payload": 4,
+        "transaction_begin": 2
+      }
+    },
+    {
+      "mode": "base",
+      "repeat": 2,
+      "operation": "cyclic_root",
+      "http_ms": 645.899314875,
+      "single_api_wall_ms": 491.528810625,
+      "sql_sent": 491,
+      "purpose_counts": {
+        "identity": 1,
+        "ordinary_path": 160,
+        "other_control": 5,
+        "payload": 323,
+        "transaction_begin": 2
+      }
+    },
+    {
+      "mode": "base",
+      "repeat": 2,
+      "operation": "alternate_scc",
+      "http_ms": 92.727437,
+      "single_api_wall_ms": 65.385837875,
+      "sql_sent": 107,
+      "purpose_counts": {
+        "identity": 1,
+        "ordinary_path": 32,
+        "other_control": 5,
+        "payload": 67,
+        "transaction_begin": 2
+      }
+    },
+    {
+      "mode": "base",
+      "repeat": 2,
+      "operation": "isolated",
+      "http_ms": 10.30563075,
+      "single_api_wall_ms": 6.014506625,
+      "sql_sent": 13,
+      "purpose_counts": {
+        "identity": 1,
+        "ordinary_path": 1,
+        "other_control": 5,
+        "payload": 4,
+        "transaction_begin": 2
+      }
+    },
+    {
+      "mode": "adaptive",
+      "repeat": 0,
+      "operation": "cyclic_root",
+      "http_ms": 678.3637915,
+      "single_api_wall_ms": 514.351638625,
+      "sql_sent": 491,
+      "purpose_counts": {
+        "identity": 1,
+        "ordinary_path": 160,
+        "other_control": 5,
+        "payload": 323,
+        "transaction_begin": 2
+      }
+    },
+    {
+      "mode": "adaptive",
+      "repeat": 0,
+      "operation": "alternate_scc",
+      "http_ms": 95.05096975000001,
+      "single_api_wall_ms": 67.281605375,
+      "sql_sent": 107,
+      "purpose_counts": {
+        "identity": 1,
+        "ordinary_path": 32,
+        "other_control": 5,
+        "payload": 67,
+        "transaction_begin": 2
+      }
+    },
+    {
+      "mode": "adaptive",
+      "repeat": 0,
+      "operation": "isolated",
+      "http_ms": 10.482056,
+      "single_api_wall_ms": 6.111657,
+      "sql_sent": 13,
+      "purpose_counts": {
+        "identity": 1,
+        "ordinary_path": 1,
+        "other_control": 5,
+        "payload": 4,
+        "transaction_begin": 2
+      }
+    },
+    {
+      "mode": "adaptive",
+      "repeat": 1,
+      "operation": "cyclic_root",
+      "http_ms": 679.308069,
+      "single_api_wall_ms": 514.70501275,
+      "sql_sent": 491,
+      "purpose_counts": {
+        "identity": 1,
+        "ordinary_path": 160,
+        "other_control": 5,
+        "payload": 323,
+        "transaction_begin": 2
+      }
+    },
+    {
+      "mode": "adaptive",
+      "repeat": 1,
+      "operation": "alternate_scc",
+      "http_ms": 94.64294799999999,
+      "single_api_wall_ms": 66.637635625,
+      "sql_sent": 107,
+      "purpose_counts": {
+        "identity": 1,
+        "ordinary_path": 32,
+        "other_control": 5,
+        "payload": 67,
+        "transaction_begin": 2
+      }
+    },
+    {
+      "mode": "adaptive",
+      "repeat": 1,
+      "operation": "isolated",
+      "http_ms": 10.55615575,
+      "single_api_wall_ms": 6.26984875,
+      "sql_sent": 13,
+      "purpose_counts": {
+        "identity": 1,
+        "ordinary_path": 1,
+        "other_control": 5,
+        "payload": 4,
+        "transaction_begin": 2
+      }
+    },
+    {
+      "mode": "adaptive",
+      "repeat": 2,
+      "operation": "cyclic_root",
+      "http_ms": 688.27241925,
+      "single_api_wall_ms": 518.181347875,
+      "sql_sent": 491,
+      "purpose_counts": {
+        "identity": 1,
+        "ordinary_path": 160,
+        "other_control": 5,
+        "payload": 323,
+        "transaction_begin": 2
+      }
+    },
+    {
+      "mode": "adaptive",
+      "repeat": 2,
+      "operation": "alternate_scc",
+      "http_ms": 102.326968625,
+      "single_api_wall_ms": 73.14440625,
+      "sql_sent": 107,
+      "purpose_counts": {
+        "identity": 1,
+        "ordinary_path": 32,
+        "other_control": 5,
+        "payload": 67,
+        "transaction_begin": 2
+      }
+    },
+    {
+      "mode": "adaptive",
+      "repeat": 2,
+      "operation": "isolated",
+      "http_ms": 10.682698125,
+      "single_api_wall_ms": 6.311721125,
+      "sql_sent": 13,
+      "purpose_counts": {
+        "identity": 1,
+        "ordinary_path": 1,
+        "other_control": 5,
+        "payload": 4,
+        "transaction_begin": 2
+      }
+    }
+  ],
+  "timing_limit": "API wall time includes DB/network/driver work, not server-only SQL time; residual is not isolated model CPU time",
+  "scope_limit": "No new experiment, algorithm change, or causal overhead ablation",
+  "input_refs": [
+    {
+      "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-results-v1/analysis/requests.csv",
+      "sha256": "cbbf63450d861ff05ce6bfe9317d61d0137f1dea38ebeca93217e258cd995a4d"
+    },
+    {
+      "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-results-v1/analysis/mechanism-scope-rows.csv",
+      "sha256": "4c1597ad8bc185b445f11221ebb67c0af6b9da66df58fea9da5cce9979a9ef79"
+    },
+    {
+      "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/delivery-v1/evidence/current-database-exchanges.jsonl.gz",
+      "sha256": "cd27ea029e11444fef3c3f16086a361aaaf2f1e2518675bbf0a43f8de02b86bf"
+    }
+  ]
+}

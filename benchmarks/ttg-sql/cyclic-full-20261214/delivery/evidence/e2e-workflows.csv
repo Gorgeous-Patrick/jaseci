@@ -1,0 +1,52 @@
+case_id,application,mode,mean_ms,min_process_mean_ms,max_process_mean_ms
+daytrader/holdings100,daytrader,Off,251.25142929166668,244.590648125,258.514109125
+daytrader/holdings100,daytrader,TTG Base,79.950294625,77.38832125,85.022487125
+daytrader/holdings100,daytrader,TTG Adaptive,82.33659770833333,78.07999099999999,84.744741625
+jdrive255,jdrive,Off,446.3352380833333,436.28587875,452.816278875
+jdrive255,jdrive,TTG Base,114.26301220833334,111.468679625,118.849731125
+jdrive255,jdrive,TTG Adaptive,118.58399779166668,112.20876425,126.07284762500001
+deep/watershed_reaches/larger,watershed reaches,Off,5756.683538375,5626.396793375,5828.825488
+deep/watershed_reaches/larger,watershed reaches,TTG Base,1240.2136998333333,1224.9051865,1258.144957625
+deep/watershed_reaches/larger,watershed reaches,TTG Adaptive,1242.9540030416665,1233.4749461249999,1257.105082625
+deep/assembly_bom/larger,assembly bom,Off,2824.0846045000003,2774.831326625,2860.523256375
+deep/assembly_bom/larger,assembly bom,TTG Base,659.76420875,655.334972125,667.511047375
+deep/assembly_bom/larger,assembly bom,TTG Adaptive,653.0787930833334,645.182942125,668.712728875
+deep/escalation_org/larger,escalation org,Off,875.598028375,853.577123875,892.07250125
+deep/escalation_org/larger,escalation org,TTG Base,290.1469354583333,286.2876025,292.72646625
+deep/escalation_org/larger,escalation org,TTG Adaptive,291.83265512500003,290.231762125,293.312850625
+deep/curriculum_modules/larger,curriculum modules,Off,3986.9077997916665,3923.900452625,4039.185317625
+deep/curriculum_modules/larger,curriculum modules,TTG Base,1444.7397779166668,1422.218190125,1471.4036905
+deep/curriculum_modules/larger,curriculum modules,TTG Adaptive,1437.3467505833332,1421.578557375,1453.75968975
+deep/clinical_rounds/larger,clinical rounds,Off,1216.6348487916666,1210.913543875,1227.332568375
+deep/clinical_rounds/larger,clinical rounds,TTG Base,442.0189375,437.62180425,444.790776875
+deep/clinical_rounds/larger,clinical rounds,TTG Adaptive,441.52785508333335,437.771296375,443.811596375
+deep/supply_provenance/larger,supply provenance,Off,4220.99353625,4179.361583,4256.78872775
+deep/supply_provenance/larger,supply provenance,TTG Base,842.3426224166667,834.509476625,855.406684625
+deep/supply_provenance/larger,supply provenance,TTG Adaptive,846.1945590833334,843.19220925,851.20184325
+deep/network_faults/larger,network faults,Off,1812.2873783750001,1768.292668,1869.133540625
+deep/network_faults/larger,network faults,TTG Base,404.9165249166667,400.813002125,411.51160025
+deep/network_faults/larger,network faults,TTG Adaptive,400.67425275,398.216584125,403.341362625
+deep/legal_evidence/larger,legal evidence,Off,2858.0927252916667,2845.06813075,2871.18661225
+deep/legal_evidence/larger,legal evidence,TTG Base,559.5521978333334,555.753262875,565.053373375
+deep/legal_evidence/larger,legal evidence,TTG Adaptive,559.9487645833334,557.313112,562.2604705
+deep/energy_distribution/larger,energy distribution,Off,4940.8088591666665,4912.81317325,4968.650161625
+deep/energy_distribution/larger,energy distribution,TTG Base,1261.37379,1256.146543125,1264.136271125
+deep/energy_distribution/larger,energy distribution,TTG Adaptive,1268.5388263749999,1262.545024375,1278.208722375
+deep/incident_causality/larger,incident causality,Off,1753.2040252083334,1748.702332375,1756.0475746250002
+deep/incident_causality/larger,incident causality,TTG Base,345.18654012499996,344.45216,345.756705125
+deep/incident_causality/larger,incident causality,TTG Adaptive,343.6960599583333,343.122116625,344.485714375
+erpnext_cost_rollup/larger,erpnext cost rollup,Off,2606.1660148333335,2577.569695125,2620.4709253749998
+erpnext_cost_rollup/larger,erpnext cost rollup,TTG Base,731.0299843333333,710.946484875,761.50028075
+erpnext_cost_rollup/larger,erpnext cost rollup,TTG Adaptive,709.1294182916666,696.8798045,722.014040375
+openmrs_concept_set/larger,openmrs concept set,Off,4172.107026291666,4093.578553625,4226.70418575
+openmrs_concept_set/larger,openmrs concept set,TTG Base,5443.40853975,5140.617815125001,5864.84335
+openmrs_concept_set/larger,openmrs concept set,TTG Adaptive,972.8311909583333,962.496978375,978.305384875
+keycloak_attribute_inheritance/larger,keycloak attribute inheritance,Off,3744.0785340416664,3629.88811675,3835.416964375
+keycloak_attribute_inheritance/larger,keycloak attribute inheritance,TTG Base,16207.3763255,16150.902990625,16266.588403375
+keycloak_attribute_inheritance/larger,keycloak attribute inheritance,TTG Adaptive,1629.6925379166667,1576.00736975,1690.93640425
+openfga_check/larger,openfga check,Off,6250.79507175,6165.0088643750005,6295.6951525
+openfga_check/larger,openfga check,TTG Base,6477.641389458334,6353.0996511250005,6598.050534375
+openfga_check/larger,openfga check,TTG Adaptive,1985.782310625,1983.35192125,1987.1787683750001
+atlas_lineage/larger,atlas lineage,Off,743.1908134166667,734.92367075,750.4154623750001
+atlas_lineage/larger,atlas lineage,TTG Base,775.8544485416667,748.9323826250001,806.3728086250001
+atlas_lineage/larger,atlas lineage,TTG Adaptive,789.8953586666667,783.89681725,801.282086

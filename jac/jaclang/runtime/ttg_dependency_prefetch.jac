@@ -41,7 +41,7 @@ obj DependencyPrefetchRun {
         cache_token: str = '',
         fused_sql: bool = False,
         background_sql: bool = False,
-        block_wait: bool = False,
+        block_wait: bool = True,
         sqlregion_prediction: bool = False,
         background_run: any = None,
         fusion: dict = {},
@@ -86,7 +86,7 @@ def dependency_prefetch(
     fused_sql: bool = False,
     background_sql: bool = False,
     sqlregion_prediction: bool = False,
-    block_wait: bool = False
+    block_wait: bool = True
 ) -> any {
     import from jaclang.runtime.ttg_checkpoints {
         _capture,
@@ -198,7 +198,7 @@ def configured_dependency_prefetch(ctx: any, cfg: any) -> any {
         fused_sql=bool(getattr(run_cfg, 'ttg_fused_sql', False)),
         background_sql=bool(getattr(run_cfg, 'ttg_background_sql', False)),
         sqlregion_prediction=bool(getattr(run_cfg, 'ttg_sqlregion_prediction', False)),
-        block_wait=bool(getattr(run_cfg, 'ttg_block_wait', False)),
+        block_wait=bool(getattr(run_cfg, 'ttg_block_wait', True)),
         model=_model_override.get()
             or create_prefetch_model(
                 str(getattr(run_cfg, 'ttg_prefetch_model', 'always'))

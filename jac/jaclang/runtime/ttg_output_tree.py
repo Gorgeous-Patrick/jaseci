@@ -678,18 +678,17 @@ def validate_tree_rows(cert, rows, source_name, source_module, field_types, orig
     expected = {origin} | {p[0] for pairs in groups.values() for p in pairs}
     if set(groups) != expected:
         raise ValueError('Tree closure missing or foreign origins')
-    grey, black, stack = set(), set(), [(origin, False)]
+    # Prove a complete reachable read closure, not a tree-shaped native walk.
+    # A cached origin may be consumed repeatedly by the unchanged foreground.
+    # Deduplicate validation work only; preserve every ordered pair in groups.
+    reached, stack = set(), [origin]
     while stack:
-        uid,leaving = stack.pop()
-        if leaving:
-            grey.remove(uid); black.add(uid); continue
-        if uid in grey:
-            raise ValueError('Output tree cycle')
-        if uid in black:
+        uid = stack.pop()
+        if uid in reached:
             continue
-        grey.add(uid); stack.append((uid, True))
-        stack.extend((p[0],False) for p in reversed(groups[uid]))
-    if black != set(groups):
+        reached.add(uid)
+        stack.extend(p[0] for p in reversed(groups[uid]))
+    if reached != set(groups):
         raise ValueError('Disconnected tree origins')
     return groups
 

@@ -1,0 +1,86 @@
+app,arm,status,n_processes,id,payload,combined,control,ready_messages,sql_sent,sql_error,sql_skipped,foreground,background_prefetch,minimum,maximum,process_totals,source_batch,evaluation_workflows_per_process,measurement_origin
+daytrader,sequelize,measured,3,0,0,101,2,103,103,0,0,103,0,103,103,"[103, 103, 103]",Dec11 initial comparison daytrader-v2,8,historical JS reference
+daytrader,reformulator,measured,3,0,0,2,2,4,4,0,0,4,0,4,4,"[4, 4, 4]",Dec11 initial comparison daytrader-v2,8,historical JS reference
+daytrader,jac-off,measured,3,101,54,0,8,163,163,0,0,163,0,163,163,"[163, 163, 163]",visitweave-cyclic-full-20261213 full-plan-v1,8,current Jac
+daytrader,jac-base-wait,measured,3,0,4,1,9,14,21,0,0,12,2,14,14,"[14, 14, 14]",visitweave-cyclic-full-20261213 full-plan-v1,8,current Jac
+daytrader,jac-adaptive-wait,measured,3,0,4,1,9,14,21,0,0,12,2,14,14,"[14, 14, 14]",visitweave-cyclic-full-20261213 full-plan-v1,8,current Jac
+jdrive,sequelize,measured,3,0,1,193,2,196,196,0,0,196,0,196,196,"[196, 196, 196]",Dec11 initial comparison jdrive-v1,8,historical JS reference
+jdrive,reformulator,measured,3,0,1,193,2,196,196,0,0,196,0,196,196,"[196, 196, 196]",Dec11 initial comparison jdrive-v1,8,historical JS reference
+jdrive,jac-off,measured,3,193,101,0,8,302,302,0,0,302,0,302,302,"[302, 302, 302]",visitweave-cyclic-full-20261213 full-plan-v1,8,current Jac
+jdrive,jac-base-wait,measured,3,0,5,1,9,15,22,0,0,13,2,15,15,"[15, 15, 15]",visitweave-cyclic-full-20261213 full-plan-v1,8,current Jac
+jdrive,jac-adaptive-wait,measured,3,0,5,1,9,15,22,0,0,13,2,15,15,"[15, 15, 15]",visitweave-cyclic-full-20261213 full-plan-v1,8,current Jac
+watershed_reaches,sequelize,measured,3,0,0,2352,6,2358,2358,0,0,2358,0,2358,2358,"[2358, 2358, 2358]",Dec12 original 14-app wait comparison; unchanged JS,8,historical JS reference
+watershed_reaches,reformulator,semantic_invalid,0,,,,,,,,,,,,,[],Original generated output failed its independent semantic oracle; no performance sample or zero imputation,0,
+watershed_reaches,jac-off,measured,3,2352,1281,0,24,3657,3657,0,0,3657,0,3657,3657,"[3657, 3657, 3657]",visitweave-cyclic-full-20261213 full-plan-v1,8,current Jac
+watershed_reaches,jac-base-wait,measured,3,0,12,3,27,42,63,0,0,36,6,42,42,"[42, 42, 42]",visitweave-cyclic-full-20261213 full-plan-v1,8,current Jac
+watershed_reaches,jac-adaptive-wait,measured,3,0,12,3,27,42,63,0,0,36,6,42,42,"[42, 42, 42]",visitweave-cyclic-full-20261213 full-plan-v1,8,current Jac
+assembly_bom,sequelize,measured,3,0,0,1149,6,1155,1155,0,0,1155,0,1155,1155,"[1155, 1155, 1155]",Dec12 original 14-app wait comparison; unchanged JS,8,historical JS reference
+assembly_bom,reformulator,semantic_invalid,0,,,,,,,,,,,,,[],Original generated output failed its independent semantic oracle; no performance sample or zero imputation,0,
+assembly_bom,jac-off,measured,3,1149,585,0,24,1758,1758,0,0,1758,0,1758,1758,"[1758, 1758, 1758]",visitweave-cyclic-full-20261213 full-plan-v1,8,current Jac
+assembly_bom,jac-base-wait,measured,3,0,12,3,27,42,63,0,0,36,6,42,42,"[42, 42, 42]",visitweave-cyclic-full-20261213 full-plan-v1,8,current Jac
+assembly_bom,jac-adaptive-wait,measured,3,0,12,3,27,42,63,0,0,36,6,42,42,"[42, 42, 42]",visitweave-cyclic-full-20261213 full-plan-v1,8,current Jac
+escalation_org,sequelize,measured,3,0,0,291,6,297,297,0,0,297,0,297,297,"[297, 297, 297]",Dec12 original 14-app wait comparison; unchanged JS,8,historical JS reference
+escalation_org,reformulator,semantic_invalid,0,,,,,,,,,,,,,[],Original generated output failed its independent semantic oracle; no performance sample or zero imputation,0,
+escalation_org,jac-off,measured,3,291,297,0,24,612,612,0,0,612,0,612,612,"[612, 612, 612]",visitweave-cyclic-full-20261213 full-plan-v1,8,current Jac
+escalation_org,jac-base-wait,measured,3,0,12,3,27,42,63,0,0,36,6,42,42,"[42, 42, 42]",visitweave-cyclic-full-20261213 full-plan-v1,8,current Jac
+escalation_org,jac-adaptive-wait,measured,3,0,12,3,27,42,63,0,0,36,6,42,42,"[42, 42, 42]",visitweave-cyclic-full-20261213 full-plan-v1,8,current Jac
+curriculum_modules,sequelize,measured,3,0,0,1377,6,1383,1383,0,0,1383,0,1383,1383,"[1383, 1383, 1383]",Dec12 original 14-app wait comparison; unchanged JS,8,historical JS reference
+curriculum_modules,reformulator,semantic_invalid,0,,,,,,,,,,,,,[],Original generated output failed its independent semantic oracle; no performance sample or zero imputation,0,
+curriculum_modules,jac-off,measured,3,1377,1218,0,24,2619,2619,0,0,2619,0,2619,2619,"[2619, 2619, 2619]",visitweave-cyclic-full-20261213 full-plan-v1,8,current Jac
+curriculum_modules,jac-base-wait,measured,3,0,12,3,27,42,63,0,0,36,6,42,42,"[42, 42, 42]",visitweave-cyclic-full-20261213 full-plan-v1,8,current Jac
+curriculum_modules,jac-adaptive-wait,measured,3,0,12,3,27,42,63,0,0,36,6,42,42,"[42, 42, 42]",visitweave-cyclic-full-20261213 full-plan-v1,8,current Jac
+clinical_rounds,sequelize,measured,3,0,0,432,6,438,438,0,0,438,0,438,438,"[438, 438, 438]",Dec12 original 14-app wait comparison; unchanged JS,8,historical JS reference
+clinical_rounds,reformulator,semantic_invalid,0,,,,,,,,,,,,,[],Original generated output failed its independent semantic oracle; no performance sample or zero imputation,0,
+clinical_rounds,jac-off,measured,3,432,438,0,24,894,894,0,0,894,0,894,894,"[894, 894, 894]",visitweave-cyclic-full-20261213 full-plan-v1,8,current Jac
+clinical_rounds,jac-base-wait,measured,3,0,12,3,27,42,63,0,0,36,6,42,42,"[42, 42, 42]",visitweave-cyclic-full-20261213 full-plan-v1,8,current Jac
+clinical_rounds,jac-adaptive-wait,measured,3,0,12,3,27,42,63,0,0,36,6,42,42,"[42, 42, 42]",visitweave-cyclic-full-20261213 full-plan-v1,8,current Jac
+supply_provenance,sequelize,measured,3,0,0,1515,6,1521,1521,0,0,1521,0,1521,1521,"[1521, 1521, 1521]",Dec12 original 14-app wait comparison; unchanged JS,8,historical JS reference
+supply_provenance,reformulator,semantic_invalid,0,,,,,,,,,,,,,[],Original generated output failed its independent semantic oracle; no performance sample or zero imputation,0,
+supply_provenance,jac-off,measured,3,1515,1290,0,24,2829,2829,0,0,2829,0,2829,2829,"[2829, 2829, 2829]",visitweave-cyclic-full-20261213 full-plan-v1,8,current Jac
+supply_provenance,jac-base-wait,measured,3,0,12,3,27,42,63,0,0,36,6,42,42,"[42, 42, 42]",visitweave-cyclic-full-20261213 full-plan-v1,8,current Jac
+supply_provenance,jac-adaptive-wait,measured,3,0,12,3,27,42,63,0,0,36,6,42,42,"[42, 42, 42]",visitweave-cyclic-full-20261213 full-plan-v1,8,current Jac
+network_faults,sequelize,measured,3,0,0,693,6,699,699,0,0,699,0,699,699,"[699, 699, 699]",Dec12 original 14-app wait comparison; unchanged JS,8,historical JS reference
+network_faults,reformulator,semantic_invalid,0,,,,,,,,,,,,,[],Original generated output failed its independent semantic oracle; no performance sample or zero imputation,0,
+network_faults,jac-off,measured,3,693,528,0,24,1245,1245,0,0,1245,0,1245,1245,"[1245, 1245, 1245]",visitweave-cyclic-full-20261213 full-plan-v1,8,current Jac
+network_faults,jac-base-wait,measured,3,0,12,3,27,42,63,0,0,36,6,42,42,"[42, 42, 42]",visitweave-cyclic-full-20261213 full-plan-v1,8,current Jac
+network_faults,jac-adaptive-wait,measured,3,0,12,3,27,42,63,0,0,36,6,42,42,"[42, 42, 42]",visitweave-cyclic-full-20261213 full-plan-v1,8,current Jac
+legal_evidence,sequelize,measured,3,0,0,1041,6,1047,1047,0,0,1047,0,1047,1047,"[1047, 1047, 1047]",Dec12 original 14-app wait comparison; unchanged JS,8,historical JS reference
+legal_evidence,reformulator,semantic_invalid,0,,,,,,,,,,,,,[],Original generated output failed its independent semantic oracle; no performance sample or zero imputation,0,
+legal_evidence,jac-off,measured,3,1041,888,0,24,1953,1953,0,0,1953,0,1953,1953,"[1953, 1953, 1953]",visitweave-cyclic-full-20261213 full-plan-v1,8,current Jac
+legal_evidence,jac-base-wait,measured,3,0,12,3,27,42,63,0,0,36,6,42,42,"[42, 42, 42]",visitweave-cyclic-full-20261213 full-plan-v1,8,current Jac
+legal_evidence,jac-adaptive-wait,measured,3,0,12,3,27,42,63,0,0,36,6,42,42,"[42, 42, 42]",visitweave-cyclic-full-20261213 full-plan-v1,8,current Jac
+energy_distribution,sequelize,measured,3,0,0,1776,6,1782,1782,0,0,1782,0,1782,1782,"[1782, 1782, 1782]",Dec12 original 14-app wait comparison; unchanged JS,8,historical JS reference
+energy_distribution,reformulator,semantic_invalid,0,,,,,,,,,,,,,[],Original generated output failed its independent semantic oracle; no performance sample or zero imputation,0,
+energy_distribution,jac-off,measured,3,1776,1449,0,24,3249,3249,0,0,3249,0,3249,3249,"[3249, 3249, 3249]",visitweave-cyclic-full-20261213 full-plan-v1,8,current Jac
+energy_distribution,jac-base-wait,measured,3,0,12,3,27,42,63,0,0,36,6,42,42,"[42, 42, 42]",visitweave-cyclic-full-20261213 full-plan-v1,8,current Jac
+energy_distribution,jac-adaptive-wait,measured,3,0,12,3,27,42,63,0,0,36,6,42,42,"[42, 42, 42]",visitweave-cyclic-full-20261213 full-plan-v1,8,current Jac
+incident_causality,sequelize,measured,3,0,0,678,6,684,684,0,0,684,0,684,684,"[684, 684, 684]",Dec12 original 14-app wait comparison; unchanged JS,8,historical JS reference
+incident_causality,reformulator,semantic_invalid,0,,,,,,,,,,,,,[],Original generated output failed its independent semantic oracle; no performance sample or zero imputation,0,
+incident_causality,jac-off,measured,3,678,492,0,24,1194,1194,0,0,1194,0,1194,1194,"[1194, 1194, 1194]",visitweave-cyclic-full-20261213 full-plan-v1,8,current Jac
+incident_causality,jac-base-wait,measured,3,0,12,3,27,42,63,0,0,36,6,42,42,"[42, 42, 42]",visitweave-cyclic-full-20261213 full-plan-v1,8,current Jac
+incident_causality,jac-adaptive-wait,measured,3,0,12,3,27,42,63,0,0,36,6,42,42,"[42, 42, 42]",visitweave-cyclic-full-20261213 full-plan-v1,8,current Jac
+erpnext_cost_rollup,sequelize,measured,3,0,3,1107,6,1116,1116,0,0,1116,0,1116,1116,"[1116, 1116, 1116]",Dec12 original 14-app wait comparison; unchanged JS,8,historical JS reference
+erpnext_cost_rollup,reformulator,measured,3,0,3,892,6,901,901,0,0,901,0,901,901,"[901, 901, 901]",Dec12 original 14-app wait comparison; unchanged JS,8,historical JS reference
+erpnext_cost_rollup,jac-off,measured,3,1107,676,0,24,1807,1807,0,0,1807,0,1807,1807,"[1807, 1807, 1807]",visitweave-cyclic-full-20261213 full-plan-v1,8,current Jac
+erpnext_cost_rollup,jac-base-wait,measured,3,84.04166666666667,80.16666666666667,3,27,194.20833333333334,215.20833333333334,0,0,188.20833333333334,6,189.875,201.625,"[191.125, 201.625, 189.875]",visitweave-cyclic-full-20261213 full-plan-v1,8,current Jac
+erpnext_cost_rollup,jac-adaptive-wait,measured,3,81.95833333333333,78.375,3,27,190.33333333333334,211.33333333333334,0,0,184.33333333333334,6,188,193.375,"[189.625, 188, 193.375]",visitweave-cyclic-full-20261213 full-plan-v1,8,current Jac
+openmrs_concept_set,sequelize,measured,3,0,3,1531,6,1540,1540,0,0,1540,0,1540,1540,"[1540, 1540, 1540]",Dec12 original 14-app wait comparison; unchanged JS,8,historical JS reference
+openmrs_concept_set,reformulator,measured,3,0,3,768,6,777,777,0,0,777,0,777,777,"[777, 777, 777]",Dec12 original 14-app wait comparison; unchanged JS,8,historical JS reference
+openmrs_concept_set,jac-off,measured,3,1531,1539,0,24,3094,3094,0,0,3094,0,3094,3094,"[3094, 3094, 3094]",visitweave-cyclic-full-20261213 full-plan-v1,8,current Jac
+openmrs_concept_set,jac-base-wait,measured,3,1317.0,1564.875,240.375,28,3150.25,4831.875,0,0,2669.5,480.75,3146.875,3153.75,"[3146.875, 3153.75, 3150.125]",visitweave-cyclic-full-20261213 full-plan-v1,8,current Jac
+openmrs_concept_set,jac-adaptive-wait,measured,3,151.33333333333334,164.33333333333334,2.0416666666666665,27.041666666666668,344.75,359.0,0.041666666666666664,0.08333333333333333,340.6666666666667,4.083333333333333,333,360.5,"[333, 340.75, 360.5]",visitweave-cyclic-full-20261213 full-plan-v1,8,current Jac
+keycloak_attribute_inheritance,sequelize,measured,3,0,5,1647,10,1662,1662,0,0,1662,0,1662,1662,"[1662, 1662, 1662]",Dec12 Keycloak request-cache matched,3,historical JS reference
+keycloak_attribute_inheritance,reformulator,measured,3,0,5,1647,10,1662,1662,0,0,1662,0,1662,1662,"[1662, 1662, 1662]",Dec12 Keycloak request-cache matched,3,historical JS reference
+keycloak_attribute_inheritance,jac-off,measured,3,1647,840,0,40,2527,2527,0,0,2527,0,2527,2527,"[2527, 2527, 2527]",visitweave-cyclic-full-20261213 full-plan-v1,8,current Jac
+keycloak_attribute_inheritance,jac-base-wait,measured,3,1647,844.125,284.4166666666667,324.2916666666667,3099.8333333333335,4838.458333333333,0,0,2523,576.8333333333334,3099.5,3100.25,"[3099.75, 3100.25, 3099.5]",visitweave-cyclic-full-20261213 full-plan-v1,8,current Jac
+keycloak_attribute_inheritance,jac-adaptive-wait,measured,3,508.6666666666667,291.375,14,44,858.0416666666666,984.0416666666666,0,0,822.0416666666666,36,856,860.625,"[860.625, 856, 857.5]",visitweave-cyclic-full-20261213 full-plan-v1,8,current Jac
+openfga_check,sequelize,measured,3,0,4,2693,8,2705,2705,0,0,2705,0,2705,2705,"[2705, 2705, 2705]",Dec12 OpenFGA request-cache matched,8,historical JS reference
+openfga_check,reformulator,measured,3,0,4,2693,8,2705,2705,0,0,2705,0,2705,2705,"[2705, 2705, 2705]",Dec12 OpenFGA request-cache matched,8,historical JS reference
+openfga_check,jac-off,measured,3,2693,1557,0,32,4282,4282,0,0,4282,0,4282,4282,"[4282, 4282, 4282]",visitweave-cyclic-full-20261213 full-plan-v1,8,current Jac
+openfga_check,jac-base-wait,measured,3,2693,1557,0,32,4282,4282,0,0,4282,0,4282,4282,"[4282, 4282, 4282]",visitweave-cyclic-full-20261213 full-plan-v1,8,current Jac
+openfga_check,jac-adaptive-wait,measured,3,504.4583333333333,100.20833333333333,3.9583333333333335,36.958333333333336,645.5833333333334,672.3333333333334,0.9583333333333334,1.9166666666666667,637.6666666666666,7.916666666666667,644,646.625,"[646.125, 644, 646.625]",visitweave-cyclic-full-20261213 full-plan-v1,8,current Jac
+atlas_lineage,sequelize,measured,3,0,3,193,6,202,202,0,0,202,0,202,202,"[202, 202, 202]",visitweave-cyclic-external-20261213 external-atlas-v1,8,independent current Atlas JS reference
+atlas_lineage,reformulator,measured,3,0,3,193,6,202,202,0,0,202,0,202,202,"[202, 202, 202]",visitweave-cyclic-external-20261213 external-atlas-v1,8,independent current Atlas JS reference
+atlas_lineage,jac-off,measured,3,193,394,0,24,611,611,0,0,611,0,611,611,"[611, 611, 611]",visitweave-cyclic-full-20261213 full-plan-v1,8,current Jac
+atlas_lineage,jac-base-wait,measured,3,193,394,0,24,611,611,0,0,611,0,611,611,"[611, 611, 611]",visitweave-cyclic-full-20261213 full-plan-v1,8,current Jac
+atlas_lineage,jac-adaptive-wait,measured,3,193,394,0,24,611,611,0,0,611,0,611,611,"[611, 611, 611]",visitweave-cyclic-full-20261213 full-plan-v1,8,current Jac

@@ -1,0 +1,242 @@
+diff --git a/jac/jaclang/project/config.jac b/jac/jaclang/project/config.jac
+index de7ff87ea..7f2ad783b 100644
+--- a/jac/jaclang/project/config.jac
++++ b/jac/jaclang/project/config.jac
+@@ -55,7 +55,7 @@ obj RunConfig {
+         ttg_prefetch_model: str = "always",
+         ttg_fused_sql: bool = False,
+         ttg_background_sql: bool = False,
+-        ttg_block_wait: bool = False,
++        ttg_block_wait: bool = True,
+         ttg_sqlregion_prediction: bool = False,
+         async_prefetch: str = "",
+         prefetch_workers: int = 1,
+diff --git a/jac/jaclang/project/impl/config.impl.jac b/jac/jaclang/project/impl/config.impl.jac
+index 24a5a231c..28c74994f 100644
+--- a/jac/jaclang/project/impl/config.impl.jac
++++ b/jac/jaclang/project/impl/config.impl.jac
+@@ -1163,7 +1163,7 @@ impl _parse_toml_data(
+             ttg_prefetch_model=run_data.get("ttg_prefetch_model", "always"),
+             ttg_fused_sql=run_data.get("ttg_fused_sql", False),
+             ttg_background_sql=run_data.get("ttg_background_sql", False),
+-            ttg_block_wait=run_data.get("ttg_block_wait", False),
++            ttg_block_wait=run_data.get("ttg_block_wait", True),
+             ttg_sqlregion_prediction=run_data.get("ttg_sqlregion_prediction", False),
+             async_prefetch=run_data.get("async_prefetch", ""),
+             prefetch_workers=run_data.get("prefetch_workers", 1),
+diff --git a/jac/jaclang/runtime/ttg_dependency_prefetch.jac b/jac/jaclang/runtime/ttg_dependency_prefetch.jac
+index 96e0b7453..bc004aa80 100644
+--- a/jac/jaclang/runtime/ttg_dependency_prefetch.jac
++++ b/jac/jaclang/runtime/ttg_dependency_prefetch.jac
+@@ -41,7 +41,7 @@ obj DependencyPrefetchRun {
+         cache_token: str = '',
+         fused_sql: bool = False,
+         background_sql: bool = False,
+-        block_wait: bool = False,
++        block_wait: bool = True,
+         sqlregion_prediction: bool = False,
+         background_run: any = None,
+         fusion: dict = {},
+@@ -86,7 +86,7 @@ def dependency_prefetch(
+     fused_sql: bool = False,
+     background_sql: bool = False,
+     sqlregion_prediction: bool = False,
+-    block_wait: bool = False
++    block_wait: bool = True
+ ) -> any {
+     import from jaclang.runtime.ttg_checkpoints {
+         _capture,
+@@ -198,7 +198,7 @@ def configured_dependency_prefetch(ctx: any, cfg: any) -> any {
+         fused_sql=bool(getattr(run_cfg, 'ttg_fused_sql', False)),
+         background_sql=bool(getattr(run_cfg, 'ttg_background_sql', False)),
+         sqlregion_prediction=bool(getattr(run_cfg, 'ttg_sqlregion_prediction', False)),
+-        block_wait=bool(getattr(run_cfg, 'ttg_block_wait', False)),
++        block_wait=bool(getattr(run_cfg, 'ttg_block_wait', True)),
+         model=_model_override.get()
+             or create_prefetch_model(
+                 str(getattr(run_cfg, 'ttg_prefetch_model', 'always'))
+diff --git a/jac/jaclang/runtime/ttg_effect_graph.py b/jac/jaclang/runtime/ttg_effect_graph.py
+index 407926a5d..eb3d75f3c 100644
+--- a/jac/jaclang/runtime/ttg_effect_graph.py
++++ b/jac/jaclang/runtime/ttg_effect_graph.py
+@@ -2,7 +2,8 @@
+ 
+ Only graph reads run here. Output statements remain in the native walker. The
+ recursive UNION deduplicates fetch origins, never native visits or reports.
+-Unknown dispatch, incomplete branches and cycles decline the whole publication.
++Unknown dispatch and incomplete branches decline the whole publication. Cycles
++are valid read closures; native traversal and its termination remain unchanged.
+ """
+ import json
+ from uuid import UUID
+@@ -245,17 +246,13 @@ def validate_graph_rows(cert, rows, bindings, origin, max_rows):
+             edges[uid].extend(p[0] for p in pairs)
+     if set(types) != {origin} | {v for vs in edges.values() for v in vs}:
+         raise ValueError('Missing or foreign effect graph origin')
+-    grey, black, stack = set(), set(), [(origin, False)]
++    reached, stack = set(), [origin]
+     while stack:
+-        uid, leaving = stack.pop()
+-        if leaving:
+-            grey.remove(uid); black.add(uid); continue
+-        if uid in grey:
+-            raise ValueError('Effect graph cycle')
+-        if uid in black:
++        uid = stack.pop()
++        if uid in reached:
+             continue
+-        grey.add(uid); stack.append((uid, True))
+-        stack.extend((target, False) for target in reversed(edges[uid]))
+-    if black != set(types):
++        reached.add(uid)
++        stack.extend(reversed(edges[uid]))
++    if reached != set(types):
+         raise ValueError('Disconnected effect graph')
+     return groups, types
+diff --git a/jac/jaclang/runtime/ttg_output_tree.py b/jac/jaclang/runtime/ttg_output_tree.py
+index f626d060f..6a84f7262 100644
+--- a/jac/jaclang/runtime/ttg_output_tree.py
++++ b/jac/jaclang/runtime/ttg_output_tree.py
+@@ -678,18 +678,17 @@ def validate_tree_rows(cert, rows, source_name, source_module, field_types, orig
+     expected = {origin} | {p[0] for pairs in groups.values() for p in pairs}
+     if set(groups) != expected:
+         raise ValueError('Tree closure missing or foreign origins')
+-    grey, black, stack = set(), set(), [(origin, False)]
++    # Prove a complete reachable read closure, not a tree-shaped native walk.
++    # A cached origin may be consumed repeatedly by the unchanged foreground.
++    # Deduplicate validation work only; preserve every ordered pair in groups.
++    reached, stack = set(), [origin]
+     while stack:
+-        uid,leaving = stack.pop()
+-        if leaving:
+-            grey.remove(uid); black.add(uid); continue
+-        if uid in grey:
+-            raise ValueError('Output tree cycle')
+-        if uid in black:
++        uid = stack.pop()
++        if uid in reached:
+             continue
+-        grey.add(uid); stack.append((uid, True))
+-        stack.extend((p[0],False) for p in reversed(groups[uid]))
+-    if black != set(groups):
++        reached.add(uid)
++        stack.extend(p[0] for p in reversed(groups[uid]))
++    if reached != set(groups):
+         raise ValueError('Disconnected tree origins')
+     return groups
+ 
+diff --git a/jac/tests/runtimelib/test_ttg_background_tree.py b/jac/tests/runtimelib/test_ttg_background_tree.py
+index e8c783f6d..1e79e927b 100644
+--- a/jac/tests/runtimelib/test_ttg_background_tree.py
++++ b/jac/tests/runtimelib/test_ttg_background_tree.py
+@@ -46,21 +46,46 @@ class BackgroundTreeTests(unittest.TestCase):
+             with self.assertRaisesRegex(ValueError,'Malformed'):
+                 validate(bad)
+ 
+-    def test_order_arity_closure_module_empty_cycle_and_overflow_negatives(self):
++    def test_order_arity_closure_module_empty_and_overflow_negatives(self):
+         cases = []
+         cases.append(rows()[:-1])
+         bad=rows();item=list(bad[1]);item[5]=3;bad[1]=tuple(item);cases.append(bad)
+         bad=rows();item=list(bad[0]);item[6]=5;bad[0]=tuple(item);cases.append(bad)
+         bad=rows();item=list(bad[0]);item[4]='foreign';bad[0]=tuple(item);cases.append(bad)
+         bad=rows();item=list(bad[-1]);item[2]=UUID(int=9);bad[-1]=tuple(item);cases.append(bad)
+-        bad=rows();bad[-1]=(UUID(int=5),UUID(int=1),UUID(int=999),'Folder','fixture',1,1,
+-                           props('5'),props('1'),'Folder','fixture');cases.append(bad)
+         for bad in cases:
+             with self.subTest(rows=bad), self.assertRaises(ValueError):
+                 validate(bad)
+         with self.assertRaisesRegex(ValueError,'budget'):
+             validate(rows(),budget=2)
+ 
++    def test_cycles_preserve_complete_adjacency_order_and_duplicates(self):
++        for target in (1, 2, 5):  # root backedge, inner cycle, self-loop
++            value = rows()
++            value[-1] = (UUID(int=5), UUID(int=target), UUID(int=999), 'Folder', 'fixture',
++                         1, 1, props('5'), props(str(target)), 'Folder', 'fixture')
++            before = copy.deepcopy(value)
++            groups = validate(value)
++            self.assertEqual(value, before)
++            self.assertEqual(groups[UUID(int=5)][0][0], UUID(int=target))
++            self.assertEqual([p[0] for p in groups[UUID(int=1)]],
++                             [UUID(int=i) for i in (2, 3, 2)])
++
++    def test_disconnected_cycle_is_not_complete_reachable_coverage(self):
++        value = rows()
++        for a, b in ((8, 9), (9, 8)):
++            value.append((UUID(int=a), UUID(int=b), UUID(int=1000+a), 'Folder', 'fixture',
++                          1, 1, props(str(a)), props(str(b)), 'Folder', 'fixture'))
++        with self.assertRaisesRegex(ValueError, 'Disconnected'):
++            validate(value)
++
++    def test_missing_cyclic_origin_still_declines_atomically(self):
++        value = rows()
++        value[-1] = (UUID(int=5), UUID(int=1), UUID(int=999), 'Folder', 'fixture',
++                     1, 1, props('5'), props('1'), 'Folder', 'fixture')
++        with self.assertRaisesRegex(ValueError, 'closure'):
++            validate(value[:-1])
++
+     def test_shared_pure_proof_retains_old_owner_callback_order(self):
+         checked=[]
+         validate_tree_rows(CERT,rows(),'Folder','fixture',FIELDS,UUID(int=1),64,
+diff --git a/jac/tests/runtimelib/test_ttg_block_wait.py b/jac/tests/runtimelib/test_ttg_block_wait.py
+index 72ab577ff..bc28cb34d 100644
+--- a/jac/tests/runtimelib/test_ttg_block_wait.py
++++ b/jac/tests/runtimelib/test_ttg_block_wait.py
+@@ -200,13 +200,23 @@ class BlockWaitTests(unittest.TestCase):
+         self.assertIn(key, run.mem._query_cache)
+         self.assertEqual(run.counts['block_wait_ready'], 1)
+ 
+-    def test_toml_default_and_opt_in(self):
+-        from jaclang.project.config import JacConfig
+-        self.assertFalse(JacConfig.from_toml_str('[run]\n').run.ttg_block_wait)
++    def test_toml_default_enabled_and_explicit_override(self):
++        from jaclang.project.config import JacConfig, RunConfig
++        self.assertTrue(RunConfig().ttg_block_wait)
++        for text in ('', '[run]\n'):
++            self.assertTrue(JacConfig.from_toml_str(text).run.ttg_block_wait)
+         for enabled in (False, True):
+             cfg = JacConfig.from_toml_str('[run]\nttg_block_wait='+str(enabled).lower()+'\n')
+             self.assertIs(cfg.run.ttg_block_wait, enabled)
+ 
++    def test_off_remains_inactive_with_default_wait_enabled(self):
++        from jaclang.project.config import JacConfig
++        from jaclang.runtime.ttg_dependency_prefetch import configured_dependency_prefetch
++        cfg = JacConfig.from_toml_str('[run]\nprefetching="none"\n')
++        self.assertTrue(cfg.run.ttg_block_wait)
++        with configured_dependency_prefetch(SimpleNamespace(), cfg) as run:
++            self.assertIsNone(run)
++
+ 
+ if __name__ == '__main__':
+     unittest.main()
+diff --git a/jac/tests/runtimelib/test_ttg_effect_graph.py b/jac/tests/runtimelib/test_ttg_effect_graph.py
+index 72f26f99a..1cbb59549 100644
+--- a/jac/tests/runtimelib/test_ttg_effect_graph.py
++++ b/jac/tests/runtimelib/test_ttg_effect_graph.py
+@@ -172,9 +172,24 @@ class EffectGraphRowProofTests(unittest.TestCase):
+                 rows[0][column] = 'not-a-uuid'
+                 self.rejected(rows)
+ 
+-    def test_cycle_rejects_without_changing_native_traversal(self):
++    def test_cycle_preserves_each_rule_without_changing_native_traversal(self):
+         rows = self.rows()
+         rows[3] = self.row(self.child, 'Part', 1, self.part, 'Part', edge=104)
++        before = copy.deepcopy(rows)
++        groups, _ = self.validate(rows)
++        self.assertEqual(rows, before)
++        self.assertEqual(groups[(self.child, 1)][0][0], self.part)
++
++    def test_self_loop_retains_native_edge(self):
++        rows = self.rows()
++        rows[3] = self.row(self.child, 'Part', 1, self.child, 'Part', edge=104)
++        groups, _ = self.validate(rows)
++        self.assertEqual(groups[(self.child, 1)][0][:2], (self.child, UUID(int=104)))
++
++    def test_disconnected_cyclic_component_rejects(self):
++        rows = self.rows()
++        for a, b in ((UUID(int=8), UUID(int=9)), (UUID(int=9), UUID(int=8))):
++            rows += [self.row(a, 'Part', 1, b, 'Part'), self.row(a, 'Part', 2)]
+         self.rejected(rows)
+ 
+     def test_noninteger_tags_and_ordinals_reject(self):

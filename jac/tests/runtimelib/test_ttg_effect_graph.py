@@ -172,9 +172,24 @@ class EffectGraphRowProofTests(unittest.TestCase):
                 rows[0][column] = 'not-a-uuid'
                 self.rejected(rows)
 
-    def test_cycle_rejects_without_changing_native_traversal(self):
+    def test_cycle_preserves_each_rule_without_changing_native_traversal(self):
         rows = self.rows()
         rows[3] = self.row(self.child, 'Part', 1, self.part, 'Part', edge=104)
+        before = copy.deepcopy(rows)
+        groups, _ = self.validate(rows)
+        self.assertEqual(rows, before)
+        self.assertEqual(groups[(self.child, 1)][0][0], self.part)
+
+    def test_self_loop_retains_native_edge(self):
+        rows = self.rows()
+        rows[3] = self.row(self.child, 'Part', 1, self.child, 'Part', edge=104)
+        groups, _ = self.validate(rows)
+        self.assertEqual(groups[(self.child, 1)][0][:2], (self.child, UUID(int=104)))
+
+    def test_disconnected_cyclic_component_rejects(self):
+        rows = self.rows()
+        for a, b in ((UUID(int=8), UUID(int=9)), (UUID(int=9), UUID(int=8))):
+            rows += [self.row(a, 'Part', 1, b, 'Part'), self.row(a, 'Part', 2)]
         self.rejected(rows)
 
     def test_noninteger_tags_and_ordinals_reject(self):

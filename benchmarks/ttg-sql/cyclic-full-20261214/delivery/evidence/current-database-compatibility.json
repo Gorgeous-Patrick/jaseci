@@ -1,0 +1,202 @@
+{
+  "passed": true,
+  "apps": [
+    {
+      "app": "daytrader",
+      "arm": "sequelize",
+      "evidence": {
+        "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/four-figures-results-v1/external-bundle/compatibility/daytrader.json",
+        "sha256": "917a3c7f294e99cec7f5c5855c23db6706728716af8c7de5f0148c69ef92fc1d"
+      }
+    },
+    {
+      "app": "daytrader",
+      "arm": "reformulator",
+      "evidence": {
+        "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/four-figures-results-v1/external-bundle/compatibility/daytrader.json",
+        "sha256": "917a3c7f294e99cec7f5c5855c23db6706728716af8c7de5f0148c69ef92fc1d"
+      }
+    },
+    {
+      "app": "jdrive",
+      "arm": "sequelize",
+      "evidence": {
+        "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/four-figures-results-v1/external-bundle/compatibility/jdrive.json",
+        "sha256": "efd129adad39979462a009c77a992796efdc772de2062e1faf25e6e7203ba20a"
+      }
+    },
+    {
+      "app": "jdrive",
+      "arm": "reformulator",
+      "evidence": {
+        "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/four-figures-results-v1/external-bundle/compatibility/jdrive.json",
+        "sha256": "efd129adad39979462a009c77a992796efdc772de2062e1faf25e6e7203ba20a"
+      }
+    },
+    {
+      "app": "watershed_reaches",
+      "arm": "sequelize",
+      "evidence": {
+        "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/four-figures-results-v1/external-bundle/compatibility/watershed_reaches.json",
+        "sha256": "fc40c3c9e230054f31e037046162cbdfd234f8f41f1583546ecc384841d8a366"
+      }
+    },
+    {
+      "app": "assembly_bom",
+      "arm": "sequelize",
+      "evidence": {
+        "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/four-figures-results-v1/external-bundle/compatibility/assembly_bom.json",
+        "sha256": "279bd3554963006414beaf352553867e34745d1a77ebd984530450cdce0ffab8"
+      }
+    },
+    {
+      "app": "escalation_org",
+      "arm": "sequelize",
+      "evidence": {
+        "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/four-figures-results-v1/external-bundle/compatibility/escalation_org.json",
+        "sha256": "31bd2dcd2db502bcf7da69d1cbba0ea08802fc5ff414ba3f667d145b92149add"
+      }
+    },
+    {
+      "app": "curriculum_modules",
+      "arm": "sequelize",
+      "evidence": {
+        "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/four-figures-results-v1/external-bundle/compatibility/curriculum_modules.json",
+        "sha256": "e29427582def49376aa53d7bed02c28283bbbb831bb653e4610c9ed8bfa91222"
+      }
+    },
+    {
+      "app": "clinical_rounds",
+      "arm": "sequelize",
+      "evidence": {
+        "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/four-figures-results-v1/external-bundle/compatibility/clinical_rounds.json",
+        "sha256": "0f7ede0cec471c55cd9cdc1509e964822174b90158295c5aec18e6aee8a62db2"
+      }
+    },
+    {
+      "app": "supply_provenance",
+      "arm": "sequelize",
+      "evidence": {
+        "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/four-figures-results-v1/external-bundle/compatibility/supply_provenance.json",
+        "sha256": "16130f6217ee6ba2b92e68708f9064ea963446b1c883330d9a9af70666693137"
+      }
+    },
+    {
+      "app": "network_faults",
+      "arm": "sequelize",
+      "evidence": {
+        "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/four-figures-results-v1/external-bundle/compatibility/network_faults.json",
+        "sha256": "cf69f9ebb6efb81f71753d32c4bf5ebf6df4f8ba7141dec8a1d3169fa5400449"
+      }
+    },
+    {
+      "app": "legal_evidence",
+      "arm": "sequelize",
+      "evidence": {
+        "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/four-figures-results-v1/external-bundle/compatibility/legal_evidence.json",
+        "sha256": "5ff6a4c03abdcb88f06c5cd645a4e47b53b7fdaa9b36fcbe21a0771f26193b2d"
+      }
+    },
+    {
+      "app": "energy_distribution",
+      "arm": "sequelize",
+      "evidence": {
+        "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/four-figures-results-v1/external-bundle/compatibility/energy_distribution.json",
+        "sha256": "dd6ce7d6939221298672b2216926b1afdcdc67bc0f858a7df79f899351916b67"
+      }
+    },
+    {
+      "app": "incident_causality",
+      "arm": "sequelize",
+      "evidence": {
+        "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/four-figures-results-v1/external-bundle/compatibility/incident_causality.json",
+        "sha256": "7604eaf14f2ebfa6c72691121085eedbddeaa8398276693af35de5fe010aa399"
+      }
+    },
+    {
+      "app": "erpnext_cost_rollup",
+      "arm": "sequelize",
+      "evidence": {
+        "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/four-figures-results-v1/external-bundle/compatibility/erpnext_cost_rollup.json",
+        "sha256": "0f0f674a80d69d57e7af89e5ead050aee8c70518530851f1c62865dc4db7a59a"
+      }
+    },
+    {
+      "app": "erpnext_cost_rollup",
+      "arm": "reformulator",
+      "evidence": {
+        "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/four-figures-results-v1/external-bundle/compatibility/erpnext_cost_rollup.json",
+        "sha256": "0f0f674a80d69d57e7af89e5ead050aee8c70518530851f1c62865dc4db7a59a"
+      }
+    },
+    {
+      "app": "openmrs_concept_set",
+      "arm": "sequelize",
+      "evidence": {
+        "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/four-figures-results-v1/external-bundle/compatibility/openmrs_concept_set.json",
+        "sha256": "70343d318720d7bb0a8bf03e6cc78a0b50c356ee56291e58a610afc19dcfe7e0"
+      }
+    },
+    {
+      "app": "openmrs_concept_set",
+      "arm": "reformulator",
+      "evidence": {
+        "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/four-figures-results-v1/external-bundle/compatibility/openmrs_concept_set.json",
+        "sha256": "70343d318720d7bb0a8bf03e6cc78a0b50c356ee56291e58a610afc19dcfe7e0"
+      }
+    },
+    {
+      "app": "keycloak_attribute_inheritance",
+      "arm": "sequelize",
+      "evidence": {
+        "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/four-figures-results-v1/external-bundle/compatibility/keycloak_attribute_inheritance.json",
+        "sha256": "12d3f703b0c5c2b6ee0efc03a43f87106f85692e539766da39d6b31b7b9b31c9"
+      }
+    },
+    {
+      "app": "keycloak_attribute_inheritance",
+      "arm": "reformulator",
+      "evidence": {
+        "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/four-figures-results-v1/external-bundle/compatibility/keycloak_attribute_inheritance.json",
+        "sha256": "12d3f703b0c5c2b6ee0efc03a43f87106f85692e539766da39d6b31b7b9b31c9"
+      }
+    },
+    {
+      "app": "openfga_check",
+      "arm": "sequelize",
+      "evidence": {
+        "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/four-figures-results-v1/external-bundle/compatibility/openfga_check.json",
+        "sha256": "bde60e67cf0b95ecb5417bdf703079f9d932ac0c552f035b6ad901b2cc3ac7d9"
+      }
+    },
+    {
+      "app": "openfga_check",
+      "arm": "reformulator",
+      "evidence": {
+        "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/four-figures-results-v1/external-bundle/compatibility/openfga_check.json",
+        "sha256": "bde60e67cf0b95ecb5417bdf703079f9d932ac0c552f035b6ad901b2cc3ac7d9"
+      }
+    },
+    {
+      "app": "atlas_lineage",
+      "arm": "sequelize",
+      "evidence": {
+        "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/four-figures-results-v1/external-bundle/compatibility/atlas_lineage.json",
+        "sha256": "3b3e7c5666a5ccaa2ce20a3efba2fe03d9c3cff8cf759fa076c5f3e8abc7c93f"
+      }
+    },
+    {
+      "app": "atlas_lineage",
+      "arm": "reformulator",
+      "evidence": {
+        "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/four-figures-results-v1/external-bundle/compatibility/atlas_lineage.json",
+        "sha256": "3b3e7c5666a5ccaa2ce20a3efba2fe03d9c3cff8cf759fa076c5f3e8abc7c93f"
+      }
+    }
+  ],
+  "external_groups": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/four-figures-results-v1/external-bundle/external-groups.json",
+  "current_plan": {
+    "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/full-plan-v1/plan.json",
+    "sha256": "42f863c1e9cb8395e9f1889c6ada1761dc615b405f6f58008b4129f7cb69e11a"
+  }
+}

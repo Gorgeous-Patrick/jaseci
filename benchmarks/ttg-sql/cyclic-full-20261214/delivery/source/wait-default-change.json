@@ -1,0 +1,8 @@
+{
+  "default_enabled": true,
+  "explicit_false_supported": true,
+  "off_stays_inactive": true,
+  "related_tests": 64,
+  "background_tests_log": "project-notes/measurements/visitweave-cyclic-closure-20261213/wait-background-tests-v1.log",
+  "runtime_plan": "source-v3-wait-default/plan.json"
+}

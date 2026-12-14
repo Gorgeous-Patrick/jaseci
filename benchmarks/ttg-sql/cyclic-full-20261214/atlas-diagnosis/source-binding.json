@@ -1,0 +1,61 @@
+{
+  "scope": "Read-only source and completed measurements; no new runtime experiment",
+  "files": [
+    {
+      "path": "/home/baichuan/jaseci/jac-ttg/jac/jaclang/runtime/ttg_visit_dependencies.py",
+      "sha256": "6b16334b38937ccd3e402e2920b85453dab31216e7b0830805ef566a7a40c353"
+    },
+    {
+      "path": "/home/baichuan/jaseci/jac-ttg/jac/jaclang/runtime/ttg_checkpoints.jac",
+      "sha256": "bcc4abd205df074adb74da4183af9fa0295265722a7c388f62aa5c5536a606f5"
+    },
+    {
+      "path": "/home/baichuan/jaseci/jac-ttg/jac/jaclang/runtime/ttg_dependency_prefetch.jac",
+      "sha256": "c0cfc9116cb1143aaf61f7820745a140d5f14387f7b31ef2cf6c69cc7f662c09"
+    },
+    {
+      "path": "/home/baichuan/jaseci/jac-ttg/jac/jaclang/runtime/ttg_access_plan.py",
+      "sha256": "272a6bf38abf2bb2bc1b9ad19f70b45af789f1be2eb8ddf0d1c124a8ceadd033"
+    },
+    {
+      "path": "/home/baichuan/jaseci/jac-ttg/jac/jaclang/runtime/ttg_visit_region_runtime.py",
+      "sha256": "7b6dc6ffb23e6b4cd18d5af796ecba6aa6bd85bbde06dcf87ca348c16ed7137c"
+    },
+    {
+      "path": "/home/baichuan/jaseci/jac-ttg/jac/jaclang/data/impl/query_planner.impl.jac",
+      "sha256": "e63e33740e26f8b81680be7db9081bfa59cd3196fa721a6b15d78490b4111565"
+    },
+    {
+      "path": "/home/baichuan/jaseci/jac-ttg/jac/jaclang/data/impl/store.impl.jac",
+      "sha256": "e0bc9c091437bdfa686f7612e221258c1cc059f1d0cb40ae24507c0f0f8b69eb"
+    },
+    {
+      "path": "/home/baichuan/jaseci/jac-ttg/jac/jaclang/server/impl/session.impl.jac",
+      "sha256": "75069c62d2afc55015c99e2d0ac5f13806e3fcfb57ab331ec59f3dcf90d204df"
+    },
+    {
+      "path": "/home/baichuan/jaseci/jaseci_external_tools/conditional_business_suite/atlas_lineage/app/server.jac",
+      "sha256": "d64fc6e71a8328f84c40625f01a72f7cba81d774b8e169222e75e616572b550b"
+    },
+    {
+      "path": "/home/baichuan/jaseci/jaseci_external_tools/conditional_business_suite/atlas_lineage/checks/compile-v1/diagnostics.json",
+      "sha256": "e6ada70a58bf9ce64cb620d57e0c604f9731ee3f723a11c4b2915dc22a9e4b75"
+    },
+    {
+      "path": "/home/baichuan/jaseci/reproduction/visitweave-cyclic-full-20261213/jac_side.py",
+      "sha256": "5aff617b3324278d89e5ddc224ffc2601a903beaac233fd12db6226ef8352121"
+    },
+    {
+      "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/delivery-v1/evidence/current-access-fusion.csv",
+      "sha256": "4cf9bcc289045bc71d6be8cad033134c019057668a46aceadfd2a25a3fd3f52e"
+    },
+    {
+      "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-cyclic-full-20261213/delivery-v1/evidence/current-database-exchanges.csv",
+      "sha256": "a8503e0306c52f27081b36342aed48ebc4336000aa5d0e4b69282273d337af75"
+    },
+    {
+      "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-atlas-diagnosis-20261214/REPORT-zh.md",
+      "sha256": "b5b76bbfb22fb9f61a30130aef3fb9850f461fb71224291705a01ba1f6a7bcb3"
+    }
+  ]
+}

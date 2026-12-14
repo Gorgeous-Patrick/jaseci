@@ -46,20 +46,45 @@ class BackgroundTreeTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError,'Malformed'):
                 validate(bad)
 
-    def test_order_arity_closure_module_empty_cycle_and_overflow_negatives(self):
+    def test_order_arity_closure_module_empty_and_overflow_negatives(self):
         cases = []
         cases.append(rows()[:-1])
         bad=rows();item=list(bad[1]);item[5]=3;bad[1]=tuple(item);cases.append(bad)
         bad=rows();item=list(bad[0]);item[6]=5;bad[0]=tuple(item);cases.append(bad)
         bad=rows();item=list(bad[0]);item[4]='foreign';bad[0]=tuple(item);cases.append(bad)
         bad=rows();item=list(bad[-1]);item[2]=UUID(int=9);bad[-1]=tuple(item);cases.append(bad)
-        bad=rows();bad[-1]=(UUID(int=5),UUID(int=1),UUID(int=999),'Folder','fixture',1,1,
-                           props('5'),props('1'),'Folder','fixture');cases.append(bad)
         for bad in cases:
             with self.subTest(rows=bad), self.assertRaises(ValueError):
                 validate(bad)
         with self.assertRaisesRegex(ValueError,'budget'):
             validate(rows(),budget=2)
+
+    def test_cycles_preserve_complete_adjacency_order_and_duplicates(self):
+        for target in (1, 2, 5):  # root backedge, inner cycle, self-loop
+            value = rows()
+            value[-1] = (UUID(int=5), UUID(int=target), UUID(int=999), 'Folder', 'fixture',
+                         1, 1, props('5'), props(str(target)), 'Folder', 'fixture')
+            before = copy.deepcopy(value)
+            groups = validate(value)
+            self.assertEqual(value, before)
+            self.assertEqual(groups[UUID(int=5)][0][0], UUID(int=target))
+            self.assertEqual([p[0] for p in groups[UUID(int=1)]],
+                             [UUID(int=i) for i in (2, 3, 2)])
+
+    def test_disconnected_cycle_is_not_complete_reachable_coverage(self):
+        value = rows()
+        for a, b in ((8, 9), (9, 8)):
+            value.append((UUID(int=a), UUID(int=b), UUID(int=1000+a), 'Folder', 'fixture',
+                          1, 1, props(str(a)), props(str(b)), 'Folder', 'fixture'))
+        with self.assertRaisesRegex(ValueError, 'Disconnected'):
+            validate(value)
+
+    def test_missing_cyclic_origin_still_declines_atomically(self):
+        value = rows()
+        value[-1] = (UUID(int=5), UUID(int=1), UUID(int=999), 'Folder', 'fixture',
+                     1, 1, props('5'), props('1'), 'Folder', 'fixture')
+        with self.assertRaisesRegex(ValueError, 'closure'):
+            validate(value[:-1])
 
     def test_shared_pure_proof_retains_old_owner_callback_order(self):
         checked=[]
