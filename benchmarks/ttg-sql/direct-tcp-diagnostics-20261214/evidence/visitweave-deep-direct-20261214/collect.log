@@ -1,0 +1,11 @@
+{"app": "watershed_reaches", "archives_checked": 6}
+{"app": "assembly_bom", "archives_checked": 12}
+{"app": "escalation_org", "archives_checked": 18}
+{"app": "curriculum_modules", "archives_checked": 24}
+{"app": "clinical_rounds", "archives_checked": 30}
+{"app": "supply_provenance", "archives_checked": 36}
+{"app": "network_faults", "archives_checked": 42}
+{"app": "legal_evidence", "archives_checked": 48}
+{"app": "energy_distribution", "archives_checked": 54}
+{"app": "incident_causality", "archives_checked": 60}
+PASS: 60 cells, 30 lifecycles, exact archives and direct peer evidence

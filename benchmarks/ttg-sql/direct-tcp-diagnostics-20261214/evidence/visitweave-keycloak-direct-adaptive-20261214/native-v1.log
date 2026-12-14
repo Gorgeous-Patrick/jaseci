@@ -1,0 +1,8 @@
+{"app": "keycloak_attribute_inheritance", "stage": "prepare", "exit_code": 0}
+{"app": "keycloak_attribute_inheritance", "stage": "pilot", "exit_code": 1}
+Traceback (most recent call last):
+  File "/home/baichuan/jaseci/reproduction/visitweave-keycloak-direct-adaptive-20261214/run_suite.py", line 101, in <module>
+    main()
+  File "/home/baichuan/jaseci/reproduction/visitweave-keycloak-direct-adaptive-20261214/run_suite.py", line 60, in main
+    raise RuntimeError('Failed stage preserved: ' + case['app'] + '/' + stage)
+RuntimeError: Failed stage preserved: keycloak_attribute_inheritance/pilot

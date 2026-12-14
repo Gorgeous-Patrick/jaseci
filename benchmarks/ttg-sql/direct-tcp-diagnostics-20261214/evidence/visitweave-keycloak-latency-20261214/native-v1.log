@@ -1,0 +1,9 @@
+{"app": "keycloak_attribute_inheritance", "stage": "prepare", "exit_code": 0}
+{"app": "keycloak_attribute_inheritance", "stage": "pilot", "exit_code": 0}
+Traceback (most recent call last):
+  File "/home/baichuan/jaseci/reproduction/visitweave-keycloak-latency-20261214/run_suite.py", line 101, in <module>
+    main()
+  File "/home/baichuan/jaseci/reproduction/visitweave-keycloak-latency-20261214/run_suite.py", line 78, in main
+    assert status['phases'][phase]['workflows'] == declared[phase]
+           ~~~~~~~~~~~~~~~~^^^^^^^
+KeyError: 'warmup'
