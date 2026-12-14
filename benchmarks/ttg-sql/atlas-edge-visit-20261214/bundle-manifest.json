@@ -1,0 +1,332 @@
+{
+  "schema": 1,
+  "application_repository_commit": "5c36fcd5",
+  "runtime_base_commit": "508c0c6ef",
+  "files": [
+    {
+      "path": "evidence/REPORT-zh.md",
+      "original_path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-atlas-edge-20261214/REPORT-zh.md",
+      "bytes": 8909,
+      "sha256": "3cd11395d023b1cfdab498132f2ca738399543dbdecaa41ad7de7c17a61d274e"
+    },
+    {
+      "path": "evidence/report-manifest.json",
+      "original_path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-atlas-edge-20261214/report-manifest.json",
+      "bytes": 1432,
+      "sha256": "e7ab14a426f9b00d28863e635368ff914cde35487ce5a027d1fa8d74a93833b5"
+    },
+    {
+      "path": "evidence/role-summary.json",
+      "original_path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-atlas-edge-20261214/role-summary.json",
+      "bytes": 1691,
+      "sha256": "d226de8d05d3e1a7cd35992c04fcf328bf40315a46a29c79a58524188d396803"
+    },
+    {
+      "path": "evidence/catalog-v1.json",
+      "original_path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-atlas-edge-20261214/catalog-v1.json",
+      "bytes": 130203,
+      "sha256": "f3788c49fe78a6bd0068bb35bb6a9a68b5fd515ba69f95c787d61ef899fd52e1"
+    },
+    {
+      "path": "evidence/unit-v1.log",
+      "original_path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-atlas-edge-20261214/unit-v1.log",
+      "bytes": 1287,
+      "sha256": "fae8ab539a0f7d1534a066e544e147d35df78b76e8e8fabca566e4f2c249b5c9"
+    },
+    {
+      "path": "evidence/unit-v2.log",
+      "original_path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-atlas-edge-20261214/unit-v2.log",
+      "bytes": 9611,
+      "sha256": "ca4a7b1bf3375f971bf5d8a4deb9c48b69c60738adaf2992a0c5a5848d35bea1"
+    },
+    {
+      "path": "evidence/unit-v3.log",
+      "original_path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-atlas-edge-20261214/unit-v3.log",
+      "bytes": 12364,
+      "sha256": "1a0755bb518beffeeb2a5aeba3247942ea3ab44bd3faebeb929df478d285055d"
+    },
+    {
+      "path": "evidence/native-v1.log",
+      "original_path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-atlas-edge-20261214/native-v1.log",
+      "bytes": 178,
+      "sha256": "2844cdc04e8d45ad681d54544d944795f488ab8bf0dafe928d14927e209a2664"
+    },
+    {
+      "path": "evidence/analysis-v1.log",
+      "original_path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-atlas-edge-20261214/analysis-v1.log",
+      "bytes": 560,
+      "sha256": "7849ec75093aed10da2bcc986f2439603a5a4a4775c8895a9cafc6a70de506cc"
+    },
+    {
+      "path": "evidence/full-scope-preflight-rejection.json",
+      "original_path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-atlas-edge-20261214/full-scope-preflight-rejection.json",
+      "bytes": 227,
+      "sha256": "4dc68348ac2480a43a47d53196c28840e986438c30462e7c85c51799c29ef190"
+    },
+    {
+      "path": "evidence/analysis/request-role-counts.csv",
+      "original_path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-atlas-edge-20261214/results-v1/analysis/request-role-counts.csv",
+      "bytes": 115495,
+      "sha256": "02e9170cc61ff7659a5fec1e08067cd5d709ddd191c90135c0a19ec586c21780"
+    },
+    {
+      "path": "evidence/analysis/wait-scope-rows.csv",
+      "original_path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-atlas-edge-20261214/results-v1/analysis/wait-scope-rows.csv",
+      "bytes": 41014,
+      "sha256": "076ce2c992bd1376bd3f0f89e24ef800a7ccccda718ac06bd61d398d074f4443"
+    },
+    {
+      "path": "evidence/analysis/request-sql-categories.csv",
+      "original_path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-atlas-edge-20261214/results-v1/analysis/request-sql-categories.csv",
+      "bytes": 349417,
+      "sha256": "4d05e8288693cbe45927b036a568e6727245b7f3ea241a6443ab002ed90ba113"
+    },
+    {
+      "path": "evidence/analysis/process-phases.csv",
+      "original_path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-atlas-edge-20261214/results-v1/analysis/process-phases.csv",
+      "bytes": 12447,
+      "sha256": "075b4678bc5d0fffe90045f797bbb356da2d8951967bdf7ddfc57b70c1421887"
+    },
+    {
+      "path": "evidence/analysis/workflows.csv",
+      "original_path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-atlas-edge-20261214/results-v1/analysis/workflows.csv",
+      "bytes": 12782,
+      "sha256": "ef325b56fd1333b42917c88c126aa771a61424f162f1cb640c8d4e8676bdbf96"
+    },
+    {
+      "path": "evidence/analysis/manifest.json",
+      "original_path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-atlas-edge-20261214/results-v1/analysis/manifest.json",
+      "bytes": 3643,
+      "sha256": "965516dbdd2db59fce3f16fcebd0ed0ef260b3c1f96f1da76a6532c581567701"
+    },
+    {
+      "path": "evidence/analysis/phase-means.csv",
+      "original_path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-atlas-edge-20261214/results-v1/analysis/phase-means.csv",
+      "bytes": 6289,
+      "sha256": "9ae36e3eafd4104ed27d4e3308e5ec5ef532702349d61df70ce3f69f28049396"
+    },
+    {
+      "path": "evidence/analysis/performance.json",
+      "original_path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-atlas-edge-20261214/results-v1/analysis/performance.json",
+      "bytes": 3639,
+      "sha256": "ab0ea0c110f7ebdfeba464dc2979ceaa714cf502ea663da0af7f20eae42c7512"
+    },
+    {
+      "path": "evidence/analysis/mechanism-scope-rows.csv",
+      "original_path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-atlas-edge-20261214/results-v1/analysis/mechanism-scope-rows.csv",
+      "bytes": 155800,
+      "sha256": "23b8c9b33ca4614fb7432921b54eb63f1e5061275bd857161653ce5555e0fc58"
+    },
+    {
+      "path": "evidence/analysis/performance.csv",
+      "original_path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-atlas-edge-20261214/results-v1/analysis/performance.csv",
+      "bytes": 1802,
+      "sha256": "3c1894e368a4d29661575e73d0f4c1234acf55a4086d57b9a2120b2849e0425c"
+    },
+    {
+      "path": "evidence/analysis/requests.csv",
+      "original_path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-atlas-edge-20261214/results-v1/analysis/requests.csv",
+      "bytes": 162199,
+      "sha256": "009e5c09de39c1224b68d7a4b48128d957a42ead3c0ec4ecdcf30fce39724d9c"
+    },
+    {
+      "path": "evidence/verification.json",
+      "original_path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-atlas-edge-20261214/results-v1/verification.json",
+      "bytes": 3562,
+      "sha256": "2fc4682f747f1afd2bbd2a63ab12e7ac0e2a5d027497c87096bb4eba0608ec15"
+    },
+    {
+      "path": "evidence/owner-status.json",
+      "original_path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-atlas-edge-20261214/results-v1/owner-status.json",
+      "bytes": 1169,
+      "sha256": "33d3e440852f035a412da48bd534eb728bc92d3b62af7ef9e78a1ea29e282093"
+    },
+    {
+      "path": "evidence/completed-cell-index.json",
+      "original_path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-atlas-edge-20261214/results-v1/completed-cell-index.json",
+      "bytes": 23228,
+      "sha256": "a31d8fa8c7d17db06cd09563592885e49c800df8b45024b5e4dcebcb35479669"
+    },
+    {
+      "path": "evidence/cells.jsonl",
+      "original_path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-atlas-edge-20261214/results-v1/extracted/cells.jsonl",
+      "bytes": 475171,
+      "sha256": "ed5fe7074dcdfabf663dfedc2d6ea9259e9344543e5559568d8b83a4a7a98368"
+    },
+    {
+      "path": "frozen-plan/plan.json",
+      "original_path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-atlas-edge-20261214/plan-v1/plan.json",
+      "bytes": 3036,
+      "sha256": "b69ff88e50d93d94288b143832fae523fe77d349585d2213085444da95afb3bd"
+    },
+    {
+      "path": "frozen-plan/source-manifest.json",
+      "original_path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-atlas-edge-20261214/plan-v1/source-manifest.json",
+      "bytes": 1207305,
+      "sha256": "588ef4a6f288e9d67e6939569947c635300078e397b1b78ac165a7af50bb08b6"
+    },
+    {
+      "path": "frozen-plan/source-copy-map.json",
+      "original_path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-atlas-edge-20261214/plan-v1/source-copy-map.json",
+      "bytes": 2606874,
+      "sha256": "f0a0e9f21fd8fbecc299d46d5709b1bad43e9797b96aecfaea2577d077680d82"
+    },
+    {
+      "path": "frozen-runtime/plan.json",
+      "original_path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-atlas-edge-20261214/source-v1/plan.json",
+      "bytes": 15729,
+      "sha256": "d0adc38974d011c8e3a50f4979ef2afcae53b4efa5ddaa5db9ede56381ddf0f2"
+    },
+    {
+      "path": "frozen-runtime/runtime-source.json",
+      "original_path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-atlas-edge-20261214/source-v1/runtime-source.json",
+      "bytes": 1163961,
+      "sha256": "5be0d34b4d77f5125bdcc4d48e6db7d971ab56f02a8a10b3af66d0e750e33cd4"
+    },
+    {
+      "path": "frozen-runtime/runtime.patch",
+      "original_path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-atlas-edge-20261214/source-v1/runtime.patch",
+      "bytes": 24353,
+      "sha256": "3ab36f2d28b722da938d4ccac30ca7999a04669b0d460c17deb76533529b81f1"
+    },
+    {
+      "path": "harness/remote_owned.py",
+      "original_path": "/home/baichuan/jaseci/reproduction/visitweave-atlas-edge-20261214/remote_owned.py",
+      "bytes": 3643,
+      "sha256": "deef09ab430e7fd2a1d86f4079156d56eb5ed2dfa9693a3cbe2b931fe6652cfd"
+    },
+    {
+      "path": "harness/archive_agent.py",
+      "original_path": "/home/baichuan/jaseci/reproduction/visitweave-atlas-edge-20261214/archive_agent.py",
+      "bytes": 4797,
+      "sha256": "f32d929401efefd74d6faae1e9a88f6baf6b213e2460720b488e69094bb7a4b1"
+    },
+    {
+      "path": "harness/run_suite.py",
+      "original_path": "/home/baichuan/jaseci/reproduction/visitweave-atlas-edge-20261214/run_suite.py",
+      "bytes": 4935,
+      "sha256": "c3f5c91d575c89ca31f66937444c7ed1392d7c9dfca3b36447220d1a48b4ba83"
+    },
+    {
+      "path": "harness/remote_agent.py",
+      "original_path": "/home/baichuan/jaseci/reproduction/visitweave-atlas-edge-20261214/remote_agent.py",
+      "bytes": 7700,
+      "sha256": "f472dbe455bdca5babe0c05b2bbab11ff124ac3eddd53a9e49d3b628c3b0deee"
+    },
+    {
+      "path": "harness/experiment.py",
+      "original_path": "/home/baichuan/jaseci/reproduction/visitweave-atlas-edge-20261214/experiment.py",
+      "bytes": 16806,
+      "sha256": "9376d4b3c90d4de886c9dec8aae35770a49a237b164d694deb2ecc41056a8dcd"
+    },
+    {
+      "path": "harness/prepare_plan.py",
+      "original_path": "/home/baichuan/jaseci/reproduction/visitweave-atlas-edge-20261214/prepare_plan.py",
+      "bytes": 8796,
+      "sha256": "72b0ac799ced153c6b3258f29c9d156257b307f13868a13d739ba27df24420c0"
+    },
+    {
+      "path": "harness/cases.json",
+      "original_path": "/home/baichuan/jaseci/reproduction/visitweave-atlas-edge-20261214/cases.json",
+      "bytes": 257,
+      "sha256": "de491a7e1df4cb4564c09575840af79e5de19d21e125abf97236e31b42a44a18"
+    },
+    {
+      "path": "harness/jac_side.py",
+      "original_path": "/home/baichuan/jaseci/reproduction/visitweave-atlas-edge-20261214/jac_side.py",
+      "bytes": 20385,
+      "sha256": "5aff617b3324278d89e5ddc224ffc2601a903beaac233fd12db6226ef8352121"
+    },
+    {
+      "path": "harness/PROTOCOL-zh.md",
+      "original_path": "/home/baichuan/jaseci/reproduction/visitweave-atlas-edge-20261214/PROTOCOL-zh.md",
+      "bytes": 405,
+      "sha256": "e12dab1538692f31a3593c65b8623571dcaa7824b0f6090ff95cdc7105dd8420"
+    },
+    {
+      "path": "harness/archive_cell.py",
+      "original_path": "/home/baichuan/jaseci/reproduction/visitweave-atlas-edge-20261214/archive_cell.py",
+      "bytes": 9642,
+      "sha256": "1c78bbebeeaed56dc8a7e861752c75935b534f54a1da1e2f33d71462e28127f6"
+    },
+    {
+      "path": "harness/postprocess/README.md",
+      "original_path": "/home/baichuan/jaseci/reproduction/visitweave-atlas-edge-20261214/postprocess/README.md",
+      "bytes": 4498,
+      "sha256": "ddf1ca3bccfa731f640fb4c2d345c6c8e375bfe632f7bdad235a41686124c4e1"
+    },
+    {
+      "path": "harness/postprocess/extract_remote.py",
+      "original_path": "/home/baichuan/jaseci/reproduction/visitweave-atlas-edge-20261214/postprocess/extract_remote.py",
+      "bytes": 2987,
+      "sha256": "f9edee5f1f571ee1aebce691bb5bfd4ccb38eeb9987c41f470aab332fb41c388"
+    },
+    {
+      "path": "harness/postprocess/verify_capture.py",
+      "original_path": "/home/baichuan/jaseci/reproduction/visitweave-atlas-edge-20261214/postprocess/verify_capture.py",
+      "bytes": 9466,
+      "sha256": "ed6c29a32f0738edbeb62ce019719f296689bd7af43d7249c7a868adea55a7f5"
+    },
+    {
+      "path": "harness/postprocess/run.py",
+      "original_path": "/home/baichuan/jaseci/reproduction/visitweave-atlas-edge-20261214/postprocess/run.py",
+      "bytes": 3877,
+      "sha256": "a824cbd502a1429218686c75abd71ca7a7b958e4458a41f61d37c64a9b61e809"
+    },
+    {
+      "path": "harness/postprocess/extract.py",
+      "original_path": "/home/baichuan/jaseci/reproduction/visitweave-atlas-edge-20261214/postprocess/extract.py",
+      "bytes": 5534,
+      "sha256": "c6c4c2c60a26006230d0daed88fd099b86962446e878153323841d5afbf6592c"
+    },
+    {
+      "path": "harness/postprocess/check_stopped_owners.py",
+      "original_path": "/home/baichuan/jaseci/reproduction/visitweave-atlas-edge-20261214/postprocess/check_stopped_owners.py",
+      "bytes": 1755,
+      "sha256": "d98467eb83e546a9740961f424041321e5261c4ad273846119f7b9ef2b5ae0aa"
+    },
+    {
+      "path": "harness/postprocess/analyze.py",
+      "original_path": "/home/baichuan/jaseci/reproduction/visitweave-atlas-edge-20261214/postprocess/analyze.py",
+      "bytes": 12806,
+      "sha256": "61f5807846ddab3f3de075f7a65b8a64e7644207cab95754715cb48b83903bda"
+    },
+    {
+      "path": "harness/js/monitor.js",
+      "original_path": "/home/baichuan/jaseci/reproduction/visitweave-atlas-edge-20261214/js/monitor.js",
+      "bytes": 1116,
+      "sha256": "e819091aa5fcc8a6d1064d7a998abc4cffe6495420948142fca11bb2d4889f42"
+    },
+    {
+      "path": "harness/js/admin.js",
+      "original_path": "/home/baichuan/jaseci/reproduction/visitweave-atlas-edge-20261214/js/admin.js",
+      "bytes": 643,
+      "sha256": "bf906e420f06f12efa913613bd89f9842826baf8df84ca0165ddb47305ead586"
+    },
+    {
+      "path": "harness/js/server.js",
+      "original_path": "/home/baichuan/jaseci/reproduction/visitweave-atlas-edge-20261214/js/server.js",
+      "bytes": 4129,
+      "sha256": "a3ab65d2c07ad398ea2867cbaefd39f2affccccefa8827cec8c07e9515d3e7fe"
+    },
+    {
+      "path": "checks/check_edge_catalog.py",
+      "original_path": "/home/baichuan/jaseci/reproduction/visitweave-atlas-diagnosis-20261214/check_edge_catalog.py",
+      "bytes": 1660,
+      "sha256": "caf16f9344ab71e9c6c0dedee7ae12c5e8afc9a53d10f2ea79fbad645a3ec186"
+    },
+    {
+      "path": "registration/benchmark_candidates.json",
+      "original_path": "/home/baichuan/jaseci/jaseci_external_tools/benchmark_candidates.json",
+      "bytes": 30907,
+      "sha256": "14a8922937caab0fba2b0ef05ff849c3db74464954cc42d2cdb73fc81bfa524b"
+    },
+    {
+      "path": "registration/complete-experiment.md",
+      "original_path": "/home/baichuan/jaseci/project-notes/ttg-complete-experiment-20261207.md",
+      "bytes": 21881,
+      "sha256": "52c2bd4f771574b8f3fb56f9b2c259f78e19b943aa6f5502bd3ae2b71c9b2c50"
+    }
+  ],
+  "total_bytes": 6734002
+}

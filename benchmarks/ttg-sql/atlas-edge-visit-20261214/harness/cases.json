@@ -1,0 +1,11 @@
+[
+  {
+    "app": "atlas_lineage",
+    "case_id": "atlas_lineage/larger",
+    "operations": 3,
+    "adapter_module": "conditional_business_suite.atlas_lineage.prepare",
+    "scale": "larger",
+    "family": "conditional",
+    "builtin_generic_edges": 0
+  }
+]

@@ -1,0 +1,34 @@
+{
+  "files": [
+    {
+      "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-atlas-edge-20261214/REPORT-zh.md",
+      "bytes": 8909,
+      "sha256": "3cd11395d023b1cfdab498132f2ca738399543dbdecaa41ad7de7c17a61d274e"
+    },
+    {
+      "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-atlas-edge-20261214/role-summary.json",
+      "bytes": 1691,
+      "sha256": "d226de8d05d3e1a7cd35992c04fcf328bf40315a46a29c79a58524188d396803"
+    },
+    {
+      "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-atlas-edge-20261214/results-v1/analysis/performance.json",
+      "bytes": 3639,
+      "sha256": "ab0ea0c110f7ebdfeba464dc2979ceaa714cf502ea663da0af7f20eae42c7512"
+    },
+    {
+      "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-atlas-edge-20261214/results-v1/verification.json",
+      "bytes": 3562,
+      "sha256": "2fc4682f747f1afd2bbd2a63ab12e7ac0e2a5d027497c87096bb4eba0608ec15"
+    },
+    {
+      "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-atlas-edge-20261214/unit-v3.log",
+      "bytes": 12364,
+      "sha256": "1a0755bb518beffeeb2a5aeba3247942ea3ab44bd3faebeb929df478d285055d"
+    },
+    {
+      "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-atlas-edge-20261214/catalog-v1.json",
+      "bytes": 130203,
+      "sha256": "f3788c49fe78a6bd0068bb35bb6a9a68b5fd515ba69f95c787d61ef899fd52e1"
+    }
+  ]
+}

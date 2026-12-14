@@ -321,6 +321,11 @@ impl _sql_pairs(
     cache_key: (tuple | None) = None;
     if not cq.residual {
         cache_key = _query_cache_key("pairs", cq.sql, cq.params, upto);
+        if q.edges_only and upto == len(q.hops)
+            and background is not None and bool(getattr(background, 'block_wait', False))
+            and (not access_gated() or acl_root is not None) {
+            background.wait_for_query(cache_key);
+        }
         cached = mem.query_cache_get(cache_key);
         if cached is not None {
             if observation is not None {

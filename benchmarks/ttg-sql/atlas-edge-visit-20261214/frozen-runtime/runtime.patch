@@ -1,0 +1,347 @@
+diff --git a/jac/jaclang/data/impl/query_planner.impl.jac b/jac/jaclang/data/impl/query_planner.impl.jac
+index 4281cde91..fc5084e1c 100644
+--- a/jac/jaclang/data/impl/query_planner.impl.jac
++++ b/jac/jaclang/data/impl/query_planner.impl.jac
+@@ -321,6 +321,11 @@ impl _sql_pairs(
+     cache_key: (tuple | None) = None;
+     if not cq.residual {
+         cache_key = _query_cache_key("pairs", cq.sql, cq.params, upto);
++        if q.edges_only and upto == len(q.hops)
++            and background is not None and bool(getattr(background, 'block_wait', False))
++            and (not access_gated() or acl_root is not None) {
++            background.wait_for_query(cache_key);
++        }
+         cached = mem.query_cache_get(cache_key);
+         if cached is not None {
+             if observation is not None {
+diff --git a/jac/jaclang/runtime/ttg_access_plan.py b/jac/jaclang/runtime/ttg_access_plan.py
+index b09865a00..4b465a862 100644
+--- a/jac/jaclang/runtime/ttg_access_plan.py
++++ b/jac/jaclang/runtime/ttg_access_plan.py
+@@ -1724,6 +1724,25 @@ def _background_wait_keys(job):
+         for shape in job.get('graph_shapes', {}).values():
+             add(anchor.id, shape)
+         add(anchor.id, job.get('tree_shape'))
++        cert = job['tree']
++        if cert.get('edge_handlers'):
++            # Edge lookups intentionally have no compiled node-shape alias.
++            # Join only the exact native SQL+parameters the worker will publish.
++            from jaclang.runtime.ttg_templates import bind_template
++            from jaclang.data.query_planner import _query_cache_key
++            mode = 'gated' if job['actor'] else 'open'
++            for rule in cert['rules']:
++                if not rule.get('edge_visit') or rule['source_type'] != job['source_type']:
++                    continue
++                descriptor = cert['native_rules'][mode][str(rule['rule_id'])]
++                values = {'origin': (str(anchor.id),)}
++                for j, (_, _, value, _) in enumerate(rule['predicates']):
++                    values[f'h1np{j}v'] = job['walker'][value[1]] if value[0] == 'input' else value[1]
++                for name, _, _ in descriptor['slots']:
++                    if name not in values: values[name] = job['actor']
++                native = bind_template(descriptor, values)
++                key = _query_cache_key('pairs', native.sql, native.params, 1)
++                keys[key] = key
+     else:
+         for demand in job['program']['demands']:
+             try:
+diff --git a/jac/jaclang/runtime/ttg_visit_dependencies.py b/jac/jaclang/runtime/ttg_visit_dependencies.py
+index dd6e5e9b4..aa8e71529 100644
+--- a/jac/jaclang/runtime/ttg_visit_dependencies.py
++++ b/jac/jaclang/runtime/ttg_visit_dependencies.py
+@@ -32,25 +32,33 @@ def compile_visit_certificate(arch, diagnostics=None, graph=None):
+         module = arch.find_parent_of_type(u.Module)
+         nodes = {a.name.value: fields(a) for a in module.get_all_sub_nodes(u.Archetype)
+                  if a.arch_type.value == 'node'}
++        edge_types = {a.name.value: fields(a) for a in module.get_all_sub_nodes(u.Archetype)
++                      if a.arch_type.value == 'edge'}
+         own = fields(arch)
+         methods = list(arch.get_methods())
+-        handlers = []
++        handlers, edge_handlers, node_methods, edge_methods = [], [], [], []
+         for a in methods:
+             if not isinstance(a.signature, u.EventSignature) or a.signature.event.value != 'entry':
+                 fail('Visit dependency grammar requires entry handlers only')
+             names = a.event_trigger_type_names() or []
+             if not names and isinstance(a.signature.arch_tag_info, u.Name):
+                 names = [a.signature.arch_tag_info.value]
+-            if len(names) != 1 or names[0] not in nodes:
++            if len(names) != 1 or names[0] not in (nodes | edge_types):
+                 fail('Ambiguous visit dependency dispatch')
+-            handlers.append(dict(ability=a.py_resolve_name(), source_type=names[0]))
++            h = dict(ability=a.py_resolve_name(), source_type=names[0])
++            if names[0] in nodes:
++                handlers.append(h); node_methods.append(a)
++            else:
++                edge_handlers.append(h); edge_methods.append(a)
++        if len({h['source_type'] for h in edge_handlers}) != len(edge_handlers):
++            fail('Ambiguous edge output dispatch')
+         if not handlers or len({h['source_type'] for h in handlers}) != len(handlers):
+             return None
+         rules, visits, caches, required, inputs, written, builtins, dedups = [], [], {}, {}, {}, set(), set(), []
+         mutations = []
+         conditional = False
+         def field(kind, name):
+-            typ = nodes.get(kind, {}).get(name)
++            typ = (nodes | edge_types).get(kind, {}).get(name)
+             if typ not in ('str', 'int', 'bool', 'float'):
+                 fail('Nonprimitive node field in visit dependency: ' + name)
+             required.setdefault(kind, {})[name] = typ
+@@ -144,7 +152,7 @@ def compile_visit_certificate(arch, diagnostics=None, graph=None):
+             fail('Unproved visit expression: '+type(n).__name__)
+         def query(node, source, ability, guarded, guards=()):
+             chain=node.chain
+-            if node.edges_only or node.is_async:fail('Nonstandard graph query')
++            if node.is_async:fail('Nonstandard graph query')
+             if chain and not isinstance(chain[0],(u.EdgeOpRef,u.FilterCompr)):
+                 if _text(chain[0]).strip()!='here':fail('Query origin is not current activation')
+                 chain=chain[1:]
+@@ -169,12 +177,18 @@ def compile_visit_certificate(arch, diagnostics=None, graph=None):
+                         else:fail('Query filter is not an immutable scalar')
+                         preds.append([n.left.id,'==',val,typ])
+                 else:fail('Unsupported visit query chain')
+-            if not hop or not hop[1] or hop[2] not in (1,2,3):fail('Incomplete typed path')
++            if not hop or hop[2] not in (1,2,3):fail('Incomplete typed path')
++            if node.edges_only:
++                if hop[0] not in {h['source_type'] for h in edge_handlers}:
++                    fail('Edge visit lacks a passive edge handler proof')
++            elif not hop[1]:fail('Incomplete typed path')
+             rid=len(rules)
+             rules.append(dict(rule_id=rid,source_type=source,ability=ability,hops=[hop],predicates=preds,
+                 line=node.loc.first_line,column=node.loc.col_start,conditional=guarded,traversal=False,
+                 source_guards=list(guards)))
+-            required.setdefault(source,{});required.setdefault(hop[1],{})
++            if node.edges_only:rules[-1]['edge_visit']=True
++            required.setdefault(source,{})
++            if hop[1]:required.setdefault(hop[1],{})
+             return ('query',rid)
+         def assign(left,value,env,source):
+             if isinstance(left,ast.Name):
+@@ -275,7 +289,7 @@ def compile_visit_certificate(arch, diagnostics=None, graph=None):
+                     value=query(s.target,source,ability,guarded,guards) if isinstance(s.target,u.EdgeRefTrailer) else safe(py(s.target),env,source)
+                     if not isinstance(value,tuple) or value[0]!='query':fail('Visit has no unique query provenance')
+                     rid=value[1];target=rules[rid]['hops'][0][1]
+-                    if target not in {h['source_type'] for h in handlers}:fail('Visit leaves dispatch closure')
++                    if target is not None and target not in {h['source_type'] for h in handlers}:fail('Visit leaves dispatch closure')
+                     if rules[rid]['traversal']:fail('Repeated visit of the same query needs separate transition proof')
+                     rules[rid]['traversal']=True
+                     visits.append(dict(rule_id=rid,source=source,target=target,ability=ability,
+@@ -291,7 +305,31 @@ def compile_visit_certificate(arch, diagnostics=None, graph=None):
+                         safe(raised.exc,env,source);conditional=True;continue
+                     if source_text=='':continue
+                     safe(py(s),env,source)
+-        for h,a in zip(handlers,methods):
++        # Edge handlers may only append scalar projections to private output
++        # lists. They never supply a query parameter or control later reads.
++        edge_outputs=set()
++        for h,a in zip(edge_handlers,edge_methods):
++            required.setdefault(h['source_type'],{})
++            for statement in AccessCompiler.body(a):
++                n=py(statement)
++                if not (isinstance(n,ast.Call) and isinstance(n.func,ast.Attribute)
++                        and n.func.attr=='append' and isinstance(n.func.value,ast.Attribute)
++                        and isinstance(n.func.value.value,ast.Name) and n.func.value.value.id=='self'
++                        and own.get(n.func.value.attr,'').startswith('list[')
++                        and len(n.args)==1 and not n.keywords):
++                    fail('Edge handler must be a passive output append')
++                # Disallow dependence on mutable walker state even inside the
++                # projected value. Only literals and plain edge fields qualify.
++                for expr in ast.walk(n.args[0]):
++                    if isinstance(expr,ast.Name) and expr.id!='here':
++                        fail('Edge output depends on non-edge state')
++                    if isinstance(expr,(ast.Call,ast.Subscript,ast.BinOp)):
++                        fail('Unproved edge output projection')
++                safe(n,{'here':('node',h['source_type'])},h['source_type'])
++                edge_outputs.add(n.func.value.attr)
++        for h,a in zip(handlers,node_methods):
++            if any(re.search(r'\bself\s*\.\s*'+re.escape(name)+r'\b',_text(a)) for name in edge_outputs):
++                fail('Edge output is observed by a node handler')
+             statements(AccessCompiler.body(a),{'here':('node',h['source_type'])},h['source_type'],h['ability'])
+         if not visits or not rules or len(rules)>32:return None
+         if graph is not None:
+@@ -306,18 +344,25 @@ def compile_visit_certificate(arch, diagnostics=None, graph=None):
+         for d in dedups:
+             if [m for name,m in mutations if name==d['container']] != [d['mutation']]:fail('Dedup set has other writes')
+         for rule in rules:
++            if rule.get('edge_visit') and not rule['traversal']:
++                fail('Edge result is not used directly for visit')
+             # Query memo population is conditional, but its path shape is not.
+             if rule['conditional'] and not any(c['rule']==rule['rule_id'] for c in caches.values()):
+                 conditional=True
+         first=handlers[0]
++        if edge_handlers and conditional:
++            fail('Conditional edge visit feedback requires a separate proof')
+         identity=hashlib.sha256(_text(arch).encode()).hexdigest()
+-        return dict(version=1,kind='output_tree',traversal='visit_dependencies',source_digest=identity,
++        result = dict(version=1,kind='output_tree',traversal='visit_dependencies',source_digest=identity,
+             ability=first['ability'],source_type=first['source_type'],handlers=handlers,rules=rules,visits=visits,
+             model_inputs={k:v for k,v in own.items() if v in ('str','int','bool','float') and k not in written},
+             self_inputs=inputs,private_fields={k:v for k,v in own.items() if k not in inputs},
+             primitive_fields=required,builtins=sorted(builtins),memo_fields=caches,dedup_fields=dedups,
+             conditional=conditional,max_depth=64,min_expected_visits=0.2,exit_abilities=[],
+             dependency_proof='Read-only current-origin paths; query-list aliases and scalar-key sorting preserve membership; native control/queue/cache/effects remain authoritative')
++        if edge_handlers:
++            result['edge_handlers']=edge_handlers
++        return result
+     except (ValueError,SyntaxError,AttributeError,TypeError,KeyError,IndexError) as exc:
+         if diagnostics is not None:diagnostics.append(str(exc))
+         return None
+diff --git a/jac/jaclang/runtime/ttg_visit_region_rows.py b/jac/jaclang/runtime/ttg_visit_region_rows.py
+index 2a5f2ee2c..0661fbcd6 100644
+--- a/jac/jaclang/runtime/ttg_visit_region_rows.py
++++ b/jac/jaclang/runtime/ttg_visit_region_rows.py
+@@ -13,6 +13,8 @@ def validate_visit_rows(cert, rows, bindings, origin, inputs, max_rows):
+     primitives={'str':str,'bool':bool,'int':int,'float':float}
+     groups,identities,arities,empty,sources={},{},{},set(),{}
+     markers=set()
++    edge_proof=bool(cert.get('edge_handlers'))
++    edge_names={h['source_type'] for h in cert.get('edge_handlers',[])}
+     def identity(uid,name,module,raw):
+         if name not in bindings or module!=bindings[name]['module']:raise ValueError('Visit dispatch/module differs')
+         p=json.loads(raw) if type(raw)is str else raw
+@@ -27,10 +29,10 @@ def validate_visit_rows(cert, rows, bindings, origin, inputs, max_rows):
+         identities[uid]=current
+         return p
+     for row in rows:
+-        if len(row)!=12 or type(row[11])is not int:raise ValueError('Visit row shape/rule')
++        if len(row)!=(15 if edge_proof else 12) or type(row[11])is not int:raise ValueError('Visit row shape/rule')
+         if row[11]==-1 and cert.get('origin_markers'):
+             uid=UUID(str(row[0]))
+-            if uid in markers or row[9] not in expected or any(v is not None for v in row[1:7]) or row[8] is not None:
++            if uid in markers or row[9] not in expected or any(v is not None for v in row[1:7]) or row[8] is not None or any(v is not None for v in row[12:]):
+                 raise ValueError('Invalid visit origin marker')
+             markers.add(uid);identity(uid,row[9],row[10],row[7]);sources[uid]=row[9]
+             continue
+@@ -40,12 +42,16 @@ def validate_visit_rows(cert, rows, bindings, origin, inputs, max_rows):
+         identity(uid,row[9],row[10],row[7]);sources[uid]=row[9]
+         key=(uid,rid);pairs=groups.setdefault(key,[])
+         if row[1] is None:
+-            if key in arities or key in empty or any(x is not None for x in row[2:7]) or row[8]is not None:raise ValueError('Invalid explicit empty visit path')
++            if key in arities or key in empty or any(x is not None for x in row[2:7]) or row[8]is not None or any(v is not None for v in row[12:]):raise ValueError('Invalid explicit empty visit path')
+             empty.add(key);arities[key]=0;continue
+         if key in empty:raise ValueError('Mixed empty visit path')
+         target,edge=UUID(str(row[1])),UUID(str(row[2]))
+-        if row[3]!=rule['hops'][0][1]:raise ValueError('Visit target type differs')
++        if (rule['hops'][0][1] is not None and row[3]!=rule['hops'][0][1]) or (rule['hops'][0][1] is None and row[3] not in expected):raise ValueError('Visit target type differs')
+         props=identity(target,row[3],row[4],row[8])
++        if edge_proof:
++            if row[12]!=rule['hops'][0][0] or row[12] not in edge_names:
++                raise ValueError('Visit edge type differs')
++            identity(edge,row[12],row[13],row[14])
+         if type(row[5])is not int or type(row[6])is not int or row[5]!=len(pairs)+1 or row[6]<=0:raise ValueError('Visit ordinal/arity')
+         if arities.setdefault(key,row[6])!=row[6]:raise ValueError('Changing visit arity')
+         for field,op,value,typ in rule['predicates']:
+diff --git a/jac/jaclang/runtime/ttg_visit_region_runtime.py b/jac/jaclang/runtime/ttg_visit_region_runtime.py
+index 661c3c7d7..e9297898c 100644
+--- a/jac/jaclang/runtime/ttg_visit_region_runtime.py
++++ b/jac/jaclang/runtime/ttg_visit_region_runtime.py
+@@ -10,7 +10,7 @@ def bind_visit(cert, graph, wlk, mem, scope):
+     from jaclang.runtime.ttg_access_plan import _background_safe_node_type
+     from jaclang.runtime.ttg_continuation import continuation_type, _plain_scalar_field
+     from jaclang.runtime.ttg_dependencies import _trace_entry_handlers, _trace_node_effects, TraceEffects, _trace_safe_storage
+-    from jaclang.runtime.archetype import Archetype
++    from jaclang.runtime.archetype import Archetype, EdgeArchetype
+     from jaclang.data.ttg_acl import standard_node_access
+     if not _trace_safe_storage(type(wlk)) or type(wlk).__getattribute__ is not object.__getattribute__ or type(wlk).__setattr__ is not Archetype.__setattr__:
+         raise ValueError('Custom visit walker storage')
+@@ -20,14 +20,21 @@ def bind_visit(cert, graph, wlk, mem, scope):
+         if namespace.get(name,inherited)is not getattr(builtins,name):raise ValueError('Visit builtin shadowed')
+     types,bindings={},{}
+     primitives={'str':str,'int':int,'bool':bool,'float':float}
++    edge_names={h['source_type'] for h in cert.get('edge_handlers',[])}
+     for name,fields in cert['primitive_fields'].items():
+         typ=continuation_type(wlk,name)
+-        if typ is None or not _background_safe_node_type(typ) or typ.__setattr__ is not Archetype.__setattr__ or not standard_node_access(typ):raise ValueError('Custom visit node storage/ACL')
++        if name in edge_names:
++            from jaclang.runtime.ttg_access_plan import _background_static_attribute
++            safe_edge=(type(typ)is type and EdgeArchetype in typ.__mro__ and _trace_safe_storage(typ)
++                and _background_static_attribute(typ,'__getattribute__') is _background_static_attribute(Archetype,'__getattribute__'))
++            if not safe_edge or typ.__setattr__ is not Archetype.__setattr__:raise ValueError('Custom visit edge storage')
++            Archetype.require_standard_access(typ)
++        elif typ is None or not _background_safe_node_type(typ) or typ.__setattr__ is not Archetype.__setattr__ or not standard_node_access(typ):raise ValueError('Custom visit node storage/ACL')
+         if getattr(typ,'_jac_exit_funcs_',()):raise ValueError('Visit node exit effects')
+         for field,kind in fields.items():
+             if not _plain_scalar_field(typ,field,(primitives[kind],kind)):raise ValueError('Visit node field descriptor/type')
+         types[name]=typ;bindings[name]=dict(module=typ.__module__,fields=fields)
+-    for h in cert['handlers']:
++    for h in cert['handlers']+cert.get('edge_handlers',[]):
+         effect=TraceEffects();actual=_trace_entry_handlers(graph,types[h['source_type']],effect)
+         _trace_node_effects(graph,types[h['source_type']],effect)
+         if effect.unknown or actual!=[h['ability']]:raise ValueError('Visit dispatch changed')
+@@ -106,6 +113,9 @@ def visit_paths(job,rows):
+         raw=tuple((p[0],p[1]) for p in pairs);puts.append((key,(raw,())))
+         for uid,_ in raw:
+             if uid not in seen:ids.append(uid);seen.add(uid)
++        if rule.get('edge_visit'):
++            for _,uid in raw:
++                if uid not in seen:ids.append(uid);seen.add(uid)
+     if len(ids)>job['limit']:raise ValueError('Visit payload limit')
+     return dict(puts=puts,ids=ids,coverage=list(source_types),source_types=source_types,path_count=len(groups),profile_paths=[])
+ 
+diff --git a/jac/jaclang/runtime/ttg_visit_region_sql.py b/jac/jaclang/runtime/ttg_visit_region_sql.py
+index d6bbaaa2f..c07297293 100644
+--- a/jac/jaclang/runtime/ttg_visit_region_sql.py
++++ b/jac/jaclang/runtime/ttg_visit_region_sql.py
+@@ -13,6 +13,7 @@ def compile_visit_templates(certificate):
+     from jaclang.data.sqlcompile import compile_query
+     from jaclang.runtime.ttg_visit_guards import guard_sql
+     cert = dict(certificate, templates={}, native_rules={}, origin_markers=True)
++    edge_proof = bool(cert.get('edge_handlers'))
+     for gated in (False, True):
+         mode = 'gated' if gated else 'open'
+         params = {}
+@@ -35,6 +36,7 @@ def compile_visit_templates(certificate):
+             direction_sql=f'({forward} OR {backward})' if direction==3 else f'({backward if direction==1 else forward} OR (e.undirected AND {forward if direction==1 else backward}))'
+             terms=["e.kind='EdgeAnchor'",direction_sql,"n.kind='NodeAnchor'"]
+             for alias,name in [('e',et),('n',nt)]:
++                if name is None:continue
+                 p=param(name);terms.append(f'({alias}.arch_type={p} OR {alias}.arch_type IN (SELECT type_name FROM graph_types WHERE ancestor={p}))')
+             if gated:
+                 terms.append("(n.root_id=CAST(:actor_uuid AS uuid) OR (n.props->'access'->>'all')::int > -1 OR "
+@@ -45,6 +47,8 @@ def compile_visit_templates(certificate):
+                 terms.append(f"n.props->'archetype'->{param(field)} = {value(val)}")
+             return ("SELECT n.id AS target_id,e.id AS edge_id,n.arch_type,n.arch_module,"
+                 "row_number() OVER (ORDER BY e.seq,e.id) AS ord,count(*) OVER () AS arity,n.props AS target_props "
++                + (",e.arch_type AS edge_type,e.arch_module AS edge_module,e.props AS edge_props " if edge_proof else '')
++                +
+                 f"FROM anchors e JOIN anchors n ON n.id=CASE WHEN {forward} THEN e.dst ELSE e.src END WHERE "+' AND '.join(terms))
+         branches=[]
+         def guards(rule,props,origin):
+@@ -59,9 +63,10 @@ def compile_visit_templates(certificate):
+             mean=f'CAST(:mean_{rid} AS double precision)'
+             coefficient=f'CASE WHEN {mean}<0 THEN 1.0 ELSE {mean} END'
+             expectation=f'LEAST(1e12,f.expected * ({coefficient}))'
++            target_types = [rule['hops'][0][1]] if rule['hops'][0][1] else [h['source_type'] for h in cert['handlers']]
++            target_dispatch = '('+' OR '.join('('+dispatch('m',t)+')' for t in target_types)+')'
+             branches.append(f'SELECT m.target_id,{expectation} AS expected FROM LATERAL ({path("f.origin_id",rule)}) m '
+-                f'WHERE {dispatch("s",rule["source_type"])} AND m.arch_type={param(rule["hops"][0][1])} '
+-                f'AND m.arch_module=:module_{types[rule["hops"][0][1]]} '
++                f'WHERE {dispatch("s",rule["source_type"])} AND {target_dispatch} '
+                 f'AND {guards(rule,"s.props","f.origin_id")} '
+                 f'AND NOT (m.target_id=ANY(w.fetched))')
+         candidate=' UNION ALL '.join(branches)
+@@ -76,11 +81,15 @@ def compile_visit_templates(certificate):
+         output=['SELECT c.origin_id,NULL::uuid AS target_id,NULL::uuid AS edge_id,'
+             'NULL::text AS arch_type,NULL::text AS arch_module,NULL::bigint AS ord,NULL::bigint AS arity,'
+             's.props AS source_props,NULL::jsonb AS target_props,s.arch_type AS source_type,'
+-            's.arch_module AS source_module,-1::bigint AS rule_id FROM reached c JOIN anchors s ON s.id=c.origin_id']
++            's.arch_module AS source_module,-1::bigint AS rule_id '
++            + (',NULL::text AS edge_type,NULL::text AS edge_module,NULL::jsonb AS edge_props ' if edge_proof else '')
++            + 'FROM reached c JOIN anchors s ON s.id=c.origin_id']
+         for rule in cert['rules']:
+             rid=rule['rule_id']
+             output.append('SELECT c.origin_id,m.target_id,m.edge_id,m.arch_type,m.arch_module,m.ord,m.arity,'
+                 f's.props AS source_props,m.target_props,s.arch_type AS source_type,s.arch_module AS source_module,{rid}::bigint AS rule_id '
++                + (' ,m.edge_type,m.edge_module,m.edge_props ' if edge_proof else '')
++                +
+                 'FROM reached c JOIN anchors s ON s.id=c.origin_id '
+                 f'LEFT JOIN LATERAL ({path("c.origin_id",rule)}) m ON TRUE WHERE {dispatch("s",rule["source_type"])} '
+                 f'AND {guards(rule,"s.props","c.origin_id")}')
+@@ -89,7 +98,7 @@ def compile_visit_templates(certificate):
+         native=cert['native_rules'][mode]={}
+         for rule in cert['rules']:
+             et,nt,direction=rule['hops'][0]
+-            query=GraphQuery([],hops=[QHop(dir=direction,edge=type(et,(object,),{}),nd=type(nt,(object,),{}),
++            query=GraphQuery([],hops=[QHop(dir=direction,edge=type(et,(object,),{}),nd=type(nt,(object,),{}) if nt else None,
+                 preds=[QPred(field=f,op=o,value={'str':'','int':0,'bool':False,'float':0.0}[t]) for f,o,v,t in rule['predicates']])])
+             compiled=compile_query(query,1,acl_root=str(UUID(int=1)) if gated else None)
+             if compiled.residual:raise ValueError('Visit query has residual native predicates')

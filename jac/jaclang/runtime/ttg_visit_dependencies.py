@@ -32,25 +32,33 @@ def compile_visit_certificate(arch, diagnostics=None, graph=None):
         module = arch.find_parent_of_type(u.Module)
         nodes = {a.name.value: fields(a) for a in module.get_all_sub_nodes(u.Archetype)
                  if a.arch_type.value == 'node'}
+        edge_types = {a.name.value: fields(a) for a in module.get_all_sub_nodes(u.Archetype)
+                      if a.arch_type.value == 'edge'}
         own = fields(arch)
         methods = list(arch.get_methods())
-        handlers = []
+        handlers, edge_handlers, node_methods, edge_methods = [], [], [], []
         for a in methods:
             if not isinstance(a.signature, u.EventSignature) or a.signature.event.value != 'entry':
                 fail('Visit dependency grammar requires entry handlers only')
             names = a.event_trigger_type_names() or []
             if not names and isinstance(a.signature.arch_tag_info, u.Name):
                 names = [a.signature.arch_tag_info.value]
-            if len(names) != 1 or names[0] not in nodes:
+            if len(names) != 1 or names[0] not in (nodes | edge_types):
                 fail('Ambiguous visit dependency dispatch')
-            handlers.append(dict(ability=a.py_resolve_name(), source_type=names[0]))
+            h = dict(ability=a.py_resolve_name(), source_type=names[0])
+            if names[0] in nodes:
+                handlers.append(h); node_methods.append(a)
+            else:
+                edge_handlers.append(h); edge_methods.append(a)
+        if len({h['source_type'] for h in edge_handlers}) != len(edge_handlers):
+            fail('Ambiguous edge output dispatch')
         if not handlers or len({h['source_type'] for h in handlers}) != len(handlers):
             return None
         rules, visits, caches, required, inputs, written, builtins, dedups = [], [], {}, {}, {}, set(), set(), []
         mutations = []
         conditional = False
         def field(kind, name):
-            typ = nodes.get(kind, {}).get(name)
+            typ = (nodes | edge_types).get(kind, {}).get(name)
             if typ not in ('str', 'int', 'bool', 'float'):
                 fail('Nonprimitive node field in visit dependency: ' + name)
             required.setdefault(kind, {})[name] = typ
@@ -144,7 +152,7 @@ def compile_visit_certificate(arch, diagnostics=None, graph=None):
             fail('Unproved visit expression: '+type(n).__name__)
         def query(node, source, ability, guarded, guards=()):
             chain=node.chain
-            if node.edges_only or node.is_async:fail('Nonstandard graph query')
+            if node.is_async:fail('Nonstandard graph query')
             if chain and not isinstance(chain[0],(u.EdgeOpRef,u.FilterCompr)):
                 if _text(chain[0]).strip()!='here':fail('Query origin is not current activation')
                 chain=chain[1:]
@@ -169,12 +177,18 @@ def compile_visit_certificate(arch, diagnostics=None, graph=None):
                         else:fail('Query filter is not an immutable scalar')
                         preds.append([n.left.id,'==',val,typ])
                 else:fail('Unsupported visit query chain')
-            if not hop or not hop[1] or hop[2] not in (1,2,3):fail('Incomplete typed path')
+            if not hop or hop[2] not in (1,2,3):fail('Incomplete typed path')
+            if node.edges_only:
+                if hop[0] not in {h['source_type'] for h in edge_handlers}:
+                    fail('Edge visit lacks a passive edge handler proof')
+            elif not hop[1]:fail('Incomplete typed path')
             rid=len(rules)
             rules.append(dict(rule_id=rid,source_type=source,ability=ability,hops=[hop],predicates=preds,
                 line=node.loc.first_line,column=node.loc.col_start,conditional=guarded,traversal=False,
                 source_guards=list(guards)))
-            required.setdefault(source,{});required.setdefault(hop[1],{})
+            if node.edges_only:rules[-1]['edge_visit']=True
+            required.setdefault(source,{})
+            if hop[1]:required.setdefault(hop[1],{})
             return ('query',rid)
         def assign(left,value,env,source):
             if isinstance(left,ast.Name):
@@ -275,7 +289,7 @@ def compile_visit_certificate(arch, diagnostics=None, graph=None):
                     value=query(s.target,source,ability,guarded,guards) if isinstance(s.target,u.EdgeRefTrailer) else safe(py(s.target),env,source)
                     if not isinstance(value,tuple) or value[0]!='query':fail('Visit has no unique query provenance')
                     rid=value[1];target=rules[rid]['hops'][0][1]
-                    if target not in {h['source_type'] for h in handlers}:fail('Visit leaves dispatch closure')
+                    if target is not None and target not in {h['source_type'] for h in handlers}:fail('Visit leaves dispatch closure')
                     if rules[rid]['traversal']:fail('Repeated visit of the same query needs separate transition proof')
                     rules[rid]['traversal']=True
                     visits.append(dict(rule_id=rid,source=source,target=target,ability=ability,
@@ -291,7 +305,31 @@ def compile_visit_certificate(arch, diagnostics=None, graph=None):
                         safe(raised.exc,env,source);conditional=True;continue
                     if source_text=='':continue
                     safe(py(s),env,source)
-        for h,a in zip(handlers,methods):
+        # Edge handlers may only append scalar projections to private output
+        # lists. They never supply a query parameter or control later reads.
+        edge_outputs=set()
+        for h,a in zip(edge_handlers,edge_methods):
+            required.setdefault(h['source_type'],{})
+            for statement in AccessCompiler.body(a):
+                n=py(statement)
+                if not (isinstance(n,ast.Call) and isinstance(n.func,ast.Attribute)
+                        and n.func.attr=='append' and isinstance(n.func.value,ast.Attribute)
+                        and isinstance(n.func.value.value,ast.Name) and n.func.value.value.id=='self'
+                        and own.get(n.func.value.attr,'').startswith('list[')
+                        and len(n.args)==1 and not n.keywords):
+                    fail('Edge handler must be a passive output append')
+                # Disallow dependence on mutable walker state even inside the
+                # projected value. Only literals and plain edge fields qualify.
+                for expr in ast.walk(n.args[0]):
+                    if isinstance(expr,ast.Name) and expr.id!='here':
+                        fail('Edge output depends on non-edge state')
+                    if isinstance(expr,(ast.Call,ast.Subscript,ast.BinOp)):
+                        fail('Unproved edge output projection')
+                safe(n,{'here':('node',h['source_type'])},h['source_type'])
+                edge_outputs.add(n.func.value.attr)
+        for h,a in zip(handlers,node_methods):
+            if any(re.search(r'\bself\s*\.\s*'+re.escape(name)+r'\b',_text(a)) for name in edge_outputs):
+                fail('Edge output is observed by a node handler')
             statements(AccessCompiler.body(a),{'here':('node',h['source_type'])},h['source_type'],h['ability'])
         if not visits or not rules or len(rules)>32:return None
         if graph is not None:
@@ -306,18 +344,25 @@ def compile_visit_certificate(arch, diagnostics=None, graph=None):
         for d in dedups:
             if [m for name,m in mutations if name==d['container']] != [d['mutation']]:fail('Dedup set has other writes')
         for rule in rules:
+            if rule.get('edge_visit') and not rule['traversal']:
+                fail('Edge result is not used directly for visit')
             # Query memo population is conditional, but its path shape is not.
             if rule['conditional'] and not any(c['rule']==rule['rule_id'] for c in caches.values()):
                 conditional=True
         first=handlers[0]
+        if edge_handlers and conditional:
+            fail('Conditional edge visit feedback requires a separate proof')
         identity=hashlib.sha256(_text(arch).encode()).hexdigest()
-        return dict(version=1,kind='output_tree',traversal='visit_dependencies',source_digest=identity,
+        result = dict(version=1,kind='output_tree',traversal='visit_dependencies',source_digest=identity,
             ability=first['ability'],source_type=first['source_type'],handlers=handlers,rules=rules,visits=visits,
             model_inputs={k:v for k,v in own.items() if v in ('str','int','bool','float') and k not in written},
             self_inputs=inputs,private_fields={k:v for k,v in own.items() if k not in inputs},
             primitive_fields=required,builtins=sorted(builtins),memo_fields=caches,dedup_fields=dedups,
             conditional=conditional,max_depth=64,min_expected_visits=0.2,exit_abilities=[],
             dependency_proof='Read-only current-origin paths; query-list aliases and scalar-key sorting preserve membership; native control/queue/cache/effects remain authoritative')
+        if edge_handlers:
+            result['edge_handlers']=edge_handlers
+        return result
     except (ValueError,SyntaxError,AttributeError,TypeError,KeyError,IndexError) as exc:
         if diagnostics is not None:diagnostics.append(str(exc))
         return None

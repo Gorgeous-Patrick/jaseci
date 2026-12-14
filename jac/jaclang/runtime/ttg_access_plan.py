@@ -1724,6 +1724,25 @@ def _background_wait_keys(job):
         for shape in job.get('graph_shapes', {}).values():
             add(anchor.id, shape)
         add(anchor.id, job.get('tree_shape'))
+        cert = job['tree']
+        if cert.get('edge_handlers'):
+            # Edge lookups intentionally have no compiled node-shape alias.
+            # Join only the exact native SQL+parameters the worker will publish.
+            from jaclang.runtime.ttg_templates import bind_template
+            from jaclang.data.query_planner import _query_cache_key
+            mode = 'gated' if job['actor'] else 'open'
+            for rule in cert['rules']:
+                if not rule.get('edge_visit') or rule['source_type'] != job['source_type']:
+                    continue
+                descriptor = cert['native_rules'][mode][str(rule['rule_id'])]
+                values = {'origin': (str(anchor.id),)}
+                for j, (_, _, value, _) in enumerate(rule['predicates']):
+                    values[f'h1np{j}v'] = job['walker'][value[1]] if value[0] == 'input' else value[1]
+                for name, _, _ in descriptor['slots']:
+                    if name not in values: values[name] = job['actor']
+                native = bind_template(descriptor, values)
+                key = _query_cache_key('pairs', native.sql, native.params, 1)
+                keys[key] = key
     else:
         for demand in job['program']['demands']:
             try:

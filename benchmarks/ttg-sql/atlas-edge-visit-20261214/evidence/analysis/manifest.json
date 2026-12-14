@@ -1,0 +1,61 @@
+{
+  "passed": true,
+  "source": {
+    "path": "/home/baichuan/jaseci/reproduction/visitweave-atlas-edge-20261214/postprocess/analyze.py",
+    "sha256": "61f5807846ddab3f3de075f7a65b8a64e7644207cab95754715cb48b83903bda"
+  },
+  "extraction": {
+    "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-atlas-edge-20261214/results-v1/extracted/completed.json",
+    "sha256": "736799e409ada20be4d3773ff2cf0202dfa76f4d7e3f7460043261b8280aeee4"
+  },
+  "renderer": null,
+  "files": [
+    {
+      "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-atlas-edge-20261214/results-v1/analysis/mechanism-scope-rows.csv",
+      "sha256": "23b8c9b33ca4614fb7432921b54eb63f1e5061275bd857161653ce5555e0fc58"
+    },
+    {
+      "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-atlas-edge-20261214/results-v1/analysis/performance.csv",
+      "sha256": "3c1894e368a4d29661575e73d0f4c1234acf55a4086d57b9a2120b2849e0425c"
+    },
+    {
+      "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-atlas-edge-20261214/results-v1/analysis/performance.json",
+      "sha256": "ab0ea0c110f7ebdfeba464dc2979ceaa714cf502ea663da0af7f20eae42c7512"
+    },
+    {
+      "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-atlas-edge-20261214/results-v1/analysis/phase-means.csv",
+      "sha256": "9ae36e3eafd4104ed27d4e3308e5ec5ef532702349d61df70ce3f69f28049396"
+    },
+    {
+      "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-atlas-edge-20261214/results-v1/analysis/process-phases.csv",
+      "sha256": "075b4678bc5d0fffe90045f797bbb356da2d8951967bdf7ddfc57b70c1421887"
+    },
+    {
+      "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-atlas-edge-20261214/results-v1/analysis/request-role-counts.csv",
+      "sha256": "02e9170cc61ff7659a5fec1e08067cd5d709ddd191c90135c0a19ec586c21780"
+    },
+    {
+      "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-atlas-edge-20261214/results-v1/analysis/request-sql-categories.csv",
+      "sha256": "4d05e8288693cbe45927b036a568e6727245b7f3ea241a6443ab002ed90ba113"
+    },
+    {
+      "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-atlas-edge-20261214/results-v1/analysis/requests.csv",
+      "sha256": "009e5c09de39c1224b68d7a4b48128d957a42ead3c0ec4ecdcf30fce39724d9c"
+    },
+    {
+      "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-atlas-edge-20261214/results-v1/analysis/wait-scope-rows.csv",
+      "sha256": "076ce2c992bd1376bd3f0f89e24ef800a7ccccda718ac06bd61d398d074f4443"
+    },
+    {
+      "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-atlas-edge-20261214/results-v1/analysis/workflows.csv",
+      "sha256": "ef325b56fd1333b42917c88c126aa771a61424f162f1cb640c8d4e8676bdbf96"
+    }
+  ],
+  "counts": {
+    "cells": 12,
+    "main_cells": 9,
+    "requests": 198,
+    "workflows": 66
+  },
+  "interpretation": "Scope: isolated-new-app-short. Main estimate: mean of 3 evaluation workflow HTTP sums per process, then equal mean of 3 fresh processes. Cold/warmup/pilot separate. Vectors/ranges descriptive; no confidence intervals. SQL SENT and ReadyForQuery exchanges are distinct, neither denotes physical RTT. Single API wall is not pure DB time. Batch intervals may overlap across workers and are not critical-path time. Drain wall is outside HTTP; SQL metrics include observed work through drain. Wait/scope rows may overlap; their counts/times are never summed as request wait totals. any_wait_requests is a boolean request-level union; wait_evidence_requests records coverage. Zero evidence on Off is expected."
+}

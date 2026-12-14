@@ -1,0 +1,89 @@
+{
+  "study": "visitweave-atlas-edge-20261214",
+  "created": "2026-12-14T04:19:11.980078+00:00",
+  "cases": [
+    {
+      "app": "atlas_lineage",
+      "case_id": "atlas_lineage/larger",
+      "operations": 3,
+      "adapter_module": "conditional_business_suite.atlas_lineage.prepare",
+      "scale": "larger",
+      "family": "conditional",
+      "builtin_generic_edges": 0
+    }
+  ],
+  "case_registry": {
+    "path": "/home/baichuan/jaseci/reproduction/visitweave-atlas-edge-20261214/cases.json",
+    "sha256": "de491a7e1df4cb4564c09575840af79e5de19d21e125abf97236e31b42a44a18"
+  },
+  "arms": [
+    "jac-off",
+    "jac-base-wait",
+    "jac-adaptive-wait"
+  ],
+  "main": {
+    "cells": 9,
+    "workflows": 54,
+    "http": 162,
+    "repeats": 3,
+    "cold": 1,
+    "warmup": 2,
+    "evaluation": 3
+  },
+  "pilot": {
+    "cells": 3,
+    "workflows": 12,
+    "http": 36,
+    "repeats": 1,
+    "cold": 1,
+    "warmup": 1,
+    "evaluation": 2
+  },
+  "stage_scope": "isolated-new-app-short",
+  "fixture_seed": 42,
+  "runtime_plan": {
+    "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-atlas-edge-20261214/source-v1/plan.json",
+    "sha256": "d0adc38974d011c8e3a50f4979ef2afcae53b4efa5ddaa5db9ede56381ddf0f2"
+  },
+  "source_manifest": {
+    "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-atlas-edge-20261214/plan-v1/source-manifest.json",
+    "sha256": "588ef4a6f288e9d67e6939569947c635300078e397b1b78ac165a7af50bb08b6"
+  },
+  "database_endpoint": {
+    "hostname": "clarity1.eecs.umich.edu",
+    "pinned_ipv4": "141.212.48.139",
+    "strict_host_key_alias": "clarity1.eecs.umich.edu",
+    "reason": "Avoid DNS failure before remote control command; same verified server"
+  },
+  "application_baseline": {
+    "jdrive": "Current committed single-query children alias app; historical setup/fixture/oracle retained",
+    "runtime": "Caller-bound current freeze including alias fix and two-validator cycle repair",
+    "evidence": [
+      {
+        "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-atlas-edge-20261214/catalog-v1.json",
+        "sha256": "f3788c49fe78a6bd0068bb35bb6a9a68b5fd515ba69f95c787d61ef899fd52e1"
+      },
+      {
+        "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-atlas-edge-20261214/unit-v3.log",
+        "sha256": "1a0755bb518beffeeb2a5aeba3247942ea3ab44bd3faebeb929df478d285055d"
+      }
+    ]
+  },
+  "resources": {
+    "local_free": 7171170304,
+    "local_floor": 2147483648,
+    "rolling_raw_cell_cap": 536870912,
+    "local_archive_cap": 134217728,
+    "cache_proof_misc_allowance": 402653184,
+    "remote_free": 13883568128,
+    "remote_free_floor": 10737418240,
+    "remote_PG_allowance": 1073741824,
+    "remote_archive_cap": 268435456,
+    "host_available": 27088154624,
+    "host_available_floor": 2147483648
+  },
+  "capacity_status": "fresh_capacity_passed",
+  "output": "/home/baichuan/jaseci/project-notes/measurements/visitweave-atlas-edge-20261214/plan-v1/native",
+  "native_ready": true,
+  "apps_launched": false
+}

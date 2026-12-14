@@ -1,0 +1,32 @@
+{
+  "passed": true,
+  "captured": 1797222231.8380473,
+  "owners": [
+    {
+      "app": "atlas_lineage",
+      "reservation": {
+        "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-atlas-edge-20261214/plan-v1/native/atlas_lineage/remote/reservation.json",
+        "sha256": "ccb45967dae08578c2b4c243b22fbff8ae97514137b04c0233e974c08ef40dac"
+      },
+      "state": {
+        "passed": true,
+        "action": "status",
+        "owner": "100f7ad3-683f-4eed-988a-3d3adcaa38f6",
+        "root": "/home/baichuan/.local/share/visitweave-atlas-edge-20261214-100f7ad3",
+        "port": 55436,
+        "pg_status": 3,
+        "pidfile_exists": false,
+        "pid": null,
+        "free_bytes": 13883789312
+      }
+    }
+  ],
+  "plan": {
+    "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-atlas-edge-20261214/plan-v1/plan.json",
+    "sha256": "b69ff88e50d93d94288b143832fae523fe77d349585d2213085444da95afb3bd"
+  },
+  "source": {
+    "path": "/home/baichuan/jaseci/reproduction/visitweave-atlas-edge-20261214/postprocess/check_stopped_owners.py",
+    "sha256": "d98467eb83e546a9740961f424041321e5261c4ad273846119f7b9ef2b5ae0aa"
+  }
+}

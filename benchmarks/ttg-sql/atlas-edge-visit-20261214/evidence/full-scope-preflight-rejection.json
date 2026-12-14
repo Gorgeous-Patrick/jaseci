@@ -1,0 +1,5 @@
+{
+  "stage": "metadata only, no launch",
+  "reason": "Reused full-study plan requires 14GiB remote free; observed13883580416B below it",
+  "resolution": "Separate finite one-app scope, original floor and old files unchanged"
+}

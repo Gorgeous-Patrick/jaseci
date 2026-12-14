@@ -13,6 +13,8 @@ def validate_visit_rows(cert, rows, bindings, origin, inputs, max_rows):
     primitives={'str':str,'bool':bool,'int':int,'float':float}
     groups,identities,arities,empty,sources={},{},{},set(),{}
     markers=set()
+    edge_proof=bool(cert.get('edge_handlers'))
+    edge_names={h['source_type'] for h in cert.get('edge_handlers',[])}
     def identity(uid,name,module,raw):
         if name not in bindings or module!=bindings[name]['module']:raise ValueError('Visit dispatch/module differs')
         p=json.loads(raw) if type(raw)is str else raw
@@ -27,10 +29,10 @@ def validate_visit_rows(cert, rows, bindings, origin, inputs, max_rows):
         identities[uid]=current
         return p
     for row in rows:
-        if len(row)!=12 or type(row[11])is not int:raise ValueError('Visit row shape/rule')
+        if len(row)!=(15 if edge_proof else 12) or type(row[11])is not int:raise ValueError('Visit row shape/rule')
         if row[11]==-1 and cert.get('origin_markers'):
             uid=UUID(str(row[0]))
-            if uid in markers or row[9] not in expected or any(v is not None for v in row[1:7]) or row[8] is not None:
+            if uid in markers or row[9] not in expected or any(v is not None for v in row[1:7]) or row[8] is not None or any(v is not None for v in row[12:]):
                 raise ValueError('Invalid visit origin marker')
             markers.add(uid);identity(uid,row[9],row[10],row[7]);sources[uid]=row[9]
             continue
@@ -40,12 +42,16 @@ def validate_visit_rows(cert, rows, bindings, origin, inputs, max_rows):
         identity(uid,row[9],row[10],row[7]);sources[uid]=row[9]
         key=(uid,rid);pairs=groups.setdefault(key,[])
         if row[1] is None:
-            if key in arities or key in empty or any(x is not None for x in row[2:7]) or row[8]is not None:raise ValueError('Invalid explicit empty visit path')
+            if key in arities or key in empty or any(x is not None for x in row[2:7]) or row[8]is not None or any(v is not None for v in row[12:]):raise ValueError('Invalid explicit empty visit path')
             empty.add(key);arities[key]=0;continue
         if key in empty:raise ValueError('Mixed empty visit path')
         target,edge=UUID(str(row[1])),UUID(str(row[2]))
-        if row[3]!=rule['hops'][0][1]:raise ValueError('Visit target type differs')
+        if (rule['hops'][0][1] is not None and row[3]!=rule['hops'][0][1]) or (rule['hops'][0][1] is None and row[3] not in expected):raise ValueError('Visit target type differs')
         props=identity(target,row[3],row[4],row[8])
+        if edge_proof:
+            if row[12]!=rule['hops'][0][0] or row[12] not in edge_names:
+                raise ValueError('Visit edge type differs')
+            identity(edge,row[12],row[13],row[14])
         if type(row[5])is not int or type(row[6])is not int or row[5]!=len(pairs)+1 or row[6]<=0:raise ValueError('Visit ordinal/arity')
         if arities.setdefault(key,row[6])!=row[6]:raise ValueError('Changing visit arity')
         for field,op,value,typ in rule['predicates']:

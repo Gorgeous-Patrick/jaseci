@@ -10,7 +10,7 @@ def bind_visit(cert, graph, wlk, mem, scope):
     from jaclang.runtime.ttg_access_plan import _background_safe_node_type
     from jaclang.runtime.ttg_continuation import continuation_type, _plain_scalar_field
     from jaclang.runtime.ttg_dependencies import _trace_entry_handlers, _trace_node_effects, TraceEffects, _trace_safe_storage
-    from jaclang.runtime.archetype import Archetype
+    from jaclang.runtime.archetype import Archetype, EdgeArchetype
     from jaclang.data.ttg_acl import standard_node_access
     if not _trace_safe_storage(type(wlk)) or type(wlk).__getattribute__ is not object.__getattribute__ or type(wlk).__setattr__ is not Archetype.__setattr__:
         raise ValueError('Custom visit walker storage')
@@ -20,14 +20,21 @@ def bind_visit(cert, graph, wlk, mem, scope):
         if namespace.get(name,inherited)is not getattr(builtins,name):raise ValueError('Visit builtin shadowed')
     types,bindings={},{}
     primitives={'str':str,'int':int,'bool':bool,'float':float}
+    edge_names={h['source_type'] for h in cert.get('edge_handlers',[])}
     for name,fields in cert['primitive_fields'].items():
         typ=continuation_type(wlk,name)
-        if typ is None or not _background_safe_node_type(typ) or typ.__setattr__ is not Archetype.__setattr__ or not standard_node_access(typ):raise ValueError('Custom visit node storage/ACL')
+        if name in edge_names:
+            from jaclang.runtime.ttg_access_plan import _background_static_attribute
+            safe_edge=(type(typ)is type and EdgeArchetype in typ.__mro__ and _trace_safe_storage(typ)
+                and _background_static_attribute(typ,'__getattribute__') is _background_static_attribute(Archetype,'__getattribute__'))
+            if not safe_edge or typ.__setattr__ is not Archetype.__setattr__:raise ValueError('Custom visit edge storage')
+            Archetype.require_standard_access(typ)
+        elif typ is None or not _background_safe_node_type(typ) or typ.__setattr__ is not Archetype.__setattr__ or not standard_node_access(typ):raise ValueError('Custom visit node storage/ACL')
         if getattr(typ,'_jac_exit_funcs_',()):raise ValueError('Visit node exit effects')
         for field,kind in fields.items():
             if not _plain_scalar_field(typ,field,(primitives[kind],kind)):raise ValueError('Visit node field descriptor/type')
         types[name]=typ;bindings[name]=dict(module=typ.__module__,fields=fields)
-    for h in cert['handlers']:
+    for h in cert['handlers']+cert.get('edge_handlers',[]):
         effect=TraceEffects();actual=_trace_entry_handlers(graph,types[h['source_type']],effect)
         _trace_node_effects(graph,types[h['source_type']],effect)
         if effect.unknown or actual!=[h['ability']]:raise ValueError('Visit dispatch changed')
@@ -106,6 +113,9 @@ def visit_paths(job,rows):
         raw=tuple((p[0],p[1]) for p in pairs);puts.append((key,(raw,())))
         for uid,_ in raw:
             if uid not in seen:ids.append(uid);seen.add(uid)
+        if rule.get('edge_visit'):
+            for _,uid in raw:
+                if uid not in seen:ids.append(uid);seen.add(uid)
     if len(ids)>job['limit']:raise ValueError('Visit payload limit')
     return dict(puts=puts,ids=ids,coverage=list(source_types),source_types=source_types,path_count=len(groups),profile_paths=[])
 

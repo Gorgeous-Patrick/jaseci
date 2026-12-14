@@ -1,0 +1,722 @@
+{
+  "updated": "2026-12-14",
+  "purpose": "按实际证据标注 TTG benchmark 适配状态；结构适合不等于已提速。",
+  "criteria": [
+    "单次请求自然包含随业务规模增长的读取，而非人为增加查询或延迟",
+    "上游依赖、读写和事务边界可核对",
+    "分别验证业务结果、SQLBlock、实际 SQL/RTT 和性能",
+    "保留共享对象、重复关联与原生回退；不为形成 SQLBlock 改写业务语义"
+  ],
+  "apps": [
+    {
+      "app": "DayTrader Portfolio read path",
+      "suitability": "结构适合：非递归、按持仓展开的依赖读取",
+      "status": "终端 Access 融合修复后：1 个整体 SQLBlock；12/12 正确，100 持仓提速 60.61%，10 持仓慢 3.76%",
+      "package": "daytrader_visit_suite",
+      "upstream": "https://github.com/WASdev/sample.daytrader7/tree/643d04c100f75898003b5c98cde6b5f5015c613a",
+      "dependency": "getHoldings(userID) -> 对每个 Holding 调用 getQuote(quoteID)",
+      "evidence": "固定版本 TradeServletAction.java:435-459、TradeDirect.java:775-810/868-898",
+      "limits": [
+        "默认 MAX_HOLDINGS=10；100 持仓是扩展探针，不是默认负载",
+        "完整网页包含订单通知写入；本适配仅测 Portfolio 读取部分",
+        "只读静态数据下比较；不声称复现 Java 多次提交的并发可见性",
+        "相同股票的多项持仓必须保留；缓存可能减少实际 SQL"
+      ],
+      "compiler_catalog_templates": 1,
+      "native_results": {
+        "holdings10": {
+          "off_ms": 30.566593041666664,
+          "always_ms": 31.717009750000003,
+          "percent_change": 3.763640608441876,
+          "foreground_ID_off": 11,
+          "foreground_ID_always": 2.75
+        },
+        "holdings100": {
+          "off_ms": 247.32761104166667,
+          "always_ms": 97.429557875,
+          "percent_change": -60.60708407579036,
+          "foreground_ID_off": 101,
+          "foreground_ID_always": 2.5416666666666665
+        }
+      },
+      "evidence_report": "../project-notes/measurements/ttg-daytrader-20261204/leaf-access-v1/RESULTS.md",
+      "measurement_scope": "3 fresh processes per mode/scale, 8 evaluation requests per process; common wire/job instrumentation; Always not probability model",
+      "previous_pilot": {
+        "compiler_catalog_templates": 3,
+        "native_results": {
+          "holdings10": {
+            "off_ms": 30.548758875,
+            "always_ms": 185.92061320833332,
+            "foreground_ID_off": 11,
+            "foreground_ID_always": 11
+          },
+          "holdings100": {
+            "off_ms": 248.61028520833332,
+            "always_ms": 1766.841567,
+            "foreground_ID_off": 101,
+            "foreground_ID_always": 101
+          }
+        },
+        "evidence_report": "../project-notes/measurements/ttg-daytrader-20261204/pilot-v1/RESULTS.md"
+      }
+    },
+    {
+      "app": "OO7 T1 read-only traversal",
+      "suitability": "结构适合：访问量随装配层级和零件图规模增长",
+      "status": "待用户后续研究；未移植、未运行",
+      "source": "https://www.usenix.org/legacy/events/nsdi04/tech/full_papers/moh/moh_html/paper.html",
+      "original_paper": "https://doi.org/10.1145/170035.170041",
+      "dependency": "装配层级 -> 复合零件 -> 原子零件图 DFS",
+      "next_check": [
+        "锁定原始实现和标准参数",
+        "核对共享零件、环、visited 与重复访问语义",
+        "区分对象访问数、对象缓存和 DB RTT"
+      ],
+      "limits": [
+        "这是外部对象数据库标准 benchmark，不是某个具体生产应用",
+        "当前编译器对环与共享节点的支持需另验，不能预先承诺一个 block"
+      ]
+    },
+    {
+      "app": "LDBC SNB Interactive IC3 / IC9",
+      "suitability": "候选：社交邻域与消息访问有天然扇出；前台访问模式待核对",
+      "status": "待用户后续研究；本轮不运行",
+      "source": "https://ldbcouncil.org/benchmarks/snb/",
+      "specification": "https://ldbcouncil.org/ldbc_snb_docs/",
+      "existing_local_sources": "../reproduction/ttg-continuation-benchmarks/snb",
+      "dependency": "用户 -> 朋友/朋友的朋友 -> 消息及筛选/排序",
+      "next_check": [
+        "锁定 workload 版本与查询编号",
+        "检查命令式实现是否确有多次前台依赖读取",
+        "保留官方结果 oracle、去重、排序与 LIMIT"
+      ],
+      "limits": [
+        "官方 SQL/Cypher 可能已经是一个服务端查询；大量对象不等于大量 RTT",
+        "不能把已有单查询人为拆成 N+1 再宣称 TTG 收益"
+      ]
+    },
+    {
+      "app": "Wikipedia GetPageAnonymous",
+      "suitability": "适合验证固定跨对象依赖；不适合代表大量可扩展前台访问",
+      "status": "已有一 block 正确性验证；当前 history64 探针未提速，实验暂停",
+      "package": "wiki_visit_suite",
+      "limits": [
+        "单页请求固定五个逻辑读取，扩大整库不会直接增加这个数量",
+        "现有小夹具不是完整 BenchBase 数据生成器"
+      ]
+    },
+    {
+      "candidate_id": "openmrs_concept_set",
+      "app": "OpenMRS / Clinical concept-set expansion",
+      "suitability": "适合 TTG：已验证的原版递归 helper 读取路径",
+      "status": "2026-12-07 用户确认列为适合应用；原版 Jac 移植的正确性、目录与三模式性能已完成，收益见 Adaptive 对照，Base 变慢结果保留。",
+      "package": "conditional_business_suite/openmrs_concept_set",
+      "source_contract": "conditional_app_candidates/workloads/openmrs_concept_set/contract.json",
+      "upstream": "https://github.com/openmrs/openmrs-core/blob/9119330f2d6fe27c7ca4a2881f749093a26efdbc/api/src/main/java/org/openmrs/api/impl/ConceptServiceImpl.java#L706-L715",
+      "core_paper_dataset": true,
+      "performance_measured": true,
+      "compiler_catalog_templates": 1,
+      "sqlregion_templates": 1,
+      "accepted_modes": [
+        "off",
+        "base",
+        "adaptive"
+      ],
+      "measured_scales": [
+        "moderate",
+        "larger"
+      ],
+      "native_results": [
+        {
+          "case": "openmrs-concept-set/moderate",
+          "off_ms": 1079.138074111111,
+          "base_ms": 1469.0971584444444,
+          "adaptive_ms": 268.07181355555554,
+          "base_vs_off_pct": 36.1361621546477,
+          "adaptive_vs_off_pct": -75.15871045729092,
+          "adaptive_vs_base_pct": -81.75261506601757
+        },
+        {
+          "case": "openmrs-concept-set/larger",
+          "off_ms": 4381.079724,
+          "base_ms": 5412.813867555556,
+          "adaptive_ms": 989.6130353333333,
+          "base_vs_off_pct": 23.54976874544443,
+          "adaptive_vs_off_pct": -77.41166338717525,
+          "adaptive_vs_base_pct": -81.71721659846682
+        }
+      ],
+      "suitability_confirmation": {
+        "date": "2026-12-07",
+        "basis": "Explicit user classification plus accepted current-runtime measurements",
+        "scope": "OpenMRS concept-set expansion",
+        "does_not_claim": "Whole upstream system suitability, all scales or all modes speed up, or calibrated unique-origin need"
+      },
+      "evidence_report": "../project-notes/measurements/ttg-openmrs-predictive-20261206/RESULTS-zh.md",
+      "paper_delivery": "/home/baichuan/TTG-VLDB/evidence/2026-12-06-recursive-prediction-current-runtime"
+    },
+    {
+      "candidate_id": "keycloak_attribute_inheritance",
+      "app": "Keycloak / Inherited user/group attribute resolution",
+      "suitability": "适合 TTG：已验证的原版递归 helper 读取路径",
+      "status": "2026-12-07 用户确认列为适合应用；原版 Jac 移植的正确性、目录与三模式性能已完成，收益见 Adaptive 对照，Base 变慢结果保留。",
+      "package": "conditional_business_suite/keycloak_attribute_inheritance",
+      "source_contract": "conditional_app_candidates/workloads/keycloak_attribute_inheritance/contract.json",
+      "upstream": "https://github.com/keycloak/keycloak/blob/632f214aa2d668e8b59920c3dfcc449da68254a4/services/src/main/java/org/keycloak/protocol/oidc/mappers/UserAttributeMapper.java#L96-L104",
+      "core_paper_dataset": true,
+      "performance_measured": true,
+      "compiler_catalog_templates": 3,
+      "sqlregion_templates": 1,
+      "accepted_modes": [
+        "off",
+        "base",
+        "adaptive"
+      ],
+      "measured_scales": [
+        "moderate"
+      ],
+      "native_results": [
+        {
+          "case": "keycloak-attribute-inheritance/moderate",
+          "off_ms": 690.5273935555556,
+          "base_ms": 3942.3986367777775,
+          "adaptive_ms": 457.7404943333333,
+          "base_vs_off_pct": 470.9257407556556,
+          "adaptive_vs_off_pct": -33.711464801358915,
+          "adaptive_vs_base_pct": -88.38928945279221
+        }
+      ],
+      "suitability_confirmation": {
+        "date": "2026-12-07",
+        "basis": "Explicit user classification plus accepted current-runtime measurements",
+        "scope": "Keycloak attribute inheritance",
+        "does_not_claim": "Whole upstream system suitability, all scales or all modes speed up, or calibrated unique-origin need"
+      },
+      "evidence_report": "../project-notes/measurements/ttg-openmrs-predictive-20261206/RESULTS-zh.md",
+      "paper_delivery": "/home/baichuan/TTG-VLDB/evidence/2026-12-06-recursive-prediction-current-runtime"
+    },
+    {
+      "candidate_id": "ofbiz_manufacturing_bom",
+      "app": "Apache OFBiz / Manufacturing BOM explosion with warehouse stopping",
+      "suitability": "primary_business_fanout",
+      "status": "已核对固定版本源码；待 Jac 移植、正确性、SQLBlock/SQLRegion 与性能验证",
+      "package": "conditional_app_candidates/workloads/ofbiz_manufacturing_bom",
+      "source_contract": "conditional_app_candidates/workloads/ofbiz_manufacturing_bom/contract.json",
+      "upstream": "https://github.com/apache/ofbiz-framework/blob/60ca334481a9a83f94ec9b58eb81b9bae6719068/applications/manufacturing/src/main/java/org/apache/ofbiz/manufacturing/bom/BOMNode.java#L99-L145",
+      "core_paper_dataset": false,
+      "performance_measured": false,
+      "compiler_catalog_templates": null,
+      "sqlregion_templates": null
+    },
+    {
+      "candidate_id": "keycloak_composite_roles",
+      "app": "Keycloak / Composite-role reachability / hasRole",
+      "suitability": "advanced_conditional_graph",
+      "status": "已核对固定版本源码；待 Jac 移植、正确性、SQLBlock/SQLRegion 与性能验证",
+      "package": "conditional_app_candidates/workloads/keycloak_composite_roles",
+      "source_contract": "conditional_app_candidates/workloads/keycloak_composite_roles/contract.json",
+      "upstream": "https://github.com/keycloak/keycloak/blob/632f214aa2d668e8b59920c3dfcc449da68254a4/server-spi-private/src/main/java/org/keycloak/models/utils/KeycloakModelUtils.java#L222-L236",
+      "core_paper_dataset": false,
+      "performance_measured": false,
+      "compiler_catalog_templates": null,
+      "sqlregion_templates": null
+    },
+    {
+      "candidate_id": "odoo_phantom_bom",
+      "app": "Odoo / Phantom/variant BOM explosion",
+      "suitability": "optimized_control",
+      "status": "已核对固定版本源码；待 Jac 移植、正确性、SQLBlock/SQLRegion 与性能验证",
+      "package": "conditional_app_candidates/workloads/odoo_phantom_bom",
+      "source_contract": "conditional_app_candidates/workloads/odoo_phantom_bom/contract.json",
+      "upstream": "https://github.com/odoo/odoo/blob/33254ef596a7a05235c1bc287f840663c2220120/addons/mrp/models/mrp_bom.py#L396-L423",
+      "core_paper_dataset": false,
+      "performance_measured": false,
+      "compiler_catalog_templates": null,
+      "sqlregion_templates": null
+    },
+    {
+      "app": "ERPNext operating-cost rollup",
+      "package": "conditional_business_suite/erpnext_cost_rollup",
+      "suitability": "适合 TTG：确定性跨 ability SQLBlock 融合",
+      "status": "2026-12-09 用户明确确认列为适合应用；Dec8 larger 三模式正确性、动态计数与性能已通过，所有退化结果保留。",
+      "compiler_catalog_templates": 1,
+      "compiler_catalog_regions": 0,
+      "native_results": {
+        "case": "erpnext_cost_rollup/larger",
+        "off_ms": 2822.576524111111,
+        "base_ms": 704.7063628888889,
+        "adaptive_ms": 710.7149491111111,
+        "base_vs_off_pct": -75.03322383399983,
+        "adaptive_vs_off_pct": -74.82034789703602,
+        "base_paired_ratios": [
+          0.2535581161264863,
+          0.2513517636583677,
+          0.2443486958534267
+        ],
+        "adaptive_paired_ratios": [
+          0.25298983768653344,
+          0.2538624304335224,
+          0.24865710596573123
+        ],
+        "vectors": {
+          "off": [
+            2744.0016906666665,
+            2823.0122253333334,
+            2900.7156563333333
+          ],
+          "base": [
+            695.7638993333334,
+            709.5691016666667,
+            708.7860876666666
+          ],
+          "adaptive": [
+            694.2045423333333,
+            716.6567446666667,
+            721.2835603333333
+          ]
+        }
+      },
+      "evidence_report": "../project-notes/measurements/ttg-visit-region-20261208/delivery-v1/REPORT-zh.md",
+      "limits": [
+        "Declared semantic subset and constructed larger fixture; not a full upstream-service benchmark",
+        "Static templates, dynamic SQLBlocks and submitted SQLRegions are distinct quantities",
+        "All outcomes retained; suitability does not establish prediction calibration"
+      ],
+      "previous_pilot": {
+        "suitability": "待扩展编译器覆盖；不作为已融合提速替代",
+        "status": "larger 9/9三模式native单元正确；业务catalog 0模板/0region，后台任务0，前台SQL未减少",
+        "compiler_catalog_templates": 0,
+        "compiler_catalog_regions": 0,
+        "native_results": {
+          "case": "erpnext_cost_rollup/larger",
+          "modes": {
+            "off": {
+              "mean_ms": 2667.498611111111,
+              "process_means_ms": [
+                2697.436502,
+                2649.9975113333335,
+                2655.06182
+              ],
+              "min_ms": 2649.9975113333335,
+              "max_ms": 2697.436502
+            },
+            "base": {
+              "mean_ms": 2642.0044954444443,
+              "process_means_ms": [
+                2654.6453033333332,
+                2605.394838,
+                2665.973345
+              ],
+              "min_ms": 2605.394838,
+              "max_ms": 2665.973345
+            },
+            "adaptive": {
+              "mean_ms": 2650.7487424444444,
+              "process_means_ms": [
+                2629.839333666667,
+                2633.7680036666666,
+                2688.63889
+              ],
+              "min_ms": 2629.839333666667,
+              "max_ms": 2688.63889
+            }
+          },
+          "base_vs_off_pct": -0.9557311692862558,
+          "adaptive_vs_off_pct": -0.6279241757389253,
+          "paired_base_off": [
+            0.9841363462550686,
+            0.9831687867092027,
+            1.0041097065679623
+          ],
+          "paired_adaptive_off": [
+            0.9749402188769917,
+            0.9938756517327818,
+            1.0126464362325094
+          ],
+          "business_catalog": {
+            "walker": "CostRollup",
+            "static_templates": 0,
+            "static_regions": 0,
+            "certified_recursive_helpers": 0,
+            "dynamic_count_not_measured": true
+          }
+        },
+        "evidence_report": "results/20261207-replacement-pilot/REPORT-zh.md",
+        "limits": [
+          "Declared semantic subset; not a full upstream-service benchmark",
+          "Static template counts are not dynamic Access counts",
+          "No prediction-accuracy claim because no certified region"
+        ]
+      },
+      "candidate_id": "erpnext_cost_rollup",
+      "core_paper_dataset": true,
+      "performance_measured": true,
+      "accepted_modes": [
+        "off",
+        "base",
+        "adaptive"
+      ],
+      "measured_scales": [
+        "larger"
+      ],
+      "sqlregion_templates": 0,
+      "suitability_confirmation": {
+        "date": "2026-12-09",
+        "basis": "Explicit user classification plus accepted Dec8 measurements",
+        "scope": "erpnext_cost_rollup current Jac visit semantic subset, larger constructed fixture",
+        "does_not_claim": "Full upstream service equivalence, all modes/scales speed up, automatic replacement of existing apps, or calibrated prediction accuracy"
+      },
+      "dynamic_count_results": [
+        {
+          "case": "erpnext_cost_rollup/larger",
+          "mode": "off",
+          "operations": 3,
+          "native_accesses": 1107,
+          "dynamic_sqlblocks": null,
+          "dynamic_certified_groups": null,
+          "singleton_blocks": null,
+          "unknown_accesses": 1107,
+          "submitted_sqlregions": 0,
+          "submitted_jobs": 0,
+          "native_accesses_by_operation": {
+            "erpnext_cost_rollup/larger::op-00": 635,
+            "erpnext_cost_rollup/larger::op-01": 317,
+            "erpnext_cost_rollup/larger::op-02": 155
+          },
+          "submitted_jobs_by_operation": {},
+          "submitted_regions_by_operation": {}
+        },
+        {
+          "case": "erpnext_cost_rollup/larger",
+          "mode": "base",
+          "operations": 3,
+          "native_accesses": 1107,
+          "dynamic_sqlblocks": 3,
+          "dynamic_certified_groups": 3,
+          "singleton_blocks": 0,
+          "unknown_accesses": 0,
+          "submitted_sqlregions": 0,
+          "submitted_jobs": 3,
+          "native_accesses_by_operation": {
+            "erpnext_cost_rollup/larger::op-00": 635,
+            "erpnext_cost_rollup/larger::op-01": 317,
+            "erpnext_cost_rollup/larger::op-02": 155
+          },
+          "submitted_jobs_by_operation": {
+            "erpnext_cost_rollup/larger::op-00": 1,
+            "erpnext_cost_rollup/larger::op-01": 1,
+            "erpnext_cost_rollup/larger::op-02": 1
+          },
+          "submitted_regions_by_operation": {}
+        },
+        {
+          "case": "erpnext_cost_rollup/larger",
+          "mode": "adaptive",
+          "operations": 3,
+          "native_accesses": 1107,
+          "dynamic_sqlblocks": 3,
+          "dynamic_certified_groups": 3,
+          "singleton_blocks": 0,
+          "unknown_accesses": 0,
+          "submitted_sqlregions": 0,
+          "submitted_jobs": 3,
+          "native_accesses_by_operation": {
+            "erpnext_cost_rollup/larger::op-00": 635,
+            "erpnext_cost_rollup/larger::op-01": 317,
+            "erpnext_cost_rollup/larger::op-02": 155
+          },
+          "submitted_jobs_by_operation": {
+            "erpnext_cost_rollup/larger::op-00": 1,
+            "erpnext_cost_rollup/larger::op-01": 1,
+            "erpnext_cost_rollup/larger::op-02": 1
+          },
+          "submitted_regions_by_operation": {}
+        }
+      ],
+      "measurement_scope": "clarity1 PostgreSQL / local runtime; Off, TTG Base, TTG Adaptive; 3 fresh processes/mode, 1 cold + 2 warmup + 3 evaluation full workflows/process; equal process means; separate dynamic count capture"
+    },
+    {
+      "app": "OpenFGA fixed-model Check (serial semantic subset)",
+      "package": "conditional_business_suite/openfga_check",
+      "suitability": "适合 TTG：条件异构 SQLRegion 的 Adaptive 融合",
+      "status": "2026-12-09 用户明确确认列为适合应用；Dec8 larger 三模式正确性、动态计数与性能已通过，所有退化结果保留。",
+      "compiler_catalog_templates": 3,
+      "compiler_catalog_regions": 1,
+      "native_results": {
+        "case": "openfga_check/larger",
+        "off_ms": 6280.060139111111,
+        "base_ms": 6611.757908333333,
+        "adaptive_ms": 1967.3569602222224,
+        "base_vs_off_pct": 5.281761032135135,
+        "adaptive_vs_off_pct": -68.67295986594351,
+        "base_paired_ratios": [
+          1.045814279079322,
+          1.0765020712313997,
+          1.0363419326685064
+        ],
+        "adaptive_paired_ratios": [
+          0.3084200616429242,
+          0.31962284439795025,
+          0.31183183690992516
+        ],
+        "vectors": {
+          "off": [
+            6308.391302333333,
+            6241.250173333334,
+            6290.538941666667
+          ],
+          "base": [
+            6597.405702,
+            6718.7187386666665,
+            6519.1492843333335
+          ],
+          "adaptive": [
+            1945.6344343333335,
+            1994.846133,
+            1961.5903133333334
+          ]
+        }
+      },
+      "evidence_report": "../project-notes/measurements/ttg-visit-region-20261208/delivery-v1/REPORT-zh.md",
+      "limits": [
+        "Declared semantic subset and constructed larger fixture; not a full upstream-service benchmark",
+        "Static templates, dynamic SQLBlocks and submitted SQLRegions are distinct quantities",
+        "All outcomes retained; suitability does not establish prediction calibration",
+        "Base is 5.28% slower than Off; Adaptive is 68.67% faster. One submitted region per request does not mean one dynamic SQLBlock."
+      ],
+      "previous_pilot": {
+        "suitability": "待扩展编译器覆盖；不作为已融合提速替代",
+        "status": "larger 9/9三模式native单元正确；业务catalog 0模板/0region，后台任务0，前台SQL未减少",
+        "compiler_catalog_templates": 0,
+        "compiler_catalog_regions": 0,
+        "native_results": {
+          "case": "openfga_check/larger",
+          "modes": {
+            "off": {
+              "mean_ms": 6316.819994333333,
+              "process_means_ms": [
+                6211.152449666666,
+                6509.6595179999995,
+                6229.648015333333
+              ],
+              "min_ms": 6211.152449666666,
+              "max_ms": 6509.6595179999995
+            },
+            "base": {
+              "mean_ms": 6308.685596333334,
+              "process_means_ms": [
+                6354.659762,
+                6252.714651333334,
+                6318.682375666667
+              ],
+              "min_ms": 6252.714651333334,
+              "max_ms": 6354.659762
+            },
+            "adaptive": {
+              "mean_ms": 6241.981406333333,
+              "process_means_ms": [
+                6028.835186333334,
+                6412.978468666666,
+                6284.130564
+              ],
+              "min_ms": 6028.835186333334,
+              "max_ms": 6412.978468666666
+            }
+          },
+          "base_vs_off_pct": -0.1287736235526138,
+          "adaptive_vs_off_pct": -1.1847509991916083,
+          "paired_base_off": [
+            1.0231047802314104,
+            0.9605286780428097,
+            1.014292037064404
+          ],
+          "paired_adaptive_off": [
+            0.9706467898170625,
+            0.9851480635713744,
+            1.0087456865191367
+          ],
+          "business_catalog": {
+            "walker": "PermissionCheck",
+            "static_templates": 0,
+            "static_regions": 0,
+            "certified_recursive_helpers": 0,
+            "dynamic_count_not_measured": true
+          }
+        },
+        "evidence_report": "results/20261207-replacement-pilot/REPORT-zh.md",
+        "limits": [
+          "Declared semantic subset; not a full upstream-service benchmark",
+          "Static template counts are not dynamic Access counts",
+          "No prediction-accuracy claim because no certified region"
+        ]
+      },
+      "candidate_id": "openfga_check",
+      "core_paper_dataset": true,
+      "performance_measured": true,
+      "accepted_modes": [
+        "off",
+        "base",
+        "adaptive"
+      ],
+      "measured_scales": [
+        "larger"
+      ],
+      "sqlregion_templates": 1,
+      "suitability_confirmation": {
+        "date": "2026-12-09",
+        "basis": "Explicit user classification plus accepted Dec8 measurements",
+        "scope": "openfga_check current Jac visit semantic subset, larger constructed fixture",
+        "does_not_claim": "Full upstream service equivalence, all modes/scales speed up, automatic replacement of existing apps, or calibrated prediction accuracy"
+      },
+      "dynamic_count_results": [
+        {
+          "case": "openfga_check/larger",
+          "mode": "off",
+          "operations": 4,
+          "native_accesses": 3453,
+          "dynamic_sqlblocks": null,
+          "dynamic_certified_groups": null,
+          "singleton_blocks": null,
+          "unknown_accesses": 0,
+          "submitted_sqlregions": 0,
+          "submitted_jobs": 0,
+          "native_accesses_by_operation": {
+            "openfga_check/larger::op-00": 1,
+            "openfga_check/larger::op-01": 1148,
+            "openfga_check/larger::op-02": 1152,
+            "openfga_check/larger::op-03": 1152
+          },
+          "submitted_jobs_by_operation": {},
+          "submitted_regions_by_operation": {}
+        },
+        {
+          "case": "openfga_check/larger",
+          "mode": "base",
+          "operations": 4,
+          "native_accesses": 3453,
+          "dynamic_sqlblocks": 3453,
+          "dynamic_certified_groups": 0,
+          "singleton_blocks": 3453,
+          "unknown_accesses": 0,
+          "submitted_sqlregions": 0,
+          "submitted_jobs": 0,
+          "native_accesses_by_operation": {
+            "openfga_check/larger::op-00": 1,
+            "openfga_check/larger::op-01": 1148,
+            "openfga_check/larger::op-02": 1152,
+            "openfga_check/larger::op-03": 1152
+          },
+          "submitted_jobs_by_operation": {},
+          "submitted_regions_by_operation": {}
+        },
+        {
+          "case": "openfga_check/larger",
+          "mode": "adaptive",
+          "operations": 4,
+          "native_accesses": 3453,
+          "dynamic_sqlblocks": 3453,
+          "dynamic_certified_groups": 0,
+          "singleton_blocks": 3453,
+          "unknown_accesses": 0,
+          "submitted_sqlregions": 4,
+          "submitted_jobs": 4,
+          "native_accesses_by_operation": {
+            "openfga_check/larger::op-00": 1,
+            "openfga_check/larger::op-01": 1148,
+            "openfga_check/larger::op-02": 1152,
+            "openfga_check/larger::op-03": 1152
+          },
+          "submitted_jobs_by_operation": {
+            "openfga_check/larger::op-00": 1,
+            "openfga_check/larger::op-01": 1,
+            "openfga_check/larger::op-02": 1,
+            "openfga_check/larger::op-03": 1
+          },
+          "submitted_regions_by_operation": {
+            "openfga_check/larger::op-00": 1,
+            "openfga_check/larger::op-01": 1,
+            "openfga_check/larger::op-02": 1,
+            "openfga_check/larger::op-03": 1
+          }
+        }
+      ],
+      "measurement_scope": "clarity1 PostgreSQL / local runtime; Off, TTG Base, TTG Adaptive; 3 fresh processes/mode, 1 cold + 2 warmup + 3 evaluation full workflows/process; equal process means; separate dynamic count capture"
+    },
+    {
+      "candidate_id": "atlas_lineage",
+      "app": "Apache Atlas dataset lineage (OUTPUT, unbounded, read-only subset)",
+      "package": "conditional_business_suite/atlas_lineage",
+      "suitability": "适合 VisitWeave：有环图的 typed-edge visit 跨 ability SQLBlock 融合",
+      "status": "用户明确确认列为适合应用；typed-edge 修复后 clarity1 larger 短测 12/12 cells、198 HTTP 正确，Base/Adaptive 等待点启用。",
+      "core_paper_dataset": true,
+      "performance_measured": true,
+      "accepted_modes": [
+        "off",
+        "base",
+        "adaptive"
+      ],
+      "measured_scales": [
+        "larger"
+      ],
+      "compiler_catalog_templates": 1,
+      "compiler_catalog_regions": 0,
+      "sqlregion_templates": 0,
+      "upstream": "https://github.com/apache/atlas/tree/22797f8164eec37b847b2abd0c5729d133245e86",
+      "source_contract": "conditional_business_suite/atlas_lineage/provenance.json",
+      "suitability_confirmation": {
+        "date": "2026-12-14",
+        "basis": "Explicit user classification after verified typed-edge compiler repair and native comparison",
+        "scope": "Declared immutable, fully visible, productive-process, below-cap Atlas OUTPUT lineage subset; larger constructed fixture",
+        "does_not_claim": "Full Apache Atlas API support, all requests speed up, conditional model accuracy, or a new complete-suite rerun"
+      },
+      "measurement_scope": "clarity1 PostgreSQL / local runtime; 3 fresh processes/mode; 1 cold + 2 warmup + 3 evaluation workflows; 3 HTTP/workflow; process means equally weighted; Base/Adaptive block wait enabled",
+      "native_results": {
+        "case": "atlas_lineage/larger",
+        "modes": {
+          "off": {
+            "mean_ms": 719.0201567777779,
+            "process_means_ms": [
+              714.6716163333334,
+              710.8567586666667,
+              731.5320953333334
+            ],
+            "sql_sent_per_workflow": 611.0,
+            "protocol_ready_cycles_per_workflow": 611.0,
+            "change_vs_off_pct": 0.0
+          },
+          "base": {
+            "mean_ms": 217.97037622222223,
+            "process_means_ms": [
+              220.969292,
+              214.95868299999998,
+              217.98315366666668
+            ],
+            "sql_sent_per_workflow": 65.0,
+            "protocol_ready_cycles_per_workflow": 45.0,
+            "change_vs_off_pct": -69.68508126405854
+          },
+          "adaptive": {
+            "mean_ms": 218.34715733333334,
+            "process_means_ms": [
+              216.250866,
+              223.144773,
+              215.645833
+            ],
+            "sql_sent_per_workflow": 65.0,
+            "protocol_ready_cycles_per_workflow": 45.0,
+            "change_vs_off_pct": -69.63267924061603
+          }
+        }
+      },
+      "evidence_report": "../project-notes/measurements/visitweave-atlas-edge-20261214/REPORT-zh.md",
+      "tracked_evidence": "conditional_business_suite/atlas_lineage/checks/edge-visit-v1",
+      "runtime_evidence_repository": "Gorgeous-Patrick/jaseci:benchmarks/ttg-sql/atlas-edge-visit-20261214",
+      "limits": [
+        "One compiled template is not one execution per workflow: 3 fused jobs across 3 requests. No certified SQLRegion in this example.",
+        "isolated request remains slower: Off 8.891 ms / Base 15.331 ms / Adaptive 15.312 ms.",
+        "Old zero-block diagnosis and slower full-study results remain historical evidence; never pooled with this new runtime.",
+        "Native callbacks, query ACLs, visited state, output construction and ordering remain authoritative. Conditional edge callbacks are not admitted."
+      ]
+    }
+  ]
+}
