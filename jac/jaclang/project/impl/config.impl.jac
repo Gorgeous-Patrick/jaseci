@@ -1165,6 +1165,7 @@ impl _parse_toml_data(
             ttg_background_sql=run_data.get("ttg_background_sql", False),
             ttg_block_wait=run_data.get("ttg_block_wait", True),
             ttg_sqlregion_prediction=run_data.get("ttg_sqlregion_prediction", False),
+            ttg_sqlregion_estimator=run_data.get("ttg_sqlregion_estimator", "learned"),
             async_prefetch=run_data.get("async_prefetch", ""),
             prefetch_workers=run_data.get("prefetch_workers", 1),
             capre_enabled=run_data.get("capre_enabled", True),

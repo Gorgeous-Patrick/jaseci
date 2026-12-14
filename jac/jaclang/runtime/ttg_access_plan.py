@@ -1470,7 +1470,9 @@ def _background_work_impl(job):
     event.update({k:job[k] for k in ('sql_block_id', 'sql_block_instance_id',
                   'sql_block_member_ids', 'sql_block_kind') if k in job})
     event.update({k:job[k] for k in ('sql_region_id', 'sql_region_instance_id', 'visit_means', 'visit_samples', 'transition_mean', 'transition_samples',
-                                   'min_expected_visits') if k in job})
+                                   'min_expected_visits', 'sqlregion_estimator', 'learned_visit_means',
+                                       'learned_transition_mean', 'visit_model_keys', 'transition_model_key',
+                                       'prediction_min_samples') if k in job})
     try:
         background_job_event(dict(event, phase='started'))
         if job['cancel'].is_set():
@@ -1779,9 +1781,13 @@ class BackgroundSQLRun:
         self.call_traces = {}
         self.region_scopes = {}  # Strong references prevent owner-scope ID reuse.
         self.region_prediction = bool(getattr(state, 'sqlregion_prediction', False))
+        self.region_estimator = getattr(state, 'sqlregion_estimator', 'learned')
+        if self.region_estimator not in ('learned', 'constant_one'):
+            raise ValueError('Unknown SQL region estimator: ' + str(self.region_estimator))
         self.block_wait = bool(getattr(state, 'block_wait', False))
         self.state.fusion.update(ttg_mode='adaptive' if self.region_prediction else 'base',
-                                 region_prediction_enabled=self.region_prediction)
+                                 region_prediction_enabled=self.region_prediction,
+                                 sqlregion_estimator=self.region_estimator)
         from jaclang.runtime.ttg_sqlblock import BlockBindings
         self.block_bindings = BlockBindings(limit=256)
         self.block_templates = {}
@@ -2102,33 +2108,48 @@ class BackgroundSQLRun:
         if graph_bindings is not None:
             job.update(graph_bindings=graph_bindings, graph_shapes=graph_shapes)
         if tree is not None and tree.get('traversal') == 'visit_dependencies':
-            means, samples = {}, {}
+            means, samples, learned_means, model_keys = {}, {}, {}, {}
+            min_samples = visit_trace.model.min_samples if visit_trace is not None else None
             for v in tree['visits']:
                 rid = v['rule_id']
-                estimate = visit_trace.model.estimate(visit_trace.execution_key(rid)) if visit_trace is not None else None
-                means[rid] = estimate.mean if estimate is not None and estimate.samples >= visit_trace.model.min_samples else -1.0
+                model_keys[rid] = visit_trace.execution_key(rid) if visit_trace is not None else None
+                estimate = visit_trace.model.estimate(model_keys[rid]) if visit_trace is not None else None
+                learned_means[rid] = estimate.mean if estimate is not None and estimate.samples else None
+                means[rid] = (1.0 if self.region_prediction and self.region_estimator == 'constant_one'
+                              else learned_means[rid] if estimate is not None and estimate.samples >= min_samples else -1.0)
                 samples[rid] = estimate.samples if estimate is not None else 0
-            job.update(visit_means=means, visit_samples=samples)
+            job.update(visit_means=means, visit_samples=samples,
+                       learned_visit_means=learned_means, visit_model_keys=model_keys,
+                       prediction_min_samples=min_samples, sqlregion_estimator=self.region_estimator)
             if tree['conditional']:
                 job.update(sql_region_id=tree['region_id'], sql_region_instance_id=self.state.cache_token+':'+str(id(scope)))
         if recursive is not None:
             from jaclang.runtime.ttg_call_prediction import default_call_model
             from jaclang.runtime.ttg_recursive_call_runtime import prediction_key
-            estimate = default_call_model.estimate(prediction_key(recursive, walker))
-            mean = estimate.mean if estimate.samples >= default_call_model.min_samples else 1.0
+            model_key = prediction_key(recursive, walker)
+            estimate = default_call_model.estimate(model_key)
+            learned_mean = estimate.mean if estimate.samples else None
+            mean = (1.0 if self.region_prediction and self.region_estimator == 'constant_one'
+                    else learned_mean if estimate.samples >= default_call_model.min_samples else 1.0)
             if not 0 <= mean <= 1:
                 slots.release()
                 self.counts['native_declines'] += 1
                 return
             job.update(call_adaptive=self.region_prediction, transition_mean=mean,
+                       learned_transition_mean=learned_mean, sqlregion_estimator=self.region_estimator,
+                       transition_model_key=model_key, prediction_min_samples=default_call_model.min_samples,
                        transition_samples=estimate.samples, min_expected_visits=recursive['min_expected_visits'])
             if self.region_prediction:
                 job['sql_region_id'] = recursive['region_id']
         if sql_region is not None:
             from jaclang.runtime.ttg_sqlregion import default_visit_model
             estimate = default_visit_model.estimate(sql_region['transition_key'])
-            mean = estimate.mean if estimate.samples >= default_visit_model.min_samples else 1.0
+            learned_mean = estimate.mean if estimate.samples else None
+            mean = (1.0 if self.region_prediction and self.region_estimator == 'constant_one'
+                    else learned_mean if estimate.samples >= default_visit_model.min_samples else 1.0)
             job.update(sql_region=sql_region, sql_region_id=sql_region['region_id'],
+                       learned_transition_mean=learned_mean, sqlregion_estimator=self.region_estimator,
+                       transition_model_key=sql_region['transition_key'], prediction_min_samples=default_visit_model.min_samples,
                        transition_mean=mean, transition_samples=estimate.samples,
                        min_expected_visits=sql_region['min_expected_visits'])
         if type_facts:
@@ -2152,7 +2173,9 @@ class BackgroundSQLRun:
         event.update({k:job[k] for k in ('sql_block_id', 'sql_block_instance_id',
                       'sql_block_member_ids', 'sql_block_kind') if k in job})
         event.update({k:job[k] for k in ('sql_region_id', 'sql_region_instance_id', 'visit_means', 'visit_samples', 'transition_mean', 'transition_samples',
-                                       'min_expected_visits') if k in job})
+                                       'min_expected_visits', 'sqlregion_estimator', 'learned_visit_means',
+                                       'learned_transition_mean', 'visit_model_keys', 'transition_model_key',
+                                       'prediction_min_samples') if k in job})
         background_job_event(event)  # Bind origin before a pool thread can run.
         try:
             future = _background_submit(pool, job)
