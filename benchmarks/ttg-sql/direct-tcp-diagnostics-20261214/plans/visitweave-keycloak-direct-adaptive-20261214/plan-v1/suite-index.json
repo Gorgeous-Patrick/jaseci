@@ -1,0 +1,70 @@
+{
+  "started": 1797227295.6964848,
+  "plan": "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-direct-adaptive-20261214/plan-v1/plan.json",
+  "planned_cases": [
+    {
+      "app": "keycloak_attribute_inheritance",
+      "case_id": "keycloak_attribute_inheritance/larger",
+      "operations": 5,
+      "adapter_module": "conditional_business_suite.keycloak_attribute_inheritance.prepare",
+      "scale": "larger",
+      "family": "conditional",
+      "builtin_generic_edges": 0
+    }
+  ],
+  "planned_cells": {
+    "pilot": 1,
+    "main": 1
+  },
+  "rows": [
+    {
+      "app": "keycloak_attribute_inheritance",
+      "stage": "prepare",
+      "argv": [
+        "/home/baichuan/.pyenv/versions/3.12.11/bin/python3",
+        "-B",
+        "/home/baichuan/jaseci/reproduction/visitweave-keycloak-direct-adaptive-20261214/experiment.py",
+        "prepare",
+        "--task",
+        "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-direct-adaptive-20261214/plan-v1/native/keycloak_attribute_inheritance",
+        "--study-plan",
+        "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-direct-adaptive-20261214/plan-v1/plan.json",
+        "--case",
+        "keycloak_attribute_inheritance/larger",
+        "--runtime-plan",
+        "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-direct-20261214/runtime-plan.json"
+      ],
+      "started": 1797227296.2837386,
+      "status": "passed",
+      "pid": 3868494,
+      "log": "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-direct-adaptive-20261214/plan-v1/native/keycloak_attribute_inheritance-prepare.log",
+      "exit_code": 0,
+      "finished": 1797227377.6902351
+    },
+    {
+      "app": "keycloak_attribute_inheritance",
+      "stage": "pilot",
+      "argv": [
+        "/home/baichuan/.pyenv/versions/3.12.11/bin/python3",
+        "-B",
+        "/home/baichuan/jaseci/reproduction/visitweave-keycloak-direct-adaptive-20261214/experiment.py",
+        "pilot",
+        "--task",
+        "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-direct-adaptive-20261214/plan-v1/native/keycloak_attribute_inheritance",
+        "--study-plan",
+        "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-direct-adaptive-20261214/plan-v1/plan.json"
+      ],
+      "started": 1797227378.274917,
+      "status": "failed",
+      "pid": 3872653,
+      "log": "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-direct-adaptive-20261214/plan-v1/native/keycloak_attribute_inheritance-pilot.log",
+      "exit_code": 1,
+      "finished": 1797227390.8427289
+    }
+  ],
+  "passed": false,
+  "error": "Failed stage preserved: keycloak_attribute_inheritance/pilot",
+  "traceback": "Traceback (most recent call last):\n  File \"/home/baichuan/jaseci/reproduction/visitweave-keycloak-direct-adaptive-20261214/run_suite.py\", line 60, in main\n    raise RuntimeError('Failed stage preserved: ' + case['app'] + '/' + stage)\nRuntimeError: Failed stage preserved: keycloak_attribute_inheritance/pilot\n",
+  "finished": 1797227390.8459918,
+  "source_after_passed": true
+}

@@ -1,0 +1,324 @@
+{
+  "passed": true,
+  "reason": "Zero warmup phase is absent; validated as zero. Unchanged main stage runs directly, original suite failure preserved.",
+  "pilot": {
+    "stage": "pilot",
+    "started": "2026-12-14T04:53:45.427089+00:00",
+    "rows": [
+      {
+        "cell": {
+          "case_id": "keycloak_attribute_inheritance/larger",
+          "repeat": 0,
+          "arm": "jac-off"
+        },
+        "summary": {
+          "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-latency-20261214/plan-v1/native/keycloak_attribute_inheritance/pilot/formal-cell-pilot-r0-jac-off/summary.json",
+          "sha256": "d78e3fd68ee55414dec0c5895405e860a4721582acb9b18c452828fdb44061eb"
+        },
+        "archive_receipt": {
+          "passed": true,
+          "study": "visitweave-keycloak-latency-20261214",
+          "owner": "6c4cbed1-7a6b-4dc5-b523-a4d1e61d8f76",
+          "sample": "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-latency-20261214/plan-v1/native/keycloak_attribute_inheritance/pilot/formal-cell-pilot-r0-jac-off",
+          "archive": {
+            "remote_path": "/home/baichuan/.local/share/visitweave-keycloak-latency-20261214-6c4cbed1/archives/formal-cell-pilot-r0-jac-off-960ebba4eb5a43ee8074e082cbebd17b.tar.gz",
+            "owner": "6c4cbed1-7a6b-4dc5-b523-a4d1e61d8f76",
+            "sha256": "7dae15175bbe08685e979c5fe9d0a4d2233658e9c191e80871aff3fe54e5fdfc",
+            "bytes": 1169461
+          },
+          "member_map": {
+            "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-latency-20261214/plan-v1/native/keycloak_attribute_inheritance/archives/pilot/formal-cell-pilot-r0-jac-off/member-map.json",
+            "sha256": "d96e1919af4b1fac3373f8071996823f4949a6a6bfedd5375db0c56a88466404",
+            "bytes": 16530
+          },
+          "summary_archive": {
+            "archive": {
+              "remote_path": "/home/baichuan/.local/share/visitweave-keycloak-latency-20261214-6c4cbed1/archives/formal-cell-pilot-r0-jac-off-960ebba4eb5a43ee8074e082cbebd17b.tar.gz",
+              "owner": "6c4cbed1-7a6b-4dc5-b523-a4d1e61d8f76",
+              "sha256": "7dae15175bbe08685e979c5fe9d0a4d2233658e9c191e80871aff3fe54e5fdfc",
+              "bytes": 1169461
+            },
+            "original_path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-latency-20261214/plan-v1/native/keycloak_attribute_inheritance/pilot/formal-cell-pilot-r0-jac-off/summary.json",
+            "member": "summary.json",
+            "sha256": "d78e3fd68ee55414dec0c5895405e860a4721582acb9b18c452828fdb44061eb",
+            "bytes": 24203
+          },
+          "status": {
+            "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-latency-20261214/plan-v1/native/keycloak_attribute_inheritance/pilot/formal-cell-pilot-r0-jac-off/summary-status.json",
+            "sha256": "2c0884835018c9e4e6ee1620a4804653abb55d0bdeb9220d09c92e0ef0c7ce67",
+            "bytes": 5287
+          },
+          "remote_upload": {
+            "passed": true,
+            "action": "upload",
+            "owner": "6c4cbed1-7a6b-4dc5-b523-a4d1e61d8f76",
+            "path": "/home/baichuan/.local/share/visitweave-keycloak-latency-20261214-6c4cbed1/archives/formal-cell-pilot-r0-jac-off-960ebba4eb5a43ee8074e082cbebd17b.tar.gz",
+            "sha256": "7dae15175bbe08685e979c5fe9d0a4d2233658e9c191e80871aff3fe54e5fdfc",
+            "bytes": 1169461,
+            "capacity": {
+              "owned_roots": 1,
+              "archive_bytes_before": 0,
+              "incoming_bytes": 1169461,
+              "cumulative_cap": 268435456,
+              "free_before": 13816262656,
+              "free_floor": 10737418240
+            }
+          },
+          "remote_full_readback": {
+            "passed": true,
+            "action": "verify",
+            "owner": "6c4cbed1-7a6b-4dc5-b523-a4d1e61d8f76",
+            "path": "/home/baichuan/.local/share/visitweave-keycloak-latency-20261214-6c4cbed1/archives/formal-cell-pilot-r0-jac-off-960ebba4eb5a43ee8074e082cbebd17b.tar.gz",
+            "sha256": "7dae15175bbe08685e979c5fe9d0a4d2233658e9c191e80871aff3fe54e5fdfc",
+            "bytes": 1169461,
+            "member_count": 43,
+            "uncompressed_bytes": 17780201,
+            "full_member_readback": true
+          },
+          "independent_download": {
+            "passed": true,
+            "bytes": 1169461,
+            "sha256": "7dae15175bbe08685e979c5fe9d0a4d2233658e9c191e80871aff3fe54e5fdfc",
+            "independent_ssh_readback": true
+          },
+          "public_bytes": 17780201,
+          "release_paths": [
+            "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-latency-20261214/plan-v1/native/keycloak_attribute_inheritance/pilot/formal-cell-pilot-r0-jac-off/analyze.log",
+            "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-latency-20261214/plan-v1/native/keycloak_attribute_inheritance/pilot/formal-cell-pilot-r0-jac-off/block-evidence.json",
+            "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-latency-20261214/plan-v1/native/keycloak_attribute_inheritance/pilot/formal-cell-pilot-r0-jac-off/gil-proof-3730374.jsonl",
+            "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-latency-20261214/plan-v1/native/keycloak_attribute_inheritance/pilot/formal-cell-pilot-r0-jac-off/gil-proof-3730501.jsonl",
+            "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-latency-20261214/plan-v1/native/keycloak_attribute_inheritance/pilot/formal-cell-pilot-r0-jac-off/gil-proof-3730800.jsonl",
+            "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-latency-20261214/plan-v1/native/keycloak_attribute_inheritance/pilot/formal-cell-pilot-r0-jac-off/http-raw.jsonl",
+            "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-latency-20261214/plan-v1/native/keycloak_attribute_inheritance/pilot/formal-cell-pilot-r0-jac-off/http-receipts.jsonl",
+            "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-latency-20261214/plan-v1/native/keycloak_attribute_inheritance/pilot/formal-cell-pilot-r0-jac-off/latency-probe-1-3730374.startup.json",
+            "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-latency-20261214/plan-v1/native/keycloak_attribute_inheritance/pilot/formal-cell-pilot-r0-jac-off/latency-probe-2-3730501.jsonl",
+            "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-latency-20261214/plan-v1/native/keycloak_attribute_inheritance/pilot/formal-cell-pilot-r0-jac-off/latency-probe-2-3730501.startup.json",
+            "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-latency-20261214/plan-v1/native/keycloak_attribute_inheritance/pilot/formal-cell-pilot-r0-jac-off/latency-probe-3-3730800.startup.json",
+            "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-latency-20261214/plan-v1/native/keycloak_attribute_inheritance/pilot/formal-cell-pilot-r0-jac-off/live-wire-1-3730374.api.jsonl",
+            "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-latency-20261214/plan-v1/native/keycloak_attribute_inheritance/pilot/formal-cell-pilot-r0-jac-off/live-wire-1-3730374.startup.json",
+            "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-latency-20261214/plan-v1/native/keycloak_attribute_inheritance/pilot/formal-cell-pilot-r0-jac-off/live-wire-2-3730501.api.jsonl",
+            "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-latency-20261214/plan-v1/native/keycloak_attribute_inheritance/pilot/formal-cell-pilot-r0-jac-off/live-wire-2-3730501.startup.json",
+            "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-latency-20261214/plan-v1/native/keycloak_attribute_inheritance/pilot/formal-cell-pilot-r0-jac-off/live-wire-3-3730800.api.jsonl",
+            "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-latency-20261214/plan-v1/native/keycloak_attribute_inheritance/pilot/formal-cell-pilot-r0-jac-off/live-wire-3-3730800.startup.json",
+            "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-latency-20261214/plan-v1/native/keycloak_attribute_inheritance/pilot/formal-cell-pilot-r0-jac-off/metrics.json",
+            "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-latency-20261214/plan-v1/native/keycloak_attribute_inheritance/pilot/formal-cell-pilot-r0-jac-off/requests.json",
+            "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-latency-20261214/plan-v1/native/keycloak_attribute_inheritance/pilot/formal-cell-pilot-r0-jac-off/response-body-1-1.bin",
+            "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-latency-20261214/plan-v1/native/keycloak_attribute_inheritance/pilot/formal-cell-pilot-r0-jac-off/response-body-2-10.bin",
+            "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-latency-20261214/plan-v1/native/keycloak_attribute_inheritance/pilot/formal-cell-pilot-r0-jac-off/response-body-2-11.bin",
+            "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-latency-20261214/plan-v1/native/keycloak_attribute_inheritance/pilot/formal-cell-pilot-r0-jac-off/response-body-2-2.bin",
+            "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-latency-20261214/plan-v1/native/keycloak_attribute_inheritance/pilot/formal-cell-pilot-r0-jac-off/response-body-2-3.bin",
+            "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-latency-20261214/plan-v1/native/keycloak_attribute_inheritance/pilot/formal-cell-pilot-r0-jac-off/response-body-2-4.bin",
+            "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-latency-20261214/plan-v1/native/keycloak_attribute_inheritance/pilot/formal-cell-pilot-r0-jac-off/response-body-2-5.bin",
+            "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-latency-20261214/plan-v1/native/keycloak_attribute_inheritance/pilot/formal-cell-pilot-r0-jac-off/response-body-2-6.bin",
+            "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-latency-20261214/plan-v1/native/keycloak_attribute_inheritance/pilot/formal-cell-pilot-r0-jac-off/response-body-2-7.bin",
+            "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-latency-20261214/plan-v1/native/keycloak_attribute_inheritance/pilot/formal-cell-pilot-r0-jac-off/response-body-2-8.bin",
+            "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-latency-20261214/plan-v1/native/keycloak_attribute_inheritance/pilot/formal-cell-pilot-r0-jac-off/response-body-2-9.bin",
+            "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-latency-20261214/plan-v1/native/keycloak_attribute_inheritance/pilot/formal-cell-pilot-r0-jac-off/response-body-3-12.bin",
+            "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-latency-20261214/plan-v1/native/keycloak_attribute_inheritance/pilot/formal-cell-pilot-r0-jac-off/restart.json",
+            "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-latency-20261214/plan-v1/native/keycloak_attribute_inheritance/pilot/formal-cell-pilot-r0-jac-off/server-1-process-3730374.events.jsonl",
+            "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-latency-20261214/plan-v1/native/keycloak_attribute_inheritance/pilot/formal-cell-pilot-r0-jac-off/server-1.log",
+            "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-latency-20261214/plan-v1/native/keycloak_attribute_inheritance/pilot/formal-cell-pilot-r0-jac-off/server-2-process-3730501.events.jsonl",
+            "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-latency-20261214/plan-v1/native/keycloak_attribute_inheritance/pilot/formal-cell-pilot-r0-jac-off/server-2.log",
+            "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-latency-20261214/plan-v1/native/keycloak_attribute_inheritance/pilot/formal-cell-pilot-r0-jac-off/server-3-process-3730800.events.jsonl",
+            "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-latency-20261214/plan-v1/native/keycloak_attribute_inheritance/pilot/formal-cell-pilot-r0-jac-off/server-3.log",
+            "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-latency-20261214/plan-v1/native/keycloak_attribute_inheritance/pilot/formal-cell-pilot-r0-jac-off/service-config-1.json",
+            "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-latency-20261214/plan-v1/native/keycloak_attribute_inheritance/pilot/formal-cell-pilot-r0-jac-off/service-config-2.json",
+            "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-latency-20261214/plan-v1/native/keycloak_attribute_inheritance/pilot/formal-cell-pilot-r0-jac-off/service-config-3.json",
+            "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-latency-20261214/plan-v1/native/keycloak_attribute_inheritance/pilot/formal-cell-pilot-r0-jac-off/summary.json",
+            "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-latency-20261214/plan-v1/native/keycloak_attribute_inheritance/pilot/formal-cell-pilot-r0-jac-off/workflow-progress.json"
+          ],
+          "local_archive": {
+            "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-latency-20261214/plan-v1/native/keycloak_attribute_inheritance/archives/pilot/formal-cell-pilot-r0-jac-off/formal-cell-pilot-r0-jac-off-960ebba4eb5a43ee8074e082cbebd17b.tar.gz",
+            "sha256": "7dae15175bbe08685e979c5fe9d0a4d2233658e9c191e80871aff3fe54e5fdfc",
+            "bytes": 1169461
+          },
+          "started_monotonic": 5760412.36285695,
+          "utc": 1797224043.6282306,
+          "source": {
+            "archive_cell.py": {
+              "path": "/home/baichuan/jaseci/reproduction/visitweave-keycloak-latency-20261214/archive_cell.py",
+              "sha256": "a46a8e153e82f1e738905dc67f1e13e3e557ab1d057cca6beab8d63a0b39427a",
+              "bytes": 9648
+            },
+            "archive_agent.py": {
+              "path": "/home/baichuan/jaseci/reproduction/visitweave-keycloak-latency-20261214/archive_agent.py",
+              "sha256": "8ebe496d522ba1b7e3b7c8cd182e22947489a2cc758cbb18f8682ad7494fac33",
+              "bytes": 4803
+            }
+          },
+          "journal": {
+            "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-latency-20261214/plan-v1/native/keycloak_attribute_inheritance/archives/pilot/formal-cell-pilot-r0-jac-off/verified-before-release.json",
+            "sha256": "1b0c3554355c4eec60c173fd5ea94f33b3ac3485dd8f1f13bd396571b3cbfe40",
+            "bytes": 12856
+          },
+          "released_bytes": 18949662,
+          "archive_elapsed_seconds": 1.393092722631991
+        },
+        "passed": true,
+        "elapsed_seconds": 16.533044344745576
+      },
+      {
+        "cell": {
+          "case_id": "keycloak_attribute_inheritance/larger",
+          "repeat": 0,
+          "arm": "jac-base-wait"
+        },
+        "summary": {
+          "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-latency-20261214/plan-v1/native/keycloak_attribute_inheritance/pilot/formal-cell-pilot-r0-jac-base-wait/summary.json",
+          "sha256": "399b8497058ac471fd5d8e6d9def6984dcc74a1b159e50c0d740313c56f1c162"
+        },
+        "archive_receipt": {
+          "passed": true,
+          "study": "visitweave-keycloak-latency-20261214",
+          "owner": "6c4cbed1-7a6b-4dc5-b523-a4d1e61d8f76",
+          "sample": "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-latency-20261214/plan-v1/native/keycloak_attribute_inheritance/pilot/formal-cell-pilot-r0-jac-base-wait",
+          "archive": {
+            "remote_path": "/home/baichuan/.local/share/visitweave-keycloak-latency-20261214-6c4cbed1/archives/formal-cell-pilot-r0-jac-base-wait-f2a4b091902c4865b5e8a39a08b50f4d.tar.gz",
+            "owner": "6c4cbed1-7a6b-4dc5-b523-a4d1e61d8f76",
+            "sha256": "2d9520cedc756d48dff850b88c7c168a51dab2101f9c29559883d6c2a40c0591",
+            "bytes": 3699066
+          },
+          "member_map": {
+            "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-latency-20261214/plan-v1/native/keycloak_attribute_inheritance/archives/pilot/formal-cell-pilot-r0-jac-base-wait/member-map.json",
+            "sha256": "c6e08cef940d801207f093093f020d6bec39c278e8021346d6f0b6c90398ae99",
+            "bytes": 17209
+          },
+          "summary_archive": {
+            "archive": {
+              "remote_path": "/home/baichuan/.local/share/visitweave-keycloak-latency-20261214-6c4cbed1/archives/formal-cell-pilot-r0-jac-base-wait-f2a4b091902c4865b5e8a39a08b50f4d.tar.gz",
+              "owner": "6c4cbed1-7a6b-4dc5-b523-a4d1e61d8f76",
+              "sha256": "2d9520cedc756d48dff850b88c7c168a51dab2101f9c29559883d6c2a40c0591",
+              "bytes": 3699066
+            },
+            "original_path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-latency-20261214/plan-v1/native/keycloak_attribute_inheritance/pilot/formal-cell-pilot-r0-jac-base-wait/summary.json",
+            "member": "summary.json",
+            "sha256": "399b8497058ac471fd5d8e6d9def6984dcc74a1b159e50c0d740313c56f1c162",
+            "bytes": 6559942
+          },
+          "status": {
+            "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-latency-20261214/plan-v1/native/keycloak_attribute_inheritance/pilot/formal-cell-pilot-r0-jac-base-wait/summary-status.json",
+            "sha256": "685014af37a52cec558484ab400ed2a2113e095ec5730aea63cac20633c631f9",
+            "bytes": 5313
+          },
+          "remote_upload": {
+            "passed": true,
+            "action": "upload",
+            "owner": "6c4cbed1-7a6b-4dc5-b523-a4d1e61d8f76",
+            "path": "/home/baichuan/.local/share/visitweave-keycloak-latency-20261214-6c4cbed1/archives/formal-cell-pilot-r0-jac-base-wait-f2a4b091902c4865b5e8a39a08b50f4d.tar.gz",
+            "sha256": "2d9520cedc756d48dff850b88c7c168a51dab2101f9c29559883d6c2a40c0591",
+            "bytes": 3699066,
+            "capacity": {
+              "owned_roots": 1,
+              "archive_bytes_before": 1169461,
+              "incoming_bytes": 3699066,
+              "cumulative_cap": 268435456,
+              "free_before": 13814874112,
+              "free_floor": 10737418240
+            }
+          },
+          "remote_full_readback": {
+            "passed": true,
+            "action": "verify",
+            "owner": "6c4cbed1-7a6b-4dc5-b523-a4d1e61d8f76",
+            "path": "/home/baichuan/.local/share/visitweave-keycloak-latency-20261214-6c4cbed1/archives/formal-cell-pilot-r0-jac-base-wait-f2a4b091902c4865b5e8a39a08b50f4d.tar.gz",
+            "sha256": "2d9520cedc756d48dff850b88c7c168a51dab2101f9c29559883d6c2a40c0591",
+            "bytes": 3699066,
+            "member_count": 44,
+            "uncompressed_bytes": 72944376,
+            "full_member_readback": true
+          },
+          "independent_download": {
+            "passed": true,
+            "bytes": 3699066,
+            "sha256": "2d9520cedc756d48dff850b88c7c168a51dab2101f9c29559883d6c2a40c0591",
+            "independent_ssh_readback": true
+          },
+          "public_bytes": 72944376,
+          "release_paths": [
+            "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-latency-20261214/plan-v1/native/keycloak_attribute_inheritance/pilot/formal-cell-pilot-r0-jac-base-wait/analyze.log",
+            "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-latency-20261214/plan-v1/native/keycloak_attribute_inheritance/pilot/formal-cell-pilot-r0-jac-base-wait/block-evidence.json",
+            "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-latency-20261214/plan-v1/native/keycloak_attribute_inheritance/pilot/formal-cell-pilot-r0-jac-base-wait/gil-proof-3730971.jsonl",
+            "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-latency-20261214/plan-v1/native/keycloak_attribute_inheritance/pilot/formal-cell-pilot-r0-jac-base-wait/gil-proof-3731077.jsonl",
+            "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-latency-20261214/plan-v1/native/keycloak_attribute_inheritance/pilot/formal-cell-pilot-r0-jac-base-wait/gil-proof-3732959.jsonl",
+            "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-latency-20261214/plan-v1/native/keycloak_attribute_inheritance/pilot/formal-cell-pilot-r0-jac-base-wait/http-raw.jsonl",
+            "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-latency-20261214/plan-v1/native/keycloak_attribute_inheritance/pilot/formal-cell-pilot-r0-jac-base-wait/http-receipts.jsonl",
+            "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-latency-20261214/plan-v1/native/keycloak_attribute_inheritance/pilot/formal-cell-pilot-r0-jac-base-wait/latency-probe-1-3730971.startup.json",
+            "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-latency-20261214/plan-v1/native/keycloak_attribute_inheritance/pilot/formal-cell-pilot-r0-jac-base-wait/latency-probe-2-3731077.jsonl",
+            "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-latency-20261214/plan-v1/native/keycloak_attribute_inheritance/pilot/formal-cell-pilot-r0-jac-base-wait/latency-probe-2-3731077.startup.json",
+            "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-latency-20261214/plan-v1/native/keycloak_attribute_inheritance/pilot/formal-cell-pilot-r0-jac-base-wait/latency-probe-3-3732959.startup.json",
+            "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-latency-20261214/plan-v1/native/keycloak_attribute_inheritance/pilot/formal-cell-pilot-r0-jac-base-wait/live-wire-1-3730971.api.jsonl",
+            "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-latency-20261214/plan-v1/native/keycloak_attribute_inheritance/pilot/formal-cell-pilot-r0-jac-base-wait/live-wire-1-3730971.startup.json",
+            "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-latency-20261214/plan-v1/native/keycloak_attribute_inheritance/pilot/formal-cell-pilot-r0-jac-base-wait/live-wire-2-3731077.api.jsonl",
+            "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-latency-20261214/plan-v1/native/keycloak_attribute_inheritance/pilot/formal-cell-pilot-r0-jac-base-wait/live-wire-2-3731077.batch.jsonl",
+            "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-latency-20261214/plan-v1/native/keycloak_attribute_inheritance/pilot/formal-cell-pilot-r0-jac-base-wait/live-wire-2-3731077.startup.json",
+            "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-latency-20261214/plan-v1/native/keycloak_attribute_inheritance/pilot/formal-cell-pilot-r0-jac-base-wait/live-wire-3-3732959.api.jsonl",
+            "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-latency-20261214/plan-v1/native/keycloak_attribute_inheritance/pilot/formal-cell-pilot-r0-jac-base-wait/live-wire-3-3732959.startup.json",
+            "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-latency-20261214/plan-v1/native/keycloak_attribute_inheritance/pilot/formal-cell-pilot-r0-jac-base-wait/metrics.json",
+            "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-latency-20261214/plan-v1/native/keycloak_attribute_inheritance/pilot/formal-cell-pilot-r0-jac-base-wait/requests.json",
+            "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-latency-20261214/plan-v1/native/keycloak_attribute_inheritance/pilot/formal-cell-pilot-r0-jac-base-wait/response-body-1-1.bin",
+            "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-latency-20261214/plan-v1/native/keycloak_attribute_inheritance/pilot/formal-cell-pilot-r0-jac-base-wait/response-body-2-10.bin",
+            "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-latency-20261214/plan-v1/native/keycloak_attribute_inheritance/pilot/formal-cell-pilot-r0-jac-base-wait/response-body-2-11.bin",
+            "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-latency-20261214/plan-v1/native/keycloak_attribute_inheritance/pilot/formal-cell-pilot-r0-jac-base-wait/response-body-2-2.bin",
+            "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-latency-20261214/plan-v1/native/keycloak_attribute_inheritance/pilot/formal-cell-pilot-r0-jac-base-wait/response-body-2-3.bin",
+            "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-latency-20261214/plan-v1/native/keycloak_attribute_inheritance/pilot/formal-cell-pilot-r0-jac-base-wait/response-body-2-4.bin",
+            "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-latency-20261214/plan-v1/native/keycloak_attribute_inheritance/pilot/formal-cell-pilot-r0-jac-base-wait/response-body-2-5.bin",
+            "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-latency-20261214/plan-v1/native/keycloak_attribute_inheritance/pilot/formal-cell-pilot-r0-jac-base-wait/response-body-2-6.bin",
+            "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-latency-20261214/plan-v1/native/keycloak_attribute_inheritance/pilot/formal-cell-pilot-r0-jac-base-wait/response-body-2-7.bin",
+            "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-latency-20261214/plan-v1/native/keycloak_attribute_inheritance/pilot/formal-cell-pilot-r0-jac-base-wait/response-body-2-8.bin",
+            "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-latency-20261214/plan-v1/native/keycloak_attribute_inheritance/pilot/formal-cell-pilot-r0-jac-base-wait/response-body-2-9.bin",
+            "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-latency-20261214/plan-v1/native/keycloak_attribute_inheritance/pilot/formal-cell-pilot-r0-jac-base-wait/response-body-3-12.bin",
+            "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-latency-20261214/plan-v1/native/keycloak_attribute_inheritance/pilot/formal-cell-pilot-r0-jac-base-wait/restart.json",
+            "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-latency-20261214/plan-v1/native/keycloak_attribute_inheritance/pilot/formal-cell-pilot-r0-jac-base-wait/server-1-process-3730971.events.jsonl",
+            "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-latency-20261214/plan-v1/native/keycloak_attribute_inheritance/pilot/formal-cell-pilot-r0-jac-base-wait/server-1.log",
+            "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-latency-20261214/plan-v1/native/keycloak_attribute_inheritance/pilot/formal-cell-pilot-r0-jac-base-wait/server-2-process-3731077.events.jsonl",
+            "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-latency-20261214/plan-v1/native/keycloak_attribute_inheritance/pilot/formal-cell-pilot-r0-jac-base-wait/server-2.log",
+            "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-latency-20261214/plan-v1/native/keycloak_attribute_inheritance/pilot/formal-cell-pilot-r0-jac-base-wait/server-3-process-3732959.events.jsonl",
+            "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-latency-20261214/plan-v1/native/keycloak_attribute_inheritance/pilot/formal-cell-pilot-r0-jac-base-wait/server-3.log",
+            "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-latency-20261214/plan-v1/native/keycloak_attribute_inheritance/pilot/formal-cell-pilot-r0-jac-base-wait/service-config-1.json",
+            "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-latency-20261214/plan-v1/native/keycloak_attribute_inheritance/pilot/formal-cell-pilot-r0-jac-base-wait/service-config-2.json",
+            "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-latency-20261214/plan-v1/native/keycloak_attribute_inheritance/pilot/formal-cell-pilot-r0-jac-base-wait/service-config-3.json",
+            "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-latency-20261214/plan-v1/native/keycloak_attribute_inheritance/pilot/formal-cell-pilot-r0-jac-base-wait/summary.json",
+            "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-latency-20261214/plan-v1/native/keycloak_attribute_inheritance/pilot/formal-cell-pilot-r0-jac-base-wait/workflow-progress.json"
+          ],
+          "local_archive": {
+            "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-latency-20261214/plan-v1/native/keycloak_attribute_inheritance/archives/pilot/formal-cell-pilot-r0-jac-base-wait/formal-cell-pilot-r0-jac-base-wait-f2a4b091902c4865b5e8a39a08b50f4d.tar.gz",
+            "sha256": "2d9520cedc756d48dff850b88c7c168a51dab2101f9c29559883d6c2a40c0591",
+            "bytes": 3699066
+          },
+          "started_monotonic": 5760457.643033222,
+          "utc": 1797224089.5154407,
+          "source": {
+            "archive_cell.py": {
+              "path": "/home/baichuan/jaseci/reproduction/visitweave-keycloak-latency-20261214/archive_cell.py",
+              "sha256": "a46a8e153e82f1e738905dc67f1e13e3e557ab1d057cca6beab8d63a0b39427a",
+              "bytes": 9648
+            },
+            "archive_agent.py": {
+              "path": "/home/baichuan/jaseci/reproduction/visitweave-keycloak-latency-20261214/archive_agent.py",
+              "sha256": "8ebe496d522ba1b7e3b7c8cd182e22947489a2cc758cbb18f8682ad7494fac33",
+              "bytes": 4803
+            }
+          },
+          "journal": {
+            "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-latency-20261214/plan-v1/native/keycloak_attribute_inheritance/archives/pilot/formal-cell-pilot-r0-jac-base-wait/verified-before-release.json",
+            "sha256": "b01ccaf9a996d384fb5a6ac75e49e8c67f098b612bd816bde8a53322bf4faeb1",
+            "bytes": 13395
+          },
+          "released_bytes": 76643442,
+          "archive_elapsed_seconds": 2.107086978852749
+        },
+        "passed": true,
+        "elapsed_seconds": 43.87310862541199
+      }
+    ],
+    "passed": true,
+    "recommended_cell_timeout_seconds": 175,
+    "finished": "2026-12-14T04:54:49.895927+00:00",
+    "sources": {
+      "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-latency-20261214/plan-v1/native/keycloak_attribute_inheritance/pilot/sources.json",
+      "sha256": "db02c4666b231c31ed5af3c237acc844304a23023894bbed2709c26b69a01ae6"
+    },
+    "source_after_passed": true
+  },
+  "main_command": "experiment.py main --task plan-v1/native/keycloak_attribute_inheritance --study-plan plan-v1/plan.json"
+}

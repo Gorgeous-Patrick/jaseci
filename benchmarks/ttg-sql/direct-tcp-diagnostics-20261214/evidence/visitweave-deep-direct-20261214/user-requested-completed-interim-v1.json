@@ -1,0 +1,534 @@
+{
+  "scope": "User-requested interim; closed completed-app main summaries only, no active results/SQL reads; full capture remains unchanged",
+  "started": "2026-12-14T06:07:59.696477+00:00",
+  "finished": "2026-12-14T06:08:01.057448+00:00",
+  "refs": [
+    {
+      "app": "assembly_bom",
+      "arm": "jac-base-wait",
+      "archive": {
+        "remote_path": "/home/baichuan/.local/share/visitweave-deep-direct-20261214-0a6892e0/archives/formal-cell-main-r0-jac-base-wait-a9a6cd81205945308b64ab5a1507aaa2.tar.gz",
+        "owner": "0a6892e0-1b51-4800-bf12-c25e546ad743",
+        "sha256": "8ee30167c409cc7d08714eea575ba570986d8b74590193773eba4c890b045101",
+        "bytes": 1706618
+      },
+      "summary": {
+        "archive": {
+          "remote_path": "/home/baichuan/.local/share/visitweave-deep-direct-20261214-0a6892e0/archives/formal-cell-main-r0-jac-base-wait-a9a6cd81205945308b64ab5a1507aaa2.tar.gz",
+          "owner": "0a6892e0-1b51-4800-bf12-c25e546ad743",
+          "sha256": "8ee30167c409cc7d08714eea575ba570986d8b74590193773eba4c890b045101",
+          "bytes": 1706618
+        },
+        "original_path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/assembly_bom/main/formal-cell-main-r0-jac-base-wait/summary.json",
+        "member": "summary.json",
+        "sha256": "a5b9d4a9ebd3bf4d51825d089791b94283a6c2dcf828ae53f32b80be4891ee11",
+        "bytes": 45982
+      }
+    },
+    {
+      "app": "assembly_bom",
+      "arm": "jac-adaptive-wait",
+      "archive": {
+        "remote_path": "/home/baichuan/.local/share/visitweave-deep-direct-20261214-0a6892e0/archives/formal-cell-main-r0-jac-adaptive-wait-9f0aaba42b08450283f122622be3b7e4.tar.gz",
+        "owner": "0a6892e0-1b51-4800-bf12-c25e546ad743",
+        "sha256": "749584dd0d68877f83f3f04a0c80b9f14e9816b04cd6d61b0187fe6f66bc84d7",
+        "bytes": 1706104
+      },
+      "summary": {
+        "archive": {
+          "remote_path": "/home/baichuan/.local/share/visitweave-deep-direct-20261214-0a6892e0/archives/formal-cell-main-r0-jac-adaptive-wait-9f0aaba42b08450283f122622be3b7e4.tar.gz",
+          "owner": "0a6892e0-1b51-4800-bf12-c25e546ad743",
+          "sha256": "749584dd0d68877f83f3f04a0c80b9f14e9816b04cd6d61b0187fe6f66bc84d7",
+          "bytes": 1706104
+        },
+        "original_path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/assembly_bom/main/formal-cell-main-r0-jac-adaptive-wait/summary.json",
+        "member": "summary.json",
+        "sha256": "3205d8ba63597efbb474711e5d97c27338f67e77d5ad821b1af407fa3d561066",
+        "bytes": 46015
+      }
+    },
+    {
+      "app": "assembly_bom",
+      "arm": "jac-off",
+      "archive": {
+        "remote_path": "/home/baichuan/.local/share/visitweave-deep-direct-20261214-0a6892e0/archives/formal-cell-main-r0-jac-off-3c0312cdc0784e5da495a50141e8cfa1.tar.gz",
+        "owner": "0a6892e0-1b51-4800-bf12-c25e546ad743",
+        "sha256": "c0a8a8854a026e72ea39507a6d862e74dc347838b40147a7f0779e1212f24931",
+        "bytes": 1948126
+      },
+      "summary": {
+        "archive": {
+          "remote_path": "/home/baichuan/.local/share/visitweave-deep-direct-20261214-0a6892e0/archives/formal-cell-main-r0-jac-off-3c0312cdc0784e5da495a50141e8cfa1.tar.gz",
+          "owner": "0a6892e0-1b51-4800-bf12-c25e546ad743",
+          "sha256": "c0a8a8854a026e72ea39507a6d862e74dc347838b40147a7f0779e1212f24931",
+          "bytes": 1948126
+        },
+        "original_path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/assembly_bom/main/formal-cell-main-r0-jac-off/summary.json",
+        "member": "summary.json",
+        "sha256": "031e5eda3d776098d4b13f2cbab1a41c51878bf0e6fac452f46a3f456671c71d",
+        "bytes": 26840
+      }
+    },
+    {
+      "app": "escalation_org",
+      "arm": "jac-adaptive-wait",
+      "archive": {
+        "remote_path": "/home/baichuan/.local/share/visitweave-deep-direct-20261214-6de49a22/archives/formal-cell-main-r0-jac-adaptive-wait-bf9f39b5aa0144eda56a4f56fe917ed7.tar.gz",
+        "owner": "6de49a22-99e8-434f-b011-9e2a2b75b23b",
+        "sha256": "09f0a7f924fdd4b9538ca4ce52f2b53b565f77923b2e479e5937881f98692162",
+        "bytes": 743362
+      },
+      "summary": {
+        "archive": {
+          "remote_path": "/home/baichuan/.local/share/visitweave-deep-direct-20261214-6de49a22/archives/formal-cell-main-r0-jac-adaptive-wait-bf9f39b5aa0144eda56a4f56fe917ed7.tar.gz",
+          "owner": "6de49a22-99e8-434f-b011-9e2a2b75b23b",
+          "sha256": "09f0a7f924fdd4b9538ca4ce52f2b53b565f77923b2e479e5937881f98692162",
+          "bytes": 743362
+        },
+        "original_path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/escalation_org/main/formal-cell-main-r0-jac-adaptive-wait/summary.json",
+        "member": "summary.json",
+        "sha256": "759e6987aaa887d7563e01e605d0a57824f6e55fbc24291d958bdecfb2f4bb1d",
+        "bytes": 47746
+      }
+    },
+    {
+      "app": "escalation_org",
+      "arm": "jac-off",
+      "archive": {
+        "remote_path": "/home/baichuan/.local/share/visitweave-deep-direct-20261214-6de49a22/archives/formal-cell-main-r0-jac-off-1d346eeee6a149d5b99e4e2fbce15ca8.tar.gz",
+        "owner": "6de49a22-99e8-434f-b011-9e2a2b75b23b",
+        "sha256": "6d333dfc96282c4f0de13cbef8ab1c0dff502c4d30c91563a3648f62808cdfd9",
+        "bytes": 685354
+      },
+      "summary": {
+        "archive": {
+          "remote_path": "/home/baichuan/.local/share/visitweave-deep-direct-20261214-6de49a22/archives/formal-cell-main-r0-jac-off-1d346eeee6a149d5b99e4e2fbce15ca8.tar.gz",
+          "owner": "6de49a22-99e8-434f-b011-9e2a2b75b23b",
+          "sha256": "6d333dfc96282c4f0de13cbef8ab1c0dff502c4d30c91563a3648f62808cdfd9",
+          "bytes": 685354
+        },
+        "original_path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/escalation_org/main/formal-cell-main-r0-jac-off/summary.json",
+        "member": "summary.json",
+        "sha256": "69342f3f0ac0687d0ea31c89b9cbf1b667677c94f07609196a3232070b0c7c97",
+        "bytes": 28571
+      }
+    },
+    {
+      "app": "escalation_org",
+      "arm": "jac-base-wait",
+      "archive": {
+        "remote_path": "/home/baichuan/.local/share/visitweave-deep-direct-20261214-6de49a22/archives/formal-cell-main-r0-jac-base-wait-a6cc1d78b3dd463f95599c809d3d80fd.tar.gz",
+        "owner": "6de49a22-99e8-434f-b011-9e2a2b75b23b",
+        "sha256": "cee57d69f752221f5e3863f7adb07c831a14b7700d6a8809bf7add46422edc23",
+        "bytes": 738822
+      },
+      "summary": {
+        "archive": {
+          "remote_path": "/home/baichuan/.local/share/visitweave-deep-direct-20261214-6de49a22/archives/formal-cell-main-r0-jac-base-wait-a6cc1d78b3dd463f95599c809d3d80fd.tar.gz",
+          "owner": "6de49a22-99e8-434f-b011-9e2a2b75b23b",
+          "sha256": "cee57d69f752221f5e3863f7adb07c831a14b7700d6a8809bf7add46422edc23",
+          "bytes": 738822
+        },
+        "original_path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/escalation_org/main/formal-cell-main-r0-jac-base-wait/summary.json",
+        "member": "summary.json",
+        "sha256": "d865425226cc252266757bd23a1c949a87349be875f2e485a658f6ecf6f78847",
+        "bytes": 47730
+      }
+    },
+    {
+      "app": "curriculum_modules",
+      "arm": "jac-off",
+      "archive": {
+        "remote_path": "/home/baichuan/.local/share/visitweave-deep-direct-20261214-fe8a42f9/archives/formal-cell-main-r0-jac-off-6d834d8586e04d23930c80cdbc39166a.tar.gz",
+        "owner": "fe8a42f9-5798-42c1-b6ff-8c14cfa0aaa6",
+        "sha256": "a93d9ed0bcad7b7016fe26ed0ec045588dd495bb70742a4adc8a70fc71087f91",
+        "bytes": 3137720
+      },
+      "summary": {
+        "archive": {
+          "remote_path": "/home/baichuan/.local/share/visitweave-deep-direct-20261214-fe8a42f9/archives/formal-cell-main-r0-jac-off-6d834d8586e04d23930c80cdbc39166a.tar.gz",
+          "owner": "fe8a42f9-5798-42c1-b6ff-8c14cfa0aaa6",
+          "sha256": "a93d9ed0bcad7b7016fe26ed0ec045588dd495bb70742a4adc8a70fc71087f91",
+          "bytes": 3137720
+        },
+        "original_path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/curriculum_modules/main/formal-cell-main-r0-jac-off/summary.json",
+        "member": "summary.json",
+        "sha256": "41ef76e100d2f3eeed29a7fe74c760bb067f01b49a3d1f37523d02b4d0d13559",
+        "bytes": 27133
+      }
+    },
+    {
+      "app": "curriculum_modules",
+      "arm": "jac-base-wait",
+      "archive": {
+        "remote_path": "/home/baichuan/.local/share/visitweave-deep-direct-20261214-fe8a42f9/archives/formal-cell-main-r0-jac-base-wait-380fbf2c63dc4c32ae49dabd3267e30a.tar.gz",
+        "owner": "fe8a42f9-5798-42c1-b6ff-8c14cfa0aaa6",
+        "sha256": "eb961ae86c86d6842383a9278417d14fabcf82da4586bccb39cfc939cd00cafa",
+        "bytes": 3422172
+      },
+      "summary": {
+        "archive": {
+          "remote_path": "/home/baichuan/.local/share/visitweave-deep-direct-20261214-fe8a42f9/archives/formal-cell-main-r0-jac-base-wait-380fbf2c63dc4c32ae49dabd3267e30a.tar.gz",
+          "owner": "fe8a42f9-5798-42c1-b6ff-8c14cfa0aaa6",
+          "sha256": "eb961ae86c86d6842383a9278417d14fabcf82da4586bccb39cfc939cd00cafa",
+          "bytes": 3422172
+        },
+        "original_path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/curriculum_modules/main/formal-cell-main-r0-jac-base-wait/summary.json",
+        "member": "summary.json",
+        "sha256": "ae3b4786bd0616e07060c4dea88b9fd8141f6792e5476e88a766dadd866abdda",
+        "bytes": 46314
+      }
+    },
+    {
+      "app": "curriculum_modules",
+      "arm": "jac-adaptive-wait",
+      "archive": {
+        "remote_path": "/home/baichuan/.local/share/visitweave-deep-direct-20261214-fe8a42f9/archives/formal-cell-main-r0-jac-adaptive-wait-d10fb40e97b741df9e6ef339fee728b9.tar.gz",
+        "owner": "fe8a42f9-5798-42c1-b6ff-8c14cfa0aaa6",
+        "sha256": "43fa42dac41614778a7e5f3e3979fc1d0200b8ad866b996d643ad0fb0ea1fcc3",
+        "bytes": 3425582
+      },
+      "summary": {
+        "archive": {
+          "remote_path": "/home/baichuan/.local/share/visitweave-deep-direct-20261214-fe8a42f9/archives/formal-cell-main-r0-jac-adaptive-wait-d10fb40e97b741df9e6ef339fee728b9.tar.gz",
+          "owner": "fe8a42f9-5798-42c1-b6ff-8c14cfa0aaa6",
+          "sha256": "43fa42dac41614778a7e5f3e3979fc1d0200b8ad866b996d643ad0fb0ea1fcc3",
+          "bytes": 3425582
+        },
+        "original_path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/curriculum_modules/main/formal-cell-main-r0-jac-adaptive-wait/summary.json",
+        "member": "summary.json",
+        "sha256": "a385a928f300743a029537252fdb93d3b035ca11d7667df56912f51433497767",
+        "bytes": 46342
+      }
+    },
+    {
+      "app": "clinical_rounds",
+      "arm": "jac-base-wait",
+      "archive": {
+        "remote_path": "/home/baichuan/.local/share/visitweave-deep-direct-20261214-93cf49a6/archives/formal-cell-main-r0-jac-base-wait-ce05f183b4bf444bba466f19097a831c.tar.gz",
+        "owner": "93cf49a6-acb9-4bdf-8dba-8a8660b484f3",
+        "sha256": "a2a21c2bbf02e685816243495dccc3f218556e07f5bf2eb162fb2defde3bacc6",
+        "bytes": 1256511
+      },
+      "summary": {
+        "archive": {
+          "remote_path": "/home/baichuan/.local/share/visitweave-deep-direct-20261214-93cf49a6/archives/formal-cell-main-r0-jac-base-wait-ce05f183b4bf444bba466f19097a831c.tar.gz",
+          "owner": "93cf49a6-acb9-4bdf-8dba-8a8660b484f3",
+          "sha256": "a2a21c2bbf02e685816243495dccc3f218556e07f5bf2eb162fb2defde3bacc6",
+          "bytes": 1256511
+        },
+        "original_path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/clinical_rounds/main/formal-cell-main-r0-jac-base-wait/summary.json",
+        "member": "summary.json",
+        "sha256": "4a565afdd3e7651829046632b0bfc0e2cb4cabec5b66afe98e29b951aea4c2d6",
+        "bytes": 46714
+      }
+    },
+    {
+      "app": "clinical_rounds",
+      "arm": "jac-adaptive-wait",
+      "archive": {
+        "remote_path": "/home/baichuan/.local/share/visitweave-deep-direct-20261214-93cf49a6/archives/formal-cell-main-r0-jac-adaptive-wait-5a78cdb3007d483992716fffbf8ddce2.tar.gz",
+        "owner": "93cf49a6-acb9-4bdf-8dba-8a8660b484f3",
+        "sha256": "917bc66480f9859bc6d5384dadae507c6e3131325bca42c814afdd1207ed0656",
+        "bytes": 1258479
+      },
+      "summary": {
+        "archive": {
+          "remote_path": "/home/baichuan/.local/share/visitweave-deep-direct-20261214-93cf49a6/archives/formal-cell-main-r0-jac-adaptive-wait-5a78cdb3007d483992716fffbf8ddce2.tar.gz",
+          "owner": "93cf49a6-acb9-4bdf-8dba-8a8660b484f3",
+          "sha256": "917bc66480f9859bc6d5384dadae507c6e3131325bca42c814afdd1207ed0656",
+          "bytes": 1258479
+        },
+        "original_path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/clinical_rounds/main/formal-cell-main-r0-jac-adaptive-wait/summary.json",
+        "member": "summary.json",
+        "sha256": "24acbbb033e6bd0339e5e5f761b3fbb3e906fc73f1f6c65481ffe86991489ff0",
+        "bytes": 46733
+      }
+    },
+    {
+      "app": "clinical_rounds",
+      "arm": "jac-off",
+      "archive": {
+        "remote_path": "/home/baichuan/.local/share/visitweave-deep-direct-20261214-93cf49a6/archives/formal-cell-main-r0-jac-off-8d36688721b341cab6b02bbe71520f94.tar.gz",
+        "owner": "93cf49a6-acb9-4bdf-8dba-8a8660b484f3",
+        "sha256": "2e95d8a3a48f71f121cb3f9697306d0e371a9f19fe6f2a3768a54c2b49090b35",
+        "bytes": 1003590
+      },
+      "summary": {
+        "archive": {
+          "remote_path": "/home/baichuan/.local/share/visitweave-deep-direct-20261214-93cf49a6/archives/formal-cell-main-r0-jac-off-8d36688721b341cab6b02bbe71520f94.tar.gz",
+          "owner": "93cf49a6-acb9-4bdf-8dba-8a8660b484f3",
+          "sha256": "2e95d8a3a48f71f121cb3f9697306d0e371a9f19fe6f2a3768a54c2b49090b35",
+          "bytes": 1003590
+        },
+        "original_path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/clinical_rounds/main/formal-cell-main-r0-jac-off/summary.json",
+        "member": "summary.json",
+        "sha256": "191b1bbdaf0d0b2d9cf17182843747c59691701821c6ca48ae503121ba0f84ef",
+        "bytes": 27547
+      }
+    },
+    {
+      "app": "supply_provenance",
+      "arm": "jac-adaptive-wait",
+      "archive": {
+        "remote_path": "/home/baichuan/.local/share/visitweave-deep-direct-20261214-ec5e0608/archives/formal-cell-main-r0-jac-adaptive-wait-3d0449d46ca1415783ff58f35f1e4c1a.tar.gz",
+        "owner": "ec5e0608-2d26-4156-9733-656afcdc749e",
+        "sha256": "83ace76a113681981dfebc504505dd61879da6c79f6d94ee9dc729acfc201953",
+        "bytes": 2086806
+      },
+      "summary": {
+        "archive": {
+          "remote_path": "/home/baichuan/.local/share/visitweave-deep-direct-20261214-ec5e0608/archives/formal-cell-main-r0-jac-adaptive-wait-3d0449d46ca1415783ff58f35f1e4c1a.tar.gz",
+          "owner": "ec5e0608-2d26-4156-9733-656afcdc749e",
+          "sha256": "83ace76a113681981dfebc504505dd61879da6c79f6d94ee9dc729acfc201953",
+          "bytes": 2086806
+        },
+        "original_path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/supply_provenance/main/formal-cell-main-r0-jac-adaptive-wait/summary.json",
+        "member": "summary.json",
+        "sha256": "f13321fb5a9e031a78801199c48b2aa19cde9641d5d64b190834f66981fcdefa",
+        "bytes": 46956
+      }
+    },
+    {
+      "app": "supply_provenance",
+      "arm": "jac-off",
+      "archive": {
+        "remote_path": "/home/baichuan/.local/share/visitweave-deep-direct-20261214-ec5e0608/archives/formal-cell-main-r0-jac-off-c603111a486f419dab64ef06059f1fb6.tar.gz",
+        "owner": "ec5e0608-2d26-4156-9733-656afcdc749e",
+        "sha256": "07c35bd14d7d708cbe5affb24c833ca98945e4ad925954f9605d6cfaaf0ae66d",
+        "bytes": 2657903
+      },
+      "summary": {
+        "archive": {
+          "remote_path": "/home/baichuan/.local/share/visitweave-deep-direct-20261214-ec5e0608/archives/formal-cell-main-r0-jac-off-c603111a486f419dab64ef06059f1fb6.tar.gz",
+          "owner": "ec5e0608-2d26-4156-9733-656afcdc749e",
+          "sha256": "07c35bd14d7d708cbe5affb24c833ca98945e4ad925954f9605d6cfaaf0ae66d",
+          "bytes": 2657903
+        },
+        "original_path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/supply_provenance/main/formal-cell-main-r0-jac-off/summary.json",
+        "member": "summary.json",
+        "sha256": "81899951d2718dd0a3f88f5cb0d3d6110e67100e197aa50a797b535efbf2b922",
+        "bytes": 27790
+      }
+    },
+    {
+      "app": "supply_provenance",
+      "arm": "jac-base-wait",
+      "archive": {
+        "remote_path": "/home/baichuan/.local/share/visitweave-deep-direct-20261214-ec5e0608/archives/formal-cell-main-r0-jac-base-wait-0f6886b775354bdda0e2a3ce79786937.tar.gz",
+        "owner": "ec5e0608-2d26-4156-9733-656afcdc749e",
+        "sha256": "9628a3dfa7d0a564533499d3d42b1aad45238aa9bcb250c0cc45229ccf406115",
+        "bytes": 2081874
+      },
+      "summary": {
+        "archive": {
+          "remote_path": "/home/baichuan/.local/share/visitweave-deep-direct-20261214-ec5e0608/archives/formal-cell-main-r0-jac-base-wait-0f6886b775354bdda0e2a3ce79786937.tar.gz",
+          "owner": "ec5e0608-2d26-4156-9733-656afcdc749e",
+          "sha256": "9628a3dfa7d0a564533499d3d42b1aad45238aa9bcb250c0cc45229ccf406115",
+          "bytes": 2081874
+        },
+        "original_path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/supply_provenance/main/formal-cell-main-r0-jac-base-wait/summary.json",
+        "member": "summary.json",
+        "sha256": "e102b5f75c3c5a7a3f065865a33d98b12395864b18864038b7662d20ce7518b1",
+        "bytes": 46939
+      }
+    }
+  ],
+  "rows": [
+    {
+      "app": "assembly_bom",
+      "arm": "jac-base-wait",
+      "mean_http_ms": 642.1920279999999,
+      "http_vector_ms": [
+        641.201679,
+        643.182377
+      ],
+      "foreground_SQL": 36.0,
+      "background_SQL": 27.0,
+      "summary_sha256": "a5b9d4a9ebd3bf4d51825d089791b94283a6c2dcf828ae53f32b80be4891ee11",
+      "correctness_passed": true
+    },
+    {
+      "app": "assembly_bom",
+      "arm": "jac-adaptive-wait",
+      "mean_http_ms": 641.7785590000001,
+      "http_vector_ms": [
+        642.6909350000001,
+        640.866183
+      ],
+      "foreground_SQL": 36.0,
+      "background_SQL": 27.0,
+      "summary_sha256": "3205d8ba63597efbb474711e5d97c27338f67e77d5ad821b1af407fa3d561066",
+      "correctness_passed": true
+    },
+    {
+      "app": "assembly_bom",
+      "arm": "jac-off",
+      "mean_http_ms": 1806.618821,
+      "http_vector_ms": [
+        1795.175393,
+        1818.062249
+      ],
+      "foreground_SQL": 1758.0,
+      "background_SQL": 0.0,
+      "summary_sha256": "031e5eda3d776098d4b13f2cbab1a41c51878bf0e6fac452f46a3f456671c71d",
+      "correctness_passed": true
+    },
+    {
+      "app": "escalation_org",
+      "arm": "jac-adaptive-wait",
+      "mean_http_ms": 311.83140449999996,
+      "http_vector_ms": [
+        346.603621,
+        277.059188
+      ],
+      "foreground_SQL": 36.0,
+      "background_SQL": 27.0,
+      "summary_sha256": "759e6987aaa887d7563e01e605d0a57824f6e55fbc24291d958bdecfb2f4bb1d",
+      "correctness_passed": true
+    },
+    {
+      "app": "escalation_org",
+      "arm": "jac-off",
+      "mean_http_ms": 606.5292365,
+      "http_vector_ms": [
+        607.538813,
+        605.5196599999999
+      ],
+      "foreground_SQL": 612.0,
+      "background_SQL": 0.0,
+      "summary_sha256": "69342f3f0ac0687d0ea31c89b9cbf1b667677c94f07609196a3232070b0c7c97",
+      "correctness_passed": true
+    },
+    {
+      "app": "escalation_org",
+      "arm": "jac-base-wait",
+      "mean_http_ms": 314.9028885,
+      "http_vector_ms": [
+        348.225607,
+        281.58017
+      ],
+      "foreground_SQL": 36.0,
+      "background_SQL": 27.0,
+      "summary_sha256": "d865425226cc252266757bd23a1c949a87349be875f2e485a658f6ecf6f78847",
+      "correctness_passed": true
+    },
+    {
+      "app": "curriculum_modules",
+      "arm": "jac-off",
+      "mean_http_ms": 2838.693908,
+      "http_vector_ms": [
+        2800.656006,
+        2876.73181
+      ],
+      "foreground_SQL": 2619.0,
+      "background_SQL": 0.0,
+      "summary_sha256": "41ef76e100d2f3eeed29a7fe74c760bb067f01b49a3d1f37523d02b4d0d13559",
+      "correctness_passed": true
+    },
+    {
+      "app": "curriculum_modules",
+      "arm": "jac-base-wait",
+      "mean_http_ms": 1475.769454,
+      "http_vector_ms": [
+        1524.831997,
+        1426.706911
+      ],
+      "foreground_SQL": 36.0,
+      "background_SQL": 27.0,
+      "summary_sha256": "ae3b4786bd0616e07060c4dea88b9fd8141f6792e5476e88a766dadd866abdda",
+      "correctness_passed": true
+    },
+    {
+      "app": "curriculum_modules",
+      "arm": "jac-adaptive-wait",
+      "mean_http_ms": 1508.5900535,
+      "http_vector_ms": [
+        1578.3002609999999,
+        1438.879846
+      ],
+      "foreground_SQL": 36.0,
+      "background_SQL": 27.0,
+      "summary_sha256": "a385a928f300743a029537252fdb93d3b035ca11d7667df56912f51433497767",
+      "correctness_passed": true
+    },
+    {
+      "app": "clinical_rounds",
+      "arm": "jac-base-wait",
+      "mean_http_ms": 424.729538,
+      "http_vector_ms": [
+        421.057057,
+        428.402019
+      ],
+      "foreground_SQL": 36.0,
+      "background_SQL": 27.0,
+      "summary_sha256": "4a565afdd3e7651829046632b0bfc0e2cb4cabec5b66afe98e29b951aea4c2d6",
+      "correctness_passed": true
+    },
+    {
+      "app": "clinical_rounds",
+      "arm": "jac-adaptive-wait",
+      "mean_http_ms": 428.3081605,
+      "http_vector_ms": [
+        426.896114,
+        429.72020699999996
+      ],
+      "foreground_SQL": 36.0,
+      "background_SQL": 27.0,
+      "summary_sha256": "24acbbb033e6bd0339e5e5f761b3fbb3e906fc73f1f6c65481ffe86991489ff0",
+      "correctness_passed": true
+    },
+    {
+      "app": "clinical_rounds",
+      "arm": "jac-off",
+      "mean_http_ms": 927.5337709999999,
+      "http_vector_ms": [
+        929.5362419999999,
+        925.5313
+      ],
+      "foreground_SQL": 894.0,
+      "background_SQL": 0.0,
+      "summary_sha256": "191b1bbdaf0d0b2d9cf17182843747c59691701821c6ca48ae503121ba0f84ef",
+      "correctness_passed": true
+    },
+    {
+      "app": "supply_provenance",
+      "arm": "jac-adaptive-wait",
+      "mean_http_ms": 823.5055015,
+      "http_vector_ms": [
+        824.946268,
+        822.0647349999999
+      ],
+      "foreground_SQL": 36.0,
+      "background_SQL": 27.0,
+      "summary_sha256": "f13321fb5a9e031a78801199c48b2aa19cde9641d5d64b190834f66981fcdefa",
+      "correctness_passed": true
+    },
+    {
+      "app": "supply_provenance",
+      "arm": "jac-off",
+      "mean_http_ms": 2700.5669175,
+      "http_vector_ms": [
+        2673.307677,
+        2727.826158
+      ],
+      "foreground_SQL": 2829.0,
+      "background_SQL": 0.0,
+      "summary_sha256": "81899951d2718dd0a3f88f5cb0d3d6110e67100e197aa50a797b535efbf2b922",
+      "correctness_passed": true
+    },
+    {
+      "app": "supply_provenance",
+      "arm": "jac-base-wait",
+      "mean_http_ms": 840.9445410000001,
+      "http_vector_ms": [
+        842.822448,
+        839.066634
+      ],
+      "foreground_SQL": 36.0,
+      "background_SQL": 27.0,
+      "summary_sha256": "e102b5f75c3c5a7a3f065865a33d98b12395864b18864038b7662d20ce7518b1",
+      "correctness_passed": true
+    }
+  ]
+}

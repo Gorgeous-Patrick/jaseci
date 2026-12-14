@@ -1,0 +1,152 @@
+[
+  {
+    "app": "watershed_reaches",
+    "owner": "633a8456-a082-4bcd-93ad-f9621b6d67be",
+    "status": {
+      "passed": true,
+      "action": "status",
+      "owner": "633a8456-a082-4bcd-93ad-f9621b6d67be",
+      "root": "/home/baichuan/.local/share/visitweave-deep-direct-20261214-633a8456",
+      "port": 55436,
+      "pg_status": 3,
+      "pidfile_exists": false,
+      "pid": null,
+      "free_bytes": 12530368512
+    }
+  },
+  {
+    "app": "assembly_bom",
+    "owner": "0a6892e0-1b51-4800-bf12-c25e546ad743",
+    "status": {
+      "passed": true,
+      "action": "status",
+      "owner": "0a6892e0-1b51-4800-bf12-c25e546ad743",
+      "root": "/home/baichuan/.local/share/visitweave-deep-direct-20261214-0a6892e0",
+      "port": 55436,
+      "pg_status": 3,
+      "pidfile_exists": false,
+      "pid": null,
+      "free_bytes": 12530364416
+    }
+  },
+  {
+    "app": "escalation_org",
+    "owner": "6de49a22-99e8-434f-b011-9e2a2b75b23b",
+    "status": {
+      "passed": true,
+      "action": "status",
+      "owner": "6de49a22-99e8-434f-b011-9e2a2b75b23b",
+      "root": "/home/baichuan/.local/share/visitweave-deep-direct-20261214-6de49a22",
+      "port": 55436,
+      "pg_status": 3,
+      "pidfile_exists": false,
+      "pid": null,
+      "free_bytes": 12530364416
+    }
+  },
+  {
+    "app": "curriculum_modules",
+    "owner": "fe8a42f9-5798-42c1-b6ff-8c14cfa0aaa6",
+    "status": {
+      "passed": true,
+      "action": "status",
+      "owner": "fe8a42f9-5798-42c1-b6ff-8c14cfa0aaa6",
+      "root": "/home/baichuan/.local/share/visitweave-deep-direct-20261214-fe8a42f9",
+      "port": 55436,
+      "pg_status": 3,
+      "pidfile_exists": false,
+      "pid": null,
+      "free_bytes": 12530360320
+    }
+  },
+  {
+    "app": "clinical_rounds",
+    "owner": "93cf49a6-acb9-4bdf-8dba-8a8660b484f3",
+    "status": {
+      "passed": true,
+      "action": "status",
+      "owner": "93cf49a6-acb9-4bdf-8dba-8a8660b484f3",
+      "root": "/home/baichuan/.local/share/visitweave-deep-direct-20261214-93cf49a6",
+      "port": 55436,
+      "pg_status": 3,
+      "pidfile_exists": false,
+      "pid": null,
+      "free_bytes": 12530356224
+    }
+  },
+  {
+    "app": "supply_provenance",
+    "owner": "ec5e0608-2d26-4156-9733-656afcdc749e",
+    "status": {
+      "passed": true,
+      "action": "status",
+      "owner": "ec5e0608-2d26-4156-9733-656afcdc749e",
+      "root": "/home/baichuan/.local/share/visitweave-deep-direct-20261214-ec5e0608",
+      "port": 55436,
+      "pg_status": 3,
+      "pidfile_exists": false,
+      "pid": null,
+      "free_bytes": 12530356224
+    }
+  },
+  {
+    "app": "network_faults",
+    "owner": "a24a9227-f265-4cce-8724-9450d31f235b",
+    "status": {
+      "passed": true,
+      "action": "status",
+      "owner": "a24a9227-f265-4cce-8724-9450d31f235b",
+      "root": "/home/baichuan/.local/share/visitweave-deep-direct-20261214-a24a9227",
+      "port": 55436,
+      "pg_status": 3,
+      "pidfile_exists": false,
+      "pid": null,
+      "free_bytes": 12530352128
+    }
+  },
+  {
+    "app": "legal_evidence",
+    "owner": "f3efa30e-df04-49c0-b632-f786148c59d2",
+    "status": {
+      "passed": true,
+      "action": "status",
+      "owner": "f3efa30e-df04-49c0-b632-f786148c59d2",
+      "root": "/home/baichuan/.local/share/visitweave-deep-direct-20261214-f3efa30e",
+      "port": 55436,
+      "pg_status": 3,
+      "pidfile_exists": false,
+      "pid": null,
+      "free_bytes": 12530352128
+    }
+  },
+  {
+    "app": "energy_distribution",
+    "owner": "d4f0dbac-586d-48e3-aa0f-0ba958aaae92",
+    "status": {
+      "passed": true,
+      "action": "status",
+      "owner": "d4f0dbac-586d-48e3-aa0f-0ba958aaae92",
+      "root": "/home/baichuan/.local/share/visitweave-deep-direct-20261214-d4f0dbac",
+      "port": 55436,
+      "pg_status": 3,
+      "pidfile_exists": false,
+      "pid": null,
+      "free_bytes": 12530352128
+    }
+  },
+  {
+    "app": "incident_causality",
+    "owner": "53dbf07e-a6e2-4bb5-8f89-06e5bea5cf40",
+    "status": {
+      "passed": true,
+      "action": "status",
+      "owner": "53dbf07e-a6e2-4bb5-8f89-06e5bea5cf40",
+      "root": "/home/baichuan/.local/share/visitweave-deep-direct-20261214-53dbf07e",
+      "port": 55436,
+      "pg_status": 3,
+      "pidfile_exists": false,
+      "pid": null,
+      "free_bytes": 12530352128
+    }
+  }
+]

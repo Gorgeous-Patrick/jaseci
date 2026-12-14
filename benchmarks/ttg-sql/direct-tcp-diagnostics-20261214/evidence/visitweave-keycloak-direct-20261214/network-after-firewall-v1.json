@@ -1,0 +1,48 @@
+{
+  "started": 1797226496.3001618,
+  "start": {
+    "passed": true,
+    "action": "start",
+    "owner": "0d384215-b16b-4be0-9055-df474957074d",
+    "before": {
+      "pg_status": 3,
+      "pidfile_exists": false,
+      "pid": null,
+      "free_bytes": 13529907200
+    },
+    "after": {
+      "pg_status": 0,
+      "pidfile_exists": true,
+      "pid": 2394042,
+      "free_bytes": 13530017792
+    }
+  },
+  "tcp": {
+    "passed": true,
+    "local": [
+      "141.212.48.138",
+      57530
+    ],
+    "peer": [
+      "141.212.48.139",
+      55436
+    ]
+  },
+  "stop": {
+    "passed": true,
+    "action": "stop",
+    "owner": "0d384215-b16b-4be0-9055-df474957074d",
+    "before": {
+      "pg_status": 0,
+      "pidfile_exists": true,
+      "pid": 2394042,
+      "free_bytes": 13530013696
+    },
+    "after": {
+      "pg_status": 3,
+      "pidfile_exists": false,
+      "pid": null,
+      "free_bytes": 13529903104
+    }
+  }
+}

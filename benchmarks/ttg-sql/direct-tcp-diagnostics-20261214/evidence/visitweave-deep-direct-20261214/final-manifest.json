@@ -1,0 +1,94 @@
+{
+  "passed": true,
+  "controller_exit": 0,
+  "accepted_cells": 60,
+  "business_HTTP": 540,
+  "failed_cells": 0,
+  "retries": 0,
+  "main_processes_per_mode_app": 1,
+  "evaluation_workflows_per_process": 2,
+  "source_files_verified": 5254,
+  "all_business_entries_one_sqlblock_template": true,
+  "outputs": [
+    {
+      "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/REPORT-zh.md",
+      "sha256": "bb4a55783ee8e271a39b7ef1972e29e388b18f4437f0e57b5596dbdcea00bad1"
+    },
+    {
+      "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/comparison.csv",
+      "sha256": "927d2caafeb4279d7d582c3b54a19c4c7615bc2299330c129ac775368310fc47"
+    },
+    {
+      "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/comparison.json",
+      "sha256": "bff3744064df1301d24e19f6df3d1c50d20a5da1ac4bc6e701b787cc7305cc47"
+    },
+    {
+      "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/phase-results.csv",
+      "sha256": "4b212b6c492ebd8bcc05d83fe7e3d85e78e003d953206e278939814b74b0cc26"
+    },
+    {
+      "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/phase-results.json",
+      "sha256": "df8a15794552fc8f23b733603a5e11672beb5955c6aa96bfe2f68e0d543a547c"
+    },
+    {
+      "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/deep-direct-comparison.png",
+      "sha256": "f95975fef79304cf79c25eb80a63d2bbe43e3a602115794efc360ef14b13b4df"
+    },
+    {
+      "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/deep-direct-comparison.pdf",
+      "sha256": "2702e20ae50d522da6c1aa6b9f784cbdb604f895a4be6e96e3d1143c7ac5de93"
+    },
+    {
+      "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/analysis-v1/manifest.json",
+      "sha256": "b7a09d4eeb690289c15f7a03cbb4725b7d454daca262f0c336c5372cefb2bf85"
+    },
+    {
+      "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/final-status.json",
+      "sha256": "c9e9ba75547f8959f861c59f050dad895db2be595cc6f09b60a3878f515a7c5c"
+    },
+    {
+      "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/monitor-audit.json",
+      "sha256": "2597a0961715fc92a32f04f842c962c82ba68feca43e9ae971163e1e74f6f538"
+    },
+    {
+      "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/interim-crosscheck.json",
+      "sha256": "c5916c898870d14ceaeae068e6381c39caf1abe962e096218ec8b8604c5d1389"
+    },
+    {
+      "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/user-requested-watershed-interim-v1.json",
+      "sha256": "92954c50e82100acf8bbfcde91f7ef1bf15b71d8e243462783064364652ff256"
+    },
+    {
+      "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/user-requested-completed-interim-v1.json",
+      "sha256": "173fa7274b22383bd23e98429d0f2afa7373460d0081eb09689e65ccf938ea80"
+    },
+    {
+      "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/plan.json",
+      "sha256": "2a5c249a457670c5596bbd60a1d5949e7ddf64d6abac407e4c94c86fa7d7072e"
+    },
+    {
+      "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/suite-index.json",
+      "sha256": "339f5f0844cfc8e8df513ea830d35f49af27b64c53a5d057a488e95fe174392e"
+    },
+    {
+      "path": "/home/baichuan/jaseci/reproduction/visitweave-deep-direct-analysis-20261214/collect.py",
+      "sha256": "2823e6a000f2b27a725f668e720668e624a61356cb8e982a448370a414ecea91"
+    },
+    {
+      "path": "/home/baichuan/jaseci/reproduction/visitweave-deep-direct-analysis-20261214/read_watershed_interim.py",
+      "sha256": "aa134fcd8424ef92248f4917b4919bc585b41a45574420a41246523039df7853"
+    },
+    {
+      "path": "/home/baichuan/jaseci/reproduction/visitweave-deep-direct-analysis-20261214/read_completed_interim.py",
+      "sha256": "3f54e1fb0b3213f87e55ddb230444d7865cd01e1f9fb35d0be83fa8f7551953d"
+    },
+    {
+      "path": "/home/baichuan/jaseci/reproduction/visitweave-deep-direct-analysis-20261214/finalize.py",
+      "sha256": "7974218933ac104054e1a80785714a6a3716e91ab5220be66c8941d4adab9d4b"
+    },
+    {
+      "path": "/home/baichuan/jaseci/reproduction/visitweave-deep-direct-analysis-20261214/analyze.py",
+      "sha256": "be5f2d0adc52a07d31ebfae82e8bc4dc7c2b0c9eafe28a30647ba6e38dd543f5"
+    }
+  ]
+}

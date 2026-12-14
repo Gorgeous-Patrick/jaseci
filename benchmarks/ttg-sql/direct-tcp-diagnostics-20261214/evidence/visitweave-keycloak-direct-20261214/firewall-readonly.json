@@ -1,0 +1,5 @@
+{
+  "exit_code": 0,
+  "stdout": "{\"ufw_command\": \"/usr/sbin/ufw\", \"ufw_enable_lines\": [\"ENABLED=yes\"]}\n",
+  "stderr": ""
+}

@@ -1,0 +1,121 @@
+{
+  "study": "visitweave-deep-direct-20261214",
+  "created": "2026-12-14T05:55:45.977657+00:00",
+  "cases": [
+    {
+      "app": "watershed_reaches",
+      "case_id": "deep/watershed_reaches/larger",
+      "operations": 3
+    },
+    {
+      "app": "assembly_bom",
+      "case_id": "deep/assembly_bom/larger",
+      "operations": 3
+    },
+    {
+      "app": "escalation_org",
+      "case_id": "deep/escalation_org/larger",
+      "operations": 3
+    },
+    {
+      "app": "curriculum_modules",
+      "case_id": "deep/curriculum_modules/larger",
+      "operations": 3
+    },
+    {
+      "app": "clinical_rounds",
+      "case_id": "deep/clinical_rounds/larger",
+      "operations": 3
+    },
+    {
+      "app": "supply_provenance",
+      "case_id": "deep/supply_provenance/larger",
+      "operations": 3
+    },
+    {
+      "app": "network_faults",
+      "case_id": "deep/network_faults/larger",
+      "operations": 3
+    },
+    {
+      "app": "legal_evidence",
+      "case_id": "deep/legal_evidence/larger",
+      "operations": 3
+    },
+    {
+      "app": "energy_distribution",
+      "case_id": "deep/energy_distribution/larger",
+      "operations": 3
+    },
+    {
+      "app": "incident_causality",
+      "case_id": "deep/incident_causality/larger",
+      "operations": 3
+    }
+  ],
+  "case_registry": {
+    "path": "/home/baichuan/jaseci/reproduction/visitweave-deep-direct-20261214/cases.json",
+    "sha256": "4036565543af47362bd45409fe6fe6ff5d2188e9359b927ac9c66eb39f32c8ee"
+  },
+  "arms": [
+    "jac-off",
+    "jac-base-wait",
+    "jac-adaptive-wait"
+  ],
+  "main": {
+    "cells": 30,
+    "workflows": 120,
+    "http": 360,
+    "repeats": 1,
+    "cold": 1,
+    "warmup": 1,
+    "evaluation": 2
+  },
+  "pilot": {
+    "cells": 30,
+    "workflows": 60,
+    "http": 180,
+    "repeats": 1,
+    "cold": 1,
+    "warmup": 0,
+    "evaluation": 1
+  },
+  "stage_scope": "instrumented-deep-direct-diagnostic",
+  "fixture_seed": 42,
+  "runtime_plan": {
+    "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-direct-20261214/runtime-plan.json",
+    "sha256": "3272a4b84a4fe5b74a5cf53d07a6e2a0e18b4a467f55053592f4eace01d9be68"
+  },
+  "source_manifest": {
+    "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/source-manifest.json",
+    "sha256": "32d39950943dbc86a0699e73050a898dd4ada0cfca9ec263ae55835657a9f509"
+  },
+  "database_endpoint": {
+    "hostname": "clarity1.eecs.umich.edu",
+    "pinned_ipv4": "141.212.48.139",
+    "strict_host_key_alias": "clarity1.eecs.umich.edu",
+    "reason": "Avoid DNS failure before remote control command; same verified server"
+  },
+  "application_baseline": {
+    "jdrive": "Current committed single-query children alias app; historical setup/fixture/oracle retained",
+    "runtime": "Caller-bound current freeze including alias fix and two-validator cycle repair",
+    "evidence": []
+  },
+  "resources": {
+    "local_free": 6379057152,
+    "local_floor": 2147483648,
+    "rolling_raw_cell_cap": 536870912,
+    "local_archive_cap": 134217728,
+    "cache_proof_misc_allowance": 402653184,
+    "remote_free": 13311021056,
+    "remote_free_floor": 10737418240,
+    "remote_PG_allowance": 1073741824,
+    "remote_archive_cap": 268435456,
+    "host_available": 26820296704,
+    "host_available_floor": 2147483648
+  },
+  "capacity_status": "fresh_capacity_passed",
+  "output": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native",
+  "native_ready": true,
+  "apps_launched": false
+}

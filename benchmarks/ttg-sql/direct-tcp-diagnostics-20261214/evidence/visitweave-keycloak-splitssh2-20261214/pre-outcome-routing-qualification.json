@@ -1,0 +1,5 @@
+{
+  "scope": "Transport is selected at physical connection creation; existing PG pool key and checkout behavior unchanged. Pool reuse can move a physical connection between foreground/background roles.",
+  "analysis_rule": "Join actual per-call connection_id to connection-creation peer_port metadata. Do not assume every role is perfectly isolated. Report cross-role reuse and verify whether background transport was exercised. If none, treat as unexercised diagnostic, not causal exclusion.",
+  "pool_budget": "Unchanged JAC_DB_POOL_MAX, no extra database connections forced; two SSH transport connections only."
+}

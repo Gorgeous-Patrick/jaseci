@@ -1,0 +1,29 @@
+{
+  "utc": "2026-12-14T05:09:28.403181+00:00",
+  "children": [
+    {
+      "pid": 3768070,
+      "exit_code": 0
+    }
+  ],
+  "background_tunnel_exit": 0,
+  "stopped": {
+    "passed": true,
+    "action": "stop",
+    "owner": "13d5f286-e3ba-46da-8bed-ce86ac4402ec",
+    "before": {
+      "pg_status": 3,
+      "pidfile_exists": false,
+      "pid": null,
+      "free_bytes": 13584769024
+    },
+    "after": {
+      "pg_status": 3,
+      "pidfile_exists": false,
+      "pid": null,
+      "free_bytes": 13584769024
+    }
+  },
+  "tunnel_exit": 0,
+  "guard_error": null
+}

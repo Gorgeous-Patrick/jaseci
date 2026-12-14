@@ -1,0 +1,52 @@
+[
+  {
+    "app": "watershed_reaches",
+    "case_id": "deep/watershed_reaches/larger",
+    "operations": 3
+  },
+  {
+    "app": "assembly_bom",
+    "case_id": "deep/assembly_bom/larger",
+    "operations": 3
+  },
+  {
+    "app": "escalation_org",
+    "case_id": "deep/escalation_org/larger",
+    "operations": 3
+  },
+  {
+    "app": "curriculum_modules",
+    "case_id": "deep/curriculum_modules/larger",
+    "operations": 3
+  },
+  {
+    "app": "clinical_rounds",
+    "case_id": "deep/clinical_rounds/larger",
+    "operations": 3
+  },
+  {
+    "app": "supply_provenance",
+    "case_id": "deep/supply_provenance/larger",
+    "operations": 3
+  },
+  {
+    "app": "network_faults",
+    "case_id": "deep/network_faults/larger",
+    "operations": 3
+  },
+  {
+    "app": "legal_evidence",
+    "case_id": "deep/legal_evidence/larger",
+    "operations": 3
+  },
+  {
+    "app": "energy_distribution",
+    "case_id": "deep/energy_distribution/larger",
+    "operations": 3
+  },
+  {
+    "app": "incident_causality",
+    "case_id": "deep/incident_causality/larger",
+    "operations": 3
+  }
+]

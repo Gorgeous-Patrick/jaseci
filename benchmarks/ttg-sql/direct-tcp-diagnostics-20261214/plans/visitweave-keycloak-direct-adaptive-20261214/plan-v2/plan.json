@@ -1,0 +1,78 @@
+{
+  "study": "visitweave-keycloak-direct-adaptive-20261214",
+  "created": "2026-12-14T05:50:25.569015+00:00",
+  "cases": [
+    {
+      "app": "keycloak_attribute_inheritance",
+      "case_id": "keycloak_attribute_inheritance/larger",
+      "operations": 5,
+      "adapter_module": "conditional_business_suite.keycloak_attribute_inheritance.prepare",
+      "scale": "larger",
+      "family": "conditional",
+      "builtin_generic_edges": 0
+    }
+  ],
+  "case_registry": {
+    "path": "/home/baichuan/jaseci/reproduction/visitweave-keycloak-direct-adaptive-20261214/cases.json",
+    "sha256": "84ef0f0ae4414b6209ebf48c6e71c7d27ba3e4b9362d5ba18239df9bc3fde1a7"
+  },
+  "arms": [
+    "jac-adaptive-wait"
+  ],
+  "main": {
+    "cells": 1,
+    "workflows": 4,
+    "http": 20,
+    "repeats": 1,
+    "cold": 1,
+    "warmup": 1,
+    "evaluation": 2
+  },
+  "pilot": {
+    "cells": 1,
+    "workflows": 2,
+    "http": 10,
+    "repeats": 1,
+    "cold": 1,
+    "warmup": 0,
+    "evaluation": 1
+  },
+  "stage_scope": "instrumented-keycloak-latency-diagnostic",
+  "fixture_seed": 42,
+  "runtime_plan": {
+    "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-direct-20261214/runtime-plan.json",
+    "sha256": "3272a4b84a4fe5b74a5cf53d07a6e2a0e18b4a467f55053592f4eace01d9be68"
+  },
+  "source_manifest": {
+    "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-direct-adaptive-20261214/plan-v2/source-manifest.json",
+    "sha256": "71c9cd817581ce6458fca81887882fadbe35545ed57b93d6f812db40a5fdc124"
+  },
+  "database_endpoint": {
+    "hostname": "clarity1.eecs.umich.edu",
+    "pinned_ipv4": "141.212.48.139",
+    "strict_host_key_alias": "clarity1.eecs.umich.edu",
+    "reason": "Avoid DNS failure before remote control command; same verified server"
+  },
+  "application_baseline": {
+    "jdrive": "Current committed single-query children alias app; historical setup/fixture/oracle retained",
+    "runtime": "Caller-bound current freeze including alias fix and two-validator cycle repair",
+    "evidence": []
+  },
+  "resources": {
+    "local_free": 6434721792,
+    "local_floor": 2147483648,
+    "rolling_raw_cell_cap": 536870912,
+    "local_archive_cap": 134217728,
+    "cache_proof_misc_allowance": 402653184,
+    "remote_free": 13381521408,
+    "remote_free_floor": 10737418240,
+    "remote_PG_allowance": 1073741824,
+    "remote_archive_cap": 268435456,
+    "host_available": 27468128256,
+    "host_available_floor": 2147483648
+  },
+  "capacity_status": "fresh_capacity_passed",
+  "output": "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-direct-adaptive-20261214/plan-v2/native",
+  "native_ready": true,
+  "apps_launched": false
+}

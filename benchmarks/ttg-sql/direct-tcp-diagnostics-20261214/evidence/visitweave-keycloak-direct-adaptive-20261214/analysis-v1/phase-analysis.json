@@ -1,0 +1,3689 @@
+[
+  {
+    "stage": "pilot",
+    "arm": "jac-adaptive-wait",
+    "phases": {
+      "cold": {
+        "workflows": 1,
+        "http_ms": [
+          1409.20832
+        ],
+        "mean_http_ms": 1409.20832,
+        "fg_calls_per_wf": 853.0,
+        "fg_recv_ge20_per_wf": 0.0,
+        "fg_recv30_60_per_wf": 0.0,
+        "fg_per_wf": {
+          "wall_ns": 632.258096,
+          "cpu_ns": 133.244128,
+          "pre_send_wall_ns": 73.549291,
+          "pre_send_cpu_ns": 73.317878,
+          "send_wall_ns": 8.574481,
+          "recv_wall_ns": 512.886634,
+          "recv_cpu_ns": 14.554546
+        }
+      },
+      "evaluation": {
+        "workflows": 1,
+        "http_ms": [
+          1104.551538
+        ],
+        "mean_http_ms": 1104.551538,
+        "fg_calls_per_wf": 851.0,
+        "fg_recv_ge20_per_wf": 0.0,
+        "fg_recv30_60_per_wf": 0.0,
+        "fg_per_wf": {
+          "wall_ns": 619.963791,
+          "cpu_ns": 132.695752,
+          "pre_send_wall_ns": 73.490522,
+          "pre_send_cpu_ns": 73.298596,
+          "send_wall_ns": 8.586478,
+          "recv_wall_ns": 500.914531,
+          "recv_cpu_ns": 14.257754
+        }
+      }
+    },
+    "groups": [
+      {
+        "phase": "cold",
+        "role": "foreground",
+        "sql_sha": "30f433b9f68d817b41c965c050c57237a34be9b99853566dee465f1a84d9b182",
+        "sql": "SELECT doc FROM identity_users WHERE user_id = :u",
+        "calls": 5,
+        "recv_ge20": 0,
+        "recv30_60": 0,
+        "wall_ns": {
+          "n": 5,
+          "sum": 2.213466,
+          "mean": 0.4426932,
+          "median": 0.455171,
+          "p95": 0.455212,
+          "max": 0.476574
+        },
+        "cpu_ns": {
+          "n": 5,
+          "sum": 0.658483,
+          "mean": 0.1316966,
+          "median": 0.137186,
+          "p95": 0.145726,
+          "max": 0.158106
+        },
+        "pre_send_wall_ns": {
+          "n": 5,
+          "sum": 0.190939,
+          "mean": 0.0381878,
+          "median": 0.039004,
+          "p95": 0.039591,
+          "max": 0.042128
+        },
+        "send_wall_ns": {
+          "n": 5,
+          "sum": 0.061463,
+          "mean": 0.012292599999999999,
+          "median": 0.012312,
+          "p95": 0.01273,
+          "max": 0.013939
+        },
+        "recv_wall_ns": {
+          "n": 5,
+          "sum": 1.692536,
+          "mean": 0.3385072,
+          "median": 0.34047,
+          "p95": 0.350132,
+          "max": 0.360374
+        },
+        "recv_cpu_ns": {
+          "n": 5,
+          "sum": 0.133023,
+          "mean": 0.0266046,
+          "median": 0.017313,
+          "p95": 0.02097,
+          "max": 0.06108
+        },
+        "max_recv_ns": {
+          "n": 5,
+          "sum": 1.637568,
+          "mean": 0.3275136,
+          "median": 0.32722,
+          "p95": 0.338369,
+          "max": 0.350781
+        }
+      },
+      {
+        "phase": "cold",
+        "role": "foreground",
+        "sql_sha": "884b307eaf68c26c0ee2c95bfebc014c633d0d00e03a5e60391e7b2efc4dcd48",
+        "sql": "BEGIN ISOLATION LEVEL REPEATABLE READ READ ONLY",
+        "calls": 5,
+        "recv_ge20": 0,
+        "recv30_60": 0,
+        "wall_ns": {
+          "n": 5,
+          "sum": 1.449795,
+          "mean": 0.289959,
+          "median": 0.283918,
+          "p95": 0.297586,
+          "max": 0.304019
+        },
+        "cpu_ns": {
+          "n": 5,
+          "sum": 0.376222,
+          "mean": 0.0752444,
+          "median": 0.074434,
+          "p95": 0.075536,
+          "max": 0.08695
+        },
+        "pre_send_wall_ns": {
+          "n": 5,
+          "sum": 0.120146,
+          "mean": 0.0240292,
+          "median": 0.02413,
+          "p95": 0.024975,
+          "max": 0.025787
+        },
+        "send_wall_ns": {
+          "n": 5,
+          "sum": 0.047389,
+          "mean": 0.0094778,
+          "median": 0.009836,
+          "p95": 0.010136,
+          "max": 0.010536
+        },
+        "recv_wall_ns": {
+          "n": 5,
+          "sum": 1.129969,
+          "mean": 0.2259938,
+          "median": 0.222268,
+          "p95": 0.228003,
+          "max": 0.241631
+        },
+        "recv_cpu_ns": {
+          "n": 5,
+          "sum": 0.058033,
+          "mean": 0.0116066,
+          "median": 0.011306,
+          "p95": 0.011627,
+          "max": 0.012909
+        },
+        "max_recv_ns": {
+          "n": 5,
+          "sum": 1.097788,
+          "mean": 0.2195576,
+          "median": 0.21618,
+          "p95": 0.221311,
+          "max": 0.235729
+        }
+      },
+      {
+        "phase": "cold",
+        "role": "foreground",
+        "sql_sha": "e7b550770798107fb825a3826ebbb050a540358e905b1a751b9e8f736ebfd7d4",
+        "sql": "SET LOCAL lock_timeout = '10s'",
+        "calls": 10,
+        "recv_ge20": 0,
+        "recv30_60": 0,
+        "wall_ns": {
+          "n": 10,
+          "sum": 2.426484,
+          "mean": 0.24264840000000001,
+          "median": 0.24992949999999997,
+          "p95": 0.273243,
+          "max": 0.321863
+        },
+        "cpu_ns": {
+          "n": 10,
+          "sum": 0.613884,
+          "mean": 0.0613884,
+          "median": 0.056087,
+          "p95": 0.073877,
+          "max": 0.080289
+        },
+        "pre_send_wall_ns": {
+          "n": 10,
+          "sum": 0.205595,
+          "mean": 0.0205595,
+          "median": 0.0181975,
+          "p95": 0.020964,
+          "max": 0.041983
+        },
+        "send_wall_ns": {
+          "n": 10,
+          "sum": 0.069738,
+          "mean": 0.0069738,
+          "median": 0.006744,
+          "p95": 0.007687,
+          "max": 0.00862
+        },
+        "recv_wall_ns": {
+          "n": 10,
+          "sum": 1.9148939999999999,
+          "mean": 0.1914894,
+          "median": 0.196999,
+          "p95": 0.213196,
+          "max": 0.26344
+        },
+        "recv_cpu_ns": {
+          "n": 10,
+          "sum": 0.104353,
+          "mean": 0.0104353,
+          "median": 0.009500999999999999,
+          "p95": 0.011673,
+          "max": 0.016089
+        },
+        "max_recv_ns": {
+          "n": 10,
+          "sum": 1.8561699999999999,
+          "mean": 0.185617,
+          "median": 0.19087949999999998,
+          "p95": 0.207623,
+          "max": 0.25606
+        }
+      },
+      {
+        "phase": "cold",
+        "role": "foreground",
+        "sql_sha": "968d64b72864e1d6f89bd1e7b7c554a3745b3d212dabbaca9534b0512baf2aef",
+        "sql": "\n        SELECT a.id, a.kind, a.arch_type, a.arch_module, a.fingerprint,\n               a.root_id, a.src, a.dst, a.undirected, a.props, a.version,\n               CASE WHEN a.kind = 'NodeAnchor' THEN\n                   (SELECT string_agg(e.id::text, ',' ORDER BY e.seq, e.id)\n                      FROM anchors e WHERE e.src = a.id OR e.dst = a.id)\n               END\n        FROM anchors a WHERE a.id = ANY(CAST(:ids AS uuid[]))\n        ",
+        "calls": 285,
+        "recv_ge20": 0,
+        "recv30_60": 0,
+        "wall_ns": {
+          "n": 285,
+          "sum": 156.111922,
+          "mean": 0.5477611298245614,
+          "median": 0.540691,
+          "p95": 0.63635,
+          "max": 1.536595
+        },
+        "cpu_ns": {
+          "n": 285,
+          "sum": 39.171314,
+          "mean": 0.13744320701754387,
+          "median": 0.136733,
+          "p95": 0.155924,
+          "max": 0.217057
+        },
+        "pre_send_wall_ns": {
+          "n": 285,
+          "sum": 16.784055,
+          "mean": 0.05889142105263158,
+          "median": 0.057625,
+          "p95": 0.063502,
+          "max": 0.109054
+        },
+        "send_wall_ns": {
+          "n": 285,
+          "sum": 2.759563,
+          "mean": 0.009682677192982455,
+          "median": 0.009785,
+          "p95": 0.010231,
+          "max": 0.032695
+        },
+        "recv_wall_ns": {
+          "n": 285,
+          "sum": 121.896671,
+          "mean": 0.42770761754385966,
+          "median": 0.420307,
+          "p95": 0.518069,
+          "max": 1.420148
+        },
+        "recv_cpu_ns": {
+          "n": 285,
+          "sum": 5.141403,
+          "mean": 0.018040010526315788,
+          "median": 0.017729,
+          "p95": 0.021221,
+          "max": 0.054855
+        },
+        "max_recv_ns": {
+          "n": 285,
+          "sum": 118.911939,
+          "mean": 0.4172348736842105,
+          "median": 0.410029,
+          "p95": 0.507258,
+          "max": 1.40915
+        }
+      },
+      {
+        "phase": "cold",
+        "role": "foreground",
+        "sql_sha": "79663c1d3b43ceaf9ee728e501c64b57ae2e4d6cb36ff5c65eddcda1de27342f",
+        "sql": "COMMIT",
+        "calls": 10,
+        "recv_ge20": 0,
+        "recv30_60": 0,
+        "wall_ns": {
+          "n": 10,
+          "sum": 3.029378,
+          "mean": 0.3029378,
+          "median": 0.30598650000000005,
+          "p95": 0.368032,
+          "max": 0.393782
+        },
+        "cpu_ns": {
+          "n": 10,
+          "sum": 0.724614,
+          "mean": 0.0724614,
+          "median": 0.0707025,
+          "p95": 0.086443,
+          "max": 0.092848
+        },
+        "pre_send_wall_ns": {
+          "n": 10,
+          "sum": 0.209933,
+          "mean": 0.0209933,
+          "median": 0.020134,
+          "p95": 0.025891,
+          "max": 0.028427
+        },
+        "send_wall_ns": {
+          "n": 10,
+          "sum": 0.100537,
+          "mean": 0.0100537,
+          "median": 0.009654,
+          "p95": 0.013097,
+          "max": 0.013191
+        },
+        "recv_wall_ns": {
+          "n": 10,
+          "sum": 2.426034,
+          "mean": 0.2426034,
+          "median": 0.2452085,
+          "p95": 0.297807,
+          "max": 0.321389
+        },
+        "recv_cpu_ns": {
+          "n": 10,
+          "sum": 0.128998,
+          "mean": 0.0128998,
+          "median": 0.013112,
+          "p95": 0.0161,
+          "max": 0.01621
+        },
+        "max_recv_ns": {
+          "n": 10,
+          "sum": 2.36082,
+          "mean": 0.23608200000000001,
+          "median": 0.2387015,
+          "p95": 0.291009,
+          "max": 0.314397
+        }
+      },
+      {
+        "phase": "cold",
+        "role": "foreground",
+        "sql_sha": "547004d6c33e887b6fe478e1d23004ef14c3fa1c8c4756ec52aea4a3933e7fb0",
+        "sql": "BEGIN ISOLATION LEVEL SERIALIZABLE",
+        "calls": 5,
+        "recv_ge20": 0,
+        "recv30_60": 0,
+        "wall_ns": {
+          "n": 5,
+          "sum": 1.2764929999999999,
+          "mean": 0.2552986,
+          "median": 0.248687,
+          "p95": 0.261466,
+          "max": 0.349604
+        },
+        "cpu_ns": {
+          "n": 5,
+          "sum": 0.340001,
+          "mean": 0.0680002,
+          "median": 0.065388,
+          "p95": 0.066797,
+          "max": 0.078367
+        },
+        "pre_send_wall_ns": {
+          "n": 5,
+          "sum": 0.107256,
+          "mean": 0.0214512,
+          "median": 0.021747,
+          "p95": 0.021835,
+          "max": 0.021987
+        },
+        "send_wall_ns": {
+          "n": 5,
+          "sum": 0.045629,
+          "mean": 0.0091258,
+          "median": 0.00881,
+          "p95": 0.008816,
+          "max": 0.010714
+        },
+        "recv_wall_ns": {
+          "n": 5,
+          "sum": 0.991924,
+          "mean": 0.1983848,
+          "median": 0.193518,
+          "p95": 0.206441,
+          "max": 0.286801
+        },
+        "recv_cpu_ns": {
+          "n": 5,
+          "sum": 0.058089,
+          "mean": 0.011617800000000001,
+          "median": 0.009905,
+          "p95": 0.012147,
+          "max": 0.016625
+        },
+        "max_recv_ns": {
+          "n": 5,
+          "sum": 0.961037,
+          "mean": 0.1922074,
+          "median": 0.187366,
+          "p95": 0.200766,
+          "max": 0.279354
+        }
+      },
+      {
+        "phase": "cold",
+        "role": "foreground",
+        "sql_sha": "949433a0d4962dc57b7c7c694d8150ccd843d28d0fd8291ee8371b09dc4398ae",
+        "sql": "SELECT n1.id, e1.id FROM unnest(CAST(:origin AS uuid[])) WITH ORDINALITY AS f0(id, ord) LEFT JOIN anchors s1 ON s1.id = f0.id JOIN anchors e1 ON e1.kind = 'EdgeAnchor' AND (e1.src = f0.id OR (e1.undirected AND e1.dst = f0.id)) AND (e1.arch_type = :h1et OR e1.arch_type IN (SELECT type_name FROM graph_types WHERE ancestor = :h1et)) JOIN anchors n1 ON n1.id = CASE WHEN e1.src = f0.id THEN e1.dst ELSE e1.src END AND n1.kind = 'NodeAnchor' AND (n1.arch_type = :h1n0t OR n1.arch_type IN (SELECT type_name FROM graph_types WHERE ancestor = :h1n0t)) AND n1.props->'archetype'->'name' = to_jsonb(CAST(:h1np0v AS text)) AND (n1.root_id = CAST(:h1amu AS uuid) OR (n1.props->'access'->>'all')::int > -1 OR (n1.props->'access'->'roots'->'anchors') ? CAST(:h1amt AS text) OR EXISTS (SELECT 1 FROM anchors ge WHERE ge.kind = 'EdgeAnchor' AND ge.src = CAST(:h1amu AS uuid) AND (n1.props->'access'->'groups'->'anchors') ? CAST(ge.dst AS text))) ORDER BY f0.ord, e1.seq, e1.id",
+        "calls": 266,
+        "recv_ge20": 0,
+        "recv30_60": 0,
+        "wall_ns": {
+          "n": 266,
+          "sum": 238.64509,
+          "mean": 0.897161992481203,
+          "median": 0.8738825,
+          "p95": 0.99221,
+          "max": 1.867967
+        },
+        "cpu_ns": {
+          "n": 266,
+          "sum": 46.210407000000004,
+          "mean": 0.17372333458646616,
+          "median": 0.1699925,
+          "p95": 0.193013,
+          "max": 0.409419
+        },
+        "pre_send_wall_ns": {
+          "n": 266,
+          "sum": 29.29247,
+          "mean": 0.11012206766917293,
+          "median": 0.107657,
+          "p95": 0.121432,
+          "max": 0.231168
+        },
+        "send_wall_ns": {
+          "n": 266,
+          "sum": 2.801312,
+          "mean": 0.010531248120300752,
+          "median": 0.010376,
+          "p95": 0.01156,
+          "max": 0.022717
+        },
+        "recv_wall_ns": {
+          "n": 266,
+          "sum": 196.452892,
+          "mean": 0.7385447067669173,
+          "median": 0.713209,
+          "p95": 0.838267,
+          "max": 1.491853
+        },
+        "recv_cpu_ns": {
+          "n": 266,
+          "sum": 4.266084,
+          "mean": 0.01603790977443609,
+          "median": 0.015548,
+          "p95": 0.01966,
+          "max": 0.034862
+        },
+        "max_recv_ns": {
+          "n": 266,
+          "sum": 194.314246,
+          "mean": 0.7305046842105263,
+          "median": 0.7053125,
+          "p95": 0.830536,
+          "max": 1.46905
+        }
+      },
+      {
+        "phase": "cold",
+        "role": "foreground",
+        "sql_sha": "98f36323c6bcf3d04d4b423d63caa325d692376ef457a4c1b41c27023a19ebf4",
+        "sql": "DISCARD ALL",
+        "calls": 5,
+        "recv_ge20": 0,
+        "recv30_60": 0,
+        "wall_ns": {
+          "n": 5,
+          "sum": 1.475589,
+          "mean": 0.2951178,
+          "median": 0.302653,
+          "p95": 0.331331,
+          "max": 0.35504
+        },
+        "cpu_ns": {
+          "n": 5,
+          "sum": 0.409802,
+          "mean": 0.0819604,
+          "median": 0.075446,
+          "p95": 0.091197,
+          "max": 0.094578
+        },
+        "pre_send_wall_ns": {
+          "n": 5,
+          "sum": 0.125353,
+          "mean": 0.025070600000000002,
+          "median": 0.022797,
+          "p95": 0.029241,
+          "max": 0.031652
+        },
+        "send_wall_ns": {
+          "n": 5,
+          "sum": 0.060995999999999995,
+          "mean": 0.0121992,
+          "median": 0.011656,
+          "p95": 0.011914,
+          "max": 0.01515
+        },
+        "recv_wall_ns": {
+          "n": 5,
+          "sum": 1.132632,
+          "mean": 0.2265264,
+          "median": 0.240316,
+          "p95": 0.250473,
+          "max": 0.28008
+        },
+        "recv_cpu_ns": {
+          "n": 5,
+          "sum": 0.07242,
+          "mean": 0.014484,
+          "median": 0.014026,
+          "p95": 0.015591,
+          "max": 0.017318
+        },
+        "max_recv_ns": {
+          "n": 5,
+          "sum": 1.09721,
+          "mean": 0.219442,
+          "median": 0.233574,
+          "p95": 0.243511,
+          "max": 0.271506
+        }
+      },
+      {
+        "phase": "cold",
+        "role": "foreground",
+        "sql_sha": "2e5fba285b97364232396f7b28f782319b0d040adb60cac7a9217ecfb03a90a0",
+        "sql": "SELECT pg_export_snapshot()",
+        "calls": 4,
+        "recv_ge20": 0,
+        "recv30_60": 0,
+        "wall_ns": {
+          "n": 4,
+          "sum": 1.530973,
+          "mean": 0.38274325,
+          "median": 0.3390015,
+          "p95": 0.349024,
+          "max": 0.533749
+        },
+        "cpu_ns": {
+          "n": 4,
+          "sum": 0.366324,
+          "mean": 0.091581,
+          "median": 0.088884,
+          "p95": 0.096154,
+          "max": 0.108094
+        },
+        "pre_send_wall_ns": {
+          "n": 4,
+          "sum": 0.09866,
+          "mean": 0.024665,
+          "median": 0.021814,
+          "p95": 0.021948,
+          "max": 0.033494
+        },
+        "send_wall_ns": {
+          "n": 4,
+          "sum": 0.043039,
+          "mean": 0.01075975,
+          "median": 0.0094645,
+          "p95": 0.00957,
+          "max": 0.014986
+        },
+        "recv_wall_ns": {
+          "n": 4,
+          "sum": 1.22114,
+          "mean": 0.305285,
+          "median": 0.26623949999999996,
+          "p95": 0.281464,
+          "max": 0.442944
+        },
+        "recv_cpu_ns": {
+          "n": 4,
+          "sum": 0.059022,
+          "mean": 0.0147555,
+          "median": 0.013599,
+          "p95": 0.013786,
+          "max": 0.018425
+        },
+        "max_recv_ns": {
+          "n": 4,
+          "sum": 1.182586,
+          "mean": 0.2956465,
+          "median": 0.25753349999999997,
+          "p95": 0.272756,
+          "max": 0.430406
+        }
+      },
+      {
+        "phase": "cold",
+        "role": "background_prefetch",
+        "sql_sha": null,
+        "sql": null,
+        "calls": 36,
+        "recv_ge20": 0,
+        "recv30_60": 0,
+        "wall_ns": {
+          "n": 36,
+          "sum": 156.099674,
+          "mean": 4.336102055555555,
+          "median": 1.727733,
+          "p95": 8.76724,
+          "max": 10.872423
+        },
+        "cpu_ns": {
+          "n": 36,
+          "sum": 43.65823,
+          "mean": 1.212728611111111,
+          "median": 0.8671445,
+          "p95": 2.004206,
+          "max": 2.152525
+        },
+        "pre_send_wall_ns": {
+          "n": 36,
+          "sum": 10.261228,
+          "mean": 0.2850341111111111,
+          "median": 0.2121095,
+          "p95": 0.517088,
+          "max": 0.574333
+        },
+        "send_wall_ns": {
+          "n": 36,
+          "sum": 0.396705,
+          "mean": 0.011019583333333333,
+          "median": 0.010904,
+          "p95": 0.013098,
+          "max": 0.013382
+        },
+        "recv_wall_ns": {
+          "n": 36,
+          "sum": 118.546392,
+          "mean": 3.2929553333333335,
+          "median": 1.078405,
+          "p95": 7.071659,
+          "max": 9.163798
+        },
+        "recv_cpu_ns": {
+          "n": 36,
+          "sum": 6.161239,
+          "mean": 0.17114552777777778,
+          "median": 0.144659,
+          "p95": 0.28366,
+          "max": 0.303984
+        },
+        "max_recv_ns": {
+          "n": 36,
+          "sum": 111.25989,
+          "mean": 3.0905525,
+          "median": 0.9895965,
+          "p95": 6.830819,
+          "max": 8.898971
+        }
+      },
+      {
+        "phase": "cold",
+        "role": "foreground",
+        "sql_sha": "f55f79385091deeb7653bcba608d9e335383583c6a816bb61d6f1b24e1b01d84",
+        "sql": "SELECT n1.id, e1.id FROM unnest(CAST(:origin AS uuid[])) WITH ORDINALITY AS f0(id, ord) LEFT JOIN anchors s1 ON s1.id = f0.id JOIN anchors e1 ON e1.kind = 'EdgeAnchor' AND (e1.src = f0.id OR (e1.undirected AND e1.dst = f0.id)) AND (e1.arch_type = :h1et OR e1.arch_type IN (SELECT type_name FROM graph_types WHERE ancestor = :h1et)) JOIN anchors n1 ON n1.id = CASE WHEN e1.src = f0.id THEN e1.dst ELSE e1.src END AND n1.kind = 'NodeAnchor' AND (n1.arch_type = :h1n0t OR n1.arch_type IN (SELECT type_name FROM graph_types WHERE ancestor = :h1n0t)) AND (n1.root_id = CAST(:h1amu AS uuid) OR (n1.props->'access'->>'all')::int > -1 OR (n1.props->'access'->'roots'->'anchors') ? CAST(:h1amt AS text) OR EXISTS (SELECT 1 FROM anchors ge WHERE ge.kind = 'EdgeAnchor' AND ge.src = CAST(:h1amu AS uuid) AND (n1.props->'access'->'groups'->'anchors') ? CAST(ge.dst AS text))) ORDER BY f0.ord, e1.seq, e1.id",
+        "calls": 258,
+        "recv_ge20": 0,
+        "recv30_60": 0,
+        "wall_ns": {
+          "n": 258,
+          "sum": 224.098906,
+          "mean": 0.8686004108527132,
+          "median": 0.8574235,
+          "p95": 0.964261,
+          "max": 1.022642
+        },
+        "cpu_ns": {
+          "n": 258,
+          "sum": 44.373077,
+          "mean": 0.17198867054263567,
+          "median": 0.170899,
+          "p95": 0.188606,
+          "max": 0.221841
+        },
+        "pre_send_wall_ns": {
+          "n": 258,
+          "sum": 26.414884,
+          "mean": 0.10238327131782946,
+          "median": 0.101227,
+          "p95": 0.112167,
+          "max": 0.148213
+        },
+        "send_wall_ns": {
+          "n": 258,
+          "sum": 2.584815,
+          "mean": 0.010018662790697675,
+          "median": 0.010083,
+          "p95": 0.01056,
+          "max": 0.013144
+        },
+        "recv_wall_ns": {
+          "n": 258,
+          "sum": 184.027942,
+          "mean": 0.7132865968992248,
+          "median": 0.698993,
+          "p95": 0.810314,
+          "max": 0.870065
+        },
+        "recv_cpu_ns": {
+          "n": 258,
+          "sum": 4.533121,
+          "mean": 0.017570236434108526,
+          "median": 0.0171955,
+          "p95": 0.020935,
+          "max": 0.046207
+        },
+        "max_recv_ns": {
+          "n": 258,
+          "sum": 181.561137,
+          "mean": 0.7037253372093023,
+          "median": 0.6902755,
+          "p95": 0.80085,
+          "max": 0.860648
+        }
+      },
+      {
+        "phase": "evaluation",
+        "role": "foreground",
+        "sql_sha": "30f433b9f68d817b41c965c050c57237a34be9b99853566dee465f1a84d9b182",
+        "sql": "SELECT doc FROM identity_users WHERE user_id = :u",
+        "calls": 5,
+        "recv_ge20": 0,
+        "recv30_60": 0,
+        "wall_ns": {
+          "n": 5,
+          "sum": 2.043849,
+          "mean": 0.4087698,
+          "median": 0.39501,
+          "p95": 0.441265,
+          "max": 0.457583
+        },
+        "cpu_ns": {
+          "n": 5,
+          "sum": 0.525221,
+          "mean": 0.1050442,
+          "median": 0.106411,
+          "p95": 0.107868,
+          "max": 0.109533
+        },
+        "pre_send_wall_ns": {
+          "n": 5,
+          "sum": 0.18085,
+          "mean": 0.03617,
+          "median": 0.037492,
+          "p95": 0.038736,
+          "max": 0.039017
+        },
+        "send_wall_ns": {
+          "n": 5,
+          "sum": 0.064876,
+          "mean": 0.0129752,
+          "median": 0.012137,
+          "p95": 0.013521,
+          "max": 0.015254
+        },
+        "recv_wall_ns": {
+          "n": 5,
+          "sum": 1.594658,
+          "mean": 0.3189316,
+          "median": 0.302894,
+          "p95": 0.347125,
+          "max": 0.367285
+        },
+        "recv_cpu_ns": {
+          "n": 5,
+          "sum": 0.08034,
+          "mean": 0.016068,
+          "median": 0.016471,
+          "p95": 0.016574,
+          "max": 0.017131
+        },
+        "max_recv_ns": {
+          "n": 5,
+          "sum": 1.5473810000000001,
+          "mean": 0.30947620000000003,
+          "median": 0.293323,
+          "p95": 0.337903,
+          "max": 0.357484
+        }
+      },
+      {
+        "phase": "evaluation",
+        "role": "foreground",
+        "sql_sha": "884b307eaf68c26c0ee2c95bfebc014c633d0d00e03a5e60391e7b2efc4dcd48",
+        "sql": "BEGIN ISOLATION LEVEL REPEATABLE READ READ ONLY",
+        "calls": 5,
+        "recv_ge20": 0,
+        "recv30_60": 0,
+        "wall_ns": {
+          "n": 5,
+          "sum": 1.376827,
+          "mean": 0.2753654,
+          "median": 0.276388,
+          "p95": 0.284866,
+          "max": 0.291728
+        },
+        "cpu_ns": {
+          "n": 5,
+          "sum": 0.364543,
+          "mean": 0.0729086,
+          "median": 0.073539,
+          "p95": 0.074259,
+          "max": 0.075728
+        },
+        "pre_send_wall_ns": {
+          "n": 5,
+          "sum": 0.129814,
+          "mean": 0.0259628,
+          "median": 0.026242,
+          "p95": 0.026724,
+          "max": 0.029335
+        },
+        "send_wall_ns": {
+          "n": 5,
+          "sum": 0.048363,
+          "mean": 0.0096726,
+          "median": 0.009727,
+          "p95": 0.009832,
+          "max": 0.010099
+        },
+        "recv_wall_ns": {
+          "n": 5,
+          "sum": 1.065164,
+          "mean": 0.2130328,
+          "median": 0.213463,
+          "p95": 0.22261,
+          "max": 0.229773
+        },
+        "recv_cpu_ns": {
+          "n": 5,
+          "sum": 0.055171,
+          "mean": 0.0110342,
+          "median": 0.011077,
+          "p95": 0.011229,
+          "max": 0.011821
+        },
+        "max_recv_ns": {
+          "n": 5,
+          "sum": 1.033841,
+          "mean": 0.2067682,
+          "median": 0.207578,
+          "p95": 0.21604,
+          "max": 0.223122
+        }
+      },
+      {
+        "phase": "evaluation",
+        "role": "foreground",
+        "sql_sha": "e7b550770798107fb825a3826ebbb050a540358e905b1a751b9e8f736ebfd7d4",
+        "sql": "SET LOCAL lock_timeout = '10s'",
+        "calls": 10,
+        "recv_ge20": 0,
+        "recv30_60": 0,
+        "wall_ns": {
+          "n": 10,
+          "sum": 2.42077,
+          "mean": 0.242077,
+          "median": 0.24625350000000001,
+          "p95": 0.256092,
+          "max": 0.269893
+        },
+        "cpu_ns": {
+          "n": 10,
+          "sum": 0.550758,
+          "mean": 0.0550758,
+          "median": 0.053881,
+          "p95": 0.05804,
+          "max": 0.061739
+        },
+        "pre_send_wall_ns": {
+          "n": 10,
+          "sum": 0.181897,
+          "mean": 0.0181897,
+          "median": 0.01772,
+          "p95": 0.019727,
+          "max": 0.021883
+        },
+        "send_wall_ns": {
+          "n": 10,
+          "sum": 0.066681,
+          "mean": 0.0066681,
+          "median": 0.006602,
+          "p95": 0.00689,
+          "max": 0.007305
+        },
+        "recv_wall_ns": {
+          "n": 10,
+          "sum": 1.958698,
+          "mean": 0.1958698,
+          "median": 0.2019975,
+          "p95": 0.207908,
+          "max": 0.217402
+        },
+        "recv_cpu_ns": {
+          "n": 10,
+          "sum": 0.089504,
+          "mean": 0.0089504,
+          "median": 0.008934000000000001,
+          "p95": 0.009296,
+          "max": 0.009857
+        },
+        "max_recv_ns": {
+          "n": 10,
+          "sum": 1.903364,
+          "mean": 0.1903364,
+          "median": 0.19656849999999998,
+          "p95": 0.202102,
+          "max": 0.211605
+        }
+      },
+      {
+        "phase": "evaluation",
+        "role": "foreground",
+        "sql_sha": "968d64b72864e1d6f89bd1e7b7c554a3745b3d212dabbaca9534b0512baf2aef",
+        "sql": "\n        SELECT a.id, a.kind, a.arch_type, a.arch_module, a.fingerprint,\n               a.root_id, a.src, a.dst, a.undirected, a.props, a.version,\n               CASE WHEN a.kind = 'NodeAnchor' THEN\n                   (SELECT string_agg(e.id::text, ',' ORDER BY e.seq, e.id)\n                      FROM anchors e WHERE e.src = a.id OR e.dst = a.id)\n               END\n        FROM anchors a WHERE a.id = ANY(CAST(:ids AS uuid[]))\n        ",
+        "calls": 285,
+        "recv_ge20": 0,
+        "recv30_60": 0,
+        "wall_ns": {
+          "n": 285,
+          "sum": 152.42372,
+          "mean": 0.5348200701754386,
+          "median": 0.537997,
+          "p95": 0.616628,
+          "max": 0.695336
+        },
+        "cpu_ns": {
+          "n": 285,
+          "sum": 39.040107,
+          "mean": 0.13698283157894736,
+          "median": 0.136979,
+          "p95": 0.15388,
+          "max": 0.194102
+        },
+        "pre_send_wall_ns": {
+          "n": 285,
+          "sum": 16.861213,
+          "mean": 0.05916215087719298,
+          "median": 0.057776,
+          "p95": 0.063402,
+          "max": 0.101439
+        },
+        "send_wall_ns": {
+          "n": 285,
+          "sum": 2.762517,
+          "mean": 0.009693042105263158,
+          "median": 0.00989,
+          "p95": 0.010245,
+          "max": 0.017248
+        },
+        "recv_wall_ns": {
+          "n": 285,
+          "sum": 118.270546,
+          "mean": 0.41498437192982457,
+          "median": 0.417747,
+          "p95": 0.482495,
+          "max": 0.576031
+        },
+        "recv_cpu_ns": {
+          "n": 285,
+          "sum": 5.056408,
+          "mean": 0.017741782456140352,
+          "median": 0.017843,
+          "p95": 0.019016,
+          "max": 0.056543
+        },
+        "max_recv_ns": {
+          "n": 285,
+          "sum": 115.31424200000001,
+          "mean": 0.4046113754385965,
+          "median": 0.407495,
+          "p95": 0.471911,
+          "max": 0.565369
+        }
+      },
+      {
+        "phase": "evaluation",
+        "role": "foreground",
+        "sql_sha": "79663c1d3b43ceaf9ee728e501c64b57ae2e4d6cb36ff5c65eddcda1de27342f",
+        "sql": "COMMIT",
+        "calls": 10,
+        "recv_ge20": 0,
+        "recv30_60": 0,
+        "wall_ns": {
+          "n": 10,
+          "sum": 3.084463,
+          "mean": 0.3084463,
+          "median": 0.278153,
+          "p95": 0.384123,
+          "max": 0.3924
+        },
+        "cpu_ns": {
+          "n": 10,
+          "sum": 0.690645,
+          "mean": 0.0690645,
+          "median": 0.0693255,
+          "p95": 0.077694,
+          "max": 0.080652
+        },
+        "pre_send_wall_ns": {
+          "n": 10,
+          "sum": 0.196065,
+          "mean": 0.0196065,
+          "median": 0.0195565,
+          "p95": 0.020808,
+          "max": 0.022323
+        },
+        "send_wall_ns": {
+          "n": 10,
+          "sum": 0.092736,
+          "mean": 0.0092736,
+          "median": 0.0089615,
+          "p95": 0.0107,
+          "max": 0.010871
+        },
+        "recv_wall_ns": {
+          "n": 10,
+          "sum": 2.510001,
+          "mean": 0.2510001,
+          "median": 0.2211455,
+          "p95": 0.320207,
+          "max": 0.329159
+        },
+        "recv_cpu_ns": {
+          "n": 10,
+          "sum": 0.123308,
+          "mean": 0.0123308,
+          "median": 0.0123415,
+          "p95": 0.014748,
+          "max": 0.014952
+        },
+        "max_recv_ns": {
+          "n": 10,
+          "sum": 2.446551,
+          "mean": 0.2446551,
+          "median": 0.215327,
+          "p95": 0.313183,
+          "max": 0.322269
+        }
+      },
+      {
+        "phase": "evaluation",
+        "role": "foreground",
+        "sql_sha": "547004d6c33e887b6fe478e1d23004ef14c3fa1c8c4756ec52aea4a3933e7fb0",
+        "sql": "BEGIN ISOLATION LEVEL SERIALIZABLE",
+        "calls": 5,
+        "recv_ge20": 0,
+        "recv30_60": 0,
+        "wall_ns": {
+          "n": 5,
+          "sum": 1.273164,
+          "mean": 0.2546328,
+          "median": 0.26206,
+          "p95": 0.265244,
+          "max": 0.267588
+        },
+        "cpu_ns": {
+          "n": 5,
+          "sum": 0.325146,
+          "mean": 0.0650292,
+          "median": 0.064589,
+          "p95": 0.065473,
+          "max": 0.067272
+        },
+        "pre_send_wall_ns": {
+          "n": 5,
+          "sum": 0.107328,
+          "mean": 0.0214656,
+          "median": 0.021176,
+          "p95": 0.022159,
+          "max": 0.022662
+        },
+        "send_wall_ns": {
+          "n": 5,
+          "sum": 0.043095,
+          "mean": 0.008619,
+          "median": 0.008658,
+          "p95": 0.008682,
+          "max": 0.008696
+        },
+        "recv_wall_ns": {
+          "n": 5,
+          "sum": 0.9954729999999999,
+          "mean": 0.19909459999999998,
+          "median": 0.206061,
+          "p95": 0.207267,
+          "max": 0.2125
+        },
+        "recv_cpu_ns": {
+          "n": 5,
+          "sum": 0.049658,
+          "mean": 0.0099316,
+          "median": 0.010017,
+          "p95": 0.010058,
+          "max": 0.010069
+        },
+        "max_recv_ns": {
+          "n": 5,
+          "sum": 0.9668140000000001,
+          "mean": 0.1933628,
+          "median": 0.200303,
+          "p95": 0.201516,
+          "max": 0.206786
+        }
+      },
+      {
+        "phase": "evaluation",
+        "role": "foreground",
+        "sql_sha": "949433a0d4962dc57b7c7c694d8150ccd843d28d0fd8291ee8371b09dc4398ae",
+        "sql": "SELECT n1.id, e1.id FROM unnest(CAST(:origin AS uuid[])) WITH ORDINALITY AS f0(id, ord) LEFT JOIN anchors s1 ON s1.id = f0.id JOIN anchors e1 ON e1.kind = 'EdgeAnchor' AND (e1.src = f0.id OR (e1.undirected AND e1.dst = f0.id)) AND (e1.arch_type = :h1et OR e1.arch_type IN (SELECT type_name FROM graph_types WHERE ancestor = :h1et)) JOIN anchors n1 ON n1.id = CASE WHEN e1.src = f0.id THEN e1.dst ELSE e1.src END AND n1.kind = 'NodeAnchor' AND (n1.arch_type = :h1n0t OR n1.arch_type IN (SELECT type_name FROM graph_types WHERE ancestor = :h1n0t)) AND n1.props->'archetype'->'name' = to_jsonb(CAST(:h1np0v AS text)) AND (n1.root_id = CAST(:h1amu AS uuid) OR (n1.props->'access'->>'all')::int > -1 OR (n1.props->'access'->'roots'->'anchors') ? CAST(:h1amt AS text) OR EXISTS (SELECT 1 FROM anchors ge WHERE ge.kind = 'EdgeAnchor' AND ge.src = CAST(:h1amu AS uuid) AND (n1.props->'access'->'groups'->'anchors') ? CAST(ge.dst AS text))) ORDER BY f0.ord, e1.seq, e1.id",
+        "calls": 264,
+        "recv_ge20": 0,
+        "recv30_60": 0,
+        "wall_ns": {
+          "n": 264,
+          "sum": 233.785437,
+          "mean": 0.8855508977272727,
+          "median": 0.8625659999999999,
+          "p95": 1.021265,
+          "max": 1.192821
+        },
+        "cpu_ns": {
+          "n": 264,
+          "sum": 45.677611999999996,
+          "mean": 0.17302125757575756,
+          "median": 0.1713425,
+          "p95": 0.183742,
+          "max": 0.212849
+        },
+        "pre_send_wall_ns": {
+          "n": 264,
+          "sum": 29.059318,
+          "mean": 0.11007317424242424,
+          "median": 0.109159,
+          "p95": 0.117895,
+          "max": 0.143268
+        },
+        "send_wall_ns": {
+          "n": 264,
+          "sum": 2.776275,
+          "mean": 0.010516193181818182,
+          "median": 0.01046,
+          "p95": 0.011086,
+          "max": 0.015643
+        },
+        "recv_wall_ns": {
+          "n": 264,
+          "sum": 192.031774,
+          "mean": 0.7273930833333333,
+          "median": 0.7043094999999999,
+          "p95": 0.853673,
+          "max": 1.030687
+        },
+        "recv_cpu_ns": {
+          "n": 264,
+          "sum": 4.153897,
+          "mean": 0.015734458333333333,
+          "median": 0.0156805,
+          "p95": 0.017593,
+          "max": 0.036729
+        },
+        "max_recv_ns": {
+          "n": 264,
+          "sum": 189.889266,
+          "mean": 0.7192775227272727,
+          "median": 0.6964385,
+          "p95": 0.844756,
+          "max": 1.02238
+        }
+      },
+      {
+        "phase": "evaluation",
+        "role": "foreground",
+        "sql_sha": "98f36323c6bcf3d04d4b423d63caa325d692376ef457a4c1b41c27023a19ebf4",
+        "sql": "DISCARD ALL",
+        "calls": 5,
+        "recv_ge20": 0,
+        "recv30_60": 0,
+        "wall_ns": {
+          "n": 5,
+          "sum": 1.477068,
+          "mean": 0.2954136,
+          "median": 0.299893,
+          "p95": 0.324091,
+          "max": 0.328544
+        },
+        "cpu_ns": {
+          "n": 5,
+          "sum": 0.376339,
+          "mean": 0.0752678,
+          "median": 0.075163,
+          "p95": 0.07603,
+          "max": 0.086886
+        },
+        "pre_send_wall_ns": {
+          "n": 5,
+          "sum": 0.110905,
+          "mean": 0.022181,
+          "median": 0.020929,
+          "p95": 0.021361,
+          "max": 0.028727
+        },
+        "send_wall_ns": {
+          "n": 5,
+          "sum": 0.056401,
+          "mean": 0.0112802,
+          "median": 0.011563,
+          "p95": 0.011988,
+          "max": 0.013778
+        },
+        "recv_wall_ns": {
+          "n": 5,
+          "sum": 1.162034,
+          "mean": 0.2324068,
+          "median": 0.228411,
+          "p95": 0.261106,
+          "max": 0.26612
+        },
+        "recv_cpu_ns": {
+          "n": 5,
+          "sum": 0.06648,
+          "mean": 0.013296,
+          "median": 0.013878,
+          "p95": 0.013962,
+          "max": 0.014645
+        },
+        "max_recv_ns": {
+          "n": 5,
+          "sum": 1.12966,
+          "mean": 0.225932,
+          "median": 0.221699,
+          "p95": 0.254371,
+          "max": 0.259544
+        }
+      },
+      {
+        "phase": "evaluation",
+        "role": "foreground",
+        "sql_sha": "2e5fba285b97364232396f7b28f782319b0d040adb60cac7a9217ecfb03a90a0",
+        "sql": "SELECT pg_export_snapshot()",
+        "calls": 4,
+        "recv_ge20": 0,
+        "recv30_60": 0,
+        "wall_ns": {
+          "n": 4,
+          "sum": 1.3803869999999998,
+          "mean": 0.34509674999999995,
+          "median": 0.34614599999999995,
+          "p95": 0.355388,
+          "max": 0.356774
+        },
+        "cpu_ns": {
+          "n": 4,
+          "sum": 0.370085,
+          "mean": 0.09252125,
+          "median": 0.09235850000000001,
+          "p95": 0.092466,
+          "max": 0.093727
+        },
+        "pre_send_wall_ns": {
+          "n": 4,
+          "sum": 0.090636,
+          "mean": 0.022659,
+          "median": 0.022667,
+          "p95": 0.022788,
+          "max": 0.023169
+        },
+        "send_wall_ns": {
+          "n": 4,
+          "sum": 0.040991,
+          "mean": 0.01024775,
+          "median": 0.010319,
+          "p95": 0.010456,
+          "max": 0.010608
+        },
+        "recv_wall_ns": {
+          "n": 4,
+          "sum": 1.076638,
+          "mean": 0.2691595,
+          "median": 0.27066500000000004,
+          "p95": 0.27832,
+          "max": 0.280783
+        },
+        "recv_cpu_ns": {
+          "n": 4,
+          "sum": 0.068726,
+          "mean": 0.0171815,
+          "median": 0.017528000000000002,
+          "p95": 0.017556,
+          "max": 0.01764
+        },
+        "max_recv_ns": {
+          "n": 4,
+          "sum": 1.035733,
+          "mean": 0.25893325,
+          "median": 0.2604405,
+          "p95": 0.268309,
+          "max": 0.27093
+        }
+      },
+      {
+        "phase": "evaluation",
+        "role": "background_prefetch",
+        "sql_sha": null,
+        "sql": null,
+        "calls": 36,
+        "recv_ge20": 0,
+        "recv30_60": 0,
+        "wall_ns": {
+          "n": 36,
+          "sum": 152.909994,
+          "mean": 4.247499833333333,
+          "median": 1.714293,
+          "p95": 8.679857,
+          "max": 8.934418
+        },
+        "cpu_ns": {
+          "n": 36,
+          "sum": 43.71382,
+          "mean": 1.2142727777777778,
+          "median": 0.9046325,
+          "p95": 1.955378,
+          "max": 1.961532
+        },
+        "pre_send_wall_ns": {
+          "n": 36,
+          "sum": 9.807201,
+          "mean": 0.27242225,
+          "median": 0.1963855,
+          "p95": 0.492658,
+          "max": 0.499224
+        },
+        "send_wall_ns": {
+          "n": 36,
+          "sum": 0.394582,
+          "mean": 0.01096061111111111,
+          "median": 0.010619,
+          "p95": 0.013105,
+          "max": 0.013787
+        },
+        "recv_wall_ns": {
+          "n": 36,
+          "sum": 115.499158,
+          "mean": 3.2083099444444443,
+          "median": 1.063476,
+          "p95": 7.026087,
+          "max": 7.307265
+        },
+        "recv_cpu_ns": {
+          "n": 36,
+          "sum": 6.274626,
+          "mean": 0.17429516666666667,
+          "median": 0.1520505,
+          "p95": 0.26842,
+          "max": 0.284346
+        },
+        "max_recv_ns": {
+          "n": 36,
+          "sum": 108.017366,
+          "mean": 3.000482388888889,
+          "median": 0.8848225000000001,
+          "p95": 6.768266,
+          "max": 7.046614
+        }
+      },
+      {
+        "phase": "evaluation",
+        "role": "foreground",
+        "sql_sha": "f55f79385091deeb7653bcba608d9e335383583c6a816bb61d6f1b24e1b01d84",
+        "sql": "SELECT n1.id, e1.id FROM unnest(CAST(:origin AS uuid[])) WITH ORDINALITY AS f0(id, ord) LEFT JOIN anchors s1 ON s1.id = f0.id JOIN anchors e1 ON e1.kind = 'EdgeAnchor' AND (e1.src = f0.id OR (e1.undirected AND e1.dst = f0.id)) AND (e1.arch_type = :h1et OR e1.arch_type IN (SELECT type_name FROM graph_types WHERE ancestor = :h1et)) JOIN anchors n1 ON n1.id = CASE WHEN e1.src = f0.id THEN e1.dst ELSE e1.src END AND n1.kind = 'NodeAnchor' AND (n1.arch_type = :h1n0t OR n1.arch_type IN (SELECT type_name FROM graph_types WHERE ancestor = :h1n0t)) AND (n1.root_id = CAST(:h1amu AS uuid) OR (n1.props->'access'->>'all')::int > -1 OR (n1.props->'access'->'roots'->'anchors') ? CAST(:h1amt AS text) OR EXISTS (SELECT 1 FROM anchors ge WHERE ge.kind = 'EdgeAnchor' AND ge.src = CAST(:h1amu AS uuid) AND (n1.props->'access'->'groups'->'anchors') ? CAST(ge.dst AS text))) ORDER BY f0.ord, e1.seq, e1.id",
+        "calls": 258,
+        "recv_ge20": 0,
+        "recv30_60": 0,
+        "wall_ns": {
+          "n": 258,
+          "sum": 220.698106,
+          "mean": 0.855419015503876,
+          "median": 0.8434105000000001,
+          "p95": 0.949452,
+          "max": 1.107572
+        },
+        "cpu_ns": {
+          "n": 258,
+          "sum": 44.775296,
+          "mean": 0.17354765891472868,
+          "median": 0.17048649999999999,
+          "p95": 0.19269,
+          "max": 0.323117
+        },
+        "pre_send_wall_ns": {
+          "n": 258,
+          "sum": 26.572496,
+          "mean": 0.10299417054263565,
+          "median": 0.10021,
+          "p95": 0.109713,
+          "max": 0.217098
+        },
+        "send_wall_ns": {
+          "n": 258,
+          "sum": 2.634543,
+          "mean": 0.010211406976744187,
+          "median": 0.010148,
+          "p95": 0.010629,
+          "max": 0.030043
+        },
+        "recv_wall_ns": {
+          "n": 258,
+          "sum": 180.249545,
+          "mean": 0.6986416472868217,
+          "median": 0.6879824999999999,
+          "p95": 0.792121,
+          "max": 0.947433
+        },
+        "recv_cpu_ns": {
+          "n": 258,
+          "sum": 4.5142619999999996,
+          "mean": 0.017497139534883722,
+          "median": 0.017411,
+          "p95": 0.02055,
+          "max": 0.0394
+        },
+        "max_recv_ns": {
+          "n": 258,
+          "sum": 177.72618,
+          "mean": 0.6888611627906976,
+          "median": 0.6781824999999999,
+          "p95": 0.782555,
+          "max": 0.937505
+        }
+      }
+    ]
+  },
+  {
+    "stage": "main",
+    "arm": "jac-adaptive-wait",
+    "phases": {
+      "cold": {
+        "workflows": 1,
+        "http_ms": [
+          1112.494596
+        ],
+        "mean_http_ms": 1112.494596,
+        "fg_calls_per_wf": 851.0,
+        "fg_recv_ge20_per_wf": 0.0,
+        "fg_recv30_60_per_wf": 0.0,
+        "fg_per_wf": {
+          "wall_ns": 608.885235,
+          "cpu_ns": 133.785774,
+          "pre_send_wall_ns": 72.712259,
+          "pre_send_cpu_ns": 72.530654,
+          "send_wall_ns": 8.37434,
+          "recv_wall_ns": 490.908252,
+          "recv_cpu_ns": 17.049094
+        }
+      },
+      "warmup": {
+        "workflows": 1,
+        "http_ms": [
+          1153.57083
+        ],
+        "mean_http_ms": 1153.57083,
+        "fg_calls_per_wf": 855.0,
+        "fg_recv_ge20_per_wf": 1.0,
+        "fg_recv30_60_per_wf": 0.0,
+        "fg_per_wf": {
+          "wall_ns": 669.464772,
+          "cpu_ns": 134.236521,
+          "pre_send_wall_ns": 74.138516,
+          "pre_send_cpu_ns": 73.950652,
+          "send_wall_ns": 8.226973,
+          "recv_wall_ns": 550.080183,
+          "recv_cpu_ns": 15.814269
+        }
+      },
+      "evaluation": {
+        "workflows": 2,
+        "http_ms": [
+          1105.546365,
+          1099.010875
+        ],
+        "mean_http_ms": 1102.27862,
+        "fg_calls_per_wf": 853.0,
+        "fg_recv_ge20_per_wf": 0.0,
+        "fg_recv30_60_per_wf": 0.0,
+        "fg_per_wf": {
+          "wall_ns": 607.041798,
+          "cpu_ns": 141.838292,
+          "pre_send_wall_ns": 75.489606,
+          "pre_send_cpu_ns": 75.301128,
+          "send_wall_ns": 8.6867615,
+          "recv_wall_ns": 483.392499,
+          "recv_cpu_ns": 19.640743
+        }
+      }
+    },
+    "groups": [
+      {
+        "phase": "cold",
+        "role": "foreground",
+        "sql_sha": "30f433b9f68d817b41c965c050c57237a34be9b99853566dee465f1a84d9b182",
+        "sql": "SELECT doc FROM identity_users WHERE user_id = :u",
+        "calls": 5,
+        "recv_ge20": 0,
+        "recv30_60": 0,
+        "wall_ns": {
+          "n": 5,
+          "sum": 1.791052,
+          "mean": 0.3582104,
+          "median": 0.365967,
+          "p95": 0.384498,
+          "max": 0.417348
+        },
+        "cpu_ns": {
+          "n": 5,
+          "sum": 0.509863,
+          "mean": 0.1019726,
+          "median": 0.099111,
+          "p95": 0.103496,
+          "max": 0.113116
+        },
+        "pre_send_wall_ns": {
+          "n": 5,
+          "sum": 0.16871,
+          "mean": 0.033742,
+          "median": 0.033325,
+          "p95": 0.033728,
+          "max": 0.040693
+        },
+        "send_wall_ns": {
+          "n": 5,
+          "sum": 0.059935,
+          "mean": 0.011987,
+          "median": 0.01179,
+          "p95": 0.012834,
+          "max": 0.012873
+        },
+        "recv_wall_ns": {
+          "n": 5,
+          "sum": 1.354716,
+          "mean": 0.2709432,
+          "median": 0.283023,
+          "p95": 0.286651,
+          "max": 0.328653
+        },
+        "recv_cpu_ns": {
+          "n": 5,
+          "sum": 0.079083,
+          "mean": 0.0158166,
+          "median": 0.01603,
+          "p95": 0.01655,
+          "max": 0.016608
+        },
+        "max_recv_ns": {
+          "n": 5,
+          "sum": 1.305206,
+          "mean": 0.2610412,
+          "median": 0.272731,
+          "p95": 0.275913,
+          "max": 0.318922
+        }
+      },
+      {
+        "phase": "cold",
+        "role": "foreground",
+        "sql_sha": "884b307eaf68c26c0ee2c95bfebc014c633d0d00e03a5e60391e7b2efc4dcd48",
+        "sql": "BEGIN ISOLATION LEVEL REPEATABLE READ READ ONLY",
+        "calls": 5,
+        "recv_ge20": 0,
+        "recv30_60": 0,
+        "wall_ns": {
+          "n": 5,
+          "sum": 1.155801,
+          "mean": 0.2311602,
+          "median": 0.223076,
+          "p95": 0.234644,
+          "max": 0.26309
+        },
+        "cpu_ns": {
+          "n": 5,
+          "sum": 0.353816,
+          "mean": 0.0707632,
+          "median": 0.072281,
+          "p95": 0.073011,
+          "max": 0.074764
+        },
+        "pre_send_wall_ns": {
+          "n": 5,
+          "sum": 0.117347,
+          "mean": 0.0234694,
+          "median": 0.023559,
+          "p95": 0.024287,
+          "max": 0.024494
+        },
+        "send_wall_ns": {
+          "n": 5,
+          "sum": 0.048348999999999996,
+          "mean": 0.0096698,
+          "median": 0.009899,
+          "p95": 0.010386,
+          "max": 0.01109
+        },
+        "recv_wall_ns": {
+          "n": 5,
+          "sum": 0.854853,
+          "mean": 0.1709706,
+          "median": 0.159414,
+          "p95": 0.181395,
+          "max": 0.201872
+        },
+        "recv_cpu_ns": {
+          "n": 5,
+          "sum": 0.054584,
+          "mean": 0.010916799999999999,
+          "median": 0.011033,
+          "p95": 0.011253,
+          "max": 0.011592
+        },
+        "max_recv_ns": {
+          "n": 5,
+          "sum": 0.823472,
+          "mean": 0.1646944,
+          "median": 0.15305,
+          "p95": 0.175564,
+          "max": 0.195095
+        }
+      },
+      {
+        "phase": "cold",
+        "role": "foreground",
+        "sql_sha": "e7b550770798107fb825a3826ebbb050a540358e905b1a751b9e8f736ebfd7d4",
+        "sql": "SET LOCAL lock_timeout = '10s'",
+        "calls": 10,
+        "recv_ge20": 0,
+        "recv30_60": 0,
+        "wall_ns": {
+          "n": 10,
+          "sum": 2.065981,
+          "mean": 0.2065981,
+          "median": 0.1950365,
+          "p95": 0.243153,
+          "max": 0.24909
+        },
+        "cpu_ns": {
+          "n": 10,
+          "sum": 0.559938,
+          "mean": 0.0559938,
+          "median": 0.055936,
+          "p95": 0.057866,
+          "max": 0.058383
+        },
+        "pre_send_wall_ns": {
+          "n": 10,
+          "sum": 0.177734,
+          "mean": 0.017773399999999998,
+          "median": 0.01777,
+          "p95": 0.018365,
+          "max": 0.018697
+        },
+        "send_wall_ns": {
+          "n": 10,
+          "sum": 0.071841,
+          "mean": 0.0071841,
+          "median": 0.0071865,
+          "p95": 0.007515,
+          "max": 0.007579
+        },
+        "recv_wall_ns": {
+          "n": 10,
+          "sum": 1.600682,
+          "mean": 0.1600682,
+          "median": 0.147113,
+          "p95": 0.197191,
+          "max": 0.201643
+        },
+        "recv_cpu_ns": {
+          "n": 10,
+          "sum": 0.094343,
+          "mean": 0.0094343,
+          "median": 0.009372,
+          "p95": 0.009843,
+          "max": 0.01019
+        },
+        "max_recv_ns": {
+          "n": 10,
+          "sum": 1.542291,
+          "mean": 0.1542291,
+          "median": 0.14133800000000002,
+          "p95": 0.191225,
+          "max": 0.196111
+        }
+      },
+      {
+        "phase": "cold",
+        "role": "foreground",
+        "sql_sha": "968d64b72864e1d6f89bd1e7b7c554a3745b3d212dabbaca9534b0512baf2aef",
+        "sql": "\n        SELECT a.id, a.kind, a.arch_type, a.arch_module, a.fingerprint,\n               a.root_id, a.src, a.dst, a.undirected, a.props, a.version,\n               CASE WHEN a.kind = 'NodeAnchor' THEN\n                   (SELECT string_agg(e.id::text, ',' ORDER BY e.seq, e.id)\n                      FROM anchors e WHERE e.src = a.id OR e.dst = a.id)\n               END\n        FROM anchors a WHERE a.id = ANY(CAST(:ids AS uuid[]))\n        ",
+        "calls": 284,
+        "recv_ge20": 0,
+        "recv30_60": 0,
+        "wall_ns": {
+          "n": 284,
+          "sum": 149.09589,
+          "mean": 0.5249855281690141,
+          "median": 0.5119805,
+          "p95": 0.604904,
+          "max": 1.376616
+        },
+        "cpu_ns": {
+          "n": 284,
+          "sum": 38.530331,
+          "mean": 0.1356701795774648,
+          "median": 0.1347395,
+          "p95": 0.151434,
+          "max": 0.225033
+        },
+        "pre_send_wall_ns": {
+          "n": 284,
+          "sum": 16.751104,
+          "mean": 0.05898276056338028,
+          "median": 0.057777999999999996,
+          "p95": 0.065831,
+          "max": 0.109301
+        },
+        "send_wall_ns": {
+          "n": 284,
+          "sum": 2.709995,
+          "mean": 0.009542235915492957,
+          "median": 0.0094605,
+          "p95": 0.01016,
+          "max": 0.035434
+        },
+        "recv_wall_ns": {
+          "n": 284,
+          "sum": 115.539484,
+          "mean": 0.4068291690140845,
+          "median": 0.3922915,
+          "p95": 0.482478,
+          "max": 1.270378
+        },
+        "recv_cpu_ns": {
+          "n": 284,
+          "sum": 5.18666,
+          "mean": 0.018262887323943662,
+          "median": 0.017464,
+          "p95": 0.02161,
+          "max": 0.061203
+        },
+        "max_recv_ns": {
+          "n": 284,
+          "sum": 112.571516,
+          "mean": 0.3963785774647887,
+          "median": 0.381429,
+          "p95": 0.471895,
+          "max": 1.260965
+        }
+      },
+      {
+        "phase": "cold",
+        "role": "foreground",
+        "sql_sha": "79663c1d3b43ceaf9ee728e501c64b57ae2e4d6cb36ff5c65eddcda1de27342f",
+        "sql": "COMMIT",
+        "calls": 10,
+        "recv_ge20": 0,
+        "recv30_60": 0,
+        "wall_ns": {
+          "n": 10,
+          "sum": 2.744235,
+          "mean": 0.2744235,
+          "median": 0.269628,
+          "p95": 0.330339,
+          "max": 0.392707
+        },
+        "cpu_ns": {
+          "n": 10,
+          "sum": 0.719587,
+          "mean": 0.0719587,
+          "median": 0.0692,
+          "p95": 0.079751,
+          "max": 0.101105
+        },
+        "pre_send_wall_ns": {
+          "n": 10,
+          "sum": 0.205146,
+          "mean": 0.0205146,
+          "median": 0.0201005,
+          "p95": 0.021113,
+          "max": 0.026051
+        },
+        "send_wall_ns": {
+          "n": 10,
+          "sum": 0.095302,
+          "mean": 0.0095302,
+          "median": 0.009292,
+          "p95": 0.010411,
+          "max": 0.011276
+        },
+        "recv_wall_ns": {
+          "n": 10,
+          "sum": 2.157807,
+          "mean": 0.2157807,
+          "median": 0.2135975,
+          "p95": 0.264155,
+          "max": 0.330842
+        },
+        "recv_cpu_ns": {
+          "n": 10,
+          "sum": 0.140741,
+          "mean": 0.014074099999999999,
+          "median": 0.0118755,
+          "p95": 0.016718,
+          "max": 0.029818
+        },
+        "max_recv_ns": {
+          "n": 10,
+          "sum": 2.079259,
+          "mean": 0.2079259,
+          "median": 0.2075545,
+          "p95": 0.256724,
+          "max": 0.324093
+        }
+      },
+      {
+        "phase": "cold",
+        "role": "foreground",
+        "sql_sha": "547004d6c33e887b6fe478e1d23004ef14c3fa1c8c4756ec52aea4a3933e7fb0",
+        "sql": "BEGIN ISOLATION LEVEL SERIALIZABLE",
+        "calls": 5,
+        "recv_ge20": 0,
+        "recv30_60": 0,
+        "wall_ns": {
+          "n": 5,
+          "sum": 1.113845,
+          "mean": 0.222769,
+          "median": 0.207464,
+          "p95": 0.233854,
+          "max": 0.2628
+        },
+        "cpu_ns": {
+          "n": 5,
+          "sum": 0.336925,
+          "mean": 0.067385,
+          "median": 0.066657,
+          "p95": 0.069071,
+          "max": 0.071006
+        },
+        "pre_send_wall_ns": {
+          "n": 5,
+          "sum": 0.110825,
+          "mean": 0.022165,
+          "median": 0.02208,
+          "p95": 0.02244,
+          "max": 0.023309
+        },
+        "send_wall_ns": {
+          "n": 5,
+          "sum": 0.046978,
+          "mean": 0.009395599999999999,
+          "median": 0.009255,
+          "p95": 0.009385,
+          "max": 0.009977
+        },
+        "recv_wall_ns": {
+          "n": 5,
+          "sum": 0.828754,
+          "mean": 0.1657508,
+          "median": 0.152681,
+          "p95": 0.177113,
+          "max": 0.202985
+        },
+        "recv_cpu_ns": {
+          "n": 5,
+          "sum": 0.053271,
+          "mean": 0.010654199999999999,
+          "median": 0.010448,
+          "p95": 0.010615,
+          "max": 0.011883
+        },
+        "max_recv_ns": {
+          "n": 5,
+          "sum": 0.797536,
+          "mean": 0.1595072,
+          "median": 0.146963,
+          "p95": 0.17089,
+          "max": 0.196927
+        }
+      },
+      {
+        "phase": "cold",
+        "role": "foreground",
+        "sql_sha": "949433a0d4962dc57b7c7c694d8150ccd843d28d0fd8291ee8371b09dc4398ae",
+        "sql": "SELECT n1.id, e1.id FROM unnest(CAST(:origin AS uuid[])) WITH ORDINALITY AS f0(id, ord) LEFT JOIN anchors s1 ON s1.id = f0.id JOIN anchors e1 ON e1.kind = 'EdgeAnchor' AND (e1.src = f0.id OR (e1.undirected AND e1.dst = f0.id)) AND (e1.arch_type = :h1et OR e1.arch_type IN (SELECT type_name FROM graph_types WHERE ancestor = :h1et)) JOIN anchors n1 ON n1.id = CASE WHEN e1.src = f0.id THEN e1.dst ELSE e1.src END AND n1.kind = 'NodeAnchor' AND (n1.arch_type = :h1n0t OR n1.arch_type IN (SELECT type_name FROM graph_types WHERE ancestor = :h1n0t)) AND n1.props->'archetype'->'name' = to_jsonb(CAST(:h1np0v AS text)) AND (n1.root_id = CAST(:h1amu AS uuid) OR (n1.props->'access'->>'all')::int > -1 OR (n1.props->'access'->'roots'->'anchors') ? CAST(:h1amt AS text) OR EXISTS (SELECT 1 FROM anchors ge WHERE ge.kind = 'EdgeAnchor' AND ge.src = CAST(:h1amu AS uuid) AND (n1.props->'access'->'groups'->'anchors') ? CAST(ge.dst AS text))) ORDER BY f0.ord, e1.seq, e1.id",
+        "calls": 266,
+        "recv_ge20": 0,
+        "recv30_60": 0,
+        "wall_ns": {
+          "n": 266,
+          "sum": 232.178433,
+          "mean": 0.8728512518796993,
+          "median": 0.8501345,
+          "p95": 0.99014,
+          "max": 1.550694
+        },
+        "cpu_ns": {
+          "n": 266,
+          "sum": 47.480741,
+          "mean": 0.17849902631578948,
+          "median": 0.169587,
+          "p95": 0.231212,
+          "max": 0.307067
+        },
+        "pre_send_wall_ns": {
+          "n": 266,
+          "sum": 29.034674,
+          "mean": 0.10915290977443609,
+          "median": 0.107695,
+          "p95": 0.118827,
+          "max": 0.17771
+        },
+        "send_wall_ns": {
+          "n": 266,
+          "sum": 2.726106,
+          "mean": 0.01024851879699248,
+          "median": 0.010120500000000001,
+          "p95": 0.011043,
+          "max": 0.024232
+        },
+        "recv_wall_ns": {
+          "n": 266,
+          "sum": 189.980898,
+          "mean": 0.7142139022556391,
+          "median": 0.6885795,
+          "p95": 0.82833,
+          "max": 1.312651
+        },
+        "recv_cpu_ns": {
+          "n": 266,
+          "sum": 5.88499,
+          "mean": 0.02212402255639098,
+          "median": 0.015376,
+          "p95": 0.070735,
+          "max": 0.083452
+        },
+        "max_recv_ns": {
+          "n": 266,
+          "sum": 187.829411,
+          "mean": 0.7061256052631579,
+          "median": 0.678471,
+          "p95": 0.820556,
+          "max": 1.298473
+        }
+      },
+      {
+        "phase": "cold",
+        "role": "foreground",
+        "sql_sha": "98f36323c6bcf3d04d4b423d63caa325d692376ef457a4c1b41c27023a19ebf4",
+        "sql": "DISCARD ALL",
+        "calls": 5,
+        "recv_ge20": 0,
+        "recv30_60": 0,
+        "wall_ns": {
+          "n": 5,
+          "sum": 1.273643,
+          "mean": 0.2547286,
+          "median": 0.280778,
+          "p95": 0.280855,
+          "max": 0.291114
+        },
+        "cpu_ns": {
+          "n": 5,
+          "sum": 0.390261,
+          "mean": 0.0780522,
+          "median": 0.076514,
+          "p95": 0.078505,
+          "max": 0.09622
+        },
+        "pre_send_wall_ns": {
+          "n": 5,
+          "sum": 0.115931,
+          "mean": 0.0231862,
+          "median": 0.021639,
+          "p95": 0.021666,
+          "max": 0.031815
+        },
+        "send_wall_ns": {
+          "n": 5,
+          "sum": 0.058809,
+          "mean": 0.0117618,
+          "median": 0.011154,
+          "p95": 0.012221,
+          "max": 0.013854
+        },
+        "recv_wall_ns": {
+          "n": 5,
+          "sum": 0.946191,
+          "mean": 0.1892382,
+          "median": 0.198697,
+          "p95": 0.215719,
+          "max": 0.22877
+        },
+        "recv_cpu_ns": {
+          "n": 5,
+          "sum": 0.06843199999999999,
+          "mean": 0.0136864,
+          "median": 0.01456,
+          "p95": 0.015279,
+          "max": 0.015763
+        },
+        "max_recv_ns": {
+          "n": 5,
+          "sum": 0.913295,
+          "mean": 0.182659,
+          "median": 0.19179,
+          "p95": 0.208948,
+          "max": 0.221582
+        }
+      },
+      {
+        "phase": "cold",
+        "role": "foreground",
+        "sql_sha": "2e5fba285b97364232396f7b28f782319b0d040adb60cac7a9217ecfb03a90a0",
+        "sql": "SELECT pg_export_snapshot()",
+        "calls": 4,
+        "recv_ge20": 0,
+        "recv30_60": 0,
+        "wall_ns": {
+          "n": 4,
+          "sum": 1.332796,
+          "mean": 0.333199,
+          "median": 0.33069499999999996,
+          "p95": 0.366948,
+          "max": 0.383155
+        },
+        "cpu_ns": {
+          "n": 4,
+          "sum": 0.343396,
+          "mean": 0.085849,
+          "median": 0.0872755,
+          "p95": 0.088911,
+          "max": 0.089192
+        },
+        "pre_send_wall_ns": {
+          "n": 4,
+          "sum": 0.09013,
+          "mean": 0.0225325,
+          "median": 0.0224405,
+          "p95": 0.022472,
+          "max": 0.022851
+        },
+        "send_wall_ns": {
+          "n": 4,
+          "sum": 0.038963,
+          "mean": 0.00974075,
+          "median": 0.009652999999999998,
+          "p95": 0.009732,
+          "max": 0.010148
+        },
+        "recv_wall_ns": {
+          "n": 4,
+          "sum": 1.0482609999999999,
+          "mean": 0.26206524999999997,
+          "median": 0.25872799999999996,
+          "p95": 0.293722,
+          "max": 0.309895
+        },
+        "recv_cpu_ns": {
+          "n": 4,
+          "sum": 0.062007,
+          "mean": 0.01550175,
+          "median": 0.016133,
+          "p95": 0.016632,
+          "max": 0.016947
+        },
+        "max_recv_ns": {
+          "n": 4,
+          "sum": 1.0118070000000001,
+          "mean": 0.25295175000000003,
+          "median": 0.249339,
+          "p95": 0.284252,
+          "max": 0.300529
+        }
+      },
+      {
+        "phase": "cold",
+        "role": "background_prefetch",
+        "sql_sha": null,
+        "sql": null,
+        "calls": 36,
+        "recv_ge20": 0,
+        "recv30_60": 0,
+        "wall_ns": {
+          "n": 36,
+          "sum": 158.770998,
+          "mean": 4.4103055,
+          "median": 1.7917524999999999,
+          "p95": 8.990433,
+          "max": 10.485863
+        },
+        "cpu_ns": {
+          "n": 36,
+          "sum": 44.111522,
+          "mean": 1.2253200555555555,
+          "median": 0.873191,
+          "p95": 2.089032,
+          "max": 2.133101
+        },
+        "pre_send_wall_ns": {
+          "n": 36,
+          "sum": 10.273713,
+          "mean": 0.28538091666666665,
+          "median": 0.206563,
+          "p95": 0.592081,
+          "max": 0.595438
+        },
+        "send_wall_ns": {
+          "n": 36,
+          "sum": 0.395045,
+          "mean": 0.010973472222222221,
+          "median": 0.0109215,
+          "p95": 0.01231,
+          "max": 0.013254
+        },
+        "recv_wall_ns": {
+          "n": 36,
+          "sum": 120.944919,
+          "mean": 3.3595810833333335,
+          "median": 1.1143625,
+          "p95": 7.32271,
+          "max": 8.743388
+        },
+        "recv_cpu_ns": {
+          "n": 36,
+          "sum": 6.293671,
+          "mean": 0.17482419444444444,
+          "median": 0.146062,
+          "p95": 0.299652,
+          "max": 0.322463
+        },
+        "max_recv_ns": {
+          "n": 36,
+          "sum": 113.7198,
+          "mean": 3.1588833333333333,
+          "median": 1.017179,
+          "p95": 7.06487,
+          "max": 8.492822
+        }
+      },
+      {
+        "phase": "cold",
+        "role": "foreground",
+        "sql_sha": "f55f79385091deeb7653bcba608d9e335383583c6a816bb61d6f1b24e1b01d84",
+        "sql": "SELECT n1.id, e1.id FROM unnest(CAST(:origin AS uuid[])) WITH ORDINALITY AS f0(id, ord) LEFT JOIN anchors s1 ON s1.id = f0.id JOIN anchors e1 ON e1.kind = 'EdgeAnchor' AND (e1.src = f0.id OR (e1.undirected AND e1.dst = f0.id)) AND (e1.arch_type = :h1et OR e1.arch_type IN (SELECT type_name FROM graph_types WHERE ancestor = :h1et)) JOIN anchors n1 ON n1.id = CASE WHEN e1.src = f0.id THEN e1.dst ELSE e1.src END AND n1.kind = 'NodeAnchor' AND (n1.arch_type = :h1n0t OR n1.arch_type IN (SELECT type_name FROM graph_types WHERE ancestor = :h1n0t)) AND (n1.root_id = CAST(:h1amu AS uuid) OR (n1.props->'access'->>'all')::int > -1 OR (n1.props->'access'->'roots'->'anchors') ? CAST(:h1amt AS text) OR EXISTS (SELECT 1 FROM anchors ge WHERE ge.kind = 'EdgeAnchor' AND ge.src = CAST(:h1amu AS uuid) AND (n1.props->'access'->'groups'->'anchors') ? CAST(ge.dst AS text))) ORDER BY f0.ord, e1.seq, e1.id",
+        "calls": 257,
+        "recv_ge20": 0,
+        "recv30_60": 0,
+        "wall_ns": {
+          "n": 257,
+          "sum": 216.133559,
+          "mean": 0.8409866108949416,
+          "median": 0.816993,
+          "p95": 0.959414,
+          "max": 1.214195
+        },
+        "cpu_ns": {
+          "n": 257,
+          "sum": 44.560916,
+          "mean": 0.17338877821011672,
+          "median": 0.168791,
+          "p95": 0.225812,
+          "max": 0.243545
+        },
+        "pre_send_wall_ns": {
+          "n": 257,
+          "sum": 25.940658,
+          "mean": 0.10093641245136187,
+          "median": 0.099928,
+          "p95": 0.108135,
+          "max": 0.144392
+        },
+        "send_wall_ns": {
+          "n": 257,
+          "sum": 2.518062,
+          "mean": 0.009797906614785992,
+          "median": 0.009774,
+          "p95": 0.010435,
+          "max": 0.0161
+        },
+        "recv_wall_ns": {
+          "n": 257,
+          "sum": 176.596606,
+          "mean": 0.6871463268482491,
+          "median": 0.664202,
+          "p95": 0.807842,
+          "max": 1.060228
+        },
+        "recv_cpu_ns": {
+          "n": 257,
+          "sum": 5.424983,
+          "mean": 0.02110888326848249,
+          "median": 0.016785,
+          "p95": 0.059764,
+          "max": 0.076343
+        },
+        "max_recv_ns": {
+          "n": 257,
+          "sum": 174.138195,
+          "mean": 0.6775805252918288,
+          "median": 0.654405,
+          "p95": 0.798185,
+          "max": 1.050128
+        }
+      },
+      {
+        "phase": "warmup",
+        "role": "foreground",
+        "sql_sha": "30f433b9f68d817b41c965c050c57237a34be9b99853566dee465f1a84d9b182",
+        "sql": "SELECT doc FROM identity_users WHERE user_id = :u",
+        "calls": 5,
+        "recv_ge20": 0,
+        "recv30_60": 0,
+        "wall_ns": {
+          "n": 5,
+          "sum": 1.775368,
+          "mean": 0.3550736,
+          "median": 0.352056,
+          "p95": 0.362997,
+          "max": 0.39192
+        },
+        "cpu_ns": {
+          "n": 5,
+          "sum": 0.516872,
+          "mean": 0.1033744,
+          "median": 0.099415,
+          "p95": 0.104116,
+          "max": 0.116273
+        },
+        "pre_send_wall_ns": {
+          "n": 5,
+          "sum": 0.172019,
+          "mean": 0.0344038,
+          "median": 0.033402,
+          "p95": 0.036941,
+          "max": 0.038576
+        },
+        "send_wall_ns": {
+          "n": 5,
+          "sum": 0.058731,
+          "mean": 0.0117462,
+          "median": 0.011807,
+          "p95": 0.012015,
+          "max": 0.012859
+        },
+        "recv_wall_ns": {
+          "n": 5,
+          "sum": 1.333199,
+          "mean": 0.2666398,
+          "median": 0.267459,
+          "p95": 0.273026,
+          "max": 0.292898
+        },
+        "recv_cpu_ns": {
+          "n": 5,
+          "sum": 0.082306,
+          "mean": 0.0164612,
+          "median": 0.01554,
+          "p95": 0.015898,
+          "max": 0.019994
+        },
+        "max_recv_ns": {
+          "n": 5,
+          "sum": 1.284086,
+          "mean": 0.2568172,
+          "median": 0.257775,
+          "p95": 0.263556,
+          "max": 0.282104
+        }
+      },
+      {
+        "phase": "warmup",
+        "role": "foreground",
+        "sql_sha": "884b307eaf68c26c0ee2c95bfebc014c633d0d00e03a5e60391e7b2efc4dcd48",
+        "sql": "BEGIN ISOLATION LEVEL REPEATABLE READ READ ONLY",
+        "calls": 5,
+        "recv_ge20": 0,
+        "recv30_60": 0,
+        "wall_ns": {
+          "n": 5,
+          "sum": 1.105288,
+          "mean": 0.2210576,
+          "median": 0.218122,
+          "p95": 0.220646,
+          "max": 0.250972
+        },
+        "cpu_ns": {
+          "n": 5,
+          "sum": 0.355038,
+          "mean": 0.0710076,
+          "median": 0.070803,
+          "p95": 0.072017,
+          "max": 0.074619
+        },
+        "pre_send_wall_ns": {
+          "n": 5,
+          "sum": 0.119476,
+          "mean": 0.023895200000000002,
+          "median": 0.023591,
+          "p95": 0.024697,
+          "max": 0.026016
+        },
+        "send_wall_ns": {
+          "n": 5,
+          "sum": 0.049533,
+          "mean": 0.0099066,
+          "median": 0.009798,
+          "p95": 0.010023,
+          "max": 0.010594
+        },
+        "recv_wall_ns": {
+          "n": 5,
+          "sum": 0.8038510000000001,
+          "mean": 0.1607702,
+          "median": 0.158037,
+          "p95": 0.16148,
+          "max": 0.189369
+        },
+        "recv_cpu_ns": {
+          "n": 5,
+          "sum": 0.056694,
+          "mean": 0.0113388,
+          "median": 0.011488,
+          "p95": 0.011524,
+          "max": 0.011588
+        },
+        "max_recv_ns": {
+          "n": 5,
+          "sum": 0.7723679999999999,
+          "mean": 0.1544736,
+          "median": 0.151867,
+          "p95": 0.154788,
+          "max": 0.183356
+        }
+      },
+      {
+        "phase": "warmup",
+        "role": "foreground",
+        "sql_sha": "e7b550770798107fb825a3826ebbb050a540358e905b1a751b9e8f736ebfd7d4",
+        "sql": "SET LOCAL lock_timeout = '10s'",
+        "calls": 10,
+        "recv_ge20": 0,
+        "recv30_60": 0,
+        "wall_ns": {
+          "n": 10,
+          "sum": 2.0842330000000002,
+          "mean": 0.2084233,
+          "median": 0.1958745,
+          "p95": 0.238279,
+          "max": 0.286483
+        },
+        "cpu_ns": {
+          "n": 10,
+          "sum": 0.610672,
+          "mean": 0.0610672,
+          "median": 0.05577,
+          "p95": 0.058462,
+          "max": 0.110705
+        },
+        "pre_send_wall_ns": {
+          "n": 10,
+          "sum": 0.207143,
+          "mean": 0.020714299999999998,
+          "median": 0.017525,
+          "p95": 0.018903,
+          "max": 0.049545
+        },
+        "send_wall_ns": {
+          "n": 10,
+          "sum": 0.089601,
+          "mean": 0.0089601,
+          "median": 0.006945,
+          "p95": 0.007413,
+          "max": 0.026705
+        },
+        "recv_wall_ns": {
+          "n": 10,
+          "sum": 1.567123,
+          "mean": 0.1567123,
+          "median": 0.149557,
+          "p95": 0.185742,
+          "max": 0.192143
+        },
+        "recv_cpu_ns": {
+          "n": 10,
+          "sum": 0.095139,
+          "mean": 0.0095139,
+          "median": 0.009426,
+          "p95": 0.010117,
+          "max": 0.010321
+        },
+        "max_recv_ns": {
+          "n": 10,
+          "sum": 1.510286,
+          "mean": 0.1510286,
+          "median": 0.1438035,
+          "p95": 0.180239,
+          "max": 0.186375
+        }
+      },
+      {
+        "phase": "warmup",
+        "role": "foreground",
+        "sql_sha": "968d64b72864e1d6f89bd1e7b7c554a3745b3d212dabbaca9534b0512baf2aef",
+        "sql": "\n        SELECT a.id, a.kind, a.arch_type, a.arch_module, a.fingerprint,\n               a.root_id, a.src, a.dst, a.undirected, a.props, a.version,\n               CASE WHEN a.kind = 'NodeAnchor' THEN\n                   (SELECT string_agg(e.id::text, ',' ORDER BY e.seq, e.id)\n                      FROM anchors e WHERE e.src = a.id OR e.dst = a.id)\n               END\n        FROM anchors a WHERE a.id = ANY(CAST(:ids AS uuid[]))\n        ",
+        "calls": 286,
+        "recv_ge20": 0,
+        "recv30_60": 0,
+        "wall_ns": {
+          "n": 286,
+          "sum": 148.498558,
+          "mean": 0.5192257272727273,
+          "median": 0.500104,
+          "p95": 0.600152,
+          "max": 3.622907
+        },
+        "cpu_ns": {
+          "n": 286,
+          "sum": 37.739675,
+          "mean": 0.1319569055944056,
+          "median": 0.1253935,
+          "p95": 0.164818,
+          "max": 0.302841
+        },
+        "pre_send_wall_ns": {
+          "n": 286,
+          "sum": 16.794872,
+          "mean": 0.05872332867132867,
+          "median": 0.0572165,
+          "p95": 0.068865,
+          "max": 0.102215
+        },
+        "send_wall_ns": {
+          "n": 286,
+          "sum": 2.595328,
+          "mean": 0.009074573426573427,
+          "median": 0.0086365,
+          "p95": 0.010512,
+          "max": 0.023035
+        },
+        "recv_wall_ns": {
+          "n": 286,
+          "sum": 115.369648,
+          "mean": 0.4033903776223776,
+          "median": 0.391263,
+          "p95": 0.470576,
+          "max": 3.456832
+        },
+        "recv_cpu_ns": {
+          "n": 286,
+          "sum": 4.814881,
+          "mean": 0.01683524825174825,
+          "median": 0.0143095,
+          "p95": 0.024776,
+          "max": 0.102189
+        },
+        "max_recv_ns": {
+          "n": 286,
+          "sum": 112.513594,
+          "mean": 0.3934041748251748,
+          "median": 0.38231400000000004,
+          "p95": 0.460408,
+          "max": 3.437515
+        }
+      },
+      {
+        "phase": "warmup",
+        "role": "foreground",
+        "sql_sha": "79663c1d3b43ceaf9ee728e501c64b57ae2e4d6cb36ff5c65eddcda1de27342f",
+        "sql": "COMMIT",
+        "calls": 10,
+        "recv_ge20": 0,
+        "recv30_60": 0,
+        "wall_ns": {
+          "n": 10,
+          "sum": 2.445799,
+          "mean": 0.2445799,
+          "median": 0.22434300000000001,
+          "p95": 0.295608,
+          "max": 0.399093
+        },
+        "cpu_ns": {
+          "n": 10,
+          "sum": 0.671306,
+          "mean": 0.0671306,
+          "median": 0.065446,
+          "p95": 0.076051,
+          "max": 0.077554
+        },
+        "pre_send_wall_ns": {
+          "n": 10,
+          "sum": 0.194184,
+          "mean": 0.019418400000000002,
+          "median": 0.0197505,
+          "p95": 0.020517,
+          "max": 0.020628
+        },
+        "send_wall_ns": {
+          "n": 10,
+          "sum": 0.092786,
+          "mean": 0.0092786,
+          "median": 0.009174499999999999,
+          "p95": 0.010152,
+          "max": 0.010243
+        },
+        "recv_wall_ns": {
+          "n": 10,
+          "sum": 1.88773,
+          "mean": 0.188773,
+          "median": 0.166389,
+          "p95": 0.23767,
+          "max": 0.336549
+        },
+        "recv_cpu_ns": {
+          "n": 10,
+          "sum": 0.120283,
+          "mean": 0.0120283,
+          "median": 0.011092000000000001,
+          "p95": 0.01458,
+          "max": 0.016644
+        },
+        "max_recv_ns": {
+          "n": 10,
+          "sum": 1.826282,
+          "mean": 0.1826282,
+          "median": 0.16044,
+          "p95": 0.231894,
+          "max": 0.329721
+        }
+      },
+      {
+        "phase": "warmup",
+        "role": "foreground",
+        "sql_sha": "547004d6c33e887b6fe478e1d23004ef14c3fa1c8c4756ec52aea4a3933e7fb0",
+        "sql": "BEGIN ISOLATION LEVEL SERIALIZABLE",
+        "calls": 5,
+        "recv_ge20": 0,
+        "recv30_60": 0,
+        "wall_ns": {
+          "n": 5,
+          "sum": 1.137133,
+          "mean": 0.2274266,
+          "median": 0.21998,
+          "p95": 0.257489,
+          "max": 0.262236
+        },
+        "cpu_ns": {
+          "n": 5,
+          "sum": 0.387862,
+          "mean": 0.0775724,
+          "median": 0.070195,
+          "p95": 0.081852,
+          "max": 0.103332
+        },
+        "pre_send_wall_ns": {
+          "n": 5,
+          "sum": 0.127979,
+          "mean": 0.0255958,
+          "median": 0.022755,
+          "p95": 0.025125,
+          "max": 0.036263
+        },
+        "send_wall_ns": {
+          "n": 5,
+          "sum": 0.04554,
+          "mean": 0.009108,
+          "median": 0.009053,
+          "p95": 0.009187,
+          "max": 0.009476
+        },
+        "recv_wall_ns": {
+          "n": 5,
+          "sum": 0.820157,
+          "mean": 0.1640314,
+          "median": 0.159565,
+          "p95": 0.186048,
+          "max": 0.19028
+        },
+        "recv_cpu_ns": {
+          "n": 5,
+          "sum": 0.073224,
+          "mean": 0.0146448,
+          "median": 0.010393,
+          "p95": 0.01044,
+          "max": 0.032246
+        },
+        "max_recv_ns": {
+          "n": 5,
+          "sum": 0.790505,
+          "mean": 0.158101,
+          "median": 0.153799,
+          "p95": 0.179682,
+          "max": 0.184517
+        }
+      },
+      {
+        "phase": "warmup",
+        "role": "foreground",
+        "sql_sha": "949433a0d4962dc57b7c7c694d8150ccd843d28d0fd8291ee8371b09dc4398ae",
+        "sql": "SELECT n1.id, e1.id FROM unnest(CAST(:origin AS uuid[])) WITH ORDINALITY AS f0(id, ord) LEFT JOIN anchors s1 ON s1.id = f0.id JOIN anchors e1 ON e1.kind = 'EdgeAnchor' AND (e1.src = f0.id OR (e1.undirected AND e1.dst = f0.id)) AND (e1.arch_type = :h1et OR e1.arch_type IN (SELECT type_name FROM graph_types WHERE ancestor = :h1et)) JOIN anchors n1 ON n1.id = CASE WHEN e1.src = f0.id THEN e1.dst ELSE e1.src END AND n1.kind = 'NodeAnchor' AND (n1.arch_type = :h1n0t OR n1.arch_type IN (SELECT type_name FROM graph_types WHERE ancestor = :h1n0t)) AND n1.props->'archetype'->'name' = to_jsonb(CAST(:h1np0v AS text)) AND (n1.root_id = CAST(:h1amu AS uuid) OR (n1.props->'access'->>'all')::int > -1 OR (n1.props->'access'->'roots'->'anchors') ? CAST(:h1amt AS text) OR EXISTS (SELECT 1 FROM anchors ge WHERE ge.kind = 'EdgeAnchor' AND ge.src = CAST(:h1amu AS uuid) AND (n1.props->'access'->'groups'->'anchors') ? CAST(ge.dst AS text))) ORDER BY f0.ord, e1.seq, e1.id",
+        "calls": 266,
+        "recv_ge20": 0,
+        "recv30_60": 0,
+        "wall_ns": {
+          "n": 266,
+          "sum": 228.911088,
+          "mean": 0.860568,
+          "median": 0.8430854999999999,
+          "p95": 0.963621,
+          "max": 1.371669
+        },
+        "cpu_ns": {
+          "n": 266,
+          "sum": 47.563678,
+          "mean": 0.17881081954887218,
+          "median": 0.1686085,
+          "p95": 0.231494,
+          "max": 0.701916
+        },
+        "pre_send_wall_ns": {
+          "n": 266,
+          "sum": 29.739559,
+          "mean": 0.11180285338345865,
+          "median": 0.10766300000000001,
+          "p95": 0.132982,
+          "max": 0.237102
+        },
+        "send_wall_ns": {
+          "n": 266,
+          "sum": 2.706909,
+          "mean": 0.01017634962406015,
+          "median": 0.00978,
+          "p95": 0.011176,
+          "max": 0.026167
+        },
+        "recv_wall_ns": {
+          "n": 266,
+          "sum": 186.162918,
+          "mean": 0.6998605939849624,
+          "median": 0.6837155,
+          "p95": 0.803302,
+          "max": 1.002346
+        },
+        "recv_cpu_ns": {
+          "n": 266,
+          "sum": 5.195435,
+          "mean": 0.01953171052631579,
+          "median": 0.015158000000000001,
+          "p95": 0.037804,
+          "max": 0.357063
+        },
+        "max_recv_ns": {
+          "n": 266,
+          "sum": 184.103953,
+          "mean": 0.6921201240601503,
+          "median": 0.674929,
+          "p95": 0.794885,
+          "max": 0.993346
+        }
+      },
+      {
+        "phase": "warmup",
+        "role": "foreground",
+        "sql_sha": "98f36323c6bcf3d04d4b423d63caa325d692376ef457a4c1b41c27023a19ebf4",
+        "sql": "DISCARD ALL",
+        "calls": 5,
+        "recv_ge20": 0,
+        "recv30_60": 0,
+        "wall_ns": {
+          "n": 5,
+          "sum": 1.321362,
+          "mean": 0.2642724,
+          "median": 0.269253,
+          "p95": 0.279336,
+          "max": 0.290636
+        },
+        "cpu_ns": {
+          "n": 5,
+          "sum": 0.368898,
+          "mean": 0.0737796,
+          "median": 0.074318,
+          "p95": 0.074678,
+          "max": 0.07733
+        },
+        "pre_send_wall_ns": {
+          "n": 5,
+          "sum": 0.101743,
+          "mean": 0.0203486,
+          "median": 0.020089,
+          "p95": 0.020639,
+          "max": 0.021253
+        },
+        "send_wall_ns": {
+          "n": 5,
+          "sum": 0.055703,
+          "mean": 0.0111406,
+          "median": 0.011148,
+          "p95": 0.011678,
+          "max": 0.012427
+        },
+        "recv_wall_ns": {
+          "n": 5,
+          "sum": 1.015631,
+          "mean": 0.2031262,
+          "median": 0.208031,
+          "p95": 0.217912,
+          "max": 0.226829
+        },
+        "recv_cpu_ns": {
+          "n": 5,
+          "sum": 0.068169,
+          "mean": 0.0136338,
+          "median": 0.014295,
+          "p95": 0.014306,
+          "max": 0.014473
+        },
+        "max_recv_ns": {
+          "n": 5,
+          "sum": 0.982812,
+          "mean": 0.1965624,
+          "median": 0.201282,
+          "p95": 0.211161,
+          "max": 0.219967
+        }
+      },
+      {
+        "phase": "warmup",
+        "role": "foreground",
+        "sql_sha": "2e5fba285b97364232396f7b28f782319b0d040adb60cac7a9217ecfb03a90a0",
+        "sql": "SELECT pg_export_snapshot()",
+        "calls": 4,
+        "recv_ge20": 0,
+        "recv30_60": 0,
+        "wall_ns": {
+          "n": 4,
+          "sum": 1.262906,
+          "mean": 0.3157265,
+          "median": 0.3286,
+          "p95": 0.330105,
+          "max": 0.330857
+        },
+        "cpu_ns": {
+          "n": 4,
+          "sum": 0.346022,
+          "mean": 0.0865055,
+          "median": 0.08586250000000001,
+          "p95": 0.089084,
+          "max": 0.09295
+        },
+        "pre_send_wall_ns": {
+          "n": 4,
+          "sum": 0.08830099999999999,
+          "mean": 0.022075249999999998,
+          "median": 0.022130999999999998,
+          "p95": 0.022268,
+          "max": 0.022386
+        },
+        "send_wall_ns": {
+          "n": 4,
+          "sum": 0.037784,
+          "mean": 0.009446,
+          "median": 0.009274000000000001,
+          "p95": 0.009406,
+          "max": 0.010101
+        },
+        "recv_wall_ns": {
+          "n": 4,
+          "sum": 0.9785849999999999,
+          "mean": 0.24464624999999998,
+          "median": 0.2558785,
+          "p95": 0.25597,
+          "max": 0.259355
+        },
+        "recv_cpu_ns": {
+          "n": 4,
+          "sum": 0.064331,
+          "mean": 0.01608275,
+          "median": 0.0150255,
+          "p95": 0.015166,
+          "max": 0.019652
+        },
+        "max_recv_ns": {
+          "n": 4,
+          "sum": 0.941338,
+          "mean": 0.2353345,
+          "median": 0.2462685,
+          "p95": 0.246702,
+          "max": 0.249965
+        }
+      },
+      {
+        "phase": "warmup",
+        "role": "background_prefetch",
+        "sql_sha": null,
+        "sql": null,
+        "calls": 36,
+        "recv_ge20": 0,
+        "recv30_60": 0,
+        "wall_ns": {
+          "n": 36,
+          "sum": 221.431694,
+          "mean": 6.150880388888889,
+          "median": 1.714363,
+          "p95": 8.638576,
+          "max": 81.39533
+        },
+        "cpu_ns": {
+          "n": 36,
+          "sum": 116.485938,
+          "mean": 3.2357205,
+          "median": 0.868871,
+          "p95": 1.978919,
+          "max": 75.124042
+        },
+        "pre_send_wall_ns": {
+          "n": 36,
+          "sum": 9.808692,
+          "mean": 0.27246366666666666,
+          "median": 0.196299,
+          "p95": 0.501259,
+          "max": 0.508976
+        },
+        "send_wall_ns": {
+          "n": 36,
+          "sum": 0.404133,
+          "mean": 0.011225916666666667,
+          "median": 0.011068999999999999,
+          "p95": 0.013516,
+          "max": 0.014224
+        },
+        "recv_wall_ns": {
+          "n": 36,
+          "sum": 111.149092,
+          "mean": 3.087474777777778,
+          "median": 1.015509,
+          "p95": 6.915284,
+          "max": 7.058987
+        },
+        "recv_cpu_ns": {
+          "n": 36,
+          "sum": 6.190468,
+          "mean": 0.17195744444444444,
+          "median": 0.1524915,
+          "p95": 0.264612,
+          "max": 0.280095
+        },
+        "max_recv_ns": {
+          "n": 36,
+          "sum": 104.113936,
+          "mean": 2.892053777777778,
+          "median": 0.926017,
+          "p95": 6.649573,
+          "max": 6.791611
+        }
+      },
+      {
+        "phase": "warmup",
+        "role": "foreground",
+        "sql_sha": "f55f79385091deeb7653bcba608d9e335383583c6a816bb61d6f1b24e1b01d84",
+        "sql": "SELECT n1.id, e1.id FROM unnest(CAST(:origin AS uuid[])) WITH ORDINALITY AS f0(id, ord) LEFT JOIN anchors s1 ON s1.id = f0.id JOIN anchors e1 ON e1.kind = 'EdgeAnchor' AND (e1.src = f0.id OR (e1.undirected AND e1.dst = f0.id)) AND (e1.arch_type = :h1et OR e1.arch_type IN (SELECT type_name FROM graph_types WHERE ancestor = :h1et)) JOIN anchors n1 ON n1.id = CASE WHEN e1.src = f0.id THEN e1.dst ELSE e1.src END AND n1.kind = 'NodeAnchor' AND (n1.arch_type = :h1n0t OR n1.arch_type IN (SELECT type_name FROM graph_types WHERE ancestor = :h1n0t)) AND (n1.root_id = CAST(:h1amu AS uuid) OR (n1.props->'access'->>'all')::int > -1 OR (n1.props->'access'->'roots'->'anchors') ? CAST(:h1amt AS text) OR EXISTS (SELECT 1 FROM anchors ge WHERE ge.kind = 'EdgeAnchor' AND ge.src = CAST(:h1amu AS uuid) AND (n1.props->'access'->'groups'->'anchors') ? CAST(ge.dst AS text))) ORDER BY f0.ord, e1.seq, e1.id",
+        "calls": 259,
+        "recv_ge20": 1,
+        "recv30_60": 0,
+        "wall_ns": {
+          "n": 259,
+          "sum": 280.923037,
+          "mean": 1.0846449305019306,
+          "median": 0.826438,
+          "p95": 0.941111,
+          "max": 63.929895
+        },
+        "cpu_ns": {
+          "n": 259,
+          "sum": 45.676498,
+          "mean": 0.17635713513513512,
+          "median": 0.169405,
+          "p95": 0.229464,
+          "max": 0.295975
+        },
+        "pre_send_wall_ns": {
+          "n": 259,
+          "sum": 26.59324,
+          "mean": 0.10267660231660232,
+          "median": 0.100035,
+          "p95": 0.113633,
+          "max": 0.18561
+        },
+        "send_wall_ns": {
+          "n": 259,
+          "sum": 2.4950579999999998,
+          "mean": 0.00963342857142857,
+          "median": 0.009178,
+          "p95": 0.010732,
+          "max": 0.027783
+        },
+        "recv_wall_ns": {
+          "n": 259,
+          "sum": 240.141341,
+          "mean": 0.9271866447876448,
+          "median": 0.666181,
+          "p95": 0.774566,
+          "max": 63.731361
+        },
+        "recv_cpu_ns": {
+          "n": 259,
+          "sum": 5.243807,
+          "mean": 0.020246359073359074,
+          "median": 0.01686,
+          "p95": 0.0369,
+          "max": 0.073886
+        },
+        "max_recv_ns": {
+          "n": 259,
+          "sum": 237.72807,
+          "mean": 0.9178689961389961,
+          "median": 0.655856,
+          "p95": 0.76598,
+          "max": 63.715632
+        }
+      },
+      {
+        "phase": "evaluation",
+        "role": "foreground",
+        "sql_sha": "30f433b9f68d817b41c965c050c57237a34be9b99853566dee465f1a84d9b182",
+        "sql": "SELECT doc FROM identity_users WHERE user_id = :u",
+        "calls": 10,
+        "recv_ge20": 0,
+        "recv30_60": 0,
+        "wall_ns": {
+          "n": 10,
+          "sum": 3.647291,
+          "mean": 0.36472910000000003,
+          "median": 0.360465,
+          "p95": 0.397445,
+          "max": 0.397979
+        },
+        "cpu_ns": {
+          "n": 10,
+          "sum": 1.146859,
+          "mean": 0.1146859,
+          "median": 0.1114125,
+          "p95": 0.122998,
+          "max": 0.134265
+        },
+        "pre_send_wall_ns": {
+          "n": 10,
+          "sum": 0.389513,
+          "mean": 0.0389513,
+          "median": 0.0395085,
+          "p95": 0.040549,
+          "max": 0.041742
+        },
+        "send_wall_ns": {
+          "n": 10,
+          "sum": 0.1279,
+          "mean": 0.01279,
+          "median": 0.012443,
+          "p95": 0.014421,
+          "max": 0.014926
+        },
+        "recv_wall_ns": {
+          "n": 10,
+          "sum": 2.670551,
+          "mean": 0.2670551,
+          "median": 0.2606235,
+          "p95": 0.295623,
+          "max": 0.302429
+        },
+        "recv_cpu_ns": {
+          "n": 10,
+          "sum": 0.18185199999999999,
+          "mean": 0.0181852,
+          "median": 0.017018,
+          "p95": 0.022143,
+          "max": 0.023859
+        },
+        "max_recv_ns": {
+          "n": 10,
+          "sum": 2.561537,
+          "mean": 0.2561537,
+          "median": 0.25034500000000004,
+          "p95": 0.284588,
+          "max": 0.292366
+        }
+      },
+      {
+        "phase": "evaluation",
+        "role": "foreground",
+        "sql_sha": "884b307eaf68c26c0ee2c95bfebc014c633d0d00e03a5e60391e7b2efc4dcd48",
+        "sql": "BEGIN ISOLATION LEVEL REPEATABLE READ READ ONLY",
+        "calls": 10,
+        "recv_ge20": 0,
+        "recv30_60": 0,
+        "wall_ns": {
+          "n": 10,
+          "sum": 2.312434,
+          "mean": 0.2312434,
+          "median": 0.2207275,
+          "p95": 0.25265,
+          "max": 0.273581
+        },
+        "cpu_ns": {
+          "n": 10,
+          "sum": 0.738151,
+          "mean": 0.0738151,
+          "median": 0.0735765,
+          "p95": 0.075079,
+          "max": 0.079964
+        },
+        "pre_send_wall_ns": {
+          "n": 10,
+          "sum": 0.250248,
+          "mean": 0.0250248,
+          "median": 0.0247495,
+          "p95": 0.025694,
+          "max": 0.028171
+        },
+        "send_wall_ns": {
+          "n": 10,
+          "sum": 0.102481,
+          "mean": 0.0102481,
+          "median": 0.0099895,
+          "p95": 0.0109,
+          "max": 0.011571
+        },
+        "recv_wall_ns": {
+          "n": 10,
+          "sum": 1.686667,
+          "mean": 0.1686667,
+          "median": 0.158825,
+          "p95": 0.189176,
+          "max": 0.212055
+        },
+        "recv_cpu_ns": {
+          "n": 10,
+          "sum": 0.115881,
+          "mean": 0.0115881,
+          "median": 0.0115125,
+          "p95": 0.01218,
+          "max": 0.012227
+        },
+        "max_recv_ns": {
+          "n": 10,
+          "sum": 1.619605,
+          "mean": 0.1619605,
+          "median": 0.15205649999999998,
+          "p95": 0.183137,
+          "max": 0.205649
+        }
+      },
+      {
+        "phase": "evaluation",
+        "role": "foreground",
+        "sql_sha": "e7b550770798107fb825a3826ebbb050a540358e905b1a751b9e8f736ebfd7d4",
+        "sql": "SET LOCAL lock_timeout = '10s'",
+        "calls": 20,
+        "recv_ge20": 0,
+        "recv30_60": 0,
+        "wall_ns": {
+          "n": 20,
+          "sum": 3.994669,
+          "mean": 0.19973345,
+          "median": 0.1952285,
+          "p95": 0.229249,
+          "max": 0.232554
+        },
+        "cpu_ns": {
+          "n": 20,
+          "sum": 1.166774,
+          "mean": 0.0583387,
+          "median": 0.0573905,
+          "p95": 0.062021,
+          "max": 0.072309
+        },
+        "pre_send_wall_ns": {
+          "n": 20,
+          "sum": 0.367944,
+          "mean": 0.0183972,
+          "median": 0.018408,
+          "p95": 0.020127,
+          "max": 0.022484
+        },
+        "send_wall_ns": {
+          "n": 20,
+          "sum": 0.143767,
+          "mean": 0.00718835,
+          "median": 0.0071925,
+          "p95": 0.007697,
+          "max": 0.007733
+        },
+        "recv_wall_ns": {
+          "n": 20,
+          "sum": 3.023218,
+          "mean": 0.1511609,
+          "median": 0.1466765,
+          "p95": 0.182982,
+          "max": 0.183037
+        },
+        "recv_cpu_ns": {
+          "n": 20,
+          "sum": 0.198331,
+          "mean": 0.00991655,
+          "median": 0.009596,
+          "p95": 0.013004,
+          "max": 0.013059
+        },
+        "max_recv_ns": {
+          "n": 20,
+          "sum": 2.899666,
+          "mean": 0.1449833,
+          "median": 0.14039449999999998,
+          "p95": 0.176965,
+          "max": 0.177046
+        }
+      },
+      {
+        "phase": "evaluation",
+        "role": "foreground",
+        "sql_sha": "968d64b72864e1d6f89bd1e7b7c554a3745b3d212dabbaca9534b0512baf2aef",
+        "sql": "\n        SELECT a.id, a.kind, a.arch_type, a.arch_module, a.fingerprint,\n               a.root_id, a.src, a.dst, a.undirected, a.props, a.version,\n               CASE WHEN a.kind = 'NodeAnchor' THEN\n                   (SELECT string_agg(e.id::text, ',' ORDER BY e.seq, e.id)\n                      FROM anchors e WHERE e.src = a.id OR e.dst = a.id)\n               END\n        FROM anchors a WHERE a.id = ANY(CAST(:ids AS uuid[]))\n        ",
+        "calls": 570,
+        "recv_ge20": 0,
+        "recv30_60": 0,
+        "wall_ns": {
+          "n": 570,
+          "sum": 294.746241,
+          "mean": 0.5170986684210527,
+          "median": 0.515487,
+          "p95": 0.601639,
+          "max": 1.273787
+        },
+        "cpu_ns": {
+          "n": 570,
+          "sum": 81.113655,
+          "mean": 0.14230465789473684,
+          "median": 0.13849,
+          "p95": 0.175616,
+          "max": 0.855085
+        },
+        "pre_send_wall_ns": {
+          "n": 570,
+          "sum": 34.545528,
+          "mean": 0.06060618947368421,
+          "median": 0.058076,
+          "p95": 0.065089,
+          "max": 0.369205
+        },
+        "send_wall_ns": {
+          "n": 570,
+          "sum": 5.549855,
+          "mean": 0.009736587719298246,
+          "median": 0.00964,
+          "p95": 0.010474,
+          "max": 0.058824
+        },
+        "recv_wall_ns": {
+          "n": 570,
+          "sum": 224.700016,
+          "mean": 0.3942105543859649,
+          "median": 0.3948975,
+          "p95": 0.470327,
+          "max": 0.564484
+        },
+        "recv_cpu_ns": {
+          "n": 570,
+          "sum": 11.583244,
+          "mean": 0.020321480701754387,
+          "median": 0.0200445,
+          "p95": 0.025742,
+          "max": 0.108312
+        },
+        "max_recv_ns": {
+          "n": 570,
+          "sum": 218.443103,
+          "mean": 0.3832335140350877,
+          "median": 0.3838155,
+          "p95": 0.458259,
+          "max": 0.553711
+        }
+      },
+      {
+        "phase": "evaluation",
+        "role": "foreground",
+        "sql_sha": "79663c1d3b43ceaf9ee728e501c64b57ae2e4d6cb36ff5c65eddcda1de27342f",
+        "sql": "COMMIT",
+        "calls": 20,
+        "recv_ge20": 0,
+        "recv30_60": 0,
+        "wall_ns": {
+          "n": 20,
+          "sum": 4.89497,
+          "mean": 0.2447485,
+          "median": 0.21739550000000002,
+          "p95": 0.330516,
+          "max": 0.40157
+        },
+        "cpu_ns": {
+          "n": 20,
+          "sum": 1.423435,
+          "mean": 0.07117175,
+          "median": 0.06910849999999999,
+          "p95": 0.083321,
+          "max": 0.087803
+        },
+        "pre_send_wall_ns": {
+          "n": 20,
+          "sum": 0.413802,
+          "mean": 0.0206901,
+          "median": 0.0202735,
+          "p95": 0.02455,
+          "max": 0.025926
+        },
+        "send_wall_ns": {
+          "n": 20,
+          "sum": 0.19458799999999998,
+          "mean": 0.0097294,
+          "median": 0.009323999999999999,
+          "p95": 0.010362,
+          "max": 0.01473
+        },
+        "recv_wall_ns": {
+          "n": 20,
+          "sum": 3.712876,
+          "mean": 0.1856438,
+          "median": 0.1586015,
+          "p95": 0.262936,
+          "max": 0.338755
+        },
+        "recv_cpu_ns": {
+          "n": 20,
+          "sum": 0.254575,
+          "mean": 0.01272875,
+          "median": 0.011595000000000001,
+          "p95": 0.016452,
+          "max": 0.016834
+        },
+        "max_recv_ns": {
+          "n": 20,
+          "sum": 3.581218,
+          "mean": 0.1790609,
+          "median": 0.1527585,
+          "p95": 0.255505,
+          "max": 0.331859
+        }
+      },
+      {
+        "phase": "evaluation",
+        "role": "foreground",
+        "sql_sha": "547004d6c33e887b6fe478e1d23004ef14c3fa1c8c4756ec52aea4a3933e7fb0",
+        "sql": "BEGIN ISOLATION LEVEL SERIALIZABLE",
+        "calls": 10,
+        "recv_ge20": 0,
+        "recv30_60": 0,
+        "wall_ns": {
+          "n": 10,
+          "sum": 2.0986890000000002,
+          "mean": 0.2098689,
+          "median": 0.207906,
+          "p95": 0.217165,
+          "max": 0.227502
+        },
+        "cpu_ns": {
+          "n": 10,
+          "sum": 0.720289,
+          "mean": 0.07202889999999999,
+          "median": 0.0708245,
+          "p95": 0.077966,
+          "max": 0.08478
+        },
+        "pre_send_wall_ns": {
+          "n": 10,
+          "sum": 0.244714,
+          "mean": 0.0244714,
+          "median": 0.023416,
+          "p95": 0.027013,
+          "max": 0.031192
+        },
+        "send_wall_ns": {
+          "n": 10,
+          "sum": 0.09379,
+          "mean": 0.009379,
+          "median": 0.009333000000000001,
+          "p95": 0.009703,
+          "max": 0.009837
+        },
+        "recv_wall_ns": {
+          "n": 10,
+          "sum": 1.4972400000000001,
+          "mean": 0.149724,
+          "median": 0.1483535,
+          "p95": 0.157559,
+          "max": 0.170449
+        },
+        "recv_cpu_ns": {
+          "n": 10,
+          "sum": 0.124079,
+          "mean": 0.0124079,
+          "median": 0.0105605,
+          "p95": 0.011632,
+          "max": 0.028099
+        },
+        "max_recv_ns": {
+          "n": 10,
+          "sum": 1.436754,
+          "mean": 0.1436754,
+          "median": 0.1420655,
+          "p95": 0.151814,
+          "max": 0.16449
+        }
+      },
+      {
+        "phase": "evaluation",
+        "role": "foreground",
+        "sql_sha": "949433a0d4962dc57b7c7c694d8150ccd843d28d0fd8291ee8371b09dc4398ae",
+        "sql": "SELECT n1.id, e1.id FROM unnest(CAST(:origin AS uuid[])) WITH ORDINALITY AS f0(id, ord) LEFT JOIN anchors s1 ON s1.id = f0.id JOIN anchors e1 ON e1.kind = 'EdgeAnchor' AND (e1.src = f0.id OR (e1.undirected AND e1.dst = f0.id)) AND (e1.arch_type = :h1et OR e1.arch_type IN (SELECT type_name FROM graph_types WHERE ancestor = :h1et)) JOIN anchors n1 ON n1.id = CASE WHEN e1.src = f0.id THEN e1.dst ELSE e1.src END AND n1.kind = 'NodeAnchor' AND (n1.arch_type = :h1n0t OR n1.arch_type IN (SELECT type_name FROM graph_types WHERE ancestor = :h1n0t)) AND n1.props->'archetype'->'name' = to_jsonb(CAST(:h1np0v AS text)) AND (n1.root_id = CAST(:h1amu AS uuid) OR (n1.props->'access'->>'all')::int > -1 OR (n1.props->'access'->'roots'->'anchors') ? CAST(:h1amt AS text) OR EXISTS (SELECT 1 FROM anchors ge WHERE ge.kind = 'EdgeAnchor' AND ge.src = CAST(:h1amu AS uuid) AND (n1.props->'access'->'groups'->'anchors') ? CAST(ge.dst AS text))) ORDER BY f0.ord, e1.seq, e1.id",
+        "calls": 532,
+        "recv_ge20": 0,
+        "recv30_60": 0,
+        "wall_ns": {
+          "n": 532,
+          "sum": 459.399725,
+          "mean": 0.863533317669173,
+          "median": 0.8401955,
+          "p95": 0.964034,
+          "max": 1.742281
+        },
+        "cpu_ns": {
+          "n": 532,
+          "sum": 99.222653,
+          "mean": 0.18650874624060151,
+          "median": 0.17268650000000002,
+          "p95": 0.234529,
+          "max": 1.028006
+        },
+        "pre_send_wall_ns": {
+          "n": 532,
+          "sum": 59.703906,
+          "mean": 0.11222538721804512,
+          "median": 0.1080445,
+          "p95": 0.121636,
+          "max": 0.663624
+        },
+        "send_wall_ns": {
+          "n": 532,
+          "sum": 5.680527,
+          "mean": 0.010677682330827068,
+          "median": 0.0104055,
+          "p95": 0.01175,
+          "max": 0.061818
+        },
+        "recv_wall_ns": {
+          "n": 532,
+          "sum": 371.944204,
+          "mean": 0.6991432406015038,
+          "median": 0.6813530000000001,
+          "p95": 0.798102,
+          "max": 1.076581
+        },
+        "recv_cpu_ns": {
+          "n": 532,
+          "sum": 12.944321,
+          "mean": 0.02433143045112782,
+          "median": 0.0177205,
+          "p95": 0.060871,
+          "max": 0.093345
+        },
+        "max_recv_ns": {
+          "n": 532,
+          "sum": 367.411273,
+          "mean": 0.6906226936090225,
+          "median": 0.6719415,
+          "p95": 0.785372,
+          "max": 1.068241
+        }
+      },
+      {
+        "phase": "evaluation",
+        "role": "foreground",
+        "sql_sha": "98f36323c6bcf3d04d4b423d63caa325d692376ef457a4c1b41c27023a19ebf4",
+        "sql": "DISCARD ALL",
+        "calls": 10,
+        "recv_ge20": 0,
+        "recv30_60": 0,
+        "wall_ns": {
+          "n": 10,
+          "sum": 2.625188,
+          "mean": 0.2625188,
+          "median": 0.25537350000000003,
+          "p95": 0.324726,
+          "max": 0.332802
+        },
+        "cpu_ns": {
+          "n": 10,
+          "sum": 0.77108,
+          "mean": 0.077108,
+          "median": 0.07623150000000001,
+          "p95": 0.084107,
+          "max": 0.102102
+        },
+        "pre_send_wall_ns": {
+          "n": 10,
+          "sum": 0.228818,
+          "mean": 0.0228818,
+          "median": 0.0214875,
+          "p95": 0.024493,
+          "max": 0.033275
+        },
+        "send_wall_ns": {
+          "n": 10,
+          "sum": 0.11999599999999999,
+          "mean": 0.0119996,
+          "median": 0.0118625,
+          "p95": 0.014707,
+          "max": 0.014922
+        },
+        "recv_wall_ns": {
+          "n": 10,
+          "sum": 1.979459,
+          "mean": 0.1979459,
+          "median": 0.1844915,
+          "p95": 0.258956,
+          "max": 0.261882
+        },
+        "recv_cpu_ns": {
+          "n": 10,
+          "sum": 0.134561,
+          "mean": 0.0134561,
+          "median": 0.013224,
+          "p95": 0.014769,
+          "max": 0.020849
+        },
+        "max_recv_ns": {
+          "n": 10,
+          "sum": 1.9144780000000001,
+          "mean": 0.1914478,
+          "median": 0.17788500000000002,
+          "p95": 0.252263,
+          "max": 0.255257
+        }
+      },
+      {
+        "phase": "evaluation",
+        "role": "foreground",
+        "sql_sha": "2e5fba285b97364232396f7b28f782319b0d040adb60cac7a9217ecfb03a90a0",
+        "sql": "SELECT pg_export_snapshot()",
+        "calls": 8,
+        "recv_ge20": 0,
+        "recv30_60": 0,
+        "wall_ns": {
+          "n": 8,
+          "sum": 2.508726,
+          "mean": 0.31359075,
+          "median": 0.28323299999999996,
+          "p95": 0.383081,
+          "max": 0.407588
+        },
+        "cpu_ns": {
+          "n": 8,
+          "sum": 0.7028719999999999,
+          "mean": 0.08785899999999999,
+          "median": 0.087464,
+          "p95": 0.090247,
+          "max": 0.097716
+        },
+        "pre_send_wall_ns": {
+          "n": 8,
+          "sum": 0.183607,
+          "mean": 0.022950875,
+          "median": 0.022872,
+          "p95": 0.023646,
+          "max": 0.024731
+        },
+        "send_wall_ns": {
+          "n": 8,
+          "sum": 0.076653,
+          "mean": 0.009581625,
+          "median": 0.0095865,
+          "p95": 0.009894,
+          "max": 0.009935
+        },
+        "recv_wall_ns": {
+          "n": 8,
+          "sum": 1.929546,
+          "mean": 0.24119325,
+          "median": 0.212901,
+          "p95": 0.311446,
+          "max": 0.333706
+        },
+        "recv_cpu_ns": {
+          "n": 8,
+          "sum": 0.128417,
+          "mean": 0.016052125,
+          "median": 0.015826,
+          "p95": 0.017322,
+          "max": 0.020522
+        },
+        "max_recv_ns": {
+          "n": 8,
+          "sum": 1.851717,
+          "mean": 0.231464625,
+          "median": 0.2038215,
+          "p95": 0.30186,
+          "max": 0.323861
+        }
+      },
+      {
+        "phase": "evaluation",
+        "role": "background_prefetch",
+        "sql_sha": null,
+        "sql": null,
+        "calls": 72,
+        "recv_ge20": 0,
+        "recv30_60": 0,
+        "wall_ns": {
+          "n": 72,
+          "sum": 306.124405,
+          "mean": 4.251727847222222,
+          "median": 1.7233485000000002,
+          "p95": 8.575372,
+          "max": 8.924204
+        },
+        "cpu_ns": {
+          "n": 72,
+          "sum": 88.138817,
+          "mean": 1.2241502361111112,
+          "median": 0.906516,
+          "p95": 1.984835,
+          "max": 2.182365
+        },
+        "pre_send_wall_ns": {
+          "n": 72,
+          "sum": 20.242234,
+          "mean": 0.2811421388888889,
+          "median": 0.198458,
+          "p95": 0.51882,
+          "max": 0.605915
+        },
+        "send_wall_ns": {
+          "n": 72,
+          "sum": 0.797049,
+          "mean": 0.011070125,
+          "median": 0.0108205,
+          "p95": 0.013508,
+          "max": 0.016889
+        },
+        "recv_wall_ns": {
+          "n": 72,
+          "sum": 230.44474400000001,
+          "mean": 3.2006214444444443,
+          "median": 0.9974,
+          "p95": 6.896078,
+          "max": 7.026138
+        },
+        "recv_cpu_ns": {
+          "n": 72,
+          "sum": 12.457999000000001,
+          "mean": 0.17302776388888888,
+          "median": 0.151046,
+          "p95": 0.269494,
+          "max": 0.316705
+        },
+        "max_recv_ns": {
+          "n": 72,
+          "sum": 216.441798,
+          "mean": 3.0061360833333333,
+          "median": 0.8816845,
+          "p95": 6.643864,
+          "max": 6.774119
+        }
+      },
+      {
+        "phase": "evaluation",
+        "role": "foreground",
+        "sql_sha": "f55f79385091deeb7653bcba608d9e335383583c6a816bb61d6f1b24e1b01d84",
+        "sql": "SELECT n1.id, e1.id FROM unnest(CAST(:origin AS uuid[])) WITH ORDINALITY AS f0(id, ord) LEFT JOIN anchors s1 ON s1.id = f0.id JOIN anchors e1 ON e1.kind = 'EdgeAnchor' AND (e1.src = f0.id OR (e1.undirected AND e1.dst = f0.id)) AND (e1.arch_type = :h1et OR e1.arch_type IN (SELECT type_name FROM graph_types WHERE ancestor = :h1et)) JOIN anchors n1 ON n1.id = CASE WHEN e1.src = f0.id THEN e1.dst ELSE e1.src END AND n1.kind = 'NodeAnchor' AND (n1.arch_type = :h1n0t OR n1.arch_type IN (SELECT type_name FROM graph_types WHERE ancestor = :h1n0t)) AND (n1.root_id = CAST(:h1amu AS uuid) OR (n1.props->'access'->>'all')::int > -1 OR (n1.props->'access'->'roots'->'anchors') ? CAST(:h1amt AS text) OR EXISTS (SELECT 1 FROM anchors ge WHERE ge.kind = 'EdgeAnchor' AND ge.src = CAST(:h1amu AS uuid) AND (n1.props->'access'->'groups'->'anchors') ? CAST(ge.dst AS text))) ORDER BY f0.ord, e1.seq, e1.id",
+        "calls": 516,
+        "recv_ge20": 0,
+        "recv30_60": 0,
+        "wall_ns": {
+          "n": 516,
+          "sum": 437.855663,
+          "mean": 0.8485574864341086,
+          "median": 0.8257559999999999,
+          "p95": 0.945278,
+          "max": 1.778051
+        },
+        "cpu_ns": {
+          "n": 516,
+          "sum": 96.670816,
+          "mean": 0.18734654263565892,
+          "median": 0.173641,
+          "p95": 0.232528,
+          "max": 1.062788
+        },
+        "pre_send_wall_ns": {
+          "n": 516,
+          "sum": 54.651132,
+          "mean": 0.1059130465116279,
+          "median": 0.101219,
+          "p95": 0.116848,
+          "max": 0.65784
+        },
+        "send_wall_ns": {
+          "n": 516,
+          "sum": 5.283966,
+          "mean": 0.010240244186046512,
+          "median": 0.0099565,
+          "p95": 0.010464,
+          "max": 0.060436
+        },
+        "recv_wall_ns": {
+          "n": 516,
+          "sum": 353.641221,
+          "mean": 0.6853512034883721,
+          "median": 0.668843,
+          "p95": 0.771993,
+          "max": 1.105877
+        },
+        "recv_cpu_ns": {
+          "n": 516,
+          "sum": 13.616225,
+          "mean": 0.026388032945736432,
+          "median": 0.019492000000000002,
+          "p95": 0.071974,
+          "max": 0.102665
+        },
+        "max_recv_ns": {
+          "n": 516,
+          "sum": 348.339499,
+          "mean": 0.6750765484496124,
+          "median": 0.6587455,
+          "p95": 0.760716,
+          "max": 1.095615
+        }
+      }
+    ]
+  }
+]

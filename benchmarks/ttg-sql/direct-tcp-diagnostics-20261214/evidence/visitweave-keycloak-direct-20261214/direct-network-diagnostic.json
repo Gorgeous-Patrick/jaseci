@@ -1,0 +1,65 @@
+{
+  "started": 1797226341.515028,
+  "pg_start": {
+    "passed": true,
+    "action": "start",
+    "owner": "0d384215-b16b-4be0-9055-df474957074d",
+    "before": {
+      "pg_status": 3,
+      "pidfile_exists": false,
+      "pid": null,
+      "free_bytes": 13529980928
+    },
+    "after": {
+      "pg_status": 0,
+      "pidfile_exists": true,
+      "pid": 2393602,
+      "free_bytes": 13530091520
+    }
+  },
+  "remote": {
+    "uid": 1004,
+    "interfaces": "lo               UNKNOWN        127.0.0.1/8 \nenp3s0           UP             141.212.48.139/24 \nvirbr0           DOWN           192.168.122.1/24 \ndocker0          UP             172.17.0.1/16 \nbr-2f6946a9aa22  DOWN           172.22.0.1/16 \nbr-790c42b8fc8e  UP             172.21.0.1/16 \nbr-ced6bb84bcb8  UP             172.20.0.1/16 \n",
+    "listeners": [
+      "LISTEN 0      60     141.212.48.139:55436      0.0.0.0:*          ",
+      "LISTEN 0      60          127.0.0.1:55436      0.0.0.0:*          "
+    ],
+    "connects": [
+      {
+        "host": "127.0.0.1",
+        "passed": true
+      },
+      {
+        "host": "141.212.48.139",
+        "passed": true
+      }
+    ],
+    "ufw": {
+      "exit": 1,
+      "stdout": "",
+      "stderr": "sudo: a password is required\n"
+    }
+  },
+  "local_tcp": {
+    "passed": false,
+    "error": "timed out",
+    "elapsed": 4.006511772982776
+  },
+  "pg_stop": {
+    "passed": true,
+    "action": "stop",
+    "owner": "0d384215-b16b-4be0-9055-df474957074d",
+    "before": {
+      "pg_status": 0,
+      "pidfile_exists": true,
+      "pid": 2393602,
+      "free_bytes": 13530087424
+    },
+    "after": {
+      "pg_status": 3,
+      "pidfile_exists": false,
+      "pid": null,
+      "free_bytes": 13529972736
+    }
+  }
+}

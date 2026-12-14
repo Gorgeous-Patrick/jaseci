@@ -1,0 +1,96 @@
+{
+  "started": 1797224886.1342947,
+  "plan": "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-splitssh2-20261214/plan-v1/plan.json",
+  "planned_cases": [
+    {
+      "app": "keycloak_attribute_inheritance",
+      "case_id": "keycloak_attribute_inheritance/larger",
+      "operations": 5,
+      "adapter_module": "conditional_business_suite.keycloak_attribute_inheritance.prepare",
+      "scale": "larger",
+      "family": "conditional",
+      "builtin_generic_edges": 0
+    }
+  ],
+  "planned_cells": {
+    "pilot": 2,
+    "main": 2
+  },
+  "rows": [
+    {
+      "app": "keycloak_attribute_inheritance",
+      "stage": "prepare",
+      "argv": [
+        "/home/baichuan/.pyenv/versions/3.12.11/bin/python3",
+        "-B",
+        "/home/baichuan/jaseci/reproduction/visitweave-keycloak-splitssh2-20261214/experiment.py",
+        "prepare",
+        "--task",
+        "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-splitssh2-20261214/plan-v1/native/keycloak_attribute_inheritance",
+        "--study-plan",
+        "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-splitssh2-20261214/plan-v1/plan.json",
+        "--case",
+        "keycloak_attribute_inheritance/larger",
+        "--runtime-plan",
+        "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-splitssh2-20261214/runtime-plan.json"
+      ],
+      "started": 1797224886.7351089,
+      "status": "passed",
+      "pid": 3766155,
+      "log": "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-splitssh2-20261214/plan-v1/native/keycloak_attribute_inheritance-prepare.log",
+      "exit_code": 0,
+      "finished": 1797224968.414559
+    },
+    {
+      "app": "keycloak_attribute_inheritance",
+      "stage": "pilot",
+      "argv": [
+        "/home/baichuan/.pyenv/versions/3.12.11/bin/python3",
+        "-B",
+        "/home/baichuan/jaseci/reproduction/visitweave-keycloak-splitssh2-20261214/experiment.py",
+        "pilot",
+        "--task",
+        "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-splitssh2-20261214/plan-v1/native/keycloak_attribute_inheritance",
+        "--study-plan",
+        "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-splitssh2-20261214/plan-v1/plan.json"
+      ],
+      "started": 1797224968.995071,
+      "status": "passed",
+      "pid": 3769962,
+      "log": "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-splitssh2-20261214/plan-v1/native/keycloak_attribute_inheritance-pilot.log",
+      "exit_code": 0,
+      "finished": 1797225009.932962,
+      "accepted_index": {
+        "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-splitssh2-20261214/plan-v1/native/keycloak_attribute_inheritance/pilot/index.json",
+        "sha256": "588596498a9deca1e6d933efac28afcaf2d876207b99e8ec0107ca383281d020"
+      }
+    },
+    {
+      "app": "keycloak_attribute_inheritance",
+      "stage": "main",
+      "argv": [
+        "/home/baichuan/.pyenv/versions/3.12.11/bin/python3",
+        "-B",
+        "/home/baichuan/jaseci/reproduction/visitweave-keycloak-splitssh2-20261214/experiment.py",
+        "main",
+        "--task",
+        "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-splitssh2-20261214/plan-v1/native/keycloak_attribute_inheritance",
+        "--study-plan",
+        "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-splitssh2-20261214/plan-v1/plan.json"
+      ],
+      "started": 1797225010.5327706,
+      "status": "passed",
+      "pid": 3771572,
+      "log": "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-splitssh2-20261214/plan-v1/native/keycloak_attribute_inheritance-main.log",
+      "exit_code": 0,
+      "finished": 1797225068.9184697,
+      "accepted_index": {
+        "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-splitssh2-20261214/plan-v1/native/keycloak_attribute_inheritance/main/index.json",
+        "sha256": "57c2168142d97b88dda13f57d13663bc7d269b7f3879bcca635c368a9bc62aa9"
+      }
+    }
+  ],
+  "passed": true,
+  "finished": 1797225068.9195485,
+  "source_after_passed": true
+}

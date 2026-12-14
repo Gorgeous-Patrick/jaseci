@@ -1,0 +1,31 @@
+{
+  "state": "blocked_on_direct_port_reachability",
+  "accepted_performance_cells": 0,
+  "source_after_passed": true,
+  "owned_PG_stopped": true,
+  "lifecycles": [
+    "project-notes/measurements/visitweave-keycloak-direct-20261214/plan-v1/native/keycloak_attribute_inheritance/lifecycle-2bf65a18.json"
+  ],
+  "files": [
+    {
+      "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-direct-20261214/BLOCKED-zh.md",
+      "sha256": "b496bb9507141ce3787b225c21792c0cfe51972c8759b356844c48052f842fbe"
+    },
+    {
+      "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-direct-20261214/network-preflight.json",
+      "sha256": "edd23ba47fc8b07a2ce8a420e35bfa70f84f1b198eae66218c12aebf489c48ec"
+    },
+    {
+      "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-direct-20261214/direct-network-diagnostic.json",
+      "sha256": "3da541e6550d0ea521de3a8ae61cb26535e55d2efd476a1cd98baca7ce80bde1"
+    },
+    {
+      "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-direct-20261214/firewall-readonly.json",
+      "sha256": "41f19a295e350c140ea81129a3143de504203898cdf5dba84e7b541d7c6ab225"
+    },
+    {
+      "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-direct-20261214/plan-v1/native/suite-index.json",
+      "sha256": "4eacc56c08edf21de470ea0bec107f8314f9852efe64c455cd7bffcff52e1934"
+    }
+  ]
+}

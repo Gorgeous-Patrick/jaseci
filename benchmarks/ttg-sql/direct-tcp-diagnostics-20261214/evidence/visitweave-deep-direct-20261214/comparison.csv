@@ -1,0 +1,11 @@
+app,off_ms,base_ms,adaptive_ms,base_vs_off_percent,adaptive_vs_off_percent,adaptive_vs_base_percent,business_catalog,all_entry_one_block
+watershed_reaches,3908.1396590000004,1290.90865,1221.55904,-66.96871753221039,-68.74320913310022,-5.372154722179601,"[{'walker': 'FlowAudit', 'sqlblock_templates': 1, 'sqlregion_templates': 0}]",True
+assembly_bom,1806.618821,642.1920279999999,641.7785590000001,-64.45337441771288,-64.47626076181567,-0.06438401318801246,"[{'walker': 'MaterialRollup', 'sqlblock_templates': 1, 'sqlregion_templates': 0}]",True
+escalation_org,606.5292365,314.9028885,311.83140449999996,-48.081169125966774,-48.587572414573955,-0.9753749845327508,"[{'walker': 'BudgetReview', 'sqlblock_templates': 1, 'sqlregion_templates': 0}]",True
+curriculum_modules,2838.693908,1475.769454,1508.5900535,-48.012378163035116,-46.85619153060162,2.2239652278370103,"[{'walker': 'LearningPath', 'sqlblock_templates': 1, 'sqlregion_templates': 0}]",True
+clinical_rounds,927.5337709999999,424.729538,428.3081605,-54.208725193683534,-53.82290393176422,0.8425650160455822,"[{'walker': 'CareCensus', 'sqlblock_templates': 1, 'sqlregion_templates': 0}]",True
+supply_provenance,2700.5669175,840.9445410000001,823.5055015,-68.86044424411119,-69.5061990071942,-2.073744301766034,"[{'walker': 'RecallTrace', 'sqlblock_templates': 1, 'sqlregion_templates': 0}]",True
+network_faults,1255.8878395000002,434.01619600000004,430.20482649999997,-65.44148431496936,-65.74496440133737,-0.8781629660659207,"[{'walker': 'FaultSurvey', 'sqlblock_templates': 1, 'sqlregion_templates': 0}]",True
+legal_evidence,1825.444325,601.9358875,549.1186465000001,-67.02523986865498,-69.91863082430629,-8.774562556714137,"[{'walker': 'EvidenceReview', 'sqlblock_templates': 1, 'sqlregion_templates': 0}]",True
+energy_distribution,3249.840005,1296.8762609999999,1311.6594695,-60.094150511880365,-59.6392601641323,1.1399089446360033,"[{'walker': 'LoadBalance', 'sqlblock_templates': 1, 'sqlregion_templates': 0}]",True
+incident_causality,1137.924165,328.564342,322.265247,-71.12598957769738,-71.67954975277284,-1.9171572184786934,"[{'walker': 'IncidentImpact', 'sqlblock_templates': 1, 'sqlregion_templates': 0}]",True

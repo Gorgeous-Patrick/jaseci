@@ -1,0 +1,11 @@
+[
+  {
+    "app": "keycloak_attribute_inheritance",
+    "case_id": "keycloak_attribute_inheritance/larger",
+    "operations": 5,
+    "adapter_module": "conditional_business_suite.keycloak_attribute_inheritance.prepare",
+    "scale": "larger",
+    "family": "conditional",
+    "builtin_generic_edges": 0
+  }
+]

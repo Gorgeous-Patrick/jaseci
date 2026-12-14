@@ -1,0 +1,185 @@
+{
+  "scope": "main C1 per arm, pilot separate; no primary-study replacement",
+  "rows": [
+    {
+      "study": "visitweave-keycloak-latency-20261214",
+      "stage": "pilot",
+      "arm": "jac-off",
+      "workflows": 1,
+      "http_ms": [
+        3664.4749269999998
+      ],
+      "mean_http_ms": 3664.4749269999998,
+      "fg_calls_per_wf": 2527.0,
+      "fg_recv_ge20_per_wf": 23.0,
+      "fg_recv30_60_per_wf": 23.0,
+      "fg_per_wf": {
+        "wall_ns": 3189.29087,
+        "cpu_ns": 460.938834,
+        "pre_send_wall_ns": 253.249884,
+        "pre_send_cpu_ns": 252.59353,
+        "send_wall_ns": 37.193795,
+        "recv_wall_ns": 2774.043426,
+        "recv_cpu_ns": 48.143316
+      }
+    },
+    {
+      "study": "visitweave-keycloak-latency-20261214",
+      "stage": "pilot",
+      "arm": "jac-base-wait",
+      "workflows": 1,
+      "http_ms": [
+        16403.448895
+      ],
+      "mean_http_ms": 16403.448895,
+      "fg_calls_per_wf": 2523.0,
+      "fg_recv_ge20_per_wf": 302.0,
+      "fg_recv30_60_per_wf": 302.0,
+      "fg_per_wf": {
+        "wall_ns": 15241.157279,
+        "cpu_ns": 805.302856,
+        "pre_send_wall_ns": 441.681607,
+        "pre_send_cpu_ns": 440.760682,
+        "send_wall_ns": 61.304772,
+        "recv_wall_ns": 14517.865781,
+        "recv_cpu_ns": 86.125255
+      }
+    },
+    {
+      "study": "visitweave-keycloak-latency-20261214",
+      "stage": "main",
+      "arm": "jac-off",
+      "workflows": 2,
+      "http_ms": [
+        3804.7861820000003,
+        3936.8935490000003
+      ],
+      "mean_http_ms": 3870.8398655,
+      "fg_calls_per_wf": 2527.0,
+      "fg_recv_ge20_per_wf": 23.5,
+      "fg_recv30_60_per_wf": 23.5,
+      "fg_per_wf": {
+        "wall_ns": 3323.433676,
+        "cpu_ns": 539.9236745,
+        "pre_send_wall_ns": 297.9874675,
+        "pre_send_cpu_ns": 297.348557,
+        "send_wall_ns": 43.9742235,
+        "recv_wall_ns": 2836.5867045,
+        "recv_cpu_ns": 55.5892105
+      }
+    },
+    {
+      "study": "visitweave-keycloak-latency-20261214",
+      "stage": "main",
+      "arm": "jac-base-wait",
+      "workflows": 2,
+      "http_ms": [
+        16191.579439000001,
+        16195.809327
+      ],
+      "mean_http_ms": 16193.694383000002,
+      "fg_calls_per_wf": 2523.0,
+      "fg_recv_ge20_per_wf": 291.5,
+      "fg_recv30_60_per_wf": 291.5,
+      "fg_per_wf": {
+        "wall_ns": 14944.9740905,
+        "cpu_ns": 869.8489585,
+        "pre_send_wall_ns": 469.5787695,
+        "pre_send_cpu_ns": 468.428667,
+        "send_wall_ns": 69.1244725,
+        "recv_wall_ns": 14166.212529,
+        "recv_cpu_ns": 95.6482595
+      }
+    },
+    {
+      "study": "visitweave-keycloak-quickack-20261214",
+      "stage": "pilot",
+      "arm": "jac-off",
+      "workflows": 1,
+      "http_ms": [
+        3845.563348
+      ],
+      "mean_http_ms": 3845.563348,
+      "fg_calls_per_wf": 2527.0,
+      "fg_recv_ge20_per_wf": 24.0,
+      "fg_recv30_60_per_wf": 24.0,
+      "fg_per_wf": {
+        "wall_ns": 3291.055837,
+        "cpu_ns": 590.724582,
+        "pre_send_wall_ns": 303.470578,
+        "pre_send_cpu_ns": 302.821399,
+        "send_wall_ns": 39.200176,
+        "recv_wall_ns": 2777.632652,
+        "recv_cpu_ns": 80.225584
+      }
+    },
+    {
+      "study": "visitweave-keycloak-quickack-20261214",
+      "stage": "pilot",
+      "arm": "jac-base-wait",
+      "workflows": 1,
+      "http_ms": [
+        16587.418562
+      ],
+      "mean_http_ms": 16587.418562,
+      "fg_calls_per_wf": 2523.0,
+      "fg_recv_ge20_per_wf": 295.0,
+      "fg_recv30_60_per_wf": 294.0,
+      "fg_per_wf": {
+        "wall_ns": 15274.655542,
+        "cpu_ns": 987.168151,
+        "pre_send_wall_ns": 502.771751,
+        "pre_send_cpu_ns": 501.582033,
+        "send_wall_ns": 63.715899,
+        "recv_wall_ns": 14420.547379,
+        "recv_cpu_ns": 138.071697
+      }
+    },
+    {
+      "study": "visitweave-keycloak-quickack-20261214",
+      "stage": "main",
+      "arm": "jac-off",
+      "workflows": 2,
+      "http_ms": [
+        3787.592759,
+        3781.638351
+      ],
+      "mean_http_ms": 3784.6155550000003,
+      "fg_calls_per_wf": 2527.0,
+      "fg_recv_ge20_per_wf": 23.5,
+      "fg_recv30_60_per_wf": 23.5,
+      "fg_per_wf": {
+        "wall_ns": 3268.8152525,
+        "cpu_ns": 541.3335855,
+        "pre_send_wall_ns": 274.9755235,
+        "pre_send_cpu_ns": 274.308955,
+        "send_wall_ns": 36.720391,
+        "recv_wall_ns": 2798.2447635,
+        "recv_cpu_ns": 73.6725675
+      }
+    },
+    {
+      "study": "visitweave-keycloak-quickack-20261214",
+      "stage": "main",
+      "arm": "jac-base-wait",
+      "workflows": 2,
+      "http_ms": [
+        16657.738793,
+        16257.022053
+      ],
+      "mean_http_ms": 16457.380423000002,
+      "fg_calls_per_wf": 2523.0,
+      "fg_recv_ge20_per_wf": 298.0,
+      "fg_recv30_60_per_wf": 298.0,
+      "fg_per_wf": {
+        "wall_ns": 15225.5502685,
+        "cpu_ns": 920.3003135,
+        "pre_send_wall_ns": 469.1220975,
+        "pre_send_cpu_ns": 468.0032665,
+        "send_wall_ns": 60.420071,
+        "recv_wall_ns": 14428.71419,
+        "recv_cpu_ns": 128.2253105
+      }
+    }
+  ]
+}

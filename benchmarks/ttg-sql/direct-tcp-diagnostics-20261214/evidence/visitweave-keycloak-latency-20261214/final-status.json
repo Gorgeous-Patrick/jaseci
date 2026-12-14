@@ -1,0 +1,62 @@
+{
+  "passed": true,
+  "time": 1797225335.208642,
+  "owners": [
+    {
+      "study": "visitweave-keycloak-latency-20261214",
+      "status": {
+        "passed": true,
+        "action": "status",
+        "owner": "6c4cbed1-7a6b-4dc5-b523-a4d1e61d8f76",
+        "root": "/home/baichuan/.local/share/visitweave-keycloak-latency-20261214-6c4cbed1",
+        "port": 55436,
+        "pg_status": 3,
+        "pidfile_exists": false,
+        "pid": null,
+        "free_bytes": 13571137536
+      }
+    },
+    {
+      "study": "visitweave-keycloak-quickack-20261214",
+      "status": {
+        "passed": true,
+        "action": "status",
+        "owner": "0b3aab61-6398-4442-bd1b-4e2e60fbfe84",
+        "root": "/home/baichuan/.local/share/visitweave-keycloak-quickack-20261214-0b3aab61",
+        "port": 55436,
+        "pg_status": 3,
+        "pidfile_exists": false,
+        "pid": null,
+        "free_bytes": 13571137536
+      }
+    },
+    {
+      "study": "visitweave-keycloak-splitssh-20261214",
+      "status": {
+        "passed": true,
+        "action": "status",
+        "owner": "927657cb-6992-4400-a41f-44b9b832224f",
+        "root": "/home/baichuan/.local/share/visitweave-keycloak-splitssh-20261214-927657cb",
+        "port": 55436,
+        "pg_status": 3,
+        "pidfile_exists": false,
+        "pid": null,
+        "free_bytes": 13571137536
+      }
+    },
+    {
+      "study": "visitweave-keycloak-splitssh2-20261214",
+      "status": {
+        "passed": true,
+        "action": "status",
+        "owner": "13d5f286-e3ba-46da-8bed-ce86ac4402ec",
+        "root": "/home/baichuan/.local/share/visitweave-keycloak-splitssh2-20261214-13d5f286",
+        "port": 55436,
+        "pg_status": 3,
+        "pidfile_exists": false,
+        "pid": null,
+        "free_bytes": 13571137536
+      }
+    }
+  ]
+}

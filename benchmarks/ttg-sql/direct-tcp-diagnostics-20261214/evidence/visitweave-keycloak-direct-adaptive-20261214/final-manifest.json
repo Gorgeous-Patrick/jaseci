@@ -1,0 +1,68 @@
+{
+  "passed": true,
+  "controller_exit": 0,
+  "accepted_cells": 2,
+  "business_HTTP": 30,
+  "failed_attempts": 1,
+  "failed_attempts_pooled": false,
+  "source_files_verified": 5254,
+  "main_independent_processes": 1,
+  "outputs": [
+    {
+      "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-direct-adaptive-20261214/REPORT-zh.md",
+      "sha256": "a98ab353ade6240d5ae13ca98ff88074f4d357bc2ec3700110899c8c66da1887"
+    },
+    {
+      "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-direct-adaptive-20261214/diagnostic-results.csv",
+      "sha256": "15a9e72a5b5adbfa1895f630742accdbf20145647d87ef003d194a8d0aeacfa8"
+    },
+    {
+      "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-direct-adaptive-20261214/diagnostic-results.json",
+      "sha256": "86f093bbd301644e52fa190237ff09ef84d82dbbd189d9159915ad147f093056"
+    },
+    {
+      "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-direct-adaptive-20261214/direct-three-modes.png",
+      "sha256": "cf060977c3ffea56794750e2c68d0d419b9cdf691e5193ba9050d5ec45ef9d78"
+    },
+    {
+      "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-direct-adaptive-20261214/direct-three-modes.pdf",
+      "sha256": "b13acc1a94182ed84dbd064aa9319bb9e1ca371e40a4784f5f839f38c8dbae77"
+    },
+    {
+      "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-direct-adaptive-20261214/direct-peer-proof.json",
+      "sha256": "d7cb2e2b17350b52e3e114048d8752b4f85078ea78901842e39b704cd9faaaf0"
+    },
+    {
+      "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-direct-adaptive-20261214/attempt-v1-failure.json",
+      "sha256": "f1b7d7dffcbce9ade93ed48afb52dd946572037d8aa3b8b7e4c96a4b1ff25f87"
+    },
+    {
+      "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-direct-adaptive-20261214/analysis-v1/manifest.json",
+      "sha256": "e41233ba446da5a1c82521fce0fea1b7f9e3b65f2007bdd581a80cce11f59d89"
+    },
+    {
+      "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-direct-adaptive-20261214/analysis-v1/phase-analysis.json",
+      "sha256": "66a23eb0f73f9c4e762638b7168d61b40c0a9bd7a701605eff175a9fc835bc4a"
+    },
+    {
+      "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-direct-adaptive-20261214/plan-v2/plan.json",
+      "sha256": "404058ff676ad2cb164df687f7c847be82d54a720c81718a6917e4b9ba49bd11"
+    },
+    {
+      "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-direct-adaptive-20261214/plan-v2/native/suite-index.json",
+      "sha256": "92a6df74b14d758aefcaa70b4e0541ab99453c7584d6fcbb6aa05dc282a936b4"
+    },
+    {
+      "path": "/home/baichuan/jaseci/reproduction/visitweave-keycloak-latency-analysis-20261214/collect_adaptive.py",
+      "sha256": "6bfdbb9c7373214987b4a45ab8ae3464f3a77b0e795e500c566bb22ba4155fc2"
+    },
+    {
+      "path": "/home/baichuan/jaseci/reproduction/visitweave-keycloak-latency-analysis-20261214/analyze_adaptive.py",
+      "sha256": "cb08838cb1d9cded2be3668a7dfed35b07d550523be47ea92361eb1ab2814e0c"
+    },
+    {
+      "path": "/home/baichuan/jaseci/reproduction/visitweave-keycloak-latency-analysis-20261214/finalize_adaptive.py",
+      "sha256": "112c05b943850bf8e0812750edd8c07a58c75ac3db7fe348965fd9d5eee71c39"
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+[
+  {
+    "stage": "pilot",
+    "arm": "jac-adaptive-wait",
+    "connections": [
+      {
+        "connection_id": 4549108068880,
+        "peer_ip": "141.212.48.139",
+        "peer_port": 55436,
+        "local_ip": "141.212.48.138"
+      },
+      {
+        "connection_id": 4549134590736,
+        "peer_ip": "141.212.48.139",
+        "peer_port": 55436,
+        "local_ip": "141.212.48.138"
+      },
+      {
+        "connection_id": 4549362680016,
+        "peer_ip": "141.212.48.139",
+        "peer_port": 55436,
+        "local_ip": "141.212.48.138"
+      },
+      {
+        "connection_id": 4549178885072,
+        "peer_ip": "141.212.48.139",
+        "peer_port": 55436,
+        "local_ip": "141.212.48.138"
+      }
+    ],
+    "mapped_API_calls": 1795
+  },
+  {
+    "stage": "main",
+    "arm": "jac-adaptive-wait",
+    "connections": [
+      {
+        "connection_id": 4049519800848,
+        "peer_ip": "141.212.48.139",
+        "peer_port": 55436,
+        "local_ip": "141.212.48.138"
+      },
+      {
+        "connection_id": 4049536754448,
+        "peer_ip": "141.212.48.139",
+        "peer_port": 55436,
+        "local_ip": "141.212.48.138"
+      },
+      {
+        "connection_id": 4049768666896,
+        "peer_ip": "141.212.48.139",
+        "peer_port": 55436,
+        "local_ip": "141.212.48.138"
+      },
+      {
+        "connection_id": 4049586947024,
+        "peer_ip": "141.212.48.139",
+        "peer_port": 55436,
+        "local_ip": "141.212.48.138"
+      }
+    ],
+    "mapped_API_calls": 3575
+  }
+]

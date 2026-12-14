@@ -1,0 +1,118 @@
+{
+  "passed": true,
+  "rows": [
+    {
+      "stage": "pilot",
+      "arm": "jac-off",
+      "connections": [
+        {
+          "connection_id": 2955673956880,
+          "peer_ip": "141.212.48.139",
+          "peer_port": 55436,
+          "local_ip": "141.212.48.138"
+        },
+        {
+          "connection_id": 2955691235600,
+          "peer_ip": "141.212.48.139",
+          "peer_port": 55436,
+          "local_ip": "141.212.48.138"
+        },
+        {
+          "connection_id": 2955893204816,
+          "peer_ip": "141.212.48.139",
+          "peer_port": 55436,
+          "local_ip": "141.212.48.138"
+        }
+      ],
+      "validated_API_calls_including_startup": 5073
+    },
+    {
+      "stage": "pilot",
+      "arm": "jac-base-wait",
+      "connections": [
+        {
+          "connection_id": 3323234120208,
+          "peer_ip": "141.212.48.139",
+          "peer_port": 55436,
+          "local_ip": "141.212.48.138"
+        },
+        {
+          "connection_id": 3323250877200,
+          "peer_ip": "141.212.48.139",
+          "peer_port": 55436,
+          "local_ip": "141.212.48.138"
+        },
+        {
+          "connection_id": 3323483051792,
+          "peer_ip": "141.212.48.139",
+          "peer_port": 55436,
+          "local_ip": "141.212.48.138"
+        },
+        {
+          "connection_id": 3323301266384,
+          "peer_ip": "141.212.48.139",
+          "peer_port": 55436,
+          "local_ip": "141.212.48.138"
+        }
+      ],
+      "validated_API_calls_including_startup": 6205
+    },
+    {
+      "stage": "main",
+      "arm": "jac-off",
+      "connections": [
+        {
+          "connection_id": 5213149032976,
+          "peer_ip": "141.212.48.139",
+          "peer_port": 55436,
+          "local_ip": "141.212.48.138"
+        },
+        {
+          "connection_id": 5213166901520,
+          "peer_ip": "141.212.48.139",
+          "peer_port": 55436,
+          "local_ip": "141.212.48.138"
+        },
+        {
+          "connection_id": 5213368280912,
+          "peer_ip": "141.212.48.139",
+          "peer_port": 55436,
+          "local_ip": "141.212.48.138"
+        }
+      ],
+      "validated_API_calls_including_startup": 10127
+    },
+    {
+      "stage": "main",
+      "arm": "jac-base-wait",
+      "connections": [
+        {
+          "connection_id": 2329351844368,
+          "peer_ip": "141.212.48.139",
+          "peer_port": 55436,
+          "local_ip": "141.212.48.138"
+        },
+        {
+          "connection_id": 2329368601360,
+          "peer_ip": "141.212.48.139",
+          "peer_port": 55436,
+          "local_ip": "141.212.48.138"
+        },
+        {
+          "connection_id": 2329600775952,
+          "peer_ip": "141.212.48.139",
+          "peer_port": 55436,
+          "local_ip": "141.212.48.138"
+        },
+        {
+          "connection_id": 2329418990544,
+          "peer_ip": "141.212.48.139",
+          "peer_port": 55436,
+          "local_ip": "141.212.48.138"
+        }
+      ],
+      "validated_API_calls_including_startup": 12389
+    }
+  ],
+  "scope": "All measured generation2 API calls join a physical connection whose actual peer is clarity1; lifecycle has no SQL tunnel."
+}

@@ -1,0 +1,1 @@
+传输隔离诊断：保持原 socket 选项，不使用 QUICKACK。使用独立前台/后台 SSH TCP传输，后台根据真实observer角色在connect时选择第二个本地转发端口，连接之后恢复配置port。数据库实例、PG连接池预算、SQL与fixture不变。Off也建立闲置第二隧道。所有连接路由记录，仅generation2后台被改路由。4短单元，单进程每模式主结果，仅定位SSH共享传输干扰，不替换正式性能数据。

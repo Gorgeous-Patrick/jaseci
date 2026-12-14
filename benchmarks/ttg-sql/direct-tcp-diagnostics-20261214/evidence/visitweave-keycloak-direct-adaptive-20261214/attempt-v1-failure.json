@@ -1,0 +1,11 @@
+{
+  "reason": "Late archive_cell import resolved prior diagnostic python_path; new namespace rejected before archive/release",
+  "runtime_business_failure": false,
+  "accepted_cells": 0,
+  "lifecycles": [
+    "project-notes/measurements/visitweave-keycloak-direct-adaptive-20261214/plan-v1/native/keycloak_attribute_inheritance/lifecycle-02eb2d5f.json",
+    "project-notes/measurements/visitweave-keycloak-direct-adaptive-20261214/plan-v1/native/keycloak_attribute_inheritance/lifecycle-086d7e82.json"
+  ],
+  "source_after_passed": true,
+  "retry": "fresh plan-v2, no pooling"
+}

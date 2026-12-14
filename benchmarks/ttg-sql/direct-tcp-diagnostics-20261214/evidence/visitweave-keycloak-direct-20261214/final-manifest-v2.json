@@ -1,0 +1,69 @@
+{
+  "passed": true,
+  "plan": {
+    "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-direct-20261214/plan-v2/plan.json",
+    "sha256": "a4a04e7628f79f2d51000a59e339d631cf437dbc7b0c1abb508b4d51271a642d",
+    "bytes": 2666
+  },
+  "runtime_commit": "13fdb06ddafc92857a6ad058740580bdf649e884",
+  "source_files": 5252,
+  "source_after_passed": true,
+  "accepted_cells": 4,
+  "accepted_business_HTTP": 60,
+  "main_processes_per_mode": 1,
+  "main_eval_workflows_per_process": 2,
+  "direct_SQL_peer": "141.212.48.139:55436",
+  "local_source": "141.212.48.138",
+  "outputs": [
+    {
+      "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-direct-20261214/REPORT-zh.md",
+      "sha256": "22655d0ade96b636004f40b8c151b940fc069eaf063171316a78eb9785c9ddcf",
+      "bytes": 5770
+    },
+    {
+      "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-direct-20261214/diagnostic-results.csv",
+      "sha256": "660bae0cc6972817d0d8d9ac68946389f2e7467c9233fe0c4c7d7866aa209f7a",
+      "bytes": 7567
+    },
+    {
+      "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-direct-20261214/diagnostic-results.json",
+      "sha256": "901fabb85db421968278b2978b6928ff63313fb192434037a8704ecf213e8c75",
+      "bytes": 25168
+    },
+    {
+      "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-direct-20261214/diagnostic-comparison.png",
+      "sha256": "3867b01a9e809b13e77298e40a218e92d9a67415597fbca180d86552bdd2ad34",
+      "bytes": 81802
+    },
+    {
+      "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-direct-20261214/diagnostic-comparison.pdf",
+      "sha256": "c54280ebbe6e7ccb99fa2bd8cfe73fe04cddf95641a58a5eb71e2423a21a456b",
+      "bytes": 20563
+    },
+    {
+      "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-direct-20261214/analysis-v2/manifest.json",
+      "sha256": "b40a16438497db3b91bb69c378ff3b7bd059474f73a1bbfa81f9489c8192217c",
+      "bytes": 11659
+    },
+    {
+      "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-direct-20261214/analysis-v2/direct-peer-proof.json",
+      "sha256": "50030597c40b380ec0fff34a36906b9db03ed5852fc69b08e4b87d1133e15879",
+      "bytes": 3155
+    },
+    {
+      "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-direct-20261214/analysis-v2/phase-analysis.json",
+      "sha256": "f5c91bc6eded003b4c7b9d028cce35dff966508f419f450074c1132cf53c2beb",
+      "bytes": 195793
+    },
+    {
+      "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-direct-20261214/final-status-v2.json",
+      "sha256": "b820e9f29b010afd470590815ba19e22a94fa4f8e2368e8af68031561cad5c70",
+      "bytes": 370
+    },
+    {
+      "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-direct-20261214/network-after-firewall-v1.json",
+      "sha256": "a296dd5a873e6f02d5f2079740d947c4b51c666561111b5e706da4ed22d1b4cf",
+      "bytes": 920
+    }
+  ]
+}

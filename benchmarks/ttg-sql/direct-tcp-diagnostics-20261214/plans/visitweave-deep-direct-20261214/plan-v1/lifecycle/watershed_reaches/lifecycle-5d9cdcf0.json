@@ -1,0 +1,60 @@
+{
+  "utc": "2026-12-14T05:59:26.971521+00:00",
+  "children": [
+    {
+      "pid": 3895984,
+      "exit_code": 0
+    },
+    {
+      "pid": 3896138,
+      "exit_code": 0
+    },
+    {
+      "pid": 3897548,
+      "exit_code": 0
+    },
+    {
+      "pid": 3897777,
+      "exit_code": 0
+    },
+    {
+      "pid": 3897901,
+      "exit_code": 0
+    },
+    {
+      "pid": 3898307,
+      "exit_code": 0
+    },
+    {
+      "pid": 3898499,
+      "exit_code": 0
+    },
+    {
+      "pid": 3898643,
+      "exit_code": 0
+    },
+    {
+      "pid": 3898916,
+      "exit_code": 0
+    }
+  ],
+  "stopped": {
+    "passed": true,
+    "action": "stop",
+    "owner": "633a8456-a082-4bcd-93ad-f9621b6d67be",
+    "before": {
+      "pg_status": 3,
+      "pidfile_exists": false,
+      "pid": null,
+      "free_bytes": 13228388352
+    },
+    "after": {
+      "pg_status": 3,
+      "pidfile_exists": false,
+      "pid": null,
+      "free_bytes": 13228388352
+    }
+  },
+  "tunnel_exit": null,
+  "guard_error": null
+}

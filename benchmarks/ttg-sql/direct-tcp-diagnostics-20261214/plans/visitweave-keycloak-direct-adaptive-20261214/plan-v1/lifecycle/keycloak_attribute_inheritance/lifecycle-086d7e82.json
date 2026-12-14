@@ -1,0 +1,28 @@
+{
+  "utc": "2026-12-14T05:49:37.676316+00:00",
+  "children": [
+    {
+      "pid": 3870741,
+      "exit_code": 0
+    }
+  ],
+  "stopped": {
+    "passed": true,
+    "action": "stop",
+    "owner": "6776e375-aa15-4d48-a780-6b1c7ff7d61b",
+    "before": {
+      "pg_status": 3,
+      "pidfile_exists": false,
+      "pid": null,
+      "free_bytes": 13381869568
+    },
+    "after": {
+      "pg_status": 3,
+      "pidfile_exists": false,
+      "pid": null,
+      "free_bytes": 13381869568
+    }
+  },
+  "tunnel_exit": null,
+  "guard_error": null
+}

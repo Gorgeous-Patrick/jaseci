@@ -1,0 +1,10 @@
+{
+  "resource_samples": 194,
+  "db_samples": 224,
+  "db_connection_error_samples": 85,
+  "blocked_connection_samples": 0,
+  "max_observed_connections": 4,
+  "max_single_owned_process_RSS_bytes": 2261164032,
+  "min_observed_local_free_bytes": 6243422208,
+  "scope": "5-second sampling, includes setup/restart/drain; not exhaustive lock/leak or peak RSS proof. Monitor reconnects after DB stop/restart; gaps retained."
+}

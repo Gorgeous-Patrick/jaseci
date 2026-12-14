@@ -1,0 +1,70 @@
+{
+  "started": 1797223942.0953047,
+  "plan": "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-latency-20261214/plan-v1/plan.json",
+  "planned_cases": [
+    {
+      "app": "keycloak_attribute_inheritance",
+      "case_id": "keycloak_attribute_inheritance/larger",
+      "operations": 5,
+      "adapter_module": "conditional_business_suite.keycloak_attribute_inheritance.prepare",
+      "scale": "larger",
+      "family": "conditional",
+      "builtin_generic_edges": 0
+    }
+  ],
+  "planned_cells": {
+    "pilot": 2,
+    "main": 2
+  },
+  "rows": [
+    {
+      "app": "keycloak_attribute_inheritance",
+      "stage": "prepare",
+      "argv": [
+        "/home/baichuan/.pyenv/versions/3.12.11/bin/python3",
+        "-B",
+        "/home/baichuan/jaseci/reproduction/visitweave-keycloak-latency-20261214/experiment.py",
+        "prepare",
+        "--task",
+        "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-latency-20261214/plan-v1/native/keycloak_attribute_inheritance",
+        "--study-plan",
+        "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-latency-20261214/plan-v1/plan.json",
+        "--case",
+        "keycloak_attribute_inheritance/larger",
+        "--runtime-plan",
+        "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-latency-20261214/source-v1/plan.json"
+      ],
+      "started": 1797223942.6844518,
+      "status": "passed",
+      "pid": 3726722,
+      "log": "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-latency-20261214/plan-v1/native/keycloak_attribute_inheritance-prepare.log",
+      "exit_code": 0,
+      "finished": 1797224023.8757143
+    },
+    {
+      "app": "keycloak_attribute_inheritance",
+      "stage": "pilot",
+      "argv": [
+        "/home/baichuan/.pyenv/versions/3.12.11/bin/python3",
+        "-B",
+        "/home/baichuan/jaseci/reproduction/visitweave-keycloak-latency-20261214/experiment.py",
+        "pilot",
+        "--task",
+        "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-latency-20261214/plan-v1/native/keycloak_attribute_inheritance",
+        "--study-plan",
+        "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-latency-20261214/plan-v1/plan.json"
+      ],
+      "started": 1797224024.4655068,
+      "status": "passed",
+      "pid": 3730307,
+      "log": "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-latency-20261214/plan-v1/native/keycloak_attribute_inheritance-pilot.log",
+      "exit_code": 0,
+      "finished": 1797224089.9219306
+    }
+  ],
+  "passed": false,
+  "error": "'warmup'",
+  "traceback": "Traceback (most recent call last):\n  File \"/home/baichuan/jaseci/reproduction/visitweave-keycloak-latency-20261214/run_suite.py\", line 78, in main\n    assert status['phases'][phase]['workflows'] == declared[phase]\n           ~~~~~~~~~~~~~~~~^^^^^^^\nKeyError: 'warmup'\n",
+  "finished": 1797224089.9250867,
+  "source_after_passed": true
+}

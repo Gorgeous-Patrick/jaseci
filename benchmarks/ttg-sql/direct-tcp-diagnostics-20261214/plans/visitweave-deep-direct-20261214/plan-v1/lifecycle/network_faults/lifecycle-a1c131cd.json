@@ -1,0 +1,28 @@
+{
+  "utc": "2026-12-14T06:08:08.899420+00:00",
+  "children": [
+    {
+      "pid": 3923738,
+      "exit_code": 0
+    }
+  ],
+  "stopped": {
+    "passed": true,
+    "action": "stop",
+    "owner": "a24a9227-f265-4cce-8724-9450d31f235b",
+    "before": {
+      "pg_status": 3,
+      "pidfile_exists": false,
+      "pid": null,
+      "free_bytes": 12768063488
+    },
+    "after": {
+      "pg_status": 3,
+      "pidfile_exists": false,
+      "pid": null,
+      "free_bytes": 12768063488
+    }
+  },
+  "tunnel_exit": null,
+  "guard_error": null
+}

@@ -1,0 +1,23 @@
+{
+  "utc": "2026-12-14T05:31:37.122946+00:00",
+  "children": [],
+  "stopped": {
+    "passed": true,
+    "action": "stop",
+    "owner": "0d384215-b16b-4be0-9055-df474957074d",
+    "before": {
+      "pg_status": 3,
+      "pidfile_exists": false,
+      "pid": null,
+      "free_bytes": 13529980928
+    },
+    "after": {
+      "pg_status": 3,
+      "pidfile_exists": false,
+      "pid": null,
+      "free_bytes": 13529980928
+    }
+  },
+  "tunnel_exit": null,
+  "guard_error": null
+}

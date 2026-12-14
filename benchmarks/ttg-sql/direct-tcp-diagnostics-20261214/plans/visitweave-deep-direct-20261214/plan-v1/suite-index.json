@@ -1,0 +1,785 @@
+{
+  "started": 1797227763.1249583,
+  "plan": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/plan.json",
+  "planned_cases": [
+    {
+      "app": "watershed_reaches",
+      "case_id": "deep/watershed_reaches/larger",
+      "operations": 3
+    },
+    {
+      "app": "assembly_bom",
+      "case_id": "deep/assembly_bom/larger",
+      "operations": 3
+    },
+    {
+      "app": "escalation_org",
+      "case_id": "deep/escalation_org/larger",
+      "operations": 3
+    },
+    {
+      "app": "curriculum_modules",
+      "case_id": "deep/curriculum_modules/larger",
+      "operations": 3
+    },
+    {
+      "app": "clinical_rounds",
+      "case_id": "deep/clinical_rounds/larger",
+      "operations": 3
+    },
+    {
+      "app": "supply_provenance",
+      "case_id": "deep/supply_provenance/larger",
+      "operations": 3
+    },
+    {
+      "app": "network_faults",
+      "case_id": "deep/network_faults/larger",
+      "operations": 3
+    },
+    {
+      "app": "legal_evidence",
+      "case_id": "deep/legal_evidence/larger",
+      "operations": 3
+    },
+    {
+      "app": "energy_distribution",
+      "case_id": "deep/energy_distribution/larger",
+      "operations": 3
+    },
+    {
+      "app": "incident_causality",
+      "case_id": "deep/incident_causality/larger",
+      "operations": 3
+    }
+  ],
+  "planned_cells": {
+    "pilot": 30,
+    "main": 30
+  },
+  "rows": [
+    {
+      "app": "watershed_reaches",
+      "stage": "prepare",
+      "argv": [
+        "/home/baichuan/.pyenv/versions/3.12.11/bin/python3",
+        "-B",
+        "/home/baichuan/jaseci/reproduction/visitweave-deep-direct-20261214/experiment.py",
+        "prepare",
+        "--task",
+        "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/watershed_reaches",
+        "--study-plan",
+        "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/plan.json",
+        "--case",
+        "deep/watershed_reaches/larger",
+        "--runtime-plan",
+        "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-direct-20261214/runtime-plan.json"
+      ],
+      "started": 1797227763.716414,
+      "status": "passed",
+      "pid": 3889283,
+      "log": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/watershed_reaches-prepare.log",
+      "exit_code": 0,
+      "finished": 1797227847.3288872
+    },
+    {
+      "app": "watershed_reaches",
+      "stage": "pilot",
+      "argv": [
+        "/home/baichuan/.pyenv/versions/3.12.11/bin/python3",
+        "-B",
+        "/home/baichuan/jaseci/reproduction/visitweave-deep-direct-20261214/experiment.py",
+        "pilot",
+        "--task",
+        "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/watershed_reaches",
+        "--study-plan",
+        "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/plan.json"
+      ],
+      "started": 1797227847.921778,
+      "status": "passed",
+      "pid": 3893646,
+      "log": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/watershed_reaches-pilot.log",
+      "exit_code": 0,
+      "finished": 1797227898.8983316,
+      "accepted_index": {
+        "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/watershed_reaches/pilot/index.json",
+        "sha256": "aff6355d9cd96ef482476c3bf5041a67611b32a52fb19b79ce3a860f2f3815a9"
+      }
+    },
+    {
+      "app": "watershed_reaches",
+      "stage": "main",
+      "argv": [
+        "/home/baichuan/.pyenv/versions/3.12.11/bin/python3",
+        "-B",
+        "/home/baichuan/jaseci/reproduction/visitweave-deep-direct-20261214/experiment.py",
+        "main",
+        "--task",
+        "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/watershed_reaches",
+        "--study-plan",
+        "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/plan.json"
+      ],
+      "started": 1797227899.4972117,
+      "status": "passed",
+      "pid": 3895925,
+      "log": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/watershed_reaches-main.log",
+      "exit_code": 0,
+      "finished": 1797227966.989149,
+      "accepted_index": {
+        "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/watershed_reaches/main/index.json",
+        "sha256": "59d32d60b201a04517880114803de2d5788699dc1aabdee8a6eba8ad279e0144"
+      }
+    },
+    {
+      "app": "assembly_bom",
+      "stage": "prepare",
+      "argv": [
+        "/home/baichuan/.pyenv/versions/3.12.11/bin/python3",
+        "-B",
+        "/home/baichuan/jaseci/reproduction/visitweave-deep-direct-20261214/experiment.py",
+        "prepare",
+        "--task",
+        "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/assembly_bom",
+        "--study-plan",
+        "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/plan.json",
+        "--case",
+        "deep/assembly_bom/larger",
+        "--runtime-plan",
+        "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-direct-20261214/runtime-plan.json"
+      ],
+      "started": 1797227967.5845563,
+      "status": "passed",
+      "pid": 3899111,
+      "log": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/assembly_bom-prepare.log",
+      "exit_code": 0,
+      "finished": 1797227978.0186517
+    },
+    {
+      "app": "assembly_bom",
+      "stage": "pilot",
+      "argv": [
+        "/home/baichuan/.pyenv/versions/3.12.11/bin/python3",
+        "-B",
+        "/home/baichuan/jaseci/reproduction/visitweave-deep-direct-20261214/experiment.py",
+        "pilot",
+        "--task",
+        "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/assembly_bom",
+        "--study-plan",
+        "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/plan.json"
+      ],
+      "started": 1797227978.6113575,
+      "status": "passed",
+      "pid": 3899553,
+      "log": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/assembly_bom-pilot.log",
+      "exit_code": 0,
+      "finished": 1797228019.4467437,
+      "accepted_index": {
+        "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/assembly_bom/pilot/index.json",
+        "sha256": "797e490b8120eac56ce1313daf32871a04213eb080d01efec848a9a08607a806"
+      }
+    },
+    {
+      "app": "assembly_bom",
+      "stage": "main",
+      "argv": [
+        "/home/baichuan/.pyenv/versions/3.12.11/bin/python3",
+        "-B",
+        "/home/baichuan/jaseci/reproduction/visitweave-deep-direct-20261214/experiment.py",
+        "main",
+        "--task",
+        "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/assembly_bom",
+        "--study-plan",
+        "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/plan.json"
+      ],
+      "started": 1797228020.0410678,
+      "status": "passed",
+      "pid": 3902238,
+      "log": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/assembly_bom-main.log",
+      "exit_code": 0,
+      "finished": 1797228069.2958894,
+      "accepted_index": {
+        "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/assembly_bom/main/index.json",
+        "sha256": "2f55dc6e7048eefd0c34c31356cc2663bf65ca725d588a3c8269c729399e5733"
+      }
+    },
+    {
+      "app": "escalation_org",
+      "stage": "prepare",
+      "argv": [
+        "/home/baichuan/.pyenv/versions/3.12.11/bin/python3",
+        "-B",
+        "/home/baichuan/jaseci/reproduction/visitweave-deep-direct-20261214/experiment.py",
+        "prepare",
+        "--task",
+        "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/escalation_org",
+        "--study-plan",
+        "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/plan.json",
+        "--case",
+        "deep/escalation_org/larger",
+        "--runtime-plan",
+        "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-direct-20261214/runtime-plan.json"
+      ],
+      "started": 1797228069.8956437,
+      "status": "passed",
+      "pid": 3905115,
+      "log": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/escalation_org-prepare.log",
+      "exit_code": 0,
+      "finished": 1797228079.6340399
+    },
+    {
+      "app": "escalation_org",
+      "stage": "pilot",
+      "argv": [
+        "/home/baichuan/.pyenv/versions/3.12.11/bin/python3",
+        "-B",
+        "/home/baichuan/jaseci/reproduction/visitweave-deep-direct-20261214/experiment.py",
+        "pilot",
+        "--task",
+        "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/escalation_org",
+        "--study-plan",
+        "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/plan.json"
+      ],
+      "started": 1797228080.227703,
+      "status": "passed",
+      "pid": 3905531,
+      "log": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/escalation_org-pilot.log",
+      "exit_code": 0,
+      "finished": 1797228112.2607665,
+      "accepted_index": {
+        "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/escalation_org/pilot/index.json",
+        "sha256": "7841833ba45a7c02e514ad3b0958dd05782dc77ce8f5a1bf7a9653565a6a86a2"
+      }
+    },
+    {
+      "app": "escalation_org",
+      "stage": "main",
+      "argv": [
+        "/home/baichuan/.pyenv/versions/3.12.11/bin/python3",
+        "-B",
+        "/home/baichuan/jaseci/reproduction/visitweave-deep-direct-20261214/experiment.py",
+        "main",
+        "--task",
+        "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/escalation_org",
+        "--study-plan",
+        "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/plan.json"
+      ],
+      "started": 1797228112.8542705,
+      "status": "passed",
+      "pid": 3906670,
+      "log": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/escalation_org-main.log",
+      "exit_code": 0,
+      "finished": 1797228148.0770912,
+      "accepted_index": {
+        "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/escalation_org/main/index.json",
+        "sha256": "6f966b94fb9e5a82dca298afda21b1f3b5a2d922d644ac77554e43ccf92652bb"
+      }
+    },
+    {
+      "app": "curriculum_modules",
+      "stage": "prepare",
+      "argv": [
+        "/home/baichuan/.pyenv/versions/3.12.11/bin/python3",
+        "-B",
+        "/home/baichuan/jaseci/reproduction/visitweave-deep-direct-20261214/experiment.py",
+        "prepare",
+        "--task",
+        "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/curriculum_modules",
+        "--study-plan",
+        "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/plan.json",
+        "--case",
+        "deep/curriculum_modules/larger",
+        "--runtime-plan",
+        "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-direct-20261214/runtime-plan.json"
+      ],
+      "started": 1797228148.6696799,
+      "status": "passed",
+      "pid": 3908068,
+      "log": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/curriculum_modules-prepare.log",
+      "exit_code": 0,
+      "finished": 1797228159.8273323
+    },
+    {
+      "app": "curriculum_modules",
+      "stage": "pilot",
+      "argv": [
+        "/home/baichuan/.pyenv/versions/3.12.11/bin/python3",
+        "-B",
+        "/home/baichuan/jaseci/reproduction/visitweave-deep-direct-20261214/experiment.py",
+        "pilot",
+        "--task",
+        "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/curriculum_modules",
+        "--study-plan",
+        "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/plan.json"
+      ],
+      "started": 1797228160.4169545,
+      "status": "passed",
+      "pid": 3909442,
+      "log": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/curriculum_modules-pilot.log",
+      "exit_code": 0,
+      "finished": 1797228209.4812362,
+      "accepted_index": {
+        "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/curriculum_modules/pilot/index.json",
+        "sha256": "bc911f005837eaa50c9f336d411b6bdc2fe33ae6ff9c7f014c1b716cc399062d"
+      }
+    },
+    {
+      "app": "curriculum_modules",
+      "stage": "main",
+      "argv": [
+        "/home/baichuan/.pyenv/versions/3.12.11/bin/python3",
+        "-B",
+        "/home/baichuan/jaseci/reproduction/visitweave-deep-direct-20261214/experiment.py",
+        "main",
+        "--task",
+        "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/curriculum_modules",
+        "--study-plan",
+        "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/plan.json"
+      ],
+      "started": 1797228210.0751078,
+      "status": "passed",
+      "pid": 3911221,
+      "log": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/curriculum_modules-main.log",
+      "exit_code": 0,
+      "finished": 1797228275.3173766,
+      "accepted_index": {
+        "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/curriculum_modules/main/index.json",
+        "sha256": "c809ecba8d6f55efed00300e4239950a0ade051c0c407c0c5a4927b59b9d55de"
+      }
+    },
+    {
+      "app": "clinical_rounds",
+      "stage": "prepare",
+      "argv": [
+        "/home/baichuan/.pyenv/versions/3.12.11/bin/python3",
+        "-B",
+        "/home/baichuan/jaseci/reproduction/visitweave-deep-direct-20261214/experiment.py",
+        "prepare",
+        "--task",
+        "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/clinical_rounds",
+        "--study-plan",
+        "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/plan.json",
+        "--case",
+        "deep/clinical_rounds/larger",
+        "--runtime-plan",
+        "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-direct-20261214/runtime-plan.json"
+      ],
+      "started": 1797228275.9089305,
+      "status": "passed",
+      "pid": 3914457,
+      "log": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/clinical_rounds-prepare.log",
+      "exit_code": 0,
+      "finished": 1797228286.4960623
+    },
+    {
+      "app": "clinical_rounds",
+      "stage": "pilot",
+      "argv": [
+        "/home/baichuan/.pyenv/versions/3.12.11/bin/python3",
+        "-B",
+        "/home/baichuan/jaseci/reproduction/visitweave-deep-direct-20261214/experiment.py",
+        "pilot",
+        "--task",
+        "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/clinical_rounds",
+        "--study-plan",
+        "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/plan.json"
+      ],
+      "started": 1797228287.1032972,
+      "status": "passed",
+      "pid": 3914885,
+      "log": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/clinical_rounds-pilot.log",
+      "exit_code": 0,
+      "finished": 1797228324.2839704,
+      "accepted_index": {
+        "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/clinical_rounds/pilot/index.json",
+        "sha256": "210f5e344319cf5cdc77082f91d6eeddbdaa098fb5a924b376b506deb7248a13"
+      }
+    },
+    {
+      "app": "clinical_rounds",
+      "stage": "main",
+      "argv": [
+        "/home/baichuan/.pyenv/versions/3.12.11/bin/python3",
+        "-B",
+        "/home/baichuan/jaseci/reproduction/visitweave-deep-direct-20261214/experiment.py",
+        "main",
+        "--task",
+        "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/clinical_rounds",
+        "--study-plan",
+        "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/plan.json"
+      ],
+      "started": 1797228324.8713524,
+      "status": "passed",
+      "pid": 3916204,
+      "log": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/clinical_rounds-main.log",
+      "exit_code": 0,
+      "finished": 1797228366.6013541,
+      "accepted_index": {
+        "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/clinical_rounds/main/index.json",
+        "sha256": "29a0ce778890b47cfdb1000f799abf3e111e920ec15b59f9e0ec2e8e95063007"
+      }
+    },
+    {
+      "app": "supply_provenance",
+      "stage": "prepare",
+      "argv": [
+        "/home/baichuan/.pyenv/versions/3.12.11/bin/python3",
+        "-B",
+        "/home/baichuan/jaseci/reproduction/visitweave-deep-direct-20261214/experiment.py",
+        "prepare",
+        "--task",
+        "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/supply_provenance",
+        "--study-plan",
+        "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/plan.json",
+        "--case",
+        "deep/supply_provenance/larger",
+        "--runtime-plan",
+        "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-direct-20261214/runtime-plan.json"
+      ],
+      "started": 1797228367.206837,
+      "status": "passed",
+      "pid": 3917773,
+      "log": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/supply_provenance-prepare.log",
+      "exit_code": 0,
+      "finished": 1797228377.8829222
+    },
+    {
+      "app": "supply_provenance",
+      "stage": "pilot",
+      "argv": [
+        "/home/baichuan/.pyenv/versions/3.12.11/bin/python3",
+        "-B",
+        "/home/baichuan/jaseci/reproduction/visitweave-deep-direct-20261214/experiment.py",
+        "pilot",
+        "--task",
+        "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/supply_provenance",
+        "--study-plan",
+        "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/plan.json"
+      ],
+      "started": 1797228378.4713666,
+      "status": "passed",
+      "pid": 3918205,
+      "log": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/supply_provenance-pilot.log",
+      "exit_code": 0,
+      "finished": 1797228422.1041338,
+      "accepted_index": {
+        "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/supply_provenance/pilot/index.json",
+        "sha256": "f21770a29eead621bf4de8f32fecf7ea5d9a33b8bc27b9e7b8008ada97d48eaf"
+      }
+    },
+    {
+      "app": "supply_provenance",
+      "stage": "main",
+      "argv": [
+        "/home/baichuan/.pyenv/versions/3.12.11/bin/python3",
+        "-B",
+        "/home/baichuan/jaseci/reproduction/visitweave-deep-direct-20261214/experiment.py",
+        "main",
+        "--task",
+        "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/supply_provenance",
+        "--study-plan",
+        "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/plan.json"
+      ],
+      "started": 1797228422.6998484,
+      "status": "passed",
+      "pid": 3920668,
+      "log": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/supply_provenance-main.log",
+      "exit_code": 0,
+      "finished": 1797228478.1039033,
+      "accepted_index": {
+        "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/supply_provenance/main/index.json",
+        "sha256": "75e5812e82afa14ffae4e7b341a343127373972c65df10abc75c1601f8edd280"
+      }
+    },
+    {
+      "app": "network_faults",
+      "stage": "prepare",
+      "argv": [
+        "/home/baichuan/.pyenv/versions/3.12.11/bin/python3",
+        "-B",
+        "/home/baichuan/jaseci/reproduction/visitweave-deep-direct-20261214/experiment.py",
+        "prepare",
+        "--task",
+        "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/network_faults",
+        "--study-plan",
+        "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/plan.json",
+        "--case",
+        "deep/network_faults/larger",
+        "--runtime-plan",
+        "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-direct-20261214/runtime-plan.json"
+      ],
+      "started": 1797228478.7169595,
+      "status": "passed",
+      "pid": 3923289,
+      "log": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/network_faults-prepare.log",
+      "exit_code": 0,
+      "finished": 1797228488.9102843
+    },
+    {
+      "app": "network_faults",
+      "stage": "pilot",
+      "argv": [
+        "/home/baichuan/.pyenv/versions/3.12.11/bin/python3",
+        "-B",
+        "/home/baichuan/jaseci/reproduction/visitweave-deep-direct-20261214/experiment.py",
+        "pilot",
+        "--task",
+        "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/network_faults",
+        "--study-plan",
+        "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/plan.json"
+      ],
+      "started": 1797228489.496362,
+      "status": "passed",
+      "pid": 3923933,
+      "log": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/network_faults-pilot.log",
+      "exit_code": 0,
+      "finished": 1797228524.4970775,
+      "accepted_index": {
+        "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/network_faults/pilot/index.json",
+        "sha256": "a1957fc85d1543b37e07a9e40adef59fe1218ebd0cc463a97f3ac5a64f3eafb4"
+      }
+    },
+    {
+      "app": "network_faults",
+      "stage": "main",
+      "argv": [
+        "/home/baichuan/.pyenv/versions/3.12.11/bin/python3",
+        "-B",
+        "/home/baichuan/jaseci/reproduction/visitweave-deep-direct-20261214/experiment.py",
+        "main",
+        "--task",
+        "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/network_faults",
+        "--study-plan",
+        "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/plan.json"
+      ],
+      "started": 1797228525.0990164,
+      "status": "passed",
+      "pid": 3926171,
+      "log": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/network_faults-main.log",
+      "exit_code": 0,
+      "finished": 1797228565.8656538,
+      "accepted_index": {
+        "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/network_faults/main/index.json",
+        "sha256": "dcd747f0009b94f86f45973e0bd528a22b43ffe9bb279ee04f85263f26b5510f"
+      }
+    },
+    {
+      "app": "legal_evidence",
+      "stage": "prepare",
+      "argv": [
+        "/home/baichuan/.pyenv/versions/3.12.11/bin/python3",
+        "-B",
+        "/home/baichuan/jaseci/reproduction/visitweave-deep-direct-20261214/experiment.py",
+        "prepare",
+        "--task",
+        "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/legal_evidence",
+        "--study-plan",
+        "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/plan.json",
+        "--case",
+        "deep/legal_evidence/larger",
+        "--runtime-plan",
+        "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-direct-20261214/runtime-plan.json"
+      ],
+      "started": 1797228566.458235,
+      "status": "passed",
+      "pid": 3927734,
+      "log": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/legal_evidence-prepare.log",
+      "exit_code": 0,
+      "finished": 1797228577.9392622
+    },
+    {
+      "app": "legal_evidence",
+      "stage": "pilot",
+      "argv": [
+        "/home/baichuan/.pyenv/versions/3.12.11/bin/python3",
+        "-B",
+        "/home/baichuan/jaseci/reproduction/visitweave-deep-direct-20261214/experiment.py",
+        "pilot",
+        "--task",
+        "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/legal_evidence",
+        "--study-plan",
+        "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/plan.json"
+      ],
+      "started": 1797228578.5275095,
+      "status": "passed",
+      "pid": 3928202,
+      "log": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/legal_evidence-pilot.log",
+      "exit_code": 0,
+      "finished": 1797228621.4754872,
+      "accepted_index": {
+        "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/legal_evidence/pilot/index.json",
+        "sha256": "f1501aedb3dd26b7bb289bdc5a20d6fe0e89a454b57246546133f4d5156e5666"
+      }
+    },
+    {
+      "app": "legal_evidence",
+      "stage": "main",
+      "argv": [
+        "/home/baichuan/.pyenv/versions/3.12.11/bin/python3",
+        "-B",
+        "/home/baichuan/jaseci/reproduction/visitweave-deep-direct-20261214/experiment.py",
+        "main",
+        "--task",
+        "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/legal_evidence",
+        "--study-plan",
+        "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/plan.json"
+      ],
+      "started": 1797228622.0714786,
+      "status": "passed",
+      "pid": 3929794,
+      "log": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/legal_evidence-main.log",
+      "exit_code": 0,
+      "finished": 1797228673.3733442,
+      "accepted_index": {
+        "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/legal_evidence/main/index.json",
+        "sha256": "f77c0cca6be185208a5d9a1cc2843e698f41440769bbe0c53bb9a2ba11c3939a"
+      }
+    },
+    {
+      "app": "energy_distribution",
+      "stage": "prepare",
+      "argv": [
+        "/home/baichuan/.pyenv/versions/3.12.11/bin/python3",
+        "-B",
+        "/home/baichuan/jaseci/reproduction/visitweave-deep-direct-20261214/experiment.py",
+        "prepare",
+        "--task",
+        "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/energy_distribution",
+        "--study-plan",
+        "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/plan.json",
+        "--case",
+        "deep/energy_distribution/larger",
+        "--runtime-plan",
+        "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-direct-20261214/runtime-plan.json"
+      ],
+      "started": 1797228673.9778488,
+      "status": "passed",
+      "pid": 3932506,
+      "log": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/energy_distribution-prepare.log",
+      "exit_code": 0,
+      "finished": 1797228685.131627
+    },
+    {
+      "app": "energy_distribution",
+      "stage": "pilot",
+      "argv": [
+        "/home/baichuan/.pyenv/versions/3.12.11/bin/python3",
+        "-B",
+        "/home/baichuan/jaseci/reproduction/visitweave-deep-direct-20261214/experiment.py",
+        "pilot",
+        "--task",
+        "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/energy_distribution",
+        "--study-plan",
+        "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/plan.json"
+      ],
+      "started": 1797228685.7247496,
+      "status": "passed",
+      "pid": 3932933,
+      "log": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/energy_distribution-pilot.log",
+      "exit_code": 0,
+      "finished": 1797228734.1505454,
+      "accepted_index": {
+        "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/energy_distribution/pilot/index.json",
+        "sha256": "522f2f5e95c9b9a146acf71f3523a3b2e780e88f6633a4b983083b7c4d0c665d"
+      }
+    },
+    {
+      "app": "energy_distribution",
+      "stage": "main",
+      "argv": [
+        "/home/baichuan/.pyenv/versions/3.12.11/bin/python3",
+        "-B",
+        "/home/baichuan/jaseci/reproduction/visitweave-deep-direct-20261214/experiment.py",
+        "main",
+        "--task",
+        "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/energy_distribution",
+        "--study-plan",
+        "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/plan.json"
+      ],
+      "started": 1797228734.747071,
+      "status": "passed",
+      "pid": 3934704,
+      "log": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/energy_distribution-main.log",
+      "exit_code": 0,
+      "finished": 1797228798.9241345,
+      "accepted_index": {
+        "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/energy_distribution/main/index.json",
+        "sha256": "afa33ece7f3c76d23a55c543d2121f434244698057ecc29b7fbe39c2dd53edd5"
+      }
+    },
+    {
+      "app": "incident_causality",
+      "stage": "prepare",
+      "argv": [
+        "/home/baichuan/.pyenv/versions/3.12.11/bin/python3",
+        "-B",
+        "/home/baichuan/jaseci/reproduction/visitweave-deep-direct-20261214/experiment.py",
+        "prepare",
+        "--task",
+        "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/incident_causality",
+        "--study-plan",
+        "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/plan.json",
+        "--case",
+        "deep/incident_causality/larger",
+        "--runtime-plan",
+        "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-direct-20261214/runtime-plan.json"
+      ],
+      "started": 1797228799.509074,
+      "status": "passed",
+      "pid": 3938051,
+      "log": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/incident_causality-prepare.log",
+      "exit_code": 0,
+      "finished": 1797228809.7681756
+    },
+    {
+      "app": "incident_causality",
+      "stage": "pilot",
+      "argv": [
+        "/home/baichuan/.pyenv/versions/3.12.11/bin/python3",
+        "-B",
+        "/home/baichuan/jaseci/reproduction/visitweave-deep-direct-20261214/experiment.py",
+        "pilot",
+        "--task",
+        "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/incident_causality",
+        "--study-plan",
+        "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/plan.json"
+      ],
+      "started": 1797228810.366146,
+      "status": "passed",
+      "pid": 3938456,
+      "log": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/incident_causality-pilot.log",
+      "exit_code": 0,
+      "finished": 1797228844.6270704,
+      "accepted_index": {
+        "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/incident_causality/pilot/index.json",
+        "sha256": "8c9ba8ee18061c758223453e60c5e90154e64da4868a939bce1d378bd55749f4"
+      }
+    },
+    {
+      "app": "incident_causality",
+      "stage": "main",
+      "argv": [
+        "/home/baichuan/.pyenv/versions/3.12.11/bin/python3",
+        "-B",
+        "/home/baichuan/jaseci/reproduction/visitweave-deep-direct-20261214/experiment.py",
+        "main",
+        "--task",
+        "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/incident_causality",
+        "--study-plan",
+        "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/plan.json"
+      ],
+      "started": 1797228845.2193482,
+      "status": "passed",
+      "pid": 3939808,
+      "log": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/incident_causality-main.log",
+      "exit_code": 0,
+      "finished": 1797228884.5457225,
+      "accepted_index": {
+        "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/incident_causality/main/index.json",
+        "sha256": "7f968890d63c161ad652a1dcc433410eb1a790d53b19046de7b79ea3ff260e26"
+      }
+    }
+  ],
+  "passed": true,
+  "finished": 1797228884.5475504,
+  "source_after_passed": true
+}

@@ -1,0 +1,1805 @@
+{
+  "files": [
+    {
+      "original": "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-latency-20261214/diagnostic-comparison-interim.json",
+      "preserved": "evidence/visitweave-keycloak-latency-20261214/diagnostic-comparison-interim.json",
+      "sha256": "d6dec93a425b5c3f51923fe5bd8210d66a2b55d3c35d4560f48a7fe1ffafe7bb",
+      "bytes": 5094
+    },
+    {
+      "original": "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-latency-20261214/diagnostic-results.csv",
+      "preserved": "evidence/visitweave-keycloak-latency-20261214/diagnostic-results.csv",
+      "sha256": "7669f6c51d9ca996c065068fb8ed1113f0ef004429dd8ea08624397410ed718d",
+      "bytes": 5761
+    },
+    {
+      "original": "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-latency-20261214/finalize.log",
+      "preserved": "evidence/visitweave-keycloak-latency-20261214/finalize.log",
+      "sha256": "0527b6946b2b5bcd68531f7264cdb2569932a767bf58b3f70d52d763a3caafcf",
+      "bytes": 2972
+    },
+    {
+      "original": "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-latency-20261214/diagnostic-comparison.pdf",
+      "preserved": "evidence/visitweave-keycloak-latency-20261214/diagnostic-comparison.pdf",
+      "sha256": "be05e2fdf2875020f58fc9274d883d83d570b866ceda099ead902fbb413c26b9",
+      "bytes": 20350
+    },
+    {
+      "original": "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-latency-20261214/REPORT-zh.md",
+      "preserved": "evidence/visitweave-keycloak-latency-20261214/REPORT-zh.md",
+      "sha256": "b15eb6dde1cc14b36ad4d98a3cf108fbe321edf9e73a082ed64ef8c2b1101bd8",
+      "bytes": 11899
+    },
+    {
+      "original": "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-latency-20261214/native-v1.log",
+      "preserved": "evidence/visitweave-keycloak-latency-20261214/native-v1.log",
+      "sha256": "8f97014fc87457bc8e685af217070c4ac3760691bfb2ded14098a1f904d6edcb",
+      "bytes": 550
+    },
+    {
+      "original": "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-latency-20261214/native-main-v1.log",
+      "preserved": "evidence/visitweave-keycloak-latency-20261214/native-main-v1.log",
+      "sha256": "488a35cd06082e720ddd35cc05124da0255bd637826172dcd3477c8f7edb5baa",
+      "bytes": 174
+    },
+    {
+      "original": "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-latency-20261214/diagnostic-comparison.png",
+      "preserved": "evidence/visitweave-keycloak-latency-20261214/diagnostic-comparison.png",
+      "sha256": "5d44eb0f34d60802b36c80d1e343159e20eec12101f11efa27a9a7cc382ac1b7",
+      "bytes": 75167
+    },
+    {
+      "original": "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-latency-20261214/final-manifest.json",
+      "preserved": "evidence/visitweave-keycloak-latency-20261214/final-manifest.json",
+      "sha256": "7943f4338977e3579a777693538ef9f5b789ac5c4031ad56c2ccb6d9d891e8a2",
+      "bytes": 9291
+    },
+    {
+      "original": "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-latency-20261214/final-status.json",
+      "preserved": "evidence/visitweave-keycloak-latency-20261214/final-status.json",
+      "sha256": "443700047c5e8568208f3d4d33ef76d59482e21fbc6d468a2331970cdc06b88d",
+      "bytes": 1800
+    },
+    {
+      "original": "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-latency-20261214/pilot-continuation-receipt.json",
+      "preserved": "evidence/visitweave-keycloak-latency-20261214/pilot-continuation-receipt.json",
+      "sha256": "c36f50eec1246c40ef09e140c125da2506baed3e43edb748482395f5eab02b87",
+      "bytes": 31287
+    },
+    {
+      "original": "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-latency-20261214/diagnostic-results.json",
+      "preserved": "evidence/visitweave-keycloak-latency-20261214/diagnostic-results.json",
+      "sha256": "1646c1920e778653a88573143721a1aaf839e992bbd77f2bd409702da0ef0af6",
+      "bytes": 18962
+    },
+    {
+      "original": "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-latency-20261214/analysis-v1/manifest.json",
+      "preserved": "evidence/visitweave-keycloak-latency-20261214/analysis-v1/manifest.json",
+      "sha256": "8a4f1b63e6417dbe0367ab46b064a013e368c936fc8a751c60bf3653718a233a",
+      "bytes": 9938
+    },
+    {
+      "original": "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-latency-20261214/analysis-v1/phase-analysis.json",
+      "preserved": "evidence/visitweave-keycloak-latency-20261214/analysis-v1/phase-analysis.json",
+      "sha256": "24f34f54431b91d8a1e3d18929d642db113c22765eb7dfb66a28dbb6fca46d8e",
+      "bytes": 196239
+    },
+    {
+      "original": "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-latency-20261214/plan-v1/plan.json",
+      "preserved": "plans/visitweave-keycloak-latency-20261214/plan-v1/plan.json",
+      "sha256": "526f1ef951a33c74ac27e38352aa74aeabc4f31ccb7f7a8456c9ae1de676f9d9",
+      "bytes": 2673
+    },
+    {
+      "original": "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-latency-20261214/plan-v1/source-manifest.json",
+      "preserved": "plans/visitweave-keycloak-latency-20261214/plan-v1/source-manifest.json",
+      "sha256": "6454bf85982ec6e55cc6a77ea4218643bf9183172014e8c782a2bf9ff316422d",
+      "bytes": 1224500
+    },
+    {
+      "original": "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-latency-20261214/plan-v1/native/suite-index.json",
+      "preserved": "plans/visitweave-keycloak-latency-20261214/plan-v1/suite-index.json",
+      "sha256": "24ac07805b9a71efc04eb3f2207e705376073f3bc030bbe6797cb609a9ca096e",
+      "bytes": 2990
+    },
+    {
+      "original": "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-latency-20261214/plan-v1/native/keycloak_attribute_inheritance/lifecycle-4863893a.json",
+      "preserved": "plans/visitweave-keycloak-latency-20261214/plan-v1/lifecycle/keycloak_attribute_inheritance/lifecycle-4863893a.json",
+      "sha256": "ce810690df0145d8fd1cb8c2e71037e0d3f160071b0a15e3c612c95f56d48f25",
+      "bytes": 814
+    },
+    {
+      "original": "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-latency-20261214/plan-v1/native/keycloak_attribute_inheritance/lifecycle-da50aa2e.json",
+      "preserved": "plans/visitweave-keycloak-latency-20261214/plan-v1/lifecycle/keycloak_attribute_inheritance/lifecycle-da50aa2e.json",
+      "sha256": "3fc4a9818a410dc70f4b815c81f564b1823f053afaae6713d481674d25286960",
+      "bytes": 534
+    },
+    {
+      "original": "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-latency-20261214/plan-v1/native/keycloak_attribute_inheritance/lifecycle-0116a690.json",
+      "preserved": "plans/visitweave-keycloak-latency-20261214/plan-v1/lifecycle/keycloak_attribute_inheritance/lifecycle-0116a690.json",
+      "sha256": "cc40c6abcd9700f76e21cd50588f09cbad33b4ba8c2ad78db5d6efc2208860cd",
+      "bytes": 814
+    },
+    {
+      "original": "/home/baichuan/jaseci/reproduction/visitweave-keycloak-latency-20261214/remote_owned.py",
+      "preserved": "harness/visitweave-keycloak-latency-20261214/remote_owned.py",
+      "sha256": "c9b60f857dcee7dcebe134697d8e6ea1b19fa28313264c27e46e88c661f8d1f8",
+      "bytes": 3661
+    },
+    {
+      "original": "/home/baichuan/jaseci/reproduction/visitweave-keycloak-latency-20261214/archive_agent.py",
+      "preserved": "harness/visitweave-keycloak-latency-20261214/archive_agent.py",
+      "sha256": "8ebe496d522ba1b7e3b7c8cd182e22947489a2cc758cbb18f8682ad7494fac33",
+      "bytes": 4803
+    },
+    {
+      "original": "/home/baichuan/jaseci/reproduction/visitweave-keycloak-latency-20261214/run_suite.py",
+      "preserved": "harness/visitweave-keycloak-latency-20261214/run_suite.py",
+      "sha256": "c3f5c91d575c89ca31f66937444c7ed1392d7c9dfca3b36447220d1a48b4ba83",
+      "bytes": 4935
+    },
+    {
+      "original": "/home/baichuan/jaseci/reproduction/visitweave-keycloak-latency-20261214/remote_agent.py",
+      "preserved": "harness/visitweave-keycloak-latency-20261214/remote_agent.py",
+      "sha256": "dbaedd739c9d01ae85d5e196d7437db01572ac585897290392d8c2eb6f3a85a5",
+      "bytes": 7718
+    },
+    {
+      "original": "/home/baichuan/jaseci/reproduction/visitweave-keycloak-latency-20261214/experiment.py",
+      "preserved": "harness/visitweave-keycloak-latency-20261214/experiment.py",
+      "sha256": "db61c8ffde21052d75d9e93ee5bf4cf6b34624d74eb1b0f80b07e5935034d5ee",
+      "bytes": 16792
+    },
+    {
+      "original": "/home/baichuan/jaseci/reproduction/visitweave-keycloak-latency-20261214/prepare_plan.py",
+      "preserved": "harness/visitweave-keycloak-latency-20261214/prepare_plan.py",
+      "sha256": "3feeddd27755ffd84651dcce650b28eed2870b5f22f87cce89bd3c0154e2d049",
+      "bytes": 8730
+    },
+    {
+      "original": "/home/baichuan/jaseci/reproduction/visitweave-keycloak-latency-20261214/cases.json",
+      "preserved": "harness/visitweave-keycloak-latency-20261214/cases.json",
+      "sha256": "84ef0f0ae4414b6209ebf48c6e71c7d27ba3e4b9362d5ba18239df9bc3fde1a7",
+      "bytes": 308
+    },
+    {
+      "original": "/home/baichuan/jaseci/reproduction/visitweave-keycloak-latency-20261214/jac_side.py",
+      "preserved": "harness/visitweave-keycloak-latency-20261214/jac_side.py",
+      "sha256": "5aff617b3324278d89e5ddc224ffc2601a903beaac233fd12db6226ef8352121",
+      "bytes": 20385
+    },
+    {
+      "original": "/home/baichuan/jaseci/reproduction/visitweave-keycloak-latency-20261214/PROTOCOL-zh.md",
+      "preserved": "harness/visitweave-keycloak-latency-20261214/PROTOCOL-zh.md",
+      "sha256": "c8cc5f612bc70c988ec712fbc5c7720e516630dcc69bb409e18ce24473235b2c",
+      "bytes": 879
+    },
+    {
+      "original": "/home/baichuan/jaseci/reproduction/visitweave-keycloak-latency-20261214/latency_probe.py",
+      "preserved": "harness/visitweave-keycloak-latency-20261214/latency_probe.py",
+      "sha256": "838b40730ad8a2048a8da19dc762d62ec3f44516309ac9a2399a37ef31328131",
+      "bytes": 4529
+    },
+    {
+      "original": "/home/baichuan/jaseci/reproduction/visitweave-keycloak-latency-20261214/archive_cell.py",
+      "preserved": "harness/visitweave-keycloak-latency-20261214/archive_cell.py",
+      "sha256": "a46a8e153e82f1e738905dc67f1e13e3e557ab1d057cca6beab8d63a0b39427a",
+      "bytes": 9648
+    },
+    {
+      "original": "/home/baichuan/jaseci/reproduction/visitweave-keycloak-latency-20261214/postprocess/README.md",
+      "preserved": "harness/visitweave-keycloak-latency-20261214/postprocess/README.md",
+      "sha256": "ddf1ca3bccfa731f640fb4c2d345c6c8e375bfe632f7bdad235a41686124c4e1",
+      "bytes": 4498
+    },
+    {
+      "original": "/home/baichuan/jaseci/reproduction/visitweave-keycloak-latency-20261214/postprocess/extract_remote.py",
+      "preserved": "harness/visitweave-keycloak-latency-20261214/postprocess/extract_remote.py",
+      "sha256": "e414cb20dc997df0ae698226d40f1dde106cd09c8e6e783d7175e86c19f76657",
+      "bytes": 2993
+    },
+    {
+      "original": "/home/baichuan/jaseci/reproduction/visitweave-keycloak-latency-20261214/postprocess/verify_capture.py",
+      "preserved": "harness/visitweave-keycloak-latency-20261214/postprocess/verify_capture.py",
+      "sha256": "fa798997e5dce422a6b52aa201c1f6f16486142a352beda3f266feb1c977a734",
+      "bytes": 9472
+    },
+    {
+      "original": "/home/baichuan/jaseci/reproduction/visitweave-keycloak-latency-20261214/postprocess/run.py",
+      "preserved": "harness/visitweave-keycloak-latency-20261214/postprocess/run.py",
+      "sha256": "a824cbd502a1429218686c75abd71ca7a7b958e4458a41f61d37c64a9b61e809",
+      "bytes": 3877
+    },
+    {
+      "original": "/home/baichuan/jaseci/reproduction/visitweave-keycloak-latency-20261214/postprocess/extract.py",
+      "preserved": "harness/visitweave-keycloak-latency-20261214/postprocess/extract.py",
+      "sha256": "c6c4c2c60a26006230d0daed88fd099b86962446e878153323841d5afbf6592c",
+      "bytes": 5534
+    },
+    {
+      "original": "/home/baichuan/jaseci/reproduction/visitweave-keycloak-latency-20261214/postprocess/check_stopped_owners.py",
+      "preserved": "harness/visitweave-keycloak-latency-20261214/postprocess/check_stopped_owners.py",
+      "sha256": "6ebd39325a533a693d6402481f663f325eeeda7a46927c251115fab8bbcc7759",
+      "bytes": 1767
+    },
+    {
+      "original": "/home/baichuan/jaseci/reproduction/visitweave-keycloak-latency-20261214/postprocess/analyze.py",
+      "preserved": "harness/visitweave-keycloak-latency-20261214/postprocess/analyze.py",
+      "sha256": "61f5807846ddab3f3de075f7a65b8a64e7644207cab95754715cb48b83903bda",
+      "bytes": 12806
+    },
+    {
+      "original": "/home/baichuan/jaseci/reproduction/visitweave-keycloak-latency-20261214/js/monitor.js",
+      "preserved": "harness/visitweave-keycloak-latency-20261214/js/monitor.js",
+      "sha256": "e819091aa5fcc8a6d1064d7a998abc4cffe6495420948142fca11bb2d4889f42",
+      "bytes": 1116
+    },
+    {
+      "original": "/home/baichuan/jaseci/reproduction/visitweave-keycloak-latency-20261214/js/admin.js",
+      "preserved": "harness/visitweave-keycloak-latency-20261214/js/admin.js",
+      "sha256": "bf906e420f06f12efa913613bd89f9842826baf8df84ca0165ddb47305ead586",
+      "bytes": 643
+    },
+    {
+      "original": "/home/baichuan/jaseci/reproduction/visitweave-keycloak-latency-20261214/js/server.js",
+      "preserved": "harness/visitweave-keycloak-latency-20261214/js/server.js",
+      "sha256": "a3ab65d2c07ad398ea2867cbaefd39f2affccccefa8827cec8c07e9515d3e7fe",
+      "bytes": 4129
+    },
+    {
+      "original": "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-quickack-20261214/native-v1.log",
+      "preserved": "evidence/visitweave-keycloak-quickack-20261214/native-v1.log",
+      "sha256": "7011b4ca6cf11d0a363a2a19125a2890e663618fb09f7a7799c4e485b40664f0",
+      "bytes": 229
+    },
+    {
+      "original": "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-quickack-20261214/runtime-plan.json",
+      "preserved": "evidence/visitweave-keycloak-quickack-20261214/runtime-plan.json",
+      "sha256": "1d0b3b0139cf13506f29f9d3f56843983dfb230999d025822734b093c43437b1",
+      "bytes": 15855
+    },
+    {
+      "original": "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-quickack-20261214/analysis-v1/manifest.json",
+      "preserved": "evidence/visitweave-keycloak-quickack-20261214/analysis-v1/manifest.json",
+      "sha256": "c6082972d5eeb25b6925a6321f703822d6e447812fc0439baa3174efbd5d1305",
+      "bytes": 9965
+    },
+    {
+      "original": "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-quickack-20261214/analysis-v1/phase-analysis.json",
+      "preserved": "evidence/visitweave-keycloak-quickack-20261214/analysis-v1/phase-analysis.json",
+      "sha256": "0d217f9d83bbed3d5555cf272eb23df2a40893d5b46905355de0234601563477",
+      "bytes": 196101
+    },
+    {
+      "original": "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-quickack-20261214/plan-v1/plan.json",
+      "preserved": "plans/visitweave-keycloak-quickack-20261214/plan-v1/plan.json",
+      "sha256": "de392c6a44f730481745020f770a3207ad40f9de93e28f43c3370e57b4cdc67a",
+      "bytes": 2676
+    },
+    {
+      "original": "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-quickack-20261214/plan-v1/source-manifest.json",
+      "preserved": "plans/visitweave-keycloak-quickack-20261214/plan-v1/source-manifest.json",
+      "sha256": "6bda0526667db07bf8b1b19f437cdc24b41bc3483b599a2b60343a6a1fcc925e",
+      "bytes": 1224795
+    },
+    {
+      "original": "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-quickack-20261214/plan-v1/native/suite-index.json",
+      "preserved": "plans/visitweave-keycloak-quickack-20261214/plan-v1/suite-index.json",
+      "sha256": "0a7eb504b142b9c704bfaa76dbdaee2eac1bd4626cf3608d98645c7a5de7eddd",
+      "bytes": 4155
+    },
+    {
+      "original": "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-quickack-20261214/plan-v1/native/keycloak_attribute_inheritance/lifecycle-4b87835c.json",
+      "preserved": "plans/visitweave-keycloak-quickack-20261214/plan-v1/lifecycle/keycloak_attribute_inheritance/lifecycle-4b87835c.json",
+      "sha256": "81f93ba263794c630dde05ef10129798f49ef660957a701f9ce77fb7c94fbc42",
+      "bytes": 534
+    },
+    {
+      "original": "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-quickack-20261214/plan-v1/native/keycloak_attribute_inheritance/lifecycle-d4c15b4f.json",
+      "preserved": "plans/visitweave-keycloak-quickack-20261214/plan-v1/lifecycle/keycloak_attribute_inheritance/lifecycle-d4c15b4f.json",
+      "sha256": "750eec2bbe11bcf48b459548a9fae7d86423a65b78a5606238411cf958804cf4",
+      "bytes": 814
+    },
+    {
+      "original": "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-quickack-20261214/plan-v1/native/keycloak_attribute_inheritance/lifecycle-fa9eb1ce.json",
+      "preserved": "plans/visitweave-keycloak-quickack-20261214/plan-v1/lifecycle/keycloak_attribute_inheritance/lifecycle-fa9eb1ce.json",
+      "sha256": "bc90a0c9fbda04adcf6c2fa629aa42f619f3abbfea8882f7fff6c70a08038506",
+      "bytes": 814
+    },
+    {
+      "original": "/home/baichuan/jaseci/reproduction/visitweave-keycloak-quickack-20261214/remote_owned.py",
+      "preserved": "harness/visitweave-keycloak-quickack-20261214/remote_owned.py",
+      "sha256": "16190f2bb2f83e6afb0848ab7a6361213e92b543daf93cb4c7094c721343291a",
+      "bytes": 3664
+    },
+    {
+      "original": "/home/baichuan/jaseci/reproduction/visitweave-keycloak-quickack-20261214/archive_agent.py",
+      "preserved": "harness/visitweave-keycloak-quickack-20261214/archive_agent.py",
+      "sha256": "52ceba57a82b9ddf26cc317b58f494800b71fbddc81b332c15152c3c558a03fb",
+      "bytes": 4804
+    },
+    {
+      "original": "/home/baichuan/jaseci/reproduction/visitweave-keycloak-quickack-20261214/run_suite.py",
+      "preserved": "harness/visitweave-keycloak-quickack-20261214/run_suite.py",
+      "sha256": "c267c75fc977164d5e56fffe2ce156fc0be462acaeae62d720f79cc25a6a416e",
+      "bytes": 5027
+    },
+    {
+      "original": "/home/baichuan/jaseci/reproduction/visitweave-keycloak-quickack-20261214/remote_agent.py",
+      "preserved": "harness/visitweave-keycloak-quickack-20261214/remote_agent.py",
+      "sha256": "c868094f45c20e04b6cdb7ef6ca4601c13c2f3c469df12821909442bbdbc2a5e",
+      "bytes": 7721
+    },
+    {
+      "original": "/home/baichuan/jaseci/reproduction/visitweave-keycloak-quickack-20261214/experiment.py",
+      "preserved": "harness/visitweave-keycloak-quickack-20261214/experiment.py",
+      "sha256": "3a9c28b850fc686bcd6f57e2adcd296304643f9a2033badb289b2744f7f98903",
+      "bytes": 16793
+    },
+    {
+      "original": "/home/baichuan/jaseci/reproduction/visitweave-keycloak-quickack-20261214/prepare_plan.py",
+      "preserved": "harness/visitweave-keycloak-quickack-20261214/prepare_plan.py",
+      "sha256": "3feeddd27755ffd84651dcce650b28eed2870b5f22f87cce89bd3c0154e2d049",
+      "bytes": 8730
+    },
+    {
+      "original": "/home/baichuan/jaseci/reproduction/visitweave-keycloak-quickack-20261214/cases.json",
+      "preserved": "harness/visitweave-keycloak-quickack-20261214/cases.json",
+      "sha256": "84ef0f0ae4414b6209ebf48c6e71c7d27ba3e4b9362d5ba18239df9bc3fde1a7",
+      "bytes": 308
+    },
+    {
+      "original": "/home/baichuan/jaseci/reproduction/visitweave-keycloak-quickack-20261214/jac_side.py",
+      "preserved": "harness/visitweave-keycloak-quickack-20261214/jac_side.py",
+      "sha256": "5aff617b3324278d89e5ddc224ffc2601a903beaac233fd12db6226ef8352121",
+      "bytes": 20385
+    },
+    {
+      "original": "/home/baichuan/jaseci/reproduction/visitweave-keycloak-quickack-20261214/PROTOCOL-zh.md",
+      "preserved": "harness/visitweave-keycloak-quickack-20261214/PROTOCOL-zh.md",
+      "sha256": "83c2daa8f2e2ba889da6f95704ce932e2eeea192e297ca8010c0576cb9e9fc0c",
+      "bytes": 328
+    },
+    {
+      "original": "/home/baichuan/jaseci/reproduction/visitweave-keycloak-quickack-20261214/latency_probe.py",
+      "preserved": "harness/visitweave-keycloak-quickack-20261214/latency_probe.py",
+      "sha256": "753e97c762332cc27b1c5659643bf833b99ab338a2899c8f369a0991e376c56d",
+      "bytes": 4627
+    },
+    {
+      "original": "/home/baichuan/jaseci/reproduction/visitweave-keycloak-quickack-20261214/archive_cell.py",
+      "preserved": "harness/visitweave-keycloak-quickack-20261214/archive_cell.py",
+      "sha256": "374bb071c562f62dee551343a0912b99b59d6251a711e58ba645eb875ac8f5da",
+      "bytes": 9649
+    },
+    {
+      "original": "/home/baichuan/jaseci/reproduction/visitweave-keycloak-quickack-20261214/postprocess/README.md",
+      "preserved": "harness/visitweave-keycloak-quickack-20261214/postprocess/README.md",
+      "sha256": "ddf1ca3bccfa731f640fb4c2d345c6c8e375bfe632f7bdad235a41686124c4e1",
+      "bytes": 4498
+    },
+    {
+      "original": "/home/baichuan/jaseci/reproduction/visitweave-keycloak-quickack-20261214/postprocess/extract_remote.py",
+      "preserved": "harness/visitweave-keycloak-quickack-20261214/postprocess/extract_remote.py",
+      "sha256": "7b04cb55f7db3f7a0ba291ba1da1696d074b46778a312c5b5cc225c58598805a",
+      "bytes": 2994
+    },
+    {
+      "original": "/home/baichuan/jaseci/reproduction/visitweave-keycloak-quickack-20261214/postprocess/verify_capture.py",
+      "preserved": "harness/visitweave-keycloak-quickack-20261214/postprocess/verify_capture.py",
+      "sha256": "44fd81bb20a15c10e97a4d5ab5e0ccbf7e2fa74209fbec02aa973423db3a4287",
+      "bytes": 9473
+    },
+    {
+      "original": "/home/baichuan/jaseci/reproduction/visitweave-keycloak-quickack-20261214/postprocess/run.py",
+      "preserved": "harness/visitweave-keycloak-quickack-20261214/postprocess/run.py",
+      "sha256": "a824cbd502a1429218686c75abd71ca7a7b958e4458a41f61d37c64a9b61e809",
+      "bytes": 3877
+    },
+    {
+      "original": "/home/baichuan/jaseci/reproduction/visitweave-keycloak-quickack-20261214/postprocess/extract.py",
+      "preserved": "harness/visitweave-keycloak-quickack-20261214/postprocess/extract.py",
+      "sha256": "c6c4c2c60a26006230d0daed88fd099b86962446e878153323841d5afbf6592c",
+      "bytes": 5534
+    },
+    {
+      "original": "/home/baichuan/jaseci/reproduction/visitweave-keycloak-quickack-20261214/postprocess/check_stopped_owners.py",
+      "preserved": "harness/visitweave-keycloak-quickack-20261214/postprocess/check_stopped_owners.py",
+      "sha256": "184808e3583c1508b332e16335bd98cf3eb88cc126ff60088df3e843a383228c",
+      "bytes": 1769
+    },
+    {
+      "original": "/home/baichuan/jaseci/reproduction/visitweave-keycloak-quickack-20261214/postprocess/analyze.py",
+      "preserved": "harness/visitweave-keycloak-quickack-20261214/postprocess/analyze.py",
+      "sha256": "61f5807846ddab3f3de075f7a65b8a64e7644207cab95754715cb48b83903bda",
+      "bytes": 12806
+    },
+    {
+      "original": "/home/baichuan/jaseci/reproduction/visitweave-keycloak-quickack-20261214/js/monitor.js",
+      "preserved": "harness/visitweave-keycloak-quickack-20261214/js/monitor.js",
+      "sha256": "e819091aa5fcc8a6d1064d7a998abc4cffe6495420948142fca11bb2d4889f42",
+      "bytes": 1116
+    },
+    {
+      "original": "/home/baichuan/jaseci/reproduction/visitweave-keycloak-quickack-20261214/js/admin.js",
+      "preserved": "harness/visitweave-keycloak-quickack-20261214/js/admin.js",
+      "sha256": "bf906e420f06f12efa913613bd89f9842826baf8df84ca0165ddb47305ead586",
+      "bytes": 643
+    },
+    {
+      "original": "/home/baichuan/jaseci/reproduction/visitweave-keycloak-quickack-20261214/js/server.js",
+      "preserved": "harness/visitweave-keycloak-quickack-20261214/js/server.js",
+      "sha256": "a3ab65d2c07ad398ea2867cbaefd39f2affccccefa8827cec8c07e9515d3e7fe",
+      "bytes": 4129
+    },
+    {
+      "original": "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-splitssh2-20261214/native-v1.log",
+      "preserved": "evidence/visitweave-keycloak-splitssh2-20261214/native-v1.log",
+      "sha256": "7011b4ca6cf11d0a363a2a19125a2890e663618fb09f7a7799c4e485b40664f0",
+      "bytes": 229
+    },
+    {
+      "original": "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-splitssh2-20261214/pre-outcome-routing-qualification.json",
+      "preserved": "evidence/visitweave-keycloak-splitssh2-20261214/pre-outcome-routing-qualification.json",
+      "sha256": "4233f27ee2c131a86007130b3e094010b05976bebc47863aaa347294940a270c",
+      "bytes": 617
+    },
+    {
+      "original": "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-splitssh2-20261214/route-predicate-tests.json",
+      "preserved": "evidence/visitweave-keycloak-splitssh2-20261214/route-predicate-tests.json",
+      "sha256": "8da2dd290ae249cf4de05237d490b671d644b06d6ef4bd4059604d93d2fccfb8",
+      "bytes": 388
+    },
+    {
+      "original": "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-splitssh2-20261214/runtime-plan.json",
+      "preserved": "evidence/visitweave-keycloak-splitssh2-20261214/runtime-plan.json",
+      "sha256": "f7817137adb634be1a5f60f6d5315fdd5877dac7ea06edd824c1ce693410abd7",
+      "bytes": 15856
+    },
+    {
+      "original": "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-splitssh2-20261214/analysis-v1/manifest.json",
+      "preserved": "evidence/visitweave-keycloak-splitssh2-20261214/analysis-v1/manifest.json",
+      "sha256": "7fc7b965f3c554dd548512f3b483f6f0750034332a2719b99c48cd9942eee739",
+      "bytes": 11752
+    },
+    {
+      "original": "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-splitssh2-20261214/analysis-v1/phase-analysis.json",
+      "preserved": "evidence/visitweave-keycloak-splitssh2-20261214/analysis-v1/phase-analysis.json",
+      "sha256": "f6778669cb2c18b01455b3c5f860f0c43bd1c44861656b61d9a11d5197aa6852",
+      "bytes": 195787
+    },
+    {
+      "original": "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-splitssh2-20261214/plan-v1/plan.json",
+      "preserved": "plans/visitweave-keycloak-splitssh2-20261214/plan-v1/plan.json",
+      "sha256": "afc19da779ac92f6bde4d465b3a7a9a1e00bf59466ef1dbc42a340eaf3a8ca53",
+      "bytes": 2681
+    },
+    {
+      "original": "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-splitssh2-20261214/plan-v1/source-manifest.json",
+      "preserved": "plans/visitweave-keycloak-splitssh2-20261214/plan-v1/source-manifest.json",
+      "sha256": "51fe51bb3e835a456e55d76ef898a3d278f2844ea792c0909db817c524b2ad64",
+      "bytes": 1225092
+    },
+    {
+      "original": "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-splitssh2-20261214/plan-v1/native/suite-index.json",
+      "preserved": "plans/visitweave-keycloak-splitssh2-20261214/plan-v1/suite-index.json",
+      "sha256": "c226a328e68b8c5e5e2a2dca34e17d57dc218a8db995f9a72c73a02c0feba2a0",
+      "bytes": 4171
+    },
+    {
+      "original": "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-splitssh2-20261214/plan-v1/native/keycloak_attribute_inheritance/lifecycle-333caf46.json",
+      "preserved": "plans/visitweave-keycloak-splitssh2-20261214/plan-v1/lifecycle/keycloak_attribute_inheritance/lifecycle-333caf46.json",
+      "sha256": "97924600d7dddf95599fdc4570697c25f441ee15d6af9c60065072d5f0c44413",
+      "bytes": 565
+    },
+    {
+      "original": "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-splitssh2-20261214/plan-v1/native/keycloak_attribute_inheritance/lifecycle-3f3d8642.json",
+      "preserved": "plans/visitweave-keycloak-splitssh2-20261214/plan-v1/lifecycle/keycloak_attribute_inheritance/lifecycle-3f3d8642.json",
+      "sha256": "2b65a9b657f5796b050f43cd7f3dbe5f459b6cc43e24ffffc710bcbac0075aed",
+      "bytes": 845
+    },
+    {
+      "original": "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-splitssh2-20261214/plan-v1/native/keycloak_attribute_inheritance/lifecycle-2731684d.json",
+      "preserved": "plans/visitweave-keycloak-splitssh2-20261214/plan-v1/lifecycle/keycloak_attribute_inheritance/lifecycle-2731684d.json",
+      "sha256": "000ccb7e94d9e6a6bd913e712ab309650083a744e261b143333e33fd70aa934a",
+      "bytes": 845
+    },
+    {
+      "original": "/home/baichuan/jaseci/reproduction/visitweave-keycloak-splitssh2-20261214/remote_owned.py",
+      "preserved": "harness/visitweave-keycloak-splitssh2-20261214/remote_owned.py",
+      "sha256": "614c8c0156a973708bd04af1f23255a105037fffbce2897e824dd3ad3e7a7e12",
+      "bytes": 3667
+    },
+    {
+      "original": "/home/baichuan/jaseci/reproduction/visitweave-keycloak-splitssh2-20261214/archive_agent.py",
+      "preserved": "harness/visitweave-keycloak-splitssh2-20261214/archive_agent.py",
+      "sha256": "89c9c69305e545b59fb009e63de4bfa78235ca99a11a21b095ea9d8c47192069",
+      "bytes": 4805
+    },
+    {
+      "original": "/home/baichuan/jaseci/reproduction/visitweave-keycloak-splitssh2-20261214/run_suite.py",
+      "preserved": "harness/visitweave-keycloak-splitssh2-20261214/run_suite.py",
+      "sha256": "c267c75fc977164d5e56fffe2ce156fc0be462acaeae62d720f79cc25a6a416e",
+      "bytes": 5027
+    },
+    {
+      "original": "/home/baichuan/jaseci/reproduction/visitweave-keycloak-splitssh2-20261214/remote_agent.py",
+      "preserved": "harness/visitweave-keycloak-splitssh2-20261214/remote_agent.py",
+      "sha256": "38cf3dd0108f1ff8549dcfba0be0982662c7f9f612f9a83cb0b8c05d400163de",
+      "bytes": 7724
+    },
+    {
+      "original": "/home/baichuan/jaseci/reproduction/visitweave-keycloak-splitssh2-20261214/experiment.py",
+      "preserved": "harness/visitweave-keycloak-splitssh2-20261214/experiment.py",
+      "sha256": "ad0f29528047d0d65b41457b9abf1bc3fc7919d8be450df47e11d51144b4528b",
+      "bytes": 17531
+    },
+    {
+      "original": "/home/baichuan/jaseci/reproduction/visitweave-keycloak-splitssh2-20261214/prepare_plan.py",
+      "preserved": "harness/visitweave-keycloak-splitssh2-20261214/prepare_plan.py",
+      "sha256": "3feeddd27755ffd84651dcce650b28eed2870b5f22f87cce89bd3c0154e2d049",
+      "bytes": 8730
+    },
+    {
+      "original": "/home/baichuan/jaseci/reproduction/visitweave-keycloak-splitssh2-20261214/cases.json",
+      "preserved": "harness/visitweave-keycloak-splitssh2-20261214/cases.json",
+      "sha256": "84ef0f0ae4414b6209ebf48c6e71c7d27ba3e4b9362d5ba18239df9bc3fde1a7",
+      "bytes": 308
+    },
+    {
+      "original": "/home/baichuan/jaseci/reproduction/visitweave-keycloak-splitssh2-20261214/jac_side.py",
+      "preserved": "harness/visitweave-keycloak-splitssh2-20261214/jac_side.py",
+      "sha256": "5aff617b3324278d89e5ddc224ffc2601a903beaac233fd12db6226ef8352121",
+      "bytes": 20385
+    },
+    {
+      "original": "/home/baichuan/jaseci/reproduction/visitweave-keycloak-splitssh2-20261214/PROTOCOL-zh.md",
+      "preserved": "harness/visitweave-keycloak-splitssh2-20261214/PROTOCOL-zh.md",
+      "sha256": "3fbfba2d1f91562f0c82fe91c78c6a2984418cb191530cd3082832884851a746",
+      "bytes": 484
+    },
+    {
+      "original": "/home/baichuan/jaseci/reproduction/visitweave-keycloak-splitssh2-20261214/latency_probe.py",
+      "preserved": "harness/visitweave-keycloak-splitssh2-20261214/latency_probe.py",
+      "sha256": "7dae5486f9bbb9280c279c97ab2008272a7d98530f8a8669389972e160bb29f3",
+      "bytes": 5021
+    },
+    {
+      "original": "/home/baichuan/jaseci/reproduction/visitweave-keycloak-splitssh2-20261214/archive_cell.py",
+      "preserved": "harness/visitweave-keycloak-splitssh2-20261214/archive_cell.py",
+      "sha256": "f7e112d37492b35ba1e59bd49bcc7e721380f8a50c5241a84470b827815fb5b0",
+      "bytes": 9650
+    },
+    {
+      "original": "/home/baichuan/jaseci/reproduction/visitweave-keycloak-splitssh2-20261214/postprocess/README.md",
+      "preserved": "harness/visitweave-keycloak-splitssh2-20261214/postprocess/README.md",
+      "sha256": "ddf1ca3bccfa731f640fb4c2d345c6c8e375bfe632f7bdad235a41686124c4e1",
+      "bytes": 4498
+    },
+    {
+      "original": "/home/baichuan/jaseci/reproduction/visitweave-keycloak-splitssh2-20261214/postprocess/extract_remote.py",
+      "preserved": "harness/visitweave-keycloak-splitssh2-20261214/postprocess/extract_remote.py",
+      "sha256": "490e11154e8f547ef0e82b8d12308eff98a634b4790fb6a7a2d80c239e2e4b36",
+      "bytes": 2995
+    },
+    {
+      "original": "/home/baichuan/jaseci/reproduction/visitweave-keycloak-splitssh2-20261214/postprocess/verify_capture.py",
+      "preserved": "harness/visitweave-keycloak-splitssh2-20261214/postprocess/verify_capture.py",
+      "sha256": "bea9ba97332f5df1196f3452cb03ab6f391bf95c0be2bd14765404f4fce331b4",
+      "bytes": 9474
+    },
+    {
+      "original": "/home/baichuan/jaseci/reproduction/visitweave-keycloak-splitssh2-20261214/postprocess/run.py",
+      "preserved": "harness/visitweave-keycloak-splitssh2-20261214/postprocess/run.py",
+      "sha256": "a824cbd502a1429218686c75abd71ca7a7b958e4458a41f61d37c64a9b61e809",
+      "bytes": 3877
+    },
+    {
+      "original": "/home/baichuan/jaseci/reproduction/visitweave-keycloak-splitssh2-20261214/postprocess/extract.py",
+      "preserved": "harness/visitweave-keycloak-splitssh2-20261214/postprocess/extract.py",
+      "sha256": "c6c4c2c60a26006230d0daed88fd099b86962446e878153323841d5afbf6592c",
+      "bytes": 5534
+    },
+    {
+      "original": "/home/baichuan/jaseci/reproduction/visitweave-keycloak-splitssh2-20261214/postprocess/check_stopped_owners.py",
+      "preserved": "harness/visitweave-keycloak-splitssh2-20261214/postprocess/check_stopped_owners.py",
+      "sha256": "c913a98627f1fa1007acfc136a9a925816bf672dc42de819c9a4679da838eab6",
+      "bytes": 1771
+    },
+    {
+      "original": "/home/baichuan/jaseci/reproduction/visitweave-keycloak-splitssh2-20261214/postprocess/analyze.py",
+      "preserved": "harness/visitweave-keycloak-splitssh2-20261214/postprocess/analyze.py",
+      "sha256": "61f5807846ddab3f3de075f7a65b8a64e7644207cab95754715cb48b83903bda",
+      "bytes": 12806
+    },
+    {
+      "original": "/home/baichuan/jaseci/reproduction/visitweave-keycloak-splitssh2-20261214/js/monitor.js",
+      "preserved": "harness/visitweave-keycloak-splitssh2-20261214/js/monitor.js",
+      "sha256": "e819091aa5fcc8a6d1064d7a998abc4cffe6495420948142fca11bb2d4889f42",
+      "bytes": 1116
+    },
+    {
+      "original": "/home/baichuan/jaseci/reproduction/visitweave-keycloak-splitssh2-20261214/js/admin.js",
+      "preserved": "harness/visitweave-keycloak-splitssh2-20261214/js/admin.js",
+      "sha256": "bf906e420f06f12efa913613bd89f9842826baf8df84ca0165ddb47305ead586",
+      "bytes": 643
+    },
+    {
+      "original": "/home/baichuan/jaseci/reproduction/visitweave-keycloak-splitssh2-20261214/js/server.js",
+      "preserved": "harness/visitweave-keycloak-splitssh2-20261214/js/server.js",
+      "sha256": "a3ab65d2c07ad398ea2867cbaefd39f2affccccefa8827cec8c07e9515d3e7fe",
+      "bytes": 4129
+    },
+    {
+      "original": "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-direct-20261214/direct-network-diagnostic.json",
+      "preserved": "evidence/visitweave-keycloak-direct-20261214/direct-network-diagnostic.json",
+      "sha256": "3da541e6550d0ea521de3a8ae61cb26535e55d2efd476a1cd98baca7ce80bde1",
+      "bytes": 1725
+    },
+    {
+      "original": "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-direct-20261214/diagnostic-results.csv",
+      "preserved": "evidence/visitweave-keycloak-direct-20261214/diagnostic-results.csv",
+      "sha256": "660bae0cc6972817d0d8d9ac68946389f2e7467c9233fe0c4c7d7866aa209f7a",
+      "bytes": 7567
+    },
+    {
+      "original": "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-direct-20261214/network-preflight.json",
+      "preserved": "evidence/visitweave-keycloak-direct-20261214/network-preflight.json",
+      "sha256": "edd23ba47fc8b07a2ce8a420e35bfa70f84f1b198eae66218c12aebf489c48ec",
+      "bytes": 140
+    },
+    {
+      "original": "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-direct-20261214/diagnostic-comparison.pdf",
+      "preserved": "evidence/visitweave-keycloak-direct-20261214/diagnostic-comparison.pdf",
+      "sha256": "c54280ebbe6e7ccb99fa2bd8cfe73fe04cddf95641a58a5eb71e2423a21a456b",
+      "bytes": 20563
+    },
+    {
+      "original": "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-direct-20261214/REPORT-zh.md",
+      "preserved": "evidence/visitweave-keycloak-direct-20261214/REPORT-zh.md",
+      "sha256": "22655d0ade96b636004f40b8c151b940fc069eaf063171316a78eb9785c9ddcf",
+      "bytes": 5770
+    },
+    {
+      "original": "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-direct-20261214/native-v1.log",
+      "preserved": "evidence/visitweave-keycloak-direct-20261214/native-v1.log",
+      "sha256": "53ca8f2e5b87311af9efc1b0fe66e739f55190c1bfb215a8595e3b2787318c1a",
+      "bytes": 507
+    },
+    {
+      "original": "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-direct-20261214/blocked-manifest.json",
+      "preserved": "evidence/visitweave-keycloak-direct-20261214/blocked-manifest.json",
+      "sha256": "342cf06a6111712758083f977c526b8daaf73e5e4d2ec4d919107d91dd9e0ecf",
+      "bytes": 1439
+    },
+    {
+      "original": "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-direct-20261214/diagnostic-comparison.png",
+      "preserved": "evidence/visitweave-keycloak-direct-20261214/diagnostic-comparison.png",
+      "sha256": "3867b01a9e809b13e77298e40a218e92d9a67415597fbca180d86552bdd2ad34",
+      "bytes": 81802
+    },
+    {
+      "original": "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-direct-20261214/firewall-readonly.json",
+      "preserved": "evidence/visitweave-keycloak-direct-20261214/firewall-readonly.json",
+      "sha256": "41f19a295e350c140ea81129a3143de504203898cdf5dba84e7b541d7c6ab225",
+      "bytes": 132
+    },
+    {
+      "original": "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-direct-20261214/finalize-v2.log",
+      "preserved": "evidence/visitweave-keycloak-direct-20261214/finalize-v2.log",
+      "sha256": "31b2edc4c04350b3f28ab88febd0353247c91be46333cba55dbe9d0a52848641",
+      "bytes": 3953
+    },
+    {
+      "original": "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-direct-20261214/network-after-firewall-v1.json",
+      "preserved": "evidence/visitweave-keycloak-direct-20261214/network-after-firewall-v1.json",
+      "sha256": "a296dd5a873e6f02d5f2079740d947c4b51c666561111b5e706da4ed22d1b4cf",
+      "bytes": 920
+    },
+    {
+      "original": "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-direct-20261214/runtime-plan.json",
+      "preserved": "evidence/visitweave-keycloak-direct-20261214/runtime-plan.json",
+      "sha256": "3272a4b84a4fe5b74a5cf53d07a6e2a0e18b4a467f55053592f4eace01d9be68",
+      "bytes": 15853
+    },
+    {
+      "original": "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-direct-20261214/BLOCKED-zh.md",
+      "preserved": "evidence/visitweave-keycloak-direct-20261214/BLOCKED-zh.md",
+      "sha256": "b496bb9507141ce3787b225c21792c0cfe51972c8759b356844c48052f842fbe",
+      "bytes": 1316
+    },
+    {
+      "original": "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-direct-20261214/final-status-v2.json",
+      "preserved": "evidence/visitweave-keycloak-direct-20261214/final-status-v2.json",
+      "sha256": "b820e9f29b010afd470590815ba19e22a94fa4f8e2368e8af68031561cad5c70",
+      "bytes": 370
+    },
+    {
+      "original": "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-direct-20261214/final-manifest-v2.json",
+      "preserved": "evidence/visitweave-keycloak-direct-20261214/final-manifest-v2.json",
+      "sha256": "4dc6a293c9e63b1f38f485bab63627372df7d46ae571902af80fee6bfffbcb6e",
+      "bytes": 3053
+    },
+    {
+      "original": "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-direct-20261214/diagnostic-results.json",
+      "preserved": "evidence/visitweave-keycloak-direct-20261214/diagnostic-results.json",
+      "sha256": "901fabb85db421968278b2978b6928ff63313fb192434037a8704ecf213e8c75",
+      "bytes": 25168
+    },
+    {
+      "original": "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-direct-20261214/native-v2.log",
+      "preserved": "evidence/visitweave-keycloak-direct-20261214/native-v2.log",
+      "sha256": "7011b4ca6cf11d0a363a2a19125a2890e663618fb09f7a7799c4e485b40664f0",
+      "bytes": 229
+    },
+    {
+      "original": "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-direct-20261214/analysis-v2/manifest.json",
+      "preserved": "evidence/visitweave-keycloak-direct-20261214/analysis-v2/manifest.json",
+      "sha256": "b40a16438497db3b91bb69c378ff3b7bd059474f73a1bbfa81f9489c8192217c",
+      "bytes": 11659
+    },
+    {
+      "original": "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-direct-20261214/analysis-v2/phase-analysis.json",
+      "preserved": "evidence/visitweave-keycloak-direct-20261214/analysis-v2/phase-analysis.json",
+      "sha256": "f5c91bc6eded003b4c7b9d028cce35dff966508f419f450074c1132cf53c2beb",
+      "bytes": 195793
+    },
+    {
+      "original": "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-direct-20261214/analysis-v2/direct-peer-proof.json",
+      "preserved": "evidence/visitweave-keycloak-direct-20261214/analysis-v2/direct-peer-proof.json",
+      "sha256": "50030597c40b380ec0fff34a36906b9db03ed5852fc69b08e4b87d1133e15879",
+      "bytes": 3155
+    },
+    {
+      "original": "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-direct-20261214/plan-v2/plan.json",
+      "preserved": "plans/visitweave-keycloak-direct-20261214/plan-v2/plan.json",
+      "sha256": "a4a04e7628f79f2d51000a59e339d631cf437dbc7b0c1abb508b4d51271a642d",
+      "bytes": 2666
+    },
+    {
+      "original": "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-direct-20261214/plan-v2/source-manifest.json",
+      "preserved": "plans/visitweave-keycloak-direct-20261214/plan-v2/source-manifest.json",
+      "sha256": "362419ecd2569fd24f68228ef9af3e62f532e4a6660f60a53dcaf1a84c34cd1c",
+      "bytes": 1224201
+    },
+    {
+      "original": "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-direct-20261214/plan-v2/native/suite-index.json",
+      "preserved": "plans/visitweave-keycloak-direct-20261214/plan-v2/suite-index.json",
+      "sha256": "93f452510893a8864f3dcb064b16e5bf4b99b72f62382bf4b82920d2a4cd81eb",
+      "bytes": 4123
+    },
+    {
+      "original": "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-direct-20261214/plan-v2/native/keycloak_attribute_inheritance/lifecycle-5bf649fb.json",
+      "preserved": "plans/visitweave-keycloak-direct-20261214/plan-v2/lifecycle/keycloak_attribute_inheritance/lifecycle-5bf649fb.json",
+      "sha256": "626dd0bf41be7e612ac0593345465c22e7cc9d21f2019cdfeab9a032ccb5888f",
+      "bytes": 537
+    },
+    {
+      "original": "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-direct-20261214/plan-v2/native/keycloak_attribute_inheritance/lifecycle-c16e7dec.json",
+      "preserved": "plans/visitweave-keycloak-direct-20261214/plan-v2/lifecycle/keycloak_attribute_inheritance/lifecycle-c16e7dec.json",
+      "sha256": "6ae8a9c9b2839c08b96c92f6417f5484228935b2acbfa29a7bb41530021d689a",
+      "bytes": 817
+    },
+    {
+      "original": "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-direct-20261214/plan-v2/native/keycloak_attribute_inheritance/lifecycle-5a360993.json",
+      "preserved": "plans/visitweave-keycloak-direct-20261214/plan-v2/lifecycle/keycloak_attribute_inheritance/lifecycle-5a360993.json",
+      "sha256": "db5902aa8f7b295d931a07c53135708259004e53211f8fe2398d86e43b515092",
+      "bytes": 817
+    },
+    {
+      "original": "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-direct-20261214/plan-v1/plan.json",
+      "preserved": "plans/visitweave-keycloak-direct-20261214/plan-v1/plan.json",
+      "sha256": "b5d01a67bf6cc85837aeda829b2b824c8709d92ad0ffe4cca14f79ff92b09f9f",
+      "bytes": 2666
+    },
+    {
+      "original": "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-direct-20261214/plan-v1/source-manifest.json",
+      "preserved": "plans/visitweave-keycloak-direct-20261214/plan-v1/source-manifest.json",
+      "sha256": "b2518e7be498e00f3fbd607e9da192af19b8b6b71506033ba171f2d25d9a7683",
+      "bytes": 1224201
+    },
+    {
+      "original": "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-direct-20261214/plan-v1/native/suite-index.json",
+      "preserved": "plans/visitweave-keycloak-direct-20261214/plan-v1/suite-index.json",
+      "sha256": "4eacc56c08edf21de470ea0bec107f8314f9852efe64c455cd7bffcff52e1934",
+      "bytes": 2167
+    },
+    {
+      "original": "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-direct-20261214/plan-v1/native/keycloak_attribute_inheritance/lifecycle-2bf65a18.json",
+      "preserved": "plans/visitweave-keycloak-direct-20261214/plan-v1/lifecycle/keycloak_attribute_inheritance/lifecycle-2bf65a18.json",
+      "sha256": "acc52833fbb278ac3f525841a705051f8b91fd2d422f0c62bac515b1291a1892",
+      "bytes": 479
+    },
+    {
+      "original": "/home/baichuan/jaseci/reproduction/visitweave-keycloak-direct-20261214/remote_owned.py",
+      "preserved": "harness/visitweave-keycloak-direct-20261214/remote_owned.py",
+      "sha256": "1f93d7afde87c854238db72e32c345c92faabeeef4d3a2a51d5910c707d61397",
+      "bytes": 3566
+    },
+    {
+      "original": "/home/baichuan/jaseci/reproduction/visitweave-keycloak-direct-20261214/archive_agent.py",
+      "preserved": "harness/visitweave-keycloak-direct-20261214/archive_agent.py",
+      "sha256": "8e3a9d0880d097f6ec6d61352507468ec7b780c1f5c745161eec0b2c2de2c7e8",
+      "bytes": 4802
+    },
+    {
+      "original": "/home/baichuan/jaseci/reproduction/visitweave-keycloak-direct-20261214/run_suite.py",
+      "preserved": "harness/visitweave-keycloak-direct-20261214/run_suite.py",
+      "sha256": "c267c75fc977164d5e56fffe2ce156fc0be462acaeae62d720f79cc25a6a416e",
+      "bytes": 5027
+    },
+    {
+      "original": "/home/baichuan/jaseci/reproduction/visitweave-keycloak-direct-20261214/remote_agent.py",
+      "preserved": "harness/visitweave-keycloak-direct-20261214/remote_agent.py",
+      "sha256": "a20ed196bd2141948902bbaeee3a958c830e395065304efc5b83617145702d60",
+      "bytes": 7927
+    },
+    {
+      "original": "/home/baichuan/jaseci/reproduction/visitweave-keycloak-direct-20261214/experiment.py",
+      "preserved": "harness/visitweave-keycloak-direct-20261214/experiment.py",
+      "sha256": "4af00a817c0a61bd50ee4989a1d0ce5cbcc3b0e49e6ff5b7e12153fec9b31771",
+      "bytes": 16578
+    },
+    {
+      "original": "/home/baichuan/jaseci/reproduction/visitweave-keycloak-direct-20261214/prepare_plan.py",
+      "preserved": "harness/visitweave-keycloak-direct-20261214/prepare_plan.py",
+      "sha256": "3feeddd27755ffd84651dcce650b28eed2870b5f22f87cce89bd3c0154e2d049",
+      "bytes": 8730
+    },
+    {
+      "original": "/home/baichuan/jaseci/reproduction/visitweave-keycloak-direct-20261214/cases.json",
+      "preserved": "harness/visitweave-keycloak-direct-20261214/cases.json",
+      "sha256": "84ef0f0ae4414b6209ebf48c6e71c7d27ba3e4b9362d5ba18239df9bc3fde1a7",
+      "bytes": 308
+    },
+    {
+      "original": "/home/baichuan/jaseci/reproduction/visitweave-keycloak-direct-20261214/jac_side.py",
+      "preserved": "harness/visitweave-keycloak-direct-20261214/jac_side.py",
+      "sha256": "5aff617b3324278d89e5ddc224ffc2601a903beaac233fd12db6226ef8352121",
+      "bytes": 20385
+    },
+    {
+      "original": "/home/baichuan/jaseci/reproduction/visitweave-keycloak-direct-20261214/PROTOCOL-zh.md",
+      "preserved": "harness/visitweave-keycloak-direct-20261214/PROTOCOL-zh.md",
+      "sha256": "86bef5d2c81db7783ecc1fc11cdaedd874f06f7228e39fda07ab4421579a25a7",
+      "bytes": 475
+    },
+    {
+      "original": "/home/baichuan/jaseci/reproduction/visitweave-keycloak-direct-20261214/latency_probe.py",
+      "preserved": "harness/visitweave-keycloak-direct-20261214/latency_probe.py",
+      "sha256": "96bcde394b0303faae4ed53bf55be5856edc520dc9bcad2c7f2fd890aff1cf56",
+      "bytes": 4852
+    },
+    {
+      "original": "/home/baichuan/jaseci/reproduction/visitweave-keycloak-direct-20261214/archive_cell.py",
+      "preserved": "harness/visitweave-keycloak-direct-20261214/archive_cell.py",
+      "sha256": "7a0600109f08e7646e6eed250a4f061e0d477e38e1485688ae54037470e54e2c",
+      "bytes": 9647
+    },
+    {
+      "original": "/home/baichuan/jaseci/reproduction/visitweave-keycloak-direct-20261214/postprocess/README.md",
+      "preserved": "harness/visitweave-keycloak-direct-20261214/postprocess/README.md",
+      "sha256": "ddf1ca3bccfa731f640fb4c2d345c6c8e375bfe632f7bdad235a41686124c4e1",
+      "bytes": 4498
+    },
+    {
+      "original": "/home/baichuan/jaseci/reproduction/visitweave-keycloak-direct-20261214/postprocess/extract_remote.py",
+      "preserved": "harness/visitweave-keycloak-direct-20261214/postprocess/extract_remote.py",
+      "sha256": "6e57781db95e2776189f95bcbb84cdf5ee4155422e2df872de4bbb80427ddbf9",
+      "bytes": 2992
+    },
+    {
+      "original": "/home/baichuan/jaseci/reproduction/visitweave-keycloak-direct-20261214/postprocess/verify_capture.py",
+      "preserved": "harness/visitweave-keycloak-direct-20261214/postprocess/verify_capture.py",
+      "sha256": "3d174ef4b273cbcdfb89a6c77683ef80f4848493c07dbac47026197e28e7b9b4",
+      "bytes": 9471
+    },
+    {
+      "original": "/home/baichuan/jaseci/reproduction/visitweave-keycloak-direct-20261214/postprocess/run.py",
+      "preserved": "harness/visitweave-keycloak-direct-20261214/postprocess/run.py",
+      "sha256": "a824cbd502a1429218686c75abd71ca7a7b958e4458a41f61d37c64a9b61e809",
+      "bytes": 3877
+    },
+    {
+      "original": "/home/baichuan/jaseci/reproduction/visitweave-keycloak-direct-20261214/postprocess/extract.py",
+      "preserved": "harness/visitweave-keycloak-direct-20261214/postprocess/extract.py",
+      "sha256": "c6c4c2c60a26006230d0daed88fd099b86962446e878153323841d5afbf6592c",
+      "bytes": 5534
+    },
+    {
+      "original": "/home/baichuan/jaseci/reproduction/visitweave-keycloak-direct-20261214/postprocess/check_stopped_owners.py",
+      "preserved": "harness/visitweave-keycloak-direct-20261214/postprocess/check_stopped_owners.py",
+      "sha256": "f322f630d0b5a36cb0d9f1b71934ca389ee06692aac53700d2581d89df79c116",
+      "bytes": 1765
+    },
+    {
+      "original": "/home/baichuan/jaseci/reproduction/visitweave-keycloak-direct-20261214/postprocess/analyze.py",
+      "preserved": "harness/visitweave-keycloak-direct-20261214/postprocess/analyze.py",
+      "sha256": "61f5807846ddab3f3de075f7a65b8a64e7644207cab95754715cb48b83903bda",
+      "bytes": 12806
+    },
+    {
+      "original": "/home/baichuan/jaseci/reproduction/visitweave-keycloak-direct-20261214/js/monitor.js",
+      "preserved": "harness/visitweave-keycloak-direct-20261214/js/monitor.js",
+      "sha256": "e819091aa5fcc8a6d1064d7a998abc4cffe6495420948142fca11bb2d4889f42",
+      "bytes": 1116
+    },
+    {
+      "original": "/home/baichuan/jaseci/reproduction/visitweave-keycloak-direct-20261214/js/admin.js",
+      "preserved": "harness/visitweave-keycloak-direct-20261214/js/admin.js",
+      "sha256": "bf906e420f06f12efa913613bd89f9842826baf8df84ca0165ddb47305ead586",
+      "bytes": 643
+    },
+    {
+      "original": "/home/baichuan/jaseci/reproduction/visitweave-keycloak-direct-20261214/js/server.js",
+      "preserved": "harness/visitweave-keycloak-direct-20261214/js/server.js",
+      "sha256": "a3ab65d2c07ad398ea2867cbaefd39f2affccccefa8827cec8c07e9515d3e7fe",
+      "bytes": 4129
+    },
+    {
+      "original": "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-direct-adaptive-20261214/diagnostic-results.csv",
+      "preserved": "evidence/visitweave-keycloak-direct-adaptive-20261214/diagnostic-results.csv",
+      "sha256": "15a9e72a5b5adbfa1895f630742accdbf20145647d87ef003d194a8d0aeacfa8",
+      "bytes": 2986
+    },
+    {
+      "original": "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-direct-adaptive-20261214/direct-three-modes.png",
+      "preserved": "evidence/visitweave-keycloak-direct-adaptive-20261214/direct-three-modes.png",
+      "sha256": "cf060977c3ffea56794750e2c68d0d419b9cdf691e5193ba9050d5ec45ef9d78",
+      "bytes": 44425
+    },
+    {
+      "original": "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-direct-adaptive-20261214/REPORT-zh.md",
+      "preserved": "evidence/visitweave-keycloak-direct-adaptive-20261214/REPORT-zh.md",
+      "sha256": "a98ab353ade6240d5ae13ca98ff88074f4d357bc2ec3700110899c8c66da1887",
+      "bytes": 5142
+    },
+    {
+      "original": "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-direct-adaptive-20261214/native-v1.log",
+      "preserved": "evidence/visitweave-keycloak-direct-adaptive-20261214/native-v1.log",
+      "sha256": "06c30f7176e9601c6285899ef28303b52080eccd1554b0ee3e84d6c535530836",
+      "bytes": 599
+    },
+    {
+      "original": "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-direct-adaptive-20261214/final-manifest.json",
+      "preserved": "evidence/visitweave-keycloak-direct-adaptive-20261214/final-manifest.json",
+      "sha256": "509f58220334657f709db5f487f11228bd4af040585f7db5ac74ed4e928b031f",
+      "bytes": 3418
+    },
+    {
+      "original": "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-direct-adaptive-20261214/analysis.log",
+      "preserved": "evidence/visitweave-keycloak-direct-adaptive-20261214/analysis.log",
+      "sha256": "5b8cd27f701f71824e91b873aa6bac0827a8db3010866d402fe67ca33b7d4b71",
+      "bytes": 2677
+    },
+    {
+      "original": "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-direct-adaptive-20261214/direct-peer-proof.json",
+      "preserved": "evidence/visitweave-keycloak-direct-adaptive-20261214/direct-peer-proof.json",
+      "sha256": "d7cb2e2b17350b52e3e114048d8752b4f85078ea78901842e39b704cd9faaaf0",
+      "bytes": 1512
+    },
+    {
+      "original": "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-direct-adaptive-20261214/attempt-v1-failure.json",
+      "preserved": "evidence/visitweave-keycloak-direct-adaptive-20261214/attempt-v1-failure.json",
+      "sha256": "f1b7d7dffcbce9ade93ed48afb52dd946572037d8aa3b8b7e4c96a4b1ff25f87",
+      "bytes": 579
+    },
+    {
+      "original": "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-direct-adaptive-20261214/diagnostic-results.json",
+      "preserved": "evidence/visitweave-keycloak-direct-adaptive-20261214/diagnostic-results.json",
+      "sha256": "86f093bbd301644e52fa190237ff09ef84d82dbbd189d9159915ad147f093056",
+      "bytes": 9587
+    },
+    {
+      "original": "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-direct-adaptive-20261214/native-v2.log",
+      "preserved": "evidence/visitweave-keycloak-direct-adaptive-20261214/native-v2.log",
+      "sha256": "7011b4ca6cf11d0a363a2a19125a2890e663618fb09f7a7799c4e485b40664f0",
+      "bytes": 229
+    },
+    {
+      "original": "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-direct-adaptive-20261214/direct-three-modes.pdf",
+      "preserved": "evidence/visitweave-keycloak-direct-adaptive-20261214/direct-three-modes.pdf",
+      "sha256": "b13acc1a94182ed84dbd064aa9319bb9e1ca371e40a4784f5f839f38c8dbae77",
+      "bytes": 15178
+    },
+    {
+      "original": "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-direct-adaptive-20261214/analysis-v1/manifest.json",
+      "preserved": "evidence/visitweave-keycloak-direct-adaptive-20261214/analysis-v1/manifest.json",
+      "sha256": "e41233ba446da5a1c82521fce0fea1b7f9e3b65f2007bdd581a80cce11f59d89",
+      "bytes": 6556
+    },
+    {
+      "original": "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-direct-adaptive-20261214/analysis-v1/phase-analysis.json",
+      "preserved": "evidence/visitweave-keycloak-direct-adaptive-20261214/analysis-v1/phase-analysis.json",
+      "sha256": "66a23eb0f73f9c4e762638b7168d61b40c0a9bd7a701605eff175a9fc835bc4a",
+      "bytes": 105951
+    },
+    {
+      "original": "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-direct-adaptive-20261214/plan-v2/plan.json",
+      "preserved": "plans/visitweave-keycloak-direct-adaptive-20261214/plan-v2/plan.json",
+      "sha256": "404058ff676ad2cb164df687f7c847be82d54a720c81718a6917e4b9ba49bd11",
+      "bytes": 2691
+    },
+    {
+      "original": "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-direct-adaptive-20261214/plan-v2/source-manifest.json",
+      "preserved": "plans/visitweave-keycloak-direct-adaptive-20261214/plan-v2/source-manifest.json",
+      "sha256": "71c9cd817581ce6458fca81887882fadbe35545ed57b93d6f812db40a5fdc124",
+      "bytes": 1227378
+    },
+    {
+      "original": "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-direct-adaptive-20261214/plan-v2/native/suite-index.json",
+      "preserved": "plans/visitweave-keycloak-direct-adaptive-20261214/plan-v2/suite-index.json",
+      "sha256": "92a6df74b14d758aefcaa70b4e0541ab99453c7584d6fcbb6aa05dc282a936b4",
+      "bytes": 4258
+    },
+    {
+      "original": "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-direct-adaptive-20261214/plan-v2/native/keycloak_attribute_inheritance/lifecycle-8dd1558a.json",
+      "preserved": "plans/visitweave-keycloak-direct-adaptive-20261214/plan-v2/lifecycle/keycloak_attribute_inheritance/lifecycle-8dd1558a.json",
+      "sha256": "caaeacf1655bb2e30bbc252771f7164c4090b8221f5675a843e06374de69e1e4",
+      "bytes": 537
+    },
+    {
+      "original": "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-direct-adaptive-20261214/plan-v2/native/keycloak_attribute_inheritance/lifecycle-2049a42f.json",
+      "preserved": "plans/visitweave-keycloak-direct-adaptive-20261214/plan-v2/lifecycle/keycloak_attribute_inheritance/lifecycle-2049a42f.json",
+      "sha256": "5c931130a228f8ab54cb5213c1d6e2ce6e888d85c21026c610d9ab1b33bef207",
+      "bytes": 649
+    },
+    {
+      "original": "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-direct-adaptive-20261214/plan-v2/native/keycloak_attribute_inheritance/lifecycle-e0419544.json",
+      "preserved": "plans/visitweave-keycloak-direct-adaptive-20261214/plan-v2/lifecycle/keycloak_attribute_inheritance/lifecycle-e0419544.json",
+      "sha256": "7e5cdbdb49f220e48a82e3e006614666a5e4e6a4d4807edf6157c938f44e04a2",
+      "bytes": 649
+    },
+    {
+      "original": "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-direct-adaptive-20261214/plan-v1/plan.json",
+      "preserved": "plans/visitweave-keycloak-direct-adaptive-20261214/plan-v1/plan.json",
+      "sha256": "998d609de02c48048f5a2b9668db107f91625f4067d38be596df5221530ddaa7",
+      "bytes": 2691
+    },
+    {
+      "original": "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-direct-adaptive-20261214/plan-v1/source-manifest.json",
+      "preserved": "plans/visitweave-keycloak-direct-adaptive-20261214/plan-v1/source-manifest.json",
+      "sha256": "676e1aa79d54fc9de1185792c1eeed3069cd07a4b8f79bd1d5652559da9556d5",
+      "bytes": 1227378
+    },
+    {
+      "original": "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-direct-adaptive-20261214/plan-v1/native/suite-index.json",
+      "preserved": "plans/visitweave-keycloak-direct-adaptive-20261214/plan-v1/suite-index.json",
+      "sha256": "2f6590aca9af923505720f350d6b1eefc82fedb1c738e14ee4496f1f266a4d6e",
+      "bytes": 3150
+    },
+    {
+      "original": "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-direct-adaptive-20261214/plan-v1/native/keycloak_attribute_inheritance/lifecycle-02eb2d5f.json",
+      "preserved": "plans/visitweave-keycloak-direct-adaptive-20261214/plan-v1/lifecycle/keycloak_attribute_inheritance/lifecycle-02eb2d5f.json",
+      "sha256": "16a5b50adacaf818a035ff20bafd584c54e8d72fd3808b53dae3627ec962c98d",
+      "bytes": 649
+    },
+    {
+      "original": "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-direct-adaptive-20261214/plan-v1/native/keycloak_attribute_inheritance/lifecycle-086d7e82.json",
+      "preserved": "plans/visitweave-keycloak-direct-adaptive-20261214/plan-v1/lifecycle/keycloak_attribute_inheritance/lifecycle-086d7e82.json",
+      "sha256": "5f6dda225677c9b9707d7dfd6c11523db4f9d88f11adcb217d2a18d252db2e52",
+      "bytes": 537
+    },
+    {
+      "original": "/home/baichuan/jaseci/reproduction/visitweave-keycloak-direct-adaptive-20261214/remote_owned.py",
+      "preserved": "harness/visitweave-keycloak-direct-adaptive-20261214/remote_owned.py",
+      "sha256": "3f23d99385700229573ecb87e8c5559252fc236e7339dd3551fbb5e7453f5023",
+      "bytes": 3593
+    },
+    {
+      "original": "/home/baichuan/jaseci/reproduction/visitweave-keycloak-direct-adaptive-20261214/archive_agent.py",
+      "preserved": "harness/visitweave-keycloak-direct-adaptive-20261214/archive_agent.py",
+      "sha256": "a0494d18b8b3c4f12d1f6978092dc82f45f00d587739997ce834879503c28a1d",
+      "bytes": 4811
+    },
+    {
+      "original": "/home/baichuan/jaseci/reproduction/visitweave-keycloak-direct-adaptive-20261214/run_suite.py",
+      "preserved": "harness/visitweave-keycloak-direct-adaptive-20261214/run_suite.py",
+      "sha256": "c267c75fc977164d5e56fffe2ce156fc0be462acaeae62d720f79cc25a6a416e",
+      "bytes": 5027
+    },
+    {
+      "original": "/home/baichuan/jaseci/reproduction/visitweave-keycloak-direct-adaptive-20261214/remote_agent.py",
+      "preserved": "harness/visitweave-keycloak-direct-adaptive-20261214/remote_agent.py",
+      "sha256": "f7a87a755712c95b93d2619b915420bcaecc77bfce9c640dd23ffe1805ec8ec7",
+      "bytes": 7954
+    },
+    {
+      "original": "/home/baichuan/jaseci/reproduction/visitweave-keycloak-direct-adaptive-20261214/experiment.py",
+      "preserved": "harness/visitweave-keycloak-direct-adaptive-20261214/experiment.py",
+      "sha256": "dee8932bed95aa59235851f42e21af9a73367b0ea8b1d39f0141a50de4aae8fa",
+      "bytes": 16624
+    },
+    {
+      "original": "/home/baichuan/jaseci/reproduction/visitweave-keycloak-direct-adaptive-20261214/prepare_plan.py",
+      "preserved": "harness/visitweave-keycloak-direct-adaptive-20261214/prepare_plan.py",
+      "sha256": "d302c03dc66a3aea6bbc0f775d7e46fd2dfb66a4463157612962161aa6091d0d",
+      "bytes": 8723
+    },
+    {
+      "original": "/home/baichuan/jaseci/reproduction/visitweave-keycloak-direct-adaptive-20261214/cases.json",
+      "preserved": "harness/visitweave-keycloak-direct-adaptive-20261214/cases.json",
+      "sha256": "84ef0f0ae4414b6209ebf48c6e71c7d27ba3e4b9362d5ba18239df9bc3fde1a7",
+      "bytes": 308
+    },
+    {
+      "original": "/home/baichuan/jaseci/reproduction/visitweave-keycloak-direct-adaptive-20261214/jac_side.py",
+      "preserved": "harness/visitweave-keycloak-direct-adaptive-20261214/jac_side.py",
+      "sha256": "5aff617b3324278d89e5ddc224ffc2601a903beaac233fd12db6226ef8352121",
+      "bytes": 20385
+    },
+    {
+      "original": "/home/baichuan/jaseci/reproduction/visitweave-keycloak-direct-adaptive-20261214/PROTOCOL-zh.md",
+      "preserved": "harness/visitweave-keycloak-direct-adaptive-20261214/PROTOCOL-zh.md",
+      "sha256": "86bef5d2c81db7783ecc1fc11cdaedd874f06f7228e39fda07ab4421579a25a7",
+      "bytes": 475
+    },
+    {
+      "original": "/home/baichuan/jaseci/reproduction/visitweave-keycloak-direct-adaptive-20261214/latency_probe.py",
+      "preserved": "harness/visitweave-keycloak-direct-adaptive-20261214/latency_probe.py",
+      "sha256": "96bcde394b0303faae4ed53bf55be5856edc520dc9bcad2c7f2fd890aff1cf56",
+      "bytes": 4852
+    },
+    {
+      "original": "/home/baichuan/jaseci/reproduction/visitweave-keycloak-direct-adaptive-20261214/ADAPTIVE-SUPPLEMENT.md",
+      "preserved": "harness/visitweave-keycloak-direct-adaptive-20261214/ADAPTIVE-SUPPLEMENT.md",
+      "sha256": "3706c4295d3c1ae09af520ac2299eecc6d2cc6771d8413fe1613c4dc902d21da",
+      "bytes": 347
+    },
+    {
+      "original": "/home/baichuan/jaseci/reproduction/visitweave-keycloak-direct-adaptive-20261214/archive_cell.py",
+      "preserved": "harness/visitweave-keycloak-direct-adaptive-20261214/archive_cell.py",
+      "sha256": "1a480b1b901afdf6e8aa862ded50396c6a0e072c917dac6c1c56256ea452fe0a",
+      "bytes": 9656
+    },
+    {
+      "original": "/home/baichuan/jaseci/reproduction/visitweave-keycloak-direct-adaptive-20261214/postprocess/README.md",
+      "preserved": "harness/visitweave-keycloak-direct-adaptive-20261214/postprocess/README.md",
+      "sha256": "ddf1ca3bccfa731f640fb4c2d345c6c8e375bfe632f7bdad235a41686124c4e1",
+      "bytes": 4498
+    },
+    {
+      "original": "/home/baichuan/jaseci/reproduction/visitweave-keycloak-direct-adaptive-20261214/postprocess/extract_remote.py",
+      "preserved": "harness/visitweave-keycloak-direct-adaptive-20261214/postprocess/extract_remote.py",
+      "sha256": "5a8eaa351fe421a9bcb933cf2b1898753ff60f9016cfd7e5e0ecf340bed1ae96",
+      "bytes": 3001
+    },
+    {
+      "original": "/home/baichuan/jaseci/reproduction/visitweave-keycloak-direct-adaptive-20261214/postprocess/verify_capture.py",
+      "preserved": "harness/visitweave-keycloak-direct-adaptive-20261214/postprocess/verify_capture.py",
+      "sha256": "845631b111937b098db40d1ac7a29970c743208033ebc3e41b6378ac5efa05f7",
+      "bytes": 9480
+    },
+    {
+      "original": "/home/baichuan/jaseci/reproduction/visitweave-keycloak-direct-adaptive-20261214/postprocess/run.py",
+      "preserved": "harness/visitweave-keycloak-direct-adaptive-20261214/postprocess/run.py",
+      "sha256": "a824cbd502a1429218686c75abd71ca7a7b958e4458a41f61d37c64a9b61e809",
+      "bytes": 3877
+    },
+    {
+      "original": "/home/baichuan/jaseci/reproduction/visitweave-keycloak-direct-adaptive-20261214/postprocess/extract.py",
+      "preserved": "harness/visitweave-keycloak-direct-adaptive-20261214/postprocess/extract.py",
+      "sha256": "c6c4c2c60a26006230d0daed88fd099b86962446e878153323841d5afbf6592c",
+      "bytes": 5534
+    },
+    {
+      "original": "/home/baichuan/jaseci/reproduction/visitweave-keycloak-direct-adaptive-20261214/postprocess/check_stopped_owners.py",
+      "preserved": "harness/visitweave-keycloak-direct-adaptive-20261214/postprocess/check_stopped_owners.py",
+      "sha256": "9894e5b168ced890fb63f6c665881c989d901491c229f789d45ed869f4864f6b",
+      "bytes": 1783
+    },
+    {
+      "original": "/home/baichuan/jaseci/reproduction/visitweave-keycloak-direct-adaptive-20261214/postprocess/analyze.py",
+      "preserved": "harness/visitweave-keycloak-direct-adaptive-20261214/postprocess/analyze.py",
+      "sha256": "61f5807846ddab3f3de075f7a65b8a64e7644207cab95754715cb48b83903bda",
+      "bytes": 12806
+    },
+    {
+      "original": "/home/baichuan/jaseci/reproduction/visitweave-keycloak-direct-adaptive-20261214/js/monitor.js",
+      "preserved": "harness/visitweave-keycloak-direct-adaptive-20261214/js/monitor.js",
+      "sha256": "e819091aa5fcc8a6d1064d7a998abc4cffe6495420948142fca11bb2d4889f42",
+      "bytes": 1116
+    },
+    {
+      "original": "/home/baichuan/jaseci/reproduction/visitweave-keycloak-direct-adaptive-20261214/js/admin.js",
+      "preserved": "harness/visitweave-keycloak-direct-adaptive-20261214/js/admin.js",
+      "sha256": "bf906e420f06f12efa913613bd89f9842826baf8df84ca0165ddb47305ead586",
+      "bytes": 643
+    },
+    {
+      "original": "/home/baichuan/jaseci/reproduction/visitweave-keycloak-direct-adaptive-20261214/js/server.js",
+      "preserved": "harness/visitweave-keycloak-direct-adaptive-20261214/js/server.js",
+      "sha256": "a3ab65d2c07ad398ea2867cbaefd39f2affccccefa8827cec8c07e9515d3e7fe",
+      "bytes": 4129
+    },
+    {
+      "original": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/collect.log",
+      "preserved": "evidence/visitweave-deep-direct-20261214/collect.log",
+      "sha256": "e900e1d1955f6ca254cd9e073452722ff997312751cdf0129d2cfde26bdbaaf9",
+      "bytes": 588
+    },
+    {
+      "original": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/analyze.log",
+      "preserved": "evidence/visitweave-deep-direct-20261214/analyze.log",
+      "sha256": "32d5d55d57314d9ec251c5ff469e35feb4be8fa37a51657057bc4065d7b34a80",
+      "bytes": 3784
+    },
+    {
+      "original": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/interim-crosscheck.json",
+      "preserved": "evidence/visitweave-deep-direct-20261214/interim-crosscheck.json",
+      "sha256": "c5916c898870d14ceaeae068e6381c39caf1abe962e096218ec8b8604c5d1389",
+      "bytes": 1566
+    },
+    {
+      "original": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/phase-results.csv",
+      "preserved": "evidence/visitweave-deep-direct-20261214/phase-results.csv",
+      "sha256": "4b212b6c492ebd8bcc05d83fe7e3d85e78e003d953206e278939814b74b0cc26",
+      "bytes": 33917
+    },
+    {
+      "original": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/comparison.json",
+      "preserved": "evidence/visitweave-deep-direct-20261214/comparison.json",
+      "sha256": "bff3744064df1301d24e19f6df3d1c50d20a5da1ac4bc6e701b787cc7305cc47",
+      "bytes": 4657
+    },
+    {
+      "original": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/deep-direct-comparison.png",
+      "preserved": "evidence/visitweave-deep-direct-20261214/deep-direct-comparison.png",
+      "sha256": "f95975fef79304cf79c25eb80a63d2bbe43e3a602115794efc360ef14b13b4df",
+      "bytes": 80909
+    },
+    {
+      "original": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/comparison.csv",
+      "preserved": "evidence/visitweave-deep-direct-20261214/comparison.csv",
+      "sha256": "927d2caafeb4279d7d582c3b54a19c4c7615bc2299330c129ac775368310fc47",
+      "bytes": 2192
+    },
+    {
+      "original": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/REPORT-zh.md",
+      "preserved": "evidence/visitweave-deep-direct-20261214/REPORT-zh.md",
+      "sha256": "bb4a55783ee8e271a39b7ef1972e29e388b18f4437f0e57b5596dbdcea00bad1",
+      "bytes": 7253
+    },
+    {
+      "original": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/native-v1.log",
+      "preserved": "evidence/visitweave-deep-direct-20261214/native-v1.log",
+      "sha256": "bd4b08fb66f6c819a3a96f694776f842bbb9fa5ea798d49bd1a9a1d8a2df18d8",
+      "bytes": 1864
+    },
+    {
+      "original": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/phase-results.json",
+      "preserved": "evidence/visitweave-deep-direct-20261214/phase-results.json",
+      "sha256": "df8a15794552fc8f23b733603a5e11672beb5955c6aa96bfe2f68e0d543a547c",
+      "bytes": 92034
+    },
+    {
+      "original": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/final-manifest.json",
+      "preserved": "evidence/visitweave-deep-direct-20261214/final-manifest.json",
+      "sha256": "848f7351bebf02f3fcb89651dda4ac0bd19b08762ef043aabae0f5c6d06a5e23",
+      "bytes": 4608
+    },
+    {
+      "original": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/final-status.json",
+      "preserved": "evidence/visitweave-deep-direct-20261214/final-status.json",
+      "sha256": "c9e9ba75547f8959f861c59f050dad895db2be595cc6f09b60a3878f515a7c5c",
+      "bytes": 4291
+    },
+    {
+      "original": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/user-requested-completed-interim-v1.json",
+      "preserved": "evidence/visitweave-deep-direct-20261214/user-requested-completed-interim-v1.json",
+      "sha256": "173fa7274b22383bd23e98429d0f2afa7373460d0081eb09689e65ccf938ea80",
+      "bytes": 23801
+    },
+    {
+      "original": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/deep-direct-comparison.pdf",
+      "preserved": "evidence/visitweave-deep-direct-20261214/deep-direct-comparison.pdf",
+      "sha256": "2702e20ae50d522da6c1aa6b9f784cbdb604f895a4be6e96e3d1143c7ac5de93",
+      "bytes": 18095
+    },
+    {
+      "original": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/monitor-audit.json",
+      "preserved": "evidence/visitweave-deep-direct-20261214/monitor-audit.json",
+      "sha256": "2597a0961715fc92a32f04f842c962c82ba68feca43e9ae971163e1e74f6f538",
+      "bytes": 419
+    },
+    {
+      "original": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/user-requested-watershed-interim-v1.json",
+      "preserved": "evidence/visitweave-deep-direct-20261214/user-requested-watershed-interim-v1.json",
+      "sha256": "92954c50e82100acf8bbfcde91f7ef1bf15b71d8e243462783064364652ff256",
+      "bytes": 4790
+    },
+    {
+      "original": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/analysis-v1/manifest.json",
+      "preserved": "evidence/visitweave-deep-direct-20261214/analysis-v1/manifest.json",
+      "sha256": "b7a09d4eeb690289c15f7a03cbb4725b7d454daca262f0c336c5372cefb2bf85",
+      "bytes": 182007
+    },
+    {
+      "original": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/plan.json",
+      "preserved": "plans/visitweave-deep-direct-20261214/plan-v1/plan.json",
+      "sha256": "2a5c249a457670c5596bbd60a1d5949e7ddf64d6abac407e4c94c86fa7d7072e",
+      "bytes": 3520
+    },
+    {
+      "original": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/source-manifest.json",
+      "preserved": "plans/visitweave-deep-direct-20261214/plan-v1/source-manifest.json",
+      "sha256": "32d39950943dbc86a0699e73050a898dd4ada0cfca9ec263ae55835657a9f509",
+      "bytes": 1223504
+    },
+    {
+      "original": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/suite-index.json",
+      "preserved": "plans/visitweave-deep-direct-20261214/plan-v1/suite-index.json",
+      "sha256": "339f5f0844cfc8e8df513ea830d35f49af27b64c53a5d057a488e95fe174392e",
+      "bytes": 33981
+    },
+    {
+      "original": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/clinical_rounds/lifecycle-e85a446f.json",
+      "preserved": "plans/visitweave-deep-direct-20261214/plan-v1/lifecycle/clinical_rounds/lifecycle-e85a446f.json",
+      "sha256": "ea3d859dabf6864b572fea6375b753968be0503a282869b65d2f4d444fbeb86f",
+      "bytes": 985
+    },
+    {
+      "original": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/clinical_rounds/lifecycle-94a60b63.json",
+      "preserved": "plans/visitweave-deep-direct-20261214/plan-v1/lifecycle/clinical_rounds/lifecycle-94a60b63.json",
+      "sha256": "f73056c6754964a3feb45a106a8ef2d56060a125b235c6dffd8382a9eabcc97e",
+      "bytes": 537
+    },
+    {
+      "original": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/clinical_rounds/lifecycle-5c54e7cf.json",
+      "preserved": "plans/visitweave-deep-direct-20261214/plan-v1/lifecycle/clinical_rounds/lifecycle-5c54e7cf.json",
+      "sha256": "1cb4e971c543422c14edc26ef107cadf8a34025eca920e65d3116281808029c0",
+      "bytes": 985
+    },
+    {
+      "original": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/escalation_org/lifecycle-e43fa730.json",
+      "preserved": "plans/visitweave-deep-direct-20261214/plan-v1/lifecycle/escalation_org/lifecycle-e43fa730.json",
+      "sha256": "587400c8bea431c262e4cf6598dcc636c270fa1990fa2d6e431911dff2a06b50",
+      "bytes": 537
+    },
+    {
+      "original": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/escalation_org/lifecycle-f40d5018.json",
+      "preserved": "plans/visitweave-deep-direct-20261214/plan-v1/lifecycle/escalation_org/lifecycle-f40d5018.json",
+      "sha256": "d28dcaecbc68fde4c2112add5aa0f09acec7ee02005d2747171d0b2c3db00d69",
+      "bytes": 985
+    },
+    {
+      "original": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/escalation_org/lifecycle-4e8a186e.json",
+      "preserved": "plans/visitweave-deep-direct-20261214/plan-v1/lifecycle/escalation_org/lifecycle-4e8a186e.json",
+      "sha256": "f19f98cc3dc3a7ddb49c6f8e51a85dc3b30dae2a1d312b4c87f952e8bd3604a9",
+      "bytes": 985
+    },
+    {
+      "original": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/watershed_reaches/lifecycle-2881e55f.json",
+      "preserved": "plans/visitweave-deep-direct-20261214/plan-v1/lifecycle/watershed_reaches/lifecycle-2881e55f.json",
+      "sha256": "8189d3eebcd40652ed04082c5e0b800d3b5e37b5e501e224acaa3320dbd7087e",
+      "bytes": 537
+    },
+    {
+      "original": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/watershed_reaches/lifecycle-5d9cdcf0.json",
+      "preserved": "plans/visitweave-deep-direct-20261214/plan-v1/lifecycle/watershed_reaches/lifecycle-5d9cdcf0.json",
+      "sha256": "19dd9847cb3fe2d87580869688a2844f2995119e15aaa83cbba5b9626b441116",
+      "bytes": 985
+    },
+    {
+      "original": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/watershed_reaches/lifecycle-8262cfd3.json",
+      "preserved": "plans/visitweave-deep-direct-20261214/plan-v1/lifecycle/watershed_reaches/lifecycle-8262cfd3.json",
+      "sha256": "7869a4cbc4735dbe76654a03d4d1a6a95f9a27f4cd3ea96780687c720802a052",
+      "bytes": 985
+    },
+    {
+      "original": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/assembly_bom/lifecycle-2ad19898.json",
+      "preserved": "plans/visitweave-deep-direct-20261214/plan-v1/lifecycle/assembly_bom/lifecycle-2ad19898.json",
+      "sha256": "d39c8c981f299c847c94bee19b3d2d72c52b3afcec24eba868309da04f41baa9",
+      "bytes": 985
+    },
+    {
+      "original": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/assembly_bom/lifecycle-cdf7be8b.json",
+      "preserved": "plans/visitweave-deep-direct-20261214/plan-v1/lifecycle/assembly_bom/lifecycle-cdf7be8b.json",
+      "sha256": "a5d5aa294d3e1700b9203696ed5e496b8a5f1176199a43162d558cd4de43ddb3",
+      "bytes": 985
+    },
+    {
+      "original": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/assembly_bom/lifecycle-aa47c068.json",
+      "preserved": "plans/visitweave-deep-direct-20261214/plan-v1/lifecycle/assembly_bom/lifecycle-aa47c068.json",
+      "sha256": "0c97bf594ddac117b770a91a4b922a181ed9090be3796837f093413ea6a97e0b",
+      "bytes": 537
+    },
+    {
+      "original": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/incident_causality/lifecycle-41788e22.json",
+      "preserved": "plans/visitweave-deep-direct-20261214/plan-v1/lifecycle/incident_causality/lifecycle-41788e22.json",
+      "sha256": "4dd3249e5d2dab9c0eb862353267efb5378911a7ef6c5ed6eda9c6cf8f9624db",
+      "bytes": 985
+    },
+    {
+      "original": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/incident_causality/lifecycle-c6711039.json",
+      "preserved": "plans/visitweave-deep-direct-20261214/plan-v1/lifecycle/incident_causality/lifecycle-c6711039.json",
+      "sha256": "dc442ebded33361e36f8f1095d940dafd5a5bae4095f36ef7542bbd38ee78bdd",
+      "bytes": 537
+    },
+    {
+      "original": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/incident_causality/lifecycle-0e3f0c26.json",
+      "preserved": "plans/visitweave-deep-direct-20261214/plan-v1/lifecycle/incident_causality/lifecycle-0e3f0c26.json",
+      "sha256": "09f182bcfc2b72395e0fa8fe09740905b6867ba0244efe9e9b2b872e0ae54d11",
+      "bytes": 985
+    },
+    {
+      "original": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/supply_provenance/lifecycle-c39ad372.json",
+      "preserved": "plans/visitweave-deep-direct-20261214/plan-v1/lifecycle/supply_provenance/lifecycle-c39ad372.json",
+      "sha256": "6d72802f2554d94c488440cf760ad8da936219334dacb8ca170e68caf8763ac6",
+      "bytes": 985
+    },
+    {
+      "original": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/supply_provenance/lifecycle-938bb2e0.json",
+      "preserved": "plans/visitweave-deep-direct-20261214/plan-v1/lifecycle/supply_provenance/lifecycle-938bb2e0.json",
+      "sha256": "e9ec1ed185ef408e7578740a0a0ac612aa4dcfc8a18b779144ce40b090fdffb1",
+      "bytes": 985
+    },
+    {
+      "original": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/supply_provenance/lifecycle-a68118dd.json",
+      "preserved": "plans/visitweave-deep-direct-20261214/plan-v1/lifecycle/supply_provenance/lifecycle-a68118dd.json",
+      "sha256": "b71b25cf0f6ba98741a0525ad212b9a6df7993f4c578123b80c1a63e5b2daacb",
+      "bytes": 537
+    },
+    {
+      "original": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/curriculum_modules/lifecycle-f23d2654.json",
+      "preserved": "plans/visitweave-deep-direct-20261214/plan-v1/lifecycle/curriculum_modules/lifecycle-f23d2654.json",
+      "sha256": "b9d7c4d98df801dc6b7114f63a05b24aab81c774699cca933b5916da987550ba",
+      "bytes": 985
+    },
+    {
+      "original": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/curriculum_modules/lifecycle-bf606fe8.json",
+      "preserved": "plans/visitweave-deep-direct-20261214/plan-v1/lifecycle/curriculum_modules/lifecycle-bf606fe8.json",
+      "sha256": "a9632e9bb9f75014d89b27e52612321c8b7a90c641c6a346b42618a0eddf3adc",
+      "bytes": 985
+    },
+    {
+      "original": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/curriculum_modules/lifecycle-b8201fca.json",
+      "preserved": "plans/visitweave-deep-direct-20261214/plan-v1/lifecycle/curriculum_modules/lifecycle-b8201fca.json",
+      "sha256": "f24254c3eac05e214ed3684133f5a65b0db4a2ec00fcb2225a4d405325714c6e",
+      "bytes": 537
+    },
+    {
+      "original": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/legal_evidence/lifecycle-fd0b368e.json",
+      "preserved": "plans/visitweave-deep-direct-20261214/plan-v1/lifecycle/legal_evidence/lifecycle-fd0b368e.json",
+      "sha256": "dc039243605869bfc0b698da5561c810b44577004f16252e5012ed14c3ab0d32",
+      "bytes": 537
+    },
+    {
+      "original": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/legal_evidence/lifecycle-8bf82ae3.json",
+      "preserved": "plans/visitweave-deep-direct-20261214/plan-v1/lifecycle/legal_evidence/lifecycle-8bf82ae3.json",
+      "sha256": "59dc6bcb8ea9a80c334d658f9dc3ed7903edef5700f78c3195ef30630965c65b",
+      "bytes": 985
+    },
+    {
+      "original": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/legal_evidence/lifecycle-eb929a2e.json",
+      "preserved": "plans/visitweave-deep-direct-20261214/plan-v1/lifecycle/legal_evidence/lifecycle-eb929a2e.json",
+      "sha256": "1ae1ca9f5744ce79a29bcab19fdd15c38db438f5f059a8d4039615e467ad1f99",
+      "bytes": 985
+    },
+    {
+      "original": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/energy_distribution/lifecycle-060678d5.json",
+      "preserved": "plans/visitweave-deep-direct-20261214/plan-v1/lifecycle/energy_distribution/lifecycle-060678d5.json",
+      "sha256": "e8704081377d7a11ea5f2c0ba8a5a358b983c6ec116f60543258d3cbc53d756d",
+      "bytes": 985
+    },
+    {
+      "original": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/energy_distribution/lifecycle-8b80556d.json",
+      "preserved": "plans/visitweave-deep-direct-20261214/plan-v1/lifecycle/energy_distribution/lifecycle-8b80556d.json",
+      "sha256": "650953bf08803a513ecf55ec047e71087d254a5d71e61793c9eff0ef04a418e2",
+      "bytes": 537
+    },
+    {
+      "original": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/energy_distribution/lifecycle-2d181deb.json",
+      "preserved": "plans/visitweave-deep-direct-20261214/plan-v1/lifecycle/energy_distribution/lifecycle-2d181deb.json",
+      "sha256": "7d92e5851cadc16cb6551926c89bdd3848e82e1bb2a80619edc30f07e20d329c",
+      "bytes": 985
+    },
+    {
+      "original": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/network_faults/lifecycle-a1c131cd.json",
+      "preserved": "plans/visitweave-deep-direct-20261214/plan-v1/lifecycle/network_faults/lifecycle-a1c131cd.json",
+      "sha256": "012408d3d24bf9344b0bb79095630838c9c9841c0f78e71d1af2dacfe691efe0",
+      "bytes": 537
+    },
+    {
+      "original": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/network_faults/lifecycle-7ea65db4.json",
+      "preserved": "plans/visitweave-deep-direct-20261214/plan-v1/lifecycle/network_faults/lifecycle-7ea65db4.json",
+      "sha256": "ca34c4b1230ba2a745e879e90276015ba266ef92175297fb2b22e722bcf2ba90",
+      "bytes": 985
+    },
+    {
+      "original": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/network_faults/lifecycle-f2c373f9.json",
+      "preserved": "plans/visitweave-deep-direct-20261214/plan-v1/lifecycle/network_faults/lifecycle-f2c373f9.json",
+      "sha256": "f799d5b3bc70b828e195203415a275ace0fba57f9a8aa791a7504d070a3ce629",
+      "bytes": 985
+    },
+    {
+      "original": "/home/baichuan/jaseci/reproduction/visitweave-deep-direct-20261214/remote_owned.py",
+      "preserved": "harness/visitweave-deep-direct-20261214/remote_owned.py",
+      "sha256": "ed4afd2566622d6ea6783d9fedc2d8b542574eae08afd112b07632cb9534b97c",
+      "bytes": 3567
+    },
+    {
+      "original": "/home/baichuan/jaseci/reproduction/visitweave-deep-direct-20261214/archive_agent.py",
+      "preserved": "harness/visitweave-deep-direct-20261214/archive_agent.py",
+      "sha256": "1fca5d80544fa68d9f2e8e37507e3bf7d5084b86cd3a1f920b0c2eb47f44eedb",
+      "bytes": 4798
+    },
+    {
+      "original": "/home/baichuan/jaseci/reproduction/visitweave-deep-direct-20261214/run_suite.py",
+      "preserved": "harness/visitweave-deep-direct-20261214/run_suite.py",
+      "sha256": "c267c75fc977164d5e56fffe2ce156fc0be462acaeae62d720f79cc25a6a416e",
+      "bytes": 5027
+    },
+    {
+      "original": "/home/baichuan/jaseci/reproduction/visitweave-deep-direct-20261214/remote_agent.py",
+      "preserved": "harness/visitweave-deep-direct-20261214/remote_agent.py",
+      "sha256": "36f9cb6897ed27e54d7e4e09a28f10cd589ee0310e8452aa9d67451526c8c777",
+      "bytes": 7915
+    },
+    {
+      "original": "/home/baichuan/jaseci/reproduction/visitweave-deep-direct-20261214/experiment.py",
+      "preserved": "harness/visitweave-deep-direct-20261214/experiment.py",
+      "sha256": "0751702d0025a44127242017fbe3540306b7635afe2340d9f8e578d8cfbded46",
+      "bytes": 16738
+    },
+    {
+      "original": "/home/baichuan/jaseci/reproduction/visitweave-deep-direct-20261214/prepare_plan.py",
+      "preserved": "harness/visitweave-deep-direct-20261214/prepare_plan.py",
+      "sha256": "7148560f063274a39bce0fd5e37c1043f2a19f3d97043cd4aaaca53294b122ce",
+      "bytes": 8746
+    },
+    {
+      "original": "/home/baichuan/jaseci/reproduction/visitweave-deep-direct-20261214/cases.json",
+      "preserved": "harness/visitweave-deep-direct-20261214/cases.json",
+      "sha256": "4036565543af47362bd45409fe6fe6ff5d2188e9359b927ac9c66eb39f32c8ee",
+      "bytes": 1069
+    },
+    {
+      "original": "/home/baichuan/jaseci/reproduction/visitweave-deep-direct-20261214/jac_side.py",
+      "preserved": "harness/visitweave-deep-direct-20261214/jac_side.py",
+      "sha256": "5aff617b3324278d89e5ddc224ffc2601a903beaac233fd12db6226ef8352121",
+      "bytes": 20385
+    },
+    {
+      "original": "/home/baichuan/jaseci/reproduction/visitweave-deep-direct-20261214/PROTOCOL-zh.md",
+      "preserved": "harness/visitweave-deep-direct-20261214/PROTOCOL-zh.md",
+      "sha256": "c98358d74bf40e6f2159e549bed1703e9562a55d5985e6282be7a0b6c146f79a",
+      "bytes": 1293
+    },
+    {
+      "original": "/home/baichuan/jaseci/reproduction/visitweave-deep-direct-20261214/latency_probe.py",
+      "preserved": "harness/visitweave-deep-direct-20261214/latency_probe.py",
+      "sha256": "96bcde394b0303faae4ed53bf55be5856edc520dc9bcad2c7f2fd890aff1cf56",
+      "bytes": 4852
+    },
+    {
+      "original": "/home/baichuan/jaseci/reproduction/visitweave-deep-direct-20261214/ADAPTIVE-SUPPLEMENT.md",
+      "preserved": "harness/visitweave-deep-direct-20261214/ADAPTIVE-SUPPLEMENT.md",
+      "sha256": "427e2379735943ad606bcbddf130680eebb2b52622fa1d2b828699d60be7590c",
+      "bytes": 92
+    },
+    {
+      "original": "/home/baichuan/jaseci/reproduction/visitweave-deep-direct-20261214/archive_cell.py",
+      "preserved": "harness/visitweave-deep-direct-20261214/archive_cell.py",
+      "sha256": "97565dc176829fc79e6eeea2f5386ac808b05fa217eea5f5736aad3b7e671bf4",
+      "bytes": 9643
+    },
+    {
+      "original": "/home/baichuan/jaseci/reproduction/visitweave-deep-direct-20261214/postprocess/README.md",
+      "preserved": "harness/visitweave-deep-direct-20261214/postprocess/README.md",
+      "sha256": "ddf1ca3bccfa731f640fb4c2d345c6c8e375bfe632f7bdad235a41686124c4e1",
+      "bytes": 4498
+    },
+    {
+      "original": "/home/baichuan/jaseci/reproduction/visitweave-deep-direct-20261214/postprocess/extract_remote.py",
+      "preserved": "harness/visitweave-deep-direct-20261214/postprocess/extract_remote.py",
+      "sha256": "a2613394dd74d9f479d9efd9a0e572435944088b73957ea0fd131f25a2e68c52",
+      "bytes": 2988
+    },
+    {
+      "original": "/home/baichuan/jaseci/reproduction/visitweave-deep-direct-20261214/postprocess/verify_capture.py",
+      "preserved": "harness/visitweave-deep-direct-20261214/postprocess/verify_capture.py",
+      "sha256": "2076e4b05febf42b98fe4ce0b20b095ed405500a08b43040076ae4b43831694f",
+      "bytes": 9467
+    },
+    {
+      "original": "/home/baichuan/jaseci/reproduction/visitweave-deep-direct-20261214/postprocess/run.py",
+      "preserved": "harness/visitweave-deep-direct-20261214/postprocess/run.py",
+      "sha256": "a824cbd502a1429218686c75abd71ca7a7b958e4458a41f61d37c64a9b61e809",
+      "bytes": 3877
+    },
+    {
+      "original": "/home/baichuan/jaseci/reproduction/visitweave-deep-direct-20261214/postprocess/extract.py",
+      "preserved": "harness/visitweave-deep-direct-20261214/postprocess/extract.py",
+      "sha256": "c6c4c2c60a26006230d0daed88fd099b86962446e878153323841d5afbf6592c",
+      "bytes": 5534
+    },
+    {
+      "original": "/home/baichuan/jaseci/reproduction/visitweave-deep-direct-20261214/postprocess/check_stopped_owners.py",
+      "preserved": "harness/visitweave-deep-direct-20261214/postprocess/check_stopped_owners.py",
+      "sha256": "c908f472836777763277aceca61727ee4989bff4dd20305d4383bc8768ed2fbf",
+      "bytes": 1757
+    },
+    {
+      "original": "/home/baichuan/jaseci/reproduction/visitweave-deep-direct-20261214/postprocess/analyze.py",
+      "preserved": "harness/visitweave-deep-direct-20261214/postprocess/analyze.py",
+      "sha256": "61f5807846ddab3f3de075f7a65b8a64e7644207cab95754715cb48b83903bda",
+      "bytes": 12806
+    },
+    {
+      "original": "/home/baichuan/jaseci/reproduction/visitweave-deep-direct-20261214/js/monitor.js",
+      "preserved": "harness/visitweave-deep-direct-20261214/js/monitor.js",
+      "sha256": "e819091aa5fcc8a6d1064d7a998abc4cffe6495420948142fca11bb2d4889f42",
+      "bytes": 1116
+    },
+    {
+      "original": "/home/baichuan/jaseci/reproduction/visitweave-deep-direct-20261214/js/admin.js",
+      "preserved": "harness/visitweave-deep-direct-20261214/js/admin.js",
+      "sha256": "bf906e420f06f12efa913613bd89f9842826baf8df84ca0165ddb47305ead586",
+      "bytes": 643
+    },
+    {
+      "original": "/home/baichuan/jaseci/reproduction/visitweave-deep-direct-20261214/js/server.js",
+      "preserved": "harness/visitweave-deep-direct-20261214/js/server.js",
+      "sha256": "a3ab65d2c07ad398ea2867cbaefd39f2affccccefa8827cec8c07e9515d3e7fe",
+      "bytes": 4129
+    },
+    {
+      "original": "/home/baichuan/jaseci/reproduction/visitweave-keycloak-latency-analysis-20261214/verify_routes.py",
+      "preserved": "analysis/visitweave-keycloak-latency-analysis-20261214/verify_routes.py",
+      "sha256": "7bdabc2ed5558378f6c4f4bfeccabce5b2988a2bc36dbb1987bbf554aff111ab",
+      "bytes": 2603
+    },
+    {
+      "original": "/home/baichuan/jaseci/reproduction/visitweave-keycloak-latency-analysis-20261214/analyze_v1.py",
+      "preserved": "analysis/visitweave-keycloak-latency-analysis-20261214/analyze_v1.py",
+      "sha256": "81cdfab23eba3a5e58badfcf76635202dddba7af70ec7faa00af4b82fc7c80a4",
+      "bytes": 2694
+    },
+    {
+      "original": "/home/baichuan/jaseci/reproduction/visitweave-keycloak-latency-analysis-20261214/analyze_splitssh.py",
+      "preserved": "analysis/visitweave-keycloak-latency-analysis-20261214/analyze_splitssh.py",
+      "sha256": "665b08e425de928d3f1d2a2a2ec5f0c19f3fc5f5735abab964240362dc6f4a23",
+      "bytes": 215
+    },
+    {
+      "original": "/home/baichuan/jaseci/reproduction/visitweave-keycloak-latency-analysis-20261214/collect_direct_v2.py",
+      "preserved": "analysis/visitweave-keycloak-latency-analysis-20261214/collect_direct_v2.py",
+      "sha256": "d1cce284bcf0ce1daa5a3220e6524f0aa16392c005a46f2899c299f96c8ea59a",
+      "bytes": 490
+    },
+    {
+      "original": "/home/baichuan/jaseci/reproduction/visitweave-keycloak-latency-analysis-20261214/collect.py",
+      "preserved": "analysis/visitweave-keycloak-latency-analysis-20261214/collect.py",
+      "sha256": "92338fadbb6805f6b086d8e2fc060e7ea430fa62a05c927618a977c1f110c98c",
+      "bytes": 3023
+    },
+    {
+      "original": "/home/baichuan/jaseci/reproduction/visitweave-keycloak-latency-analysis-20261214/collect_quickack.py",
+      "preserved": "analysis/visitweave-keycloak-latency-analysis-20261214/collect_quickack.py",
+      "sha256": "a6dc25fe3d01462fb9dd972a5b5cd9dc3119bf9e2323dcbe9a63aad00cada15a",
+      "bytes": 347
+    },
+    {
+      "original": "/home/baichuan/jaseci/reproduction/visitweave-keycloak-latency-analysis-20261214/collect_splitssh.py",
+      "preserved": "analysis/visitweave-keycloak-latency-analysis-20261214/collect_splitssh.py",
+      "sha256": "6b0f0eb1fed6b1de9bc99f8742e32fe9b90009bc0046f4c70e840de5d9e30414",
+      "bytes": 290
+    },
+    {
+      "original": "/home/baichuan/jaseci/reproduction/visitweave-keycloak-latency-analysis-20261214/analyze_direct_v2.py",
+      "preserved": "analysis/visitweave-keycloak-latency-analysis-20261214/analyze_direct_v2.py",
+      "sha256": "81cb22cb91ee02644253110ba08bc2d2ff441f9834c46664603c613a5ee131d2",
+      "bytes": 252
+    },
+    {
+      "original": "/home/baichuan/jaseci/reproduction/visitweave-keycloak-latency-analysis-20261214/analyze_adaptive.py",
+      "preserved": "analysis/visitweave-keycloak-latency-analysis-20261214/analyze_adaptive.py",
+      "sha256": "cb08838cb1d9cded2be3668a7dfed35b07d550523be47ea92361eb1ab2814e0c",
+      "bytes": 2735
+    },
+    {
+      "original": "/home/baichuan/jaseci/reproduction/visitweave-keycloak-latency-analysis-20261214/analyze_quickack.py",
+      "preserved": "analysis/visitweave-keycloak-latency-analysis-20261214/analyze_quickack.py",
+      "sha256": "7fa408b4dfc27e807b4d72da64cb4b55062d80c93ecff6990314ab22001ad660",
+      "bytes": 215
+    },
+    {
+      "original": "/home/baichuan/jaseci/reproduction/visitweave-keycloak-latency-analysis-20261214/collect_direct.py",
+      "preserved": "analysis/visitweave-keycloak-latency-analysis-20261214/collect_direct.py",
+      "sha256": "290dbfdcbcb68f49d34e3542dfca35cf8bf28cee67f5c89e507adf868e8e2cd6",
+      "bytes": 380
+    },
+    {
+      "original": "/home/baichuan/jaseci/reproduction/visitweave-keycloak-latency-analysis-20261214/analyze_splitssh2.py",
+      "preserved": "analysis/visitweave-keycloak-latency-analysis-20261214/analyze_splitssh2.py",
+      "sha256": "0310b6ef294ba98d6e3e7e7f8732c52a3f4e5609b121e8891032dbdc46c39c9c",
+      "bytes": 216
+    },
+    {
+      "original": "/home/baichuan/jaseci/reproduction/visitweave-keycloak-latency-analysis-20261214/finalize_adaptive.py",
+      "preserved": "analysis/visitweave-keycloak-latency-analysis-20261214/finalize_adaptive.py",
+      "sha256": "112c05b943850bf8e0812750edd8c07a58c75ac3db7fe348965fd9d5eee71c39",
+      "bytes": 3351
+    },
+    {
+      "original": "/home/baichuan/jaseci/reproduction/visitweave-keycloak-latency-analysis-20261214/finalize.py",
+      "preserved": "analysis/visitweave-keycloak-latency-analysis-20261214/finalize.py",
+      "sha256": "dd195b5d33fad26f21ad2df1ce04057693e4c85d6a372d33e878c3ce81c64c13",
+      "bytes": 3831
+    },
+    {
+      "original": "/home/baichuan/jaseci/reproduction/visitweave-keycloak-latency-analysis-20261214/collect_splitssh2.py",
+      "preserved": "analysis/visitweave-keycloak-latency-analysis-20261214/collect_splitssh2.py",
+      "sha256": "fd5507b99f36eb6585039bd878688d31d4f97d2b03921c2db7016e443744f4ca",
+      "bytes": 216
+    },
+    {
+      "original": "/home/baichuan/jaseci/reproduction/visitweave-keycloak-latency-analysis-20261214/analyze_direct.py",
+      "preserved": "analysis/visitweave-keycloak-latency-analysis-20261214/analyze_direct.py",
+      "sha256": "0ee4417f4d836795fc305ccbdc4548db0c1e050793494ef2ede90e40a137b6f1",
+      "bytes": 213
+    },
+    {
+      "original": "/home/baichuan/jaseci/reproduction/visitweave-keycloak-latency-analysis-20261214/verify_routes_v1.py",
+      "preserved": "analysis/visitweave-keycloak-latency-analysis-20261214/verify_routes_v1.py",
+      "sha256": "e5a2831dd948889b45845e0dc2c9f536187f682415f7c6f37f6aa159d5cfc8e1",
+      "bytes": 1815
+    },
+    {
+      "original": "/home/baichuan/jaseci/reproduction/visitweave-keycloak-latency-analysis-20261214/analyze.py",
+      "preserved": "analysis/visitweave-keycloak-latency-analysis-20261214/analyze.py",
+      "sha256": "9b6fcce505824407e5e427e65e5cc3c0019a6ee003685e8d5eee70742b248326",
+      "bytes": 2727
+    },
+    {
+      "original": "/home/baichuan/jaseci/reproduction/visitweave-keycloak-latency-analysis-20261214/collect_adaptive.py",
+      "preserved": "analysis/visitweave-keycloak-latency-analysis-20261214/collect_adaptive.py",
+      "sha256": "6bfdbb9c7373214987b4a45ab8ae3464f3a77b0e795e500c566bb22ba4155fc2",
+      "bytes": 3026
+    },
+    {
+      "original": "/home/baichuan/jaseci/reproduction/visitweave-keycloak-latency-analysis-20261214/finalize_direct.py",
+      "preserved": "analysis/visitweave-keycloak-latency-analysis-20261214/finalize_direct.py",
+      "sha256": "a46bf2a7457dec49758dbca1bd0f71621e3442a0f93a8152fb917790c57fbeea",
+      "bytes": 3960
+    },
+    {
+      "original": "/home/baichuan/jaseci/reproduction/visitweave-deep-direct-analysis-20261214/collect.py",
+      "preserved": "analysis/visitweave-deep-direct-analysis-20261214/collect.py",
+      "sha256": "2823e6a000f2b27a725f668e720668e624a61356cb8e982a448370a414ecea91",
+      "bytes": 4268
+    },
+    {
+      "original": "/home/baichuan/jaseci/reproduction/visitweave-deep-direct-analysis-20261214/read_watershed_interim.py",
+      "preserved": "analysis/visitweave-deep-direct-analysis-20261214/read_watershed_interim.py",
+      "sha256": "aa134fcd8424ef92248f4917b4919bc585b41a45574420a41246523039df7853",
+      "bytes": 2203
+    },
+    {
+      "original": "/home/baichuan/jaseci/reproduction/visitweave-deep-direct-analysis-20261214/read_completed_interim.py",
+      "preserved": "analysis/visitweave-deep-direct-analysis-20261214/read_completed_interim.py",
+      "sha256": "3f54e1fb0b3213f87e55ddb230444d7865cd01e1f9fb35d0be83fa8f7551953d",
+      "bytes": 2961
+    },
+    {
+      "original": "/home/baichuan/jaseci/reproduction/visitweave-deep-direct-analysis-20261214/finalize.py",
+      "preserved": "analysis/visitweave-deep-direct-analysis-20261214/finalize.py",
+      "sha256": "7974218933ac104054e1a80785714a6a3716e91ab5220be66c8941d4adab9d4b",
+      "bytes": 10866
+    },
+    {
+      "original": "/home/baichuan/jaseci/reproduction/visitweave-deep-direct-analysis-20261214/analyze.py",
+      "preserved": "analysis/visitweave-deep-direct-analysis-20261214/analyze.py",
+      "sha256": "be5f2d0adc52a07d31ebfae82e8bc4dc7c2b0c9eafe28a30647ba6e38dd543f5",
+      "bytes": 3808
+    },
+    {
+      "original": "/home/baichuan/jaseci/project-notes/ttg-complete-experiment-20261207.md",
+      "preserved": "experiment-definition.md",
+      "sha256": "52c2bd4f771574b8f3fb56f9b2c259f78e19b943aa6f5502bd3ae2b71c9b2c50",
+      "bytes": 21881
+    }
+  ],
+  "bytes": 12659168
+}

@@ -1,0 +1,21 @@
+{
+  "passed": true,
+  "tests": [
+    [
+      true,
+      "background_prefetch",
+      true
+    ],
+    [
+      true,
+      "foreground",
+      false
+    ],
+    [
+      false,
+      "background_prefetch",
+      false
+    ]
+  ],
+  "actual_route_proof_required": "Every observed generation2 background batch connection must be redirected; no foreground call may use redirected connection."
+}

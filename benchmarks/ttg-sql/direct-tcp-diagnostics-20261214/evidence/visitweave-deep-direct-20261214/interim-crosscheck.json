@@ -1,0 +1,92 @@
+[
+  {
+    "app": "watershed_reaches",
+    "arm": "jac-off",
+    "delta_ms": 0.0
+  },
+  {
+    "app": "watershed_reaches",
+    "arm": "jac-base-wait",
+    "delta_ms": 0.0
+  },
+  {
+    "app": "watershed_reaches",
+    "arm": "jac-adaptive-wait",
+    "delta_ms": 0.0
+  },
+  {
+    "app": "assembly_bom",
+    "arm": "jac-base-wait",
+    "delta_ms": 0.0
+  },
+  {
+    "app": "assembly_bom",
+    "arm": "jac-adaptive-wait",
+    "delta_ms": 0.0
+  },
+  {
+    "app": "assembly_bom",
+    "arm": "jac-off",
+    "delta_ms": 0.0
+  },
+  {
+    "app": "escalation_org",
+    "arm": "jac-adaptive-wait",
+    "delta_ms": 0.0
+  },
+  {
+    "app": "escalation_org",
+    "arm": "jac-off",
+    "delta_ms": 0.0
+  },
+  {
+    "app": "escalation_org",
+    "arm": "jac-base-wait",
+    "delta_ms": 0.0
+  },
+  {
+    "app": "curriculum_modules",
+    "arm": "jac-off",
+    "delta_ms": 0.0
+  },
+  {
+    "app": "curriculum_modules",
+    "arm": "jac-base-wait",
+    "delta_ms": 0.0
+  },
+  {
+    "app": "curriculum_modules",
+    "arm": "jac-adaptive-wait",
+    "delta_ms": 0.0
+  },
+  {
+    "app": "clinical_rounds",
+    "arm": "jac-base-wait",
+    "delta_ms": 0.0
+  },
+  {
+    "app": "clinical_rounds",
+    "arm": "jac-adaptive-wait",
+    "delta_ms": 0.0
+  },
+  {
+    "app": "clinical_rounds",
+    "arm": "jac-off",
+    "delta_ms": 0.0
+  },
+  {
+    "app": "supply_provenance",
+    "arm": "jac-adaptive-wait",
+    "delta_ms": 0.0
+  },
+  {
+    "app": "supply_provenance",
+    "arm": "jac-off",
+    "delta_ms": 0.0
+  },
+  {
+    "app": "supply_provenance",
+    "arm": "jac-base-wait",
+    "delta_ms": 0.0
+  }
+]

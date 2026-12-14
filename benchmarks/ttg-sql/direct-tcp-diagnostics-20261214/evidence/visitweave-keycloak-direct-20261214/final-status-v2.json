@@ -1,0 +1,15 @@
+{
+  "passed": true,
+  "time": 1797226799.2782068,
+  "status": {
+    "passed": true,
+    "action": "status",
+    "owner": "b4a3fb6a-83aa-46cb-aa6b-83c1e0d3d3ca",
+    "root": "/home/baichuan/.local/share/visitweave-keycloak-direct-20261214-b4a3fb6a",
+    "port": 55436,
+    "pg_status": 3,
+    "pidfile_exists": false,
+    "pid": null,
+    "free_bytes": 13448695808
+  }
+}

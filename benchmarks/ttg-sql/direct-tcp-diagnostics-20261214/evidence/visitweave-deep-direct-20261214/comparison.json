@@ -1,0 +1,172 @@
+[
+  {
+    "app": "watershed_reaches",
+    "off_ms": 3908.1396590000004,
+    "base_ms": 1290.90865,
+    "adaptive_ms": 1221.55904,
+    "base_vs_off_percent": -66.96871753221039,
+    "adaptive_vs_off_percent": -68.74320913310022,
+    "adaptive_vs_base_percent": -5.372154722179601,
+    "business_catalog": [
+      {
+        "walker": "FlowAudit",
+        "sqlblock_templates": 1,
+        "sqlregion_templates": 0
+      }
+    ],
+    "all_entry_one_block": true
+  },
+  {
+    "app": "assembly_bom",
+    "off_ms": 1806.618821,
+    "base_ms": 642.1920279999999,
+    "adaptive_ms": 641.7785590000001,
+    "base_vs_off_percent": -64.45337441771288,
+    "adaptive_vs_off_percent": -64.47626076181567,
+    "adaptive_vs_base_percent": -0.06438401318801246,
+    "business_catalog": [
+      {
+        "walker": "MaterialRollup",
+        "sqlblock_templates": 1,
+        "sqlregion_templates": 0
+      }
+    ],
+    "all_entry_one_block": true
+  },
+  {
+    "app": "escalation_org",
+    "off_ms": 606.5292365,
+    "base_ms": 314.9028885,
+    "adaptive_ms": 311.83140449999996,
+    "base_vs_off_percent": -48.081169125966774,
+    "adaptive_vs_off_percent": -48.587572414573955,
+    "adaptive_vs_base_percent": -0.9753749845327508,
+    "business_catalog": [
+      {
+        "walker": "BudgetReview",
+        "sqlblock_templates": 1,
+        "sqlregion_templates": 0
+      }
+    ],
+    "all_entry_one_block": true
+  },
+  {
+    "app": "curriculum_modules",
+    "off_ms": 2838.693908,
+    "base_ms": 1475.769454,
+    "adaptive_ms": 1508.5900535,
+    "base_vs_off_percent": -48.012378163035116,
+    "adaptive_vs_off_percent": -46.85619153060162,
+    "adaptive_vs_base_percent": 2.2239652278370103,
+    "business_catalog": [
+      {
+        "walker": "LearningPath",
+        "sqlblock_templates": 1,
+        "sqlregion_templates": 0
+      }
+    ],
+    "all_entry_one_block": true
+  },
+  {
+    "app": "clinical_rounds",
+    "off_ms": 927.5337709999999,
+    "base_ms": 424.729538,
+    "adaptive_ms": 428.3081605,
+    "base_vs_off_percent": -54.208725193683534,
+    "adaptive_vs_off_percent": -53.82290393176422,
+    "adaptive_vs_base_percent": 0.8425650160455822,
+    "business_catalog": [
+      {
+        "walker": "CareCensus",
+        "sqlblock_templates": 1,
+        "sqlregion_templates": 0
+      }
+    ],
+    "all_entry_one_block": true
+  },
+  {
+    "app": "supply_provenance",
+    "off_ms": 2700.5669175,
+    "base_ms": 840.9445410000001,
+    "adaptive_ms": 823.5055015,
+    "base_vs_off_percent": -68.86044424411119,
+    "adaptive_vs_off_percent": -69.5061990071942,
+    "adaptive_vs_base_percent": -2.073744301766034,
+    "business_catalog": [
+      {
+        "walker": "RecallTrace",
+        "sqlblock_templates": 1,
+        "sqlregion_templates": 0
+      }
+    ],
+    "all_entry_one_block": true
+  },
+  {
+    "app": "network_faults",
+    "off_ms": 1255.8878395000002,
+    "base_ms": 434.01619600000004,
+    "adaptive_ms": 430.20482649999997,
+    "base_vs_off_percent": -65.44148431496936,
+    "adaptive_vs_off_percent": -65.74496440133737,
+    "adaptive_vs_base_percent": -0.8781629660659207,
+    "business_catalog": [
+      {
+        "walker": "FaultSurvey",
+        "sqlblock_templates": 1,
+        "sqlregion_templates": 0
+      }
+    ],
+    "all_entry_one_block": true
+  },
+  {
+    "app": "legal_evidence",
+    "off_ms": 1825.444325,
+    "base_ms": 601.9358875,
+    "adaptive_ms": 549.1186465000001,
+    "base_vs_off_percent": -67.02523986865498,
+    "adaptive_vs_off_percent": -69.91863082430629,
+    "adaptive_vs_base_percent": -8.774562556714137,
+    "business_catalog": [
+      {
+        "walker": "EvidenceReview",
+        "sqlblock_templates": 1,
+        "sqlregion_templates": 0
+      }
+    ],
+    "all_entry_one_block": true
+  },
+  {
+    "app": "energy_distribution",
+    "off_ms": 3249.840005,
+    "base_ms": 1296.8762609999999,
+    "adaptive_ms": 1311.6594695,
+    "base_vs_off_percent": -60.094150511880365,
+    "adaptive_vs_off_percent": -59.6392601641323,
+    "adaptive_vs_base_percent": 1.1399089446360033,
+    "business_catalog": [
+      {
+        "walker": "LoadBalance",
+        "sqlblock_templates": 1,
+        "sqlregion_templates": 0
+      }
+    ],
+    "all_entry_one_block": true
+  },
+  {
+    "app": "incident_causality",
+    "off_ms": 1137.924165,
+    "base_ms": 328.564342,
+    "adaptive_ms": 322.265247,
+    "base_vs_off_percent": -71.12598957769738,
+    "adaptive_vs_off_percent": -71.67954975277284,
+    "adaptive_vs_base_percent": -1.9171572184786934,
+    "business_catalog": [
+      {
+        "walker": "IncidentImpact",
+        "sqlblock_templates": 1,
+        "sqlregion_templates": 0
+      }
+    ],
+    "all_entry_one_block": true
+  }
+]

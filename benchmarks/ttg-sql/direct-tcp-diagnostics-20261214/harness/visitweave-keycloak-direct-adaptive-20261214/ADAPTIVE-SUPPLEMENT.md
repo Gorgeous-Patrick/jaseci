@@ -1,0 +1,1 @@
+Adaptive-only direct-TCP supplement. Same frozen runtime, fixture seed42, wait enabled, instrumentation and phase counts as direct Off/Base plan-v2. Fresh dedicated DB and two fresh application processes: pilot cold1/eval1, main cold1/warm1/eval2. Prior Off/Base are historical controls, not concurrent randomized controls. No production changes.

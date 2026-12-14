@@ -1,0 +1,108 @@
+{
+  "scope": "User-requested interim; only 3 closed main summaries, no active results/SQL reads; full capture remains unchanged",
+  "started": "2026-12-14T06:00:53.781440+00:00",
+  "finished": "2026-12-14T06:00:54.351169+00:00",
+  "refs": [
+    {
+      "arm": "jac-off",
+      "archive": {
+        "remote_path": "/home/baichuan/.local/share/visitweave-deep-direct-20261214-633a8456/archives/formal-cell-main-r0-jac-off-ce43d6bd389a4b438ff2f6f24f9bc49c.tar.gz",
+        "owner": "633a8456-a082-4bcd-93ad-f9621b6d67be",
+        "sha256": "e15f6eb8f4a51d26872f40d2e94f43e76bcd0e676a0780f22b9002601464c441",
+        "bytes": 3345477
+      },
+      "summary": {
+        "archive": {
+          "remote_path": "/home/baichuan/.local/share/visitweave-deep-direct-20261214-633a8456/archives/formal-cell-main-r0-jac-off-ce43d6bd389a4b438ff2f6f24f9bc49c.tar.gz",
+          "owner": "633a8456-a082-4bcd-93ad-f9621b6d67be",
+          "sha256": "e15f6eb8f4a51d26872f40d2e94f43e76bcd0e676a0780f22b9002601464c441",
+          "bytes": 3345477
+        },
+        "original_path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/watershed_reaches/main/formal-cell-main-r0-jac-off/summary.json",
+        "member": "summary.json",
+        "sha256": "f26f16cbead9403f08a15d1148cf302d6bba4ffa17e57405c819c10afe878bae",
+        "bytes": 27167
+      }
+    },
+    {
+      "arm": "jac-base-wait",
+      "archive": {
+        "remote_path": "/home/baichuan/.local/share/visitweave-deep-direct-20261214-633a8456/archives/formal-cell-main-r0-jac-base-wait-57be30907d374fbfbb0a802fdb35fd79.tar.gz",
+        "owner": "633a8456-a082-4bcd-93ad-f9621b6d67be",
+        "sha256": "e60175d9d219abbb49c4434b4a0d79a359c38604c2d6c5b27a4f2b06ebb5ff34",
+        "bytes": 2648261
+      },
+      "summary": {
+        "archive": {
+          "remote_path": "/home/baichuan/.local/share/visitweave-deep-direct-20261214-633a8456/archives/formal-cell-main-r0-jac-base-wait-57be30907d374fbfbb0a802fdb35fd79.tar.gz",
+          "owner": "633a8456-a082-4bcd-93ad-f9621b6d67be",
+          "sha256": "e60175d9d219abbb49c4434b4a0d79a359c38604c2d6c5b27a4f2b06ebb5ff34",
+          "bytes": 2648261
+        },
+        "original_path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/watershed_reaches/main/formal-cell-main-r0-jac-base-wait/summary.json",
+        "member": "summary.json",
+        "sha256": "1a8dd683fd1fba829fb25b06dbc1782f5eed74b94ed77ec0a8bbae9fb73d88a7",
+        "bytes": 46205
+      }
+    },
+    {
+      "arm": "jac-adaptive-wait",
+      "archive": {
+        "remote_path": "/home/baichuan/.local/share/visitweave-deep-direct-20261214-633a8456/archives/formal-cell-main-r0-jac-adaptive-wait-ad448eb0f1d54b28877e534a31a5fbc6.tar.gz",
+        "owner": "633a8456-a082-4bcd-93ad-f9621b6d67be",
+        "sha256": "7671848e66559bdd367c9ab7cf225a19a17cb97c9df8596c3e10e4574f6a5f76",
+        "bytes": 2651823
+      },
+      "summary": {
+        "archive": {
+          "remote_path": "/home/baichuan/.local/share/visitweave-deep-direct-20261214-633a8456/archives/formal-cell-main-r0-jac-adaptive-wait-ad448eb0f1d54b28877e534a31a5fbc6.tar.gz",
+          "owner": "633a8456-a082-4bcd-93ad-f9621b6d67be",
+          "sha256": "7671848e66559bdd367c9ab7cf225a19a17cb97c9df8596c3e10e4574f6a5f76",
+          "bytes": 2651823
+        },
+        "original_path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/watershed_reaches/main/formal-cell-main-r0-jac-adaptive-wait/summary.json",
+        "member": "summary.json",
+        "sha256": "4eec64bccb6f4bdb498eb2158dccd074974036cfd501f8749a55b761c8d0296b",
+        "bytes": 46225
+      }
+    }
+  ],
+  "rows": [
+    {
+      "arm": "jac-off",
+      "mean_http_ms": 3908.1396590000004,
+      "http_vector_ms": [
+        3922.435672,
+        3893.8436460000003
+      ],
+      "foreground_SQL": 3657.0,
+      "background_SQL": 0.0,
+      "summary_sha256": "f26f16cbead9403f08a15d1148cf302d6bba4ffa17e57405c819c10afe878bae",
+      "correctness_passed": true
+    },
+    {
+      "arm": "jac-base-wait",
+      "mean_http_ms": 1290.90865,
+      "http_vector_ms": [
+        1349.322396,
+        1232.4949040000001
+      ],
+      "foreground_SQL": 36.0,
+      "background_SQL": 27.0,
+      "summary_sha256": "1a8dd683fd1fba829fb25b06dbc1782f5eed74b94ed77ec0a8bbae9fb73d88a7",
+      "correctness_passed": true
+    },
+    {
+      "arm": "jac-adaptive-wait",
+      "mean_http_ms": 1221.55904,
+      "http_vector_ms": [
+        1216.611975,
+        1226.506105
+      ],
+      "foreground_SQL": 36.0,
+      "background_SQL": 27.0,
+      "summary_sha256": "4eec64bccb6f4bdb498eb2158dccd074974036cfd501f8749a55b761c8d0296b",
+      "correctness_passed": true
+    }
+  ]
+}

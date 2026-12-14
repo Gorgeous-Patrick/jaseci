@@ -1,0 +1,3934 @@
+{
+  "passed": true,
+  "plan": {
+    "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/plan.json",
+    "sha256": "2a5c249a457670c5596bbd60a1d5949e7ddf64d6abac407e4c94c86fa7d7072e"
+  },
+  "sources_verified": true,
+  "lifecycles": [
+    {
+      "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/watershed_reaches/lifecycle-2881e55f.json",
+      "sha256": "8189d3eebcd40652ed04082c5e0b800d3b5e37b5e501e224acaa3320dbd7087e"
+    },
+    {
+      "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/watershed_reaches/lifecycle-5d9cdcf0.json",
+      "sha256": "19dd9847cb3fe2d87580869688a2844f2995119e15aaa83cbba5b9626b441116"
+    },
+    {
+      "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/watershed_reaches/lifecycle-8262cfd3.json",
+      "sha256": "7869a4cbc4735dbe76654a03d4d1a6a95f9a27f4cd3ea96780687c720802a052"
+    },
+    {
+      "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/assembly_bom/lifecycle-2ad19898.json",
+      "sha256": "d39c8c981f299c847c94bee19b3d2d72c52b3afcec24eba868309da04f41baa9"
+    },
+    {
+      "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/assembly_bom/lifecycle-cdf7be8b.json",
+      "sha256": "a5d5aa294d3e1700b9203696ed5e496b8a5f1176199a43162d558cd4de43ddb3"
+    },
+    {
+      "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/assembly_bom/lifecycle-aa47c068.json",
+      "sha256": "0c97bf594ddac117b770a91a4b922a181ed9090be3796837f093413ea6a97e0b"
+    },
+    {
+      "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/escalation_org/lifecycle-e43fa730.json",
+      "sha256": "587400c8bea431c262e4cf6598dcc636c270fa1990fa2d6e431911dff2a06b50"
+    },
+    {
+      "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/escalation_org/lifecycle-f40d5018.json",
+      "sha256": "d28dcaecbc68fde4c2112add5aa0f09acec7ee02005d2747171d0b2c3db00d69"
+    },
+    {
+      "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/escalation_org/lifecycle-4e8a186e.json",
+      "sha256": "f19f98cc3dc3a7ddb49c6f8e51a85dc3b30dae2a1d312b4c87f952e8bd3604a9"
+    },
+    {
+      "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/curriculum_modules/lifecycle-f23d2654.json",
+      "sha256": "b9d7c4d98df801dc6b7114f63a05b24aab81c774699cca933b5916da987550ba"
+    },
+    {
+      "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/curriculum_modules/lifecycle-bf606fe8.json",
+      "sha256": "a9632e9bb9f75014d89b27e52612321c8b7a90c641c6a346b42618a0eddf3adc"
+    },
+    {
+      "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/curriculum_modules/lifecycle-b8201fca.json",
+      "sha256": "f24254c3eac05e214ed3684133f5a65b0db4a2ec00fcb2225a4d405325714c6e"
+    },
+    {
+      "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/clinical_rounds/lifecycle-e85a446f.json",
+      "sha256": "ea3d859dabf6864b572fea6375b753968be0503a282869b65d2f4d444fbeb86f"
+    },
+    {
+      "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/clinical_rounds/lifecycle-94a60b63.json",
+      "sha256": "f73056c6754964a3feb45a106a8ef2d56060a125b235c6dffd8382a9eabcc97e"
+    },
+    {
+      "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/clinical_rounds/lifecycle-5c54e7cf.json",
+      "sha256": "1cb4e971c543422c14edc26ef107cadf8a34025eca920e65d3116281808029c0"
+    },
+    {
+      "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/supply_provenance/lifecycle-c39ad372.json",
+      "sha256": "6d72802f2554d94c488440cf760ad8da936219334dacb8ca170e68caf8763ac6"
+    },
+    {
+      "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/supply_provenance/lifecycle-938bb2e0.json",
+      "sha256": "e9ec1ed185ef408e7578740a0a0ac612aa4dcfc8a18b779144ce40b090fdffb1"
+    },
+    {
+      "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/supply_provenance/lifecycle-a68118dd.json",
+      "sha256": "b71b25cf0f6ba98741a0525ad212b9a6df7993f4c578123b80c1a63e5b2daacb"
+    },
+    {
+      "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/network_faults/lifecycle-a1c131cd.json",
+      "sha256": "012408d3d24bf9344b0bb79095630838c9c9841c0f78e71d1af2dacfe691efe0"
+    },
+    {
+      "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/network_faults/lifecycle-7ea65db4.json",
+      "sha256": "ca34c4b1230ba2a745e879e90276015ba266ef92175297fb2b22e722bcf2ba90"
+    },
+    {
+      "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/network_faults/lifecycle-f2c373f9.json",
+      "sha256": "f799d5b3bc70b828e195203415a275ace0fba57f9a8aa791a7504d070a3ce629"
+    },
+    {
+      "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/legal_evidence/lifecycle-fd0b368e.json",
+      "sha256": "dc039243605869bfc0b698da5561c810b44577004f16252e5012ed14c3ab0d32"
+    },
+    {
+      "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/legal_evidence/lifecycle-8bf82ae3.json",
+      "sha256": "59dc6bcb8ea9a80c334d658f9dc3ed7903edef5700f78c3195ef30630965c65b"
+    },
+    {
+      "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/legal_evidence/lifecycle-eb929a2e.json",
+      "sha256": "1ae1ca9f5744ce79a29bcab19fdd15c38db438f5f059a8d4039615e467ad1f99"
+    },
+    {
+      "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/energy_distribution/lifecycle-060678d5.json",
+      "sha256": "e8704081377d7a11ea5f2c0ba8a5a358b983c6ec116f60543258d3cbc53d756d"
+    },
+    {
+      "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/energy_distribution/lifecycle-8b80556d.json",
+      "sha256": "650953bf08803a513ecf55ec047e71087d254a5d71e61793c9eff0ef04a418e2"
+    },
+    {
+      "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/energy_distribution/lifecycle-2d181deb.json",
+      "sha256": "7d92e5851cadc16cb6551926c89bdd3848e82e1bb2a80619edc30f07e20d329c"
+    },
+    {
+      "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/incident_causality/lifecycle-41788e22.json",
+      "sha256": "4dd3249e5d2dab9c0eb862353267efb5378911a7ef6c5ed6eda9c6cf8f9624db"
+    },
+    {
+      "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/incident_causality/lifecycle-c6711039.json",
+      "sha256": "dc442ebded33361e36f8f1095d940dafd5a5bae4095f36ef7542bbd38ee78bdd"
+    },
+    {
+      "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/incident_causality/lifecycle-0e3f0c26.json",
+      "sha256": "09f182bcfc2b72395e0fa8fe09740905b6867ba0244efe9e9b2b872e0ae54d11"
+    }
+  ],
+  "catalogs": [
+    {
+      "app": "watershed_reaches",
+      "ref": {
+        "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/watershed_reaches/catalog.json",
+        "sha256": "8cff073bdfa94c0740dac4874f0d548dbccb93cda50a6d7e10d251907190b4f1"
+      },
+      "business": [
+        {
+          "walker": "FlowAudit",
+          "sqlblock_templates": 1,
+          "sqlregion_templates": 0
+        }
+      ]
+    },
+    {
+      "app": "assembly_bom",
+      "ref": {
+        "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/assembly_bom/catalog.json",
+        "sha256": "14a4230351154a58e8e037cfd74cef346580a2d4f30a9fe9273a617a2aeae0c6"
+      },
+      "business": [
+        {
+          "walker": "MaterialRollup",
+          "sqlblock_templates": 1,
+          "sqlregion_templates": 0
+        }
+      ]
+    },
+    {
+      "app": "escalation_org",
+      "ref": {
+        "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/escalation_org/catalog.json",
+        "sha256": "cf4b021274027b45fd0fcc48dbbd11ad09eb2eb8fc23b44b6a7d44e18055a6af"
+      },
+      "business": [
+        {
+          "walker": "BudgetReview",
+          "sqlblock_templates": 1,
+          "sqlregion_templates": 0
+        }
+      ]
+    },
+    {
+      "app": "curriculum_modules",
+      "ref": {
+        "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/curriculum_modules/catalog.json",
+        "sha256": "48cb14b173f2bf034480a761aa396052fe8b7e3325fbdfbba49e63e8854d77c0"
+      },
+      "business": [
+        {
+          "walker": "LearningPath",
+          "sqlblock_templates": 1,
+          "sqlregion_templates": 0
+        }
+      ]
+    },
+    {
+      "app": "clinical_rounds",
+      "ref": {
+        "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/clinical_rounds/catalog.json",
+        "sha256": "8e537fefcb8fbd67b3e5f7676661e320ebb87358c889cc2248cc7cd5e74c91d7"
+      },
+      "business": [
+        {
+          "walker": "CareCensus",
+          "sqlblock_templates": 1,
+          "sqlregion_templates": 0
+        }
+      ]
+    },
+    {
+      "app": "supply_provenance",
+      "ref": {
+        "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/supply_provenance/catalog.json",
+        "sha256": "a6b1bc0e14f1593e792b5ea0586ff018fc15a4986983d43827e1aaa851179f54"
+      },
+      "business": [
+        {
+          "walker": "RecallTrace",
+          "sqlblock_templates": 1,
+          "sqlregion_templates": 0
+        }
+      ]
+    },
+    {
+      "app": "network_faults",
+      "ref": {
+        "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/network_faults/catalog.json",
+        "sha256": "c08091529b5c78184cf628bd82bc2f87ece5c90058ba319b3d02466f754ed3ea"
+      },
+      "business": [
+        {
+          "walker": "FaultSurvey",
+          "sqlblock_templates": 1,
+          "sqlregion_templates": 0
+        }
+      ]
+    },
+    {
+      "app": "legal_evidence",
+      "ref": {
+        "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/legal_evidence/catalog.json",
+        "sha256": "4ab6c18e9cb64764fe863c4504dcd3d3a6f64fc9eaedde2618d72a10d21726b3"
+      },
+      "business": [
+        {
+          "walker": "EvidenceReview",
+          "sqlblock_templates": 1,
+          "sqlregion_templates": 0
+        }
+      ]
+    },
+    {
+      "app": "energy_distribution",
+      "ref": {
+        "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/energy_distribution/catalog.json",
+        "sha256": "a5c94756fa81d294a0c71bdb187da0c96f846610c480c751eab1736e1882b5e1"
+      },
+      "business": [
+        {
+          "walker": "LoadBalance",
+          "sqlblock_templates": 1,
+          "sqlregion_templates": 0
+        }
+      ]
+    },
+    {
+      "app": "incident_causality",
+      "ref": {
+        "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/incident_causality/catalog.json",
+        "sha256": "7f8e555bf310842967e19603b3b14d06ec50b77cd2df611791d7cd71245ba421"
+      },
+      "business": [
+        {
+          "walker": "IncidentImpact",
+          "sqlblock_templates": 1,
+          "sqlregion_templates": 0
+        }
+      ]
+    }
+  ],
+  "cells": [
+    {
+      "app": "watershed_reaches",
+      "case_id": "deep/watershed_reaches/larger",
+      "stage": "pilot",
+      "arm": "jac-off",
+      "archive": {
+        "remote_path": "/home/baichuan/.local/share/visitweave-deep-direct-20261214-633a8456/archives/formal-cell-pilot-r0-jac-off-fde0dfb7e503438ba2e1ff24d2e1672e.tar.gz",
+        "owner": "633a8456-a082-4bcd-93ad-f9621b6d67be",
+        "sha256": "f248f797228e0c72842a837425ace36712952fae5513c91b06629a1258311163",
+        "bytes": 2017670
+      },
+      "directory": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/analysis-v1/watershed_reaches-pilot-jac-off",
+      "summary": {
+        "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/analysis-v1/watershed_reaches-pilot-jac-off/summary.json",
+        "sha256": "73ffcc98d5981feef83c53bac56115177a2f4e0035a117172d76ffd4809a779b"
+      },
+      "selected": [
+        {
+          "original_path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/watershed_reaches/pilot/formal-cell-pilot-r0-jac-off/latency-probe-2-3893833.connections.jsonl",
+          "member": "latency-probe-2-3893833.connections.jsonl",
+          "sha256": "1875e9694896e83ff50247108d0fc3d1c77c3bf94ef608da855cdbcfe6c417bc",
+          "bytes": 336
+        },
+        {
+          "original_path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/watershed_reaches/pilot/formal-cell-pilot-r0-jac-off/latency-probe-2-3893833.startup.json",
+          "member": "latency-probe-2-3893833.startup.json",
+          "sha256": "ef72e2fcbe75b66f2875480af26f83086d596fe6cadc6b7df440a35fae5971a8",
+          "bytes": 172
+        },
+        {
+          "original_path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/watershed_reaches/pilot/formal-cell-pilot-r0-jac-off/summary.json",
+          "member": "summary.json",
+          "sha256": "73ffcc98d5981feef83c53bac56115177a2f4e0035a117172d76ffd4809a779b",
+          "bytes": 16024
+        }
+      ],
+      "connections": [
+        {
+          "connection_id": 5423672816144,
+          "peer_ip": "141.212.48.139",
+          "peer_port": 55436,
+          "local_ip": "141.212.48.138"
+        },
+        {
+          "connection_id": 5423694945168,
+          "peer_ip": "141.212.48.139",
+          "peer_port": 55436,
+          "local_ip": "141.212.48.138"
+        },
+        {
+          "connection_id": 5423921988752,
+          "peer_ip": "141.212.48.139",
+          "peer_port": 55436,
+          "local_ip": "141.212.48.138"
+        }
+      ]
+    },
+    {
+      "app": "watershed_reaches",
+      "case_id": "deep/watershed_reaches/larger",
+      "stage": "pilot",
+      "arm": "jac-base-wait",
+      "archive": {
+        "remote_path": "/home/baichuan/.local/share/visitweave-deep-direct-20261214-633a8456/archives/formal-cell-pilot-r0-jac-base-wait-ca222dd9ea15442a94e0399e95235945.tar.gz",
+        "owner": "633a8456-a082-4bcd-93ad-f9621b6d67be",
+        "sha256": "71e04e94a56d9568211aedae560c51021ed0fe07e9fb18d8433c89edfdd93405",
+        "bytes": 1692048
+      },
+      "directory": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/analysis-v1/watershed_reaches-pilot-jac-base-wait",
+      "summary": {
+        "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/analysis-v1/watershed_reaches-pilot-jac-base-wait/summary.json",
+        "sha256": "922ac594828245957cd213e6870e24298ce19329a8fb6b848e71c3319e912aab"
+      },
+      "selected": [
+        {
+          "original_path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/watershed_reaches/pilot/formal-cell-pilot-r0-jac-base-wait/latency-probe-2-3894763.connections.jsonl",
+          "member": "latency-probe-2-3894763.connections.jsonl",
+          "sha256": "57c83b0194eddd40452c4da95e94a14a8b8e51468c30b2156894549053d493a8",
+          "bytes": 448
+        },
+        {
+          "original_path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/watershed_reaches/pilot/formal-cell-pilot-r0-jac-base-wait/latency-probe-2-3894763.startup.json",
+          "member": "latency-probe-2-3894763.startup.json",
+          "sha256": "f92f14c2dee3fc057bb023765b72486392cd36a513e5a2f0a7ff728a06286edd",
+          "bytes": 172
+        },
+        {
+          "original_path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/watershed_reaches/pilot/formal-cell-pilot-r0-jac-base-wait/summary.json",
+          "member": "summary.json",
+          "sha256": "922ac594828245957cd213e6870e24298ce19329a8fb6b848e71c3319e912aab",
+          "bytes": 25553
+        }
+      ],
+      "connections": [
+        {
+          "connection_id": 6277700284944,
+          "peer_ip": "141.212.48.139",
+          "peer_port": 55436,
+          "local_ip": "141.212.48.138"
+        },
+        {
+          "connection_id": 6277722350992,
+          "peer_ip": "141.212.48.139",
+          "peer_port": 55436,
+          "local_ip": "141.212.48.138"
+        },
+        {
+          "connection_id": 6277983077200,
+          "peer_ip": "141.212.48.139",
+          "peer_port": 55436,
+          "local_ip": "141.212.48.138"
+        },
+        {
+          "connection_id": 6277768741840,
+          "peer_ip": "141.212.48.139",
+          "peer_port": 55436,
+          "local_ip": "141.212.48.138"
+        }
+      ]
+    },
+    {
+      "app": "watershed_reaches",
+      "case_id": "deep/watershed_reaches/larger",
+      "stage": "pilot",
+      "arm": "jac-adaptive-wait",
+      "archive": {
+        "remote_path": "/home/baichuan/.local/share/visitweave-deep-direct-20261214-633a8456/archives/formal-cell-pilot-r0-jac-adaptive-wait-6c3e9e6c804f410abbdea831d185615d.tar.gz",
+        "owner": "633a8456-a082-4bcd-93ad-f9621b6d67be",
+        "sha256": "515a594d1a3fe2b529db3eae14e39ebbf5448ebe7a830e2229862968bea28517",
+        "bytes": 1695698
+      },
+      "directory": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/analysis-v1/watershed_reaches-pilot-jac-adaptive-wait",
+      "summary": {
+        "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/analysis-v1/watershed_reaches-pilot-jac-adaptive-wait/summary.json",
+        "sha256": "d957426b7f66e193645f104f6a8e83a18e2a4ce8ae088b14e1ed7414b09a10d6"
+      },
+      "selected": [
+        {
+          "original_path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/watershed_reaches/pilot/formal-cell-pilot-r0-jac-adaptive-wait/latency-probe-2-3895556.connections.jsonl",
+          "member": "latency-probe-2-3895556.connections.jsonl",
+          "sha256": "682e9097d0b74d3661205b1cd9c164686f2427094d077fb95b4d640b1cb92f9b",
+          "bytes": 448
+        },
+        {
+          "original_path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/watershed_reaches/pilot/formal-cell-pilot-r0-jac-adaptive-wait/latency-probe-2-3895556.startup.json",
+          "member": "latency-probe-2-3895556.startup.json",
+          "sha256": "2c0467d1e7b5bd8c3d314127953be1a3eb89d9bf8841081e8c03a63db8c9d34a",
+          "bytes": 172
+        },
+        {
+          "original_path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/watershed_reaches/pilot/formal-cell-pilot-r0-jac-adaptive-wait/summary.json",
+          "member": "summary.json",
+          "sha256": "d957426b7f66e193645f104f6a8e83a18e2a4ce8ae088b14e1ed7414b09a10d6",
+          "bytes": 25567
+        }
+      ],
+      "connections": [
+        {
+          "connection_id": 4411067232784,
+          "peer_ip": "141.212.48.139",
+          "peer_port": 55436,
+          "local_ip": "141.212.48.138"
+        },
+        {
+          "connection_id": 4411089298832,
+          "peer_ip": "141.212.48.139",
+          "peer_port": 55436,
+          "local_ip": "141.212.48.138"
+        },
+        {
+          "connection_id": 4411350025040,
+          "peer_ip": "141.212.48.139",
+          "peer_port": 55436,
+          "local_ip": "141.212.48.138"
+        },
+        {
+          "connection_id": 4411135689680,
+          "peer_ip": "141.212.48.139",
+          "peer_port": 55436,
+          "local_ip": "141.212.48.138"
+        }
+      ]
+    },
+    {
+      "app": "watershed_reaches",
+      "case_id": "deep/watershed_reaches/larger",
+      "stage": "main",
+      "arm": "jac-off",
+      "archive": {
+        "remote_path": "/home/baichuan/.local/share/visitweave-deep-direct-20261214-633a8456/archives/formal-cell-main-r0-jac-off-ce43d6bd389a4b438ff2f6f24f9bc49c.tar.gz",
+        "owner": "633a8456-a082-4bcd-93ad-f9621b6d67be",
+        "sha256": "e15f6eb8f4a51d26872f40d2e94f43e76bcd0e676a0780f22b9002601464c441",
+        "bytes": 3345477
+      },
+      "directory": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/analysis-v1/watershed_reaches-main-jac-off",
+      "summary": {
+        "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/analysis-v1/watershed_reaches-main-jac-off/summary.json",
+        "sha256": "f26f16cbead9403f08a15d1148cf302d6bba4ffa17e57405c819c10afe878bae"
+      },
+      "selected": [
+        {
+          "original_path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/watershed_reaches/main/formal-cell-main-r0-jac-off/latency-probe-2-3896138.connections.jsonl",
+          "member": "latency-probe-2-3896138.connections.jsonl",
+          "sha256": "69ffcd33575cd2f172707ad9866f3bd37b3a79e2671cdd4fba9720f526e9eabf",
+          "bytes": 336
+        },
+        {
+          "original_path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/watershed_reaches/main/formal-cell-main-r0-jac-off/latency-probe-2-3896138.startup.json",
+          "member": "latency-probe-2-3896138.startup.json",
+          "sha256": "506993bfff9ceee748bb46f68fcf11039a00c41623fa384239656b80c844cc8a",
+          "bytes": 172
+        },
+        {
+          "original_path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/watershed_reaches/main/formal-cell-main-r0-jac-off/summary.json",
+          "member": "summary.json",
+          "sha256": "f26f16cbead9403f08a15d1148cf302d6bba4ffa17e57405c819c10afe878bae",
+          "bytes": 27167
+        }
+      ],
+      "connections": [
+        {
+          "connection_id": 6220323713552,
+          "peer_ip": "141.212.48.139",
+          "peer_port": 55436,
+          "local_ip": "141.212.48.138"
+        },
+        {
+          "connection_id": 6220344269712,
+          "peer_ip": "141.212.48.139",
+          "peer_port": 55436,
+          "local_ip": "141.212.48.138"
+        },
+        {
+          "connection_id": 6220575704208,
+          "peer_ip": "141.212.48.139",
+          "peer_port": 55436,
+          "local_ip": "141.212.48.138"
+        }
+      ]
+    },
+    {
+      "app": "watershed_reaches",
+      "case_id": "deep/watershed_reaches/larger",
+      "stage": "main",
+      "arm": "jac-base-wait",
+      "archive": {
+        "remote_path": "/home/baichuan/.local/share/visitweave-deep-direct-20261214-633a8456/archives/formal-cell-main-r0-jac-base-wait-57be30907d374fbfbb0a802fdb35fd79.tar.gz",
+        "owner": "633a8456-a082-4bcd-93ad-f9621b6d67be",
+        "sha256": "e60175d9d219abbb49c4434b4a0d79a359c38604c2d6c5b27a4f2b06ebb5ff34",
+        "bytes": 2648261
+      },
+      "directory": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/analysis-v1/watershed_reaches-main-jac-base-wait",
+      "summary": {
+        "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/analysis-v1/watershed_reaches-main-jac-base-wait/summary.json",
+        "sha256": "1a8dd683fd1fba829fb25b06dbc1782f5eed74b94ed77ec0a8bbae9fb73d88a7"
+      },
+      "selected": [
+        {
+          "original_path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/watershed_reaches/main/formal-cell-main-r0-jac-base-wait/latency-probe-2-3897901.connections.jsonl",
+          "member": "latency-probe-2-3897901.connections.jsonl",
+          "sha256": "1f0e0b1fce5931ac7c7e63c2d38472dde35881529f566b04000854ab19356a09",
+          "bytes": 448
+        },
+        {
+          "original_path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/watershed_reaches/main/formal-cell-main-r0-jac-base-wait/latency-probe-2-3897901.startup.json",
+          "member": "latency-probe-2-3897901.startup.json",
+          "sha256": "afd28f782f3395dba52545693c615b35ccc48a424ad026a7c0920f3a8dff203b",
+          "bytes": 172
+        },
+        {
+          "original_path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/watershed_reaches/main/formal-cell-main-r0-jac-base-wait/summary.json",
+          "member": "summary.json",
+          "sha256": "1a8dd683fd1fba829fb25b06dbc1782f5eed74b94ed77ec0a8bbae9fb73d88a7",
+          "bytes": 46205
+        }
+      ],
+      "connections": [
+        {
+          "connection_id": 2765356954128,
+          "peer_ip": "141.212.48.139",
+          "peer_port": 55436,
+          "local_ip": "141.212.48.138"
+        },
+        {
+          "connection_id": 2765380920720,
+          "peer_ip": "141.212.48.139",
+          "peer_port": 55436,
+          "local_ip": "141.212.48.138"
+        },
+        {
+          "connection_id": 2765643154256,
+          "peer_ip": "141.212.48.139",
+          "peer_port": 55436,
+          "local_ip": "141.212.48.138"
+        },
+        {
+          "connection_id": 2765425017808,
+          "peer_ip": "141.212.48.139",
+          "peer_port": 55436,
+          "local_ip": "141.212.48.138"
+        }
+      ]
+    },
+    {
+      "app": "watershed_reaches",
+      "case_id": "deep/watershed_reaches/larger",
+      "stage": "main",
+      "arm": "jac-adaptive-wait",
+      "archive": {
+        "remote_path": "/home/baichuan/.local/share/visitweave-deep-direct-20261214-633a8456/archives/formal-cell-main-r0-jac-adaptive-wait-ad448eb0f1d54b28877e534a31a5fbc6.tar.gz",
+        "owner": "633a8456-a082-4bcd-93ad-f9621b6d67be",
+        "sha256": "7671848e66559bdd367c9ab7cf225a19a17cb97c9df8596c3e10e4574f6a5f76",
+        "bytes": 2651823
+      },
+      "directory": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/analysis-v1/watershed_reaches-main-jac-adaptive-wait",
+      "summary": {
+        "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/analysis-v1/watershed_reaches-main-jac-adaptive-wait/summary.json",
+        "sha256": "4eec64bccb6f4bdb498eb2158dccd074974036cfd501f8749a55b761c8d0296b"
+      },
+      "selected": [
+        {
+          "original_path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/watershed_reaches/main/formal-cell-main-r0-jac-adaptive-wait/latency-probe-2-3898643.connections.jsonl",
+          "member": "latency-probe-2-3898643.connections.jsonl",
+          "sha256": "40e6c8fefdd06cd2eef9e5f70c326e3b45bc6a70987383bec2a8645761cf17d1",
+          "bytes": 448
+        },
+        {
+          "original_path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/watershed_reaches/main/formal-cell-main-r0-jac-adaptive-wait/latency-probe-2-3898643.startup.json",
+          "member": "latency-probe-2-3898643.startup.json",
+          "sha256": "c3308bf05fef1c421c23455d28bfe0908c07c53c82649670050bfdb145b98e4e",
+          "bytes": 172
+        },
+        {
+          "original_path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/watershed_reaches/main/formal-cell-main-r0-jac-adaptive-wait/summary.json",
+          "member": "summary.json",
+          "sha256": "4eec64bccb6f4bdb498eb2158dccd074974036cfd501f8749a55b761c8d0296b",
+          "bytes": 46225
+        }
+      ],
+      "connections": [
+        {
+          "connection_id": 4371808547344,
+          "peer_ip": "141.212.48.139",
+          "peer_port": 55436,
+          "local_ip": "141.212.48.138"
+        },
+        {
+          "connection_id": 4371830613392,
+          "peer_ip": "141.212.48.139",
+          "peer_port": 55436,
+          "local_ip": "141.212.48.138"
+        },
+        {
+          "connection_id": 4372091339600,
+          "peer_ip": "141.212.48.139",
+          "peer_port": 55436,
+          "local_ip": "141.212.48.138"
+        },
+        {
+          "connection_id": 4371877004240,
+          "peer_ip": "141.212.48.139",
+          "peer_port": 55436,
+          "local_ip": "141.212.48.138"
+        }
+      ]
+    },
+    {
+      "app": "assembly_bom",
+      "case_id": "deep/assembly_bom/larger",
+      "stage": "pilot",
+      "arm": "jac-base-wait",
+      "archive": {
+        "remote_path": "/home/baichuan/.local/share/visitweave-deep-direct-20261214-0a6892e0/archives/formal-cell-pilot-r0-jac-base-wait-8e1af9f081364a468e0005c57eefad73.tar.gz",
+        "owner": "0a6892e0-1b51-4800-bf12-c25e546ad743",
+        "sha256": "8d66d9002a40cce0a64a6ec613ebf7a9c98232fb1d6ad244a77464299531545c",
+        "bytes": 1185597
+      },
+      "directory": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/analysis-v1/assembly_bom-pilot-jac-base-wait",
+      "summary": {
+        "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/analysis-v1/assembly_bom-pilot-jac-base-wait/summary.json",
+        "sha256": "6f4f7762049d2eb758f686df971f3ecd7c672adb6adf9a10106ff412dd073fd7"
+      },
+      "selected": [
+        {
+          "original_path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/assembly_bom/pilot/formal-cell-pilot-r0-jac-base-wait/latency-probe-2-3899718.connections.jsonl",
+          "member": "latency-probe-2-3899718.connections.jsonl",
+          "sha256": "39c111bbf2c60036aaf81d8bbe7dc22ba3ca3971ffc3b5e3c00af9a20b25fbb3",
+          "bytes": 448
+        },
+        {
+          "original_path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/assembly_bom/pilot/formal-cell-pilot-r0-jac-base-wait/latency-probe-2-3899718.startup.json",
+          "member": "latency-probe-2-3899718.startup.json",
+          "sha256": "6f8892369bef92fbf69a604399f3a99ca809b9419aa5912b6b3d0e9aef44b51e",
+          "bytes": 172
+        },
+        {
+          "original_path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/assembly_bom/pilot/formal-cell-pilot-r0-jac-base-wait/summary.json",
+          "member": "summary.json",
+          "sha256": "6f4f7762049d2eb758f686df971f3ecd7c672adb6adf9a10106ff412dd073fd7",
+          "bytes": 25383
+        }
+      ],
+      "connections": [
+        {
+          "connection_id": 3675621126672,
+          "peer_ip": "141.212.48.139",
+          "peer_port": 55436,
+          "local_ip": "141.212.48.138"
+        },
+        {
+          "connection_id": 3675643258576,
+          "peer_ip": "141.212.48.139",
+          "peer_port": 55436,
+          "local_ip": "141.212.48.138"
+        },
+        {
+          "connection_id": 3675871228944,
+          "peer_ip": "141.212.48.139",
+          "peer_port": 55436,
+          "local_ip": "141.212.48.138"
+        },
+        {
+          "connection_id": 3675689714640,
+          "peer_ip": "141.212.48.139",
+          "peer_port": 55436,
+          "local_ip": "141.212.48.138"
+        }
+      ]
+    },
+    {
+      "app": "assembly_bom",
+      "case_id": "deep/assembly_bom/larger",
+      "stage": "pilot",
+      "arm": "jac-adaptive-wait",
+      "archive": {
+        "remote_path": "/home/baichuan/.local/share/visitweave-deep-direct-20261214-0a6892e0/archives/formal-cell-pilot-r0-jac-adaptive-wait-0b0a676527c34b3f9cde599dc78bf889.tar.gz",
+        "owner": "0a6892e0-1b51-4800-bf12-c25e546ad743",
+        "sha256": "98c5a76d5a2d487fddea8a429e5558621929bdca30e1d892cee6981746653184",
+        "bytes": 1188719
+      },
+      "directory": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/analysis-v1/assembly_bom-pilot-jac-adaptive-wait",
+      "summary": {
+        "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/analysis-v1/assembly_bom-pilot-jac-adaptive-wait/summary.json",
+        "sha256": "b943c17d9079d01e8e46361f3539f6393991a60fbc421a11a4e33ecc49468622"
+      },
+      "selected": [
+        {
+          "original_path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/assembly_bom/pilot/formal-cell-pilot-r0-jac-adaptive-wait/latency-probe-2-3900151.connections.jsonl",
+          "member": "latency-probe-2-3900151.connections.jsonl",
+          "sha256": "12cf2a8c02ecab99f83e869ab9494b168a43745701113bb12bbba45556c4f216",
+          "bytes": 448
+        },
+        {
+          "original_path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/assembly_bom/pilot/formal-cell-pilot-r0-jac-adaptive-wait/latency-probe-2-3900151.startup.json",
+          "member": "latency-probe-2-3900151.startup.json",
+          "sha256": "c53e2a84754a923fecbc21cfa8801377a57c20df3939dacbb94ee446a598ac34",
+          "bytes": 172
+        },
+        {
+          "original_path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/assembly_bom/pilot/formal-cell-pilot-r0-jac-adaptive-wait/summary.json",
+          "member": "summary.json",
+          "sha256": "b943c17d9079d01e8e46361f3539f6393991a60fbc421a11a4e33ecc49468622",
+          "bytes": 25397
+        }
+      ],
+      "connections": [
+        {
+          "connection_id": 2916787646992,
+          "peer_ip": "141.212.48.139",
+          "peer_port": 55436,
+          "local_ip": "141.212.48.138"
+        },
+        {
+          "connection_id": 2916809778896,
+          "peer_ip": "141.212.48.139",
+          "peer_port": 55436,
+          "local_ip": "141.212.48.138"
+        },
+        {
+          "connection_id": 2917043319824,
+          "peer_ip": "141.212.48.139",
+          "peer_port": 55436,
+          "local_ip": "141.212.48.138"
+        },
+        {
+          "connection_id": 2916856234960,
+          "peer_ip": "141.212.48.139",
+          "peer_port": 55436,
+          "local_ip": "141.212.48.138"
+        }
+      ]
+    },
+    {
+      "app": "assembly_bom",
+      "case_id": "deep/assembly_bom/larger",
+      "stage": "pilot",
+      "arm": "jac-off",
+      "archive": {
+        "remote_path": "/home/baichuan/.local/share/visitweave-deep-direct-20261214-0a6892e0/archives/formal-cell-pilot-r0-jac-off-913f6b466e87469494980504c5eae364.tar.gz",
+        "owner": "0a6892e0-1b51-4800-bf12-c25e546ad743",
+        "sha256": "d2619f4d69395b356d3c0c8201356522a84686aa540d99cb0b71aef041031743",
+        "bytes": 1301785
+      },
+      "directory": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/analysis-v1/assembly_bom-pilot-jac-off",
+      "summary": {
+        "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/analysis-v1/assembly_bom-pilot-jac-off/summary.json",
+        "sha256": "6fae27fe86ad518da54d86b7132bec029c29bcf9edfb3132cbcd95dcb2a946b6"
+      },
+      "selected": [
+        {
+          "original_path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/assembly_bom/pilot/formal-cell-pilot-r0-jac-off/latency-probe-2-3900712.connections.jsonl",
+          "member": "latency-probe-2-3900712.connections.jsonl",
+          "sha256": "a97332de095ccdd4ea62d01fb19344e9492abfdf7375dfade3955b5cad71cca0",
+          "bytes": 336
+        },
+        {
+          "original_path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/assembly_bom/pilot/formal-cell-pilot-r0-jac-off/latency-probe-2-3900712.startup.json",
+          "member": "latency-probe-2-3900712.startup.json",
+          "sha256": "8753ba8c304ccd384ab852651949f3f0503e3d4546107a2e97934f967b50f88f",
+          "bytes": 172
+        },
+        {
+          "original_path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/assembly_bom/pilot/formal-cell-pilot-r0-jac-off/summary.json",
+          "member": "summary.json",
+          "sha256": "6fae27fe86ad518da54d86b7132bec029c29bcf9edfb3132cbcd95dcb2a946b6",
+          "bytes": 15798
+        }
+      ],
+      "connections": [
+        {
+          "connection_id": 3297395569168,
+          "peer_ip": "141.212.48.139",
+          "peer_port": 55436,
+          "local_ip": "141.212.48.138"
+        },
+        {
+          "connection_id": 3297417698512,
+          "peer_ip": "141.212.48.139",
+          "peer_port": 55436,
+          "local_ip": "141.212.48.138"
+        },
+        {
+          "connection_id": 3297615587536,
+          "peer_ip": "141.212.48.139",
+          "peer_port": 55436,
+          "local_ip": "141.212.48.138"
+        }
+      ]
+    },
+    {
+      "app": "assembly_bom",
+      "case_id": "deep/assembly_bom/larger",
+      "stage": "main",
+      "arm": "jac-base-wait",
+      "archive": {
+        "remote_path": "/home/baichuan/.local/share/visitweave-deep-direct-20261214-0a6892e0/archives/formal-cell-main-r0-jac-base-wait-a9a6cd81205945308b64ab5a1507aaa2.tar.gz",
+        "owner": "0a6892e0-1b51-4800-bf12-c25e546ad743",
+        "sha256": "8ee30167c409cc7d08714eea575ba570986d8b74590193773eba4c890b045101",
+        "bytes": 1706618
+      },
+      "directory": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/analysis-v1/assembly_bom-main-jac-base-wait",
+      "summary": {
+        "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/analysis-v1/assembly_bom-main-jac-base-wait/summary.json",
+        "sha256": "a5b9d4a9ebd3bf4d51825d089791b94283a6c2dcf828ae53f32b80be4891ee11"
+      },
+      "selected": [
+        {
+          "original_path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/assembly_bom/main/formal-cell-main-r0-jac-base-wait/latency-probe-2-3902526.connections.jsonl",
+          "member": "latency-probe-2-3902526.connections.jsonl",
+          "sha256": "edd0541d71830a70bb17d6d198b9b3509750e20266f78e47bc1e038bbf3e6239",
+          "bytes": 448
+        },
+        {
+          "original_path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/assembly_bom/main/formal-cell-main-r0-jac-base-wait/latency-probe-2-3902526.startup.json",
+          "member": "latency-probe-2-3902526.startup.json",
+          "sha256": "a0cd32c931a8eaa5046610380138dccc7181d3e7e7d2c84ca7377d3e83c917fb",
+          "bytes": 172
+        },
+        {
+          "original_path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/assembly_bom/main/formal-cell-main-r0-jac-base-wait/summary.json",
+          "member": "summary.json",
+          "sha256": "a5b9d4a9ebd3bf4d51825d089791b94283a6c2dcf828ae53f32b80be4891ee11",
+          "bytes": 45982
+        }
+      ],
+      "connections": [
+        {
+          "connection_id": 6564120850960,
+          "peer_ip": "141.212.48.139",
+          "peer_port": 55436,
+          "local_ip": "141.212.48.138"
+        },
+        {
+          "connection_id": 6564142982864,
+          "peer_ip": "141.212.48.139",
+          "peer_port": 55436,
+          "local_ip": "141.212.48.138"
+        },
+        {
+          "connection_id": 6564371018768,
+          "peer_ip": "141.212.48.139",
+          "peer_port": 55436,
+          "local_ip": "141.212.48.138"
+        },
+        {
+          "connection_id": 6564189438928,
+          "peer_ip": "141.212.48.139",
+          "peer_port": 55436,
+          "local_ip": "141.212.48.138"
+        }
+      ]
+    },
+    {
+      "app": "assembly_bom",
+      "case_id": "deep/assembly_bom/larger",
+      "stage": "main",
+      "arm": "jac-adaptive-wait",
+      "archive": {
+        "remote_path": "/home/baichuan/.local/share/visitweave-deep-direct-20261214-0a6892e0/archives/formal-cell-main-r0-jac-adaptive-wait-9f0aaba42b08450283f122622be3b7e4.tar.gz",
+        "owner": "0a6892e0-1b51-4800-bf12-c25e546ad743",
+        "sha256": "749584dd0d68877f83f3f04a0c80b9f14e9816b04cd6d61b0187fe6f66bc84d7",
+        "bytes": 1706104
+      },
+      "directory": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/analysis-v1/assembly_bom-main-jac-adaptive-wait",
+      "summary": {
+        "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/analysis-v1/assembly_bom-main-jac-adaptive-wait/summary.json",
+        "sha256": "3205d8ba63597efbb474711e5d97c27338f67e77d5ad821b1af407fa3d561066"
+      },
+      "selected": [
+        {
+          "original_path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/assembly_bom/main/formal-cell-main-r0-jac-adaptive-wait/latency-probe-2-3903853.connections.jsonl",
+          "member": "latency-probe-2-3903853.connections.jsonl",
+          "sha256": "6be8ee7a6d5b3fbb15f28f0f0110ed15176859c38f0da33e4faf5b92367fb726",
+          "bytes": 448
+        },
+        {
+          "original_path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/assembly_bom/main/formal-cell-main-r0-jac-adaptive-wait/latency-probe-2-3903853.startup.json",
+          "member": "latency-probe-2-3903853.startup.json",
+          "sha256": "9c6d4e5fde375c0e43c95c37c59353f44038eb7b6487eadd441aea2e185b7436",
+          "bytes": 172
+        },
+        {
+          "original_path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/assembly_bom/main/formal-cell-main-r0-jac-adaptive-wait/summary.json",
+          "member": "summary.json",
+          "sha256": "3205d8ba63597efbb474711e5d97c27338f67e77d5ad821b1af407fa3d561066",
+          "bytes": 46015
+        }
+      ],
+      "connections": [
+        {
+          "connection_id": 3951639884304,
+          "peer_ip": "141.212.48.139",
+          "peer_port": 55436,
+          "local_ip": "141.212.48.138"
+        },
+        {
+          "connection_id": 3951662016208,
+          "peer_ip": "141.212.48.139",
+          "peer_port": 55436,
+          "local_ip": "141.212.48.138"
+        },
+        {
+          "connection_id": 3951890052112,
+          "peer_ip": "141.212.48.139",
+          "peer_port": 55436,
+          "local_ip": "141.212.48.138"
+        },
+        {
+          "connection_id": 3951708472272,
+          "peer_ip": "141.212.48.139",
+          "peer_port": 55436,
+          "local_ip": "141.212.48.138"
+        }
+      ]
+    },
+    {
+      "app": "assembly_bom",
+      "case_id": "deep/assembly_bom/larger",
+      "stage": "main",
+      "arm": "jac-off",
+      "archive": {
+        "remote_path": "/home/baichuan/.local/share/visitweave-deep-direct-20261214-0a6892e0/archives/formal-cell-main-r0-jac-off-3c0312cdc0784e5da495a50141e8cfa1.tar.gz",
+        "owner": "0a6892e0-1b51-4800-bf12-c25e546ad743",
+        "sha256": "c0a8a8854a026e72ea39507a6d862e74dc347838b40147a7f0779e1212f24931",
+        "bytes": 1948126
+      },
+      "directory": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/analysis-v1/assembly_bom-main-jac-off",
+      "summary": {
+        "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/analysis-v1/assembly_bom-main-jac-off/summary.json",
+        "sha256": "031e5eda3d776098d4b13f2cbab1a41c51878bf0e6fac452f46a3f456671c71d"
+      },
+      "selected": [
+        {
+          "original_path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/assembly_bom/main/formal-cell-main-r0-jac-off/latency-probe-2-3904337.connections.jsonl",
+          "member": "latency-probe-2-3904337.connections.jsonl",
+          "sha256": "e085f7c0e0b23376049cda5de876cffa35895fb2d3714a348e0a65317f90316e",
+          "bytes": 336
+        },
+        {
+          "original_path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/assembly_bom/main/formal-cell-main-r0-jac-off/latency-probe-2-3904337.startup.json",
+          "member": "latency-probe-2-3904337.startup.json",
+          "sha256": "6fce9f51e366717d36166697131d7591a5c010b4160ddc9e80f12c5239d2799e",
+          "bytes": 172
+        },
+        {
+          "original_path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/assembly_bom/main/formal-cell-main-r0-jac-off/summary.json",
+          "member": "summary.json",
+          "sha256": "031e5eda3d776098d4b13f2cbab1a41c51878bf0e6fac452f46a3f456671c71d",
+          "bytes": 26840
+        }
+      ],
+      "connections": [
+        {
+          "connection_id": 4691483128336,
+          "peer_ip": "141.212.48.139",
+          "peer_port": 55436,
+          "local_ip": "141.212.48.138"
+        },
+        {
+          "connection_id": 4691503684816,
+          "peer_ip": "141.212.48.139",
+          "peer_port": 55436,
+          "local_ip": "141.212.48.138"
+        },
+        {
+          "connection_id": 4691695282384,
+          "peer_ip": "141.212.48.139",
+          "peer_port": 55436,
+          "local_ip": "141.212.48.138"
+        }
+      ]
+    },
+    {
+      "app": "escalation_org",
+      "case_id": "deep/escalation_org/larger",
+      "stage": "pilot",
+      "arm": "jac-adaptive-wait",
+      "archive": {
+        "remote_path": "/home/baichuan/.local/share/visitweave-deep-direct-20261214-6de49a22/archives/formal-cell-pilot-r0-jac-adaptive-wait-f8cd3acca09c4b64aef8fbb272f8f0b9.tar.gz",
+        "owner": "6de49a22-99e8-434f-b011-9e2a2b75b23b",
+        "sha256": "99770101f1778373ef913b7373f1309a5e4726e962e35641199a3b49e45f9c37",
+        "bytes": 470465
+      },
+      "directory": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/analysis-v1/escalation_org-pilot-jac-adaptive-wait",
+      "summary": {
+        "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/analysis-v1/escalation_org-pilot-jac-adaptive-wait/summary.json",
+        "sha256": "7d7f2f9f6f52d666c6af365b019a4e41192ebfae66f8bcb175ce67583e5976a2"
+      },
+      "selected": [
+        {
+          "original_path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/escalation_org/pilot/formal-cell-pilot-r0-jac-adaptive-wait/latency-probe-2-3905691.connections.jsonl",
+          "member": "latency-probe-2-3905691.connections.jsonl",
+          "sha256": "0aaec22706c92c608b4b96cb33e789b51974fe44a08da2532d5d738c3aa0da29",
+          "bytes": 448
+        },
+        {
+          "original_path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/escalation_org/pilot/formal-cell-pilot-r0-jac-adaptive-wait/latency-probe-2-3905691.startup.json",
+          "member": "latency-probe-2-3905691.startup.json",
+          "sha256": "a7a77dcd67c17350dcf594f8d7e96688a4916339ccf6c27c48c7599a8fc80748",
+          "bytes": 172
+        },
+        {
+          "original_path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/escalation_org/pilot/formal-cell-pilot-r0-jac-adaptive-wait/summary.json",
+          "member": "summary.json",
+          "sha256": "7d7f2f9f6f52d666c6af365b019a4e41192ebfae66f8bcb175ce67583e5976a2",
+          "bytes": 27154
+        }
+      ],
+      "connections": [
+        {
+          "connection_id": 4595247510032,
+          "peer_ip": "141.212.48.139",
+          "peer_port": 55436,
+          "local_ip": "141.212.48.138"
+        },
+        {
+          "connection_id": 4595269576400,
+          "peer_ip": "141.212.48.139",
+          "peer_port": 55436,
+          "local_ip": "141.212.48.138"
+        },
+        {
+          "connection_id": 4595502986256,
+          "peer_ip": "141.212.48.139",
+          "peer_port": 55436,
+          "local_ip": "141.212.48.138"
+        },
+        {
+          "connection_id": 4595316032464,
+          "peer_ip": "141.212.48.139",
+          "peer_port": 55436,
+          "local_ip": "141.212.48.138"
+        }
+      ]
+    },
+    {
+      "app": "escalation_org",
+      "case_id": "deep/escalation_org/larger",
+      "stage": "pilot",
+      "arm": "jac-off",
+      "archive": {
+        "remote_path": "/home/baichuan/.local/share/visitweave-deep-direct-20261214-6de49a22/archives/formal-cell-pilot-r0-jac-off-f2c431fe6a65460598ab89e3830efca2.tar.gz",
+        "owner": "6de49a22-99e8-434f-b011-9e2a2b75b23b",
+        "sha256": "dcc4d834eb444efaa9b63122f16e0b97e614566a6fc47267934e337cba5676f7",
+        "bytes": 434351
+      },
+      "directory": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/analysis-v1/escalation_org-pilot-jac-off",
+      "summary": {
+        "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/analysis-v1/escalation_org-pilot-jac-off/summary.json",
+        "sha256": "d30f5b5a79c4cabca05005ee453a565de1ee52a5854d2a381ad26fa0aa56ac5d"
+      },
+      "selected": [
+        {
+          "original_path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/escalation_org/pilot/formal-cell-pilot-r0-jac-off/latency-probe-2-3906037.connections.jsonl",
+          "member": "latency-probe-2-3906037.connections.jsonl",
+          "sha256": "591bde18ba032dada5a129d1cf2406e9471c5a3399305e8f91848373134bb793",
+          "bytes": 336
+        },
+        {
+          "original_path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/escalation_org/pilot/formal-cell-pilot-r0-jac-off/latency-probe-2-3906037.startup.json",
+          "member": "latency-probe-2-3906037.startup.json",
+          "sha256": "305b88d1f2cc791dcda8c140a18fc104f4b38e1e89c87acbe05cc84061c39c16",
+          "bytes": 172
+        },
+        {
+          "original_path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/escalation_org/pilot/formal-cell-pilot-r0-jac-off/summary.json",
+          "member": "summary.json",
+          "sha256": "d30f5b5a79c4cabca05005ee453a565de1ee52a5854d2a381ad26fa0aa56ac5d",
+          "bytes": 17551
+        }
+      ],
+      "connections": [
+        {
+          "connection_id": 4499617313296,
+          "peer_ip": "141.212.48.139",
+          "peer_port": 55436,
+          "local_ip": "141.212.48.138"
+        },
+        {
+          "connection_id": 4499639442640,
+          "peer_ip": "141.212.48.139",
+          "peer_port": 55436,
+          "local_ip": "141.212.48.138"
+        },
+        {
+          "connection_id": 4499829598416,
+          "peer_ip": "141.212.48.139",
+          "peer_port": 55436,
+          "local_ip": "141.212.48.138"
+        }
+      ]
+    },
+    {
+      "app": "escalation_org",
+      "case_id": "deep/escalation_org/larger",
+      "stage": "pilot",
+      "arm": "jac-base-wait",
+      "archive": {
+        "remote_path": "/home/baichuan/.local/share/visitweave-deep-direct-20261214-6de49a22/archives/formal-cell-pilot-r0-jac-base-wait-6e522c215a2c4e428bb9609c1a6801fa.tar.gz",
+        "owner": "6de49a22-99e8-434f-b011-9e2a2b75b23b",
+        "sha256": "d0ccace2219c88711f0ec570707330bf8f66a1a85dfbaacd24c9e258bcedd4c5",
+        "bytes": 469304
+      },
+      "directory": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/analysis-v1/escalation_org-pilot-jac-base-wait",
+      "summary": {
+        "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/analysis-v1/escalation_org-pilot-jac-base-wait/summary.json",
+        "sha256": "e4c29cf5f086763fc341b21db527271248939911acbeaf55ea1395d37d215f0c"
+      },
+      "selected": [
+        {
+          "original_path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/escalation_org/pilot/formal-cell-pilot-r0-jac-base-wait/latency-probe-2-3906415.connections.jsonl",
+          "member": "latency-probe-2-3906415.connections.jsonl",
+          "sha256": "d8a0cd20fdff871006d032d6409697f0614ca075ea9e25da56a13e780e696baf",
+          "bytes": 448
+        },
+        {
+          "original_path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/escalation_org/pilot/formal-cell-pilot-r0-jac-base-wait/latency-probe-2-3906415.startup.json",
+          "member": "latency-probe-2-3906415.startup.json",
+          "sha256": "ddd09fc2f6545c1fd8491fd057e1da435f0fc744d597463cd2bfd1f5ff121b5d",
+          "bytes": 172
+        },
+        {
+          "original_path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/escalation_org/pilot/formal-cell-pilot-r0-jac-base-wait/summary.json",
+          "member": "summary.json",
+          "sha256": "e4c29cf5f086763fc341b21db527271248939911acbeaf55ea1395d37d215f0c",
+          "bytes": 27136
+        }
+      ],
+      "connections": [
+        {
+          "connection_id": 3295919174160,
+          "peer_ip": "141.212.48.139",
+          "peer_port": 55436,
+          "local_ip": "141.212.48.138"
+        },
+        {
+          "connection_id": 3295941306064,
+          "peer_ip": "141.212.48.139",
+          "peer_port": 55436,
+          "local_ip": "141.212.48.138"
+        },
+        {
+          "connection_id": 3296173274128,
+          "peer_ip": "141.212.48.139",
+          "peer_port": 55436,
+          "local_ip": "141.212.48.138"
+        },
+        {
+          "connection_id": 3295987762128,
+          "peer_ip": "141.212.48.139",
+          "peer_port": 55436,
+          "local_ip": "141.212.48.138"
+        }
+      ]
+    },
+    {
+      "app": "escalation_org",
+      "case_id": "deep/escalation_org/larger",
+      "stage": "main",
+      "arm": "jac-adaptive-wait",
+      "archive": {
+        "remote_path": "/home/baichuan/.local/share/visitweave-deep-direct-20261214-6de49a22/archives/formal-cell-main-r0-jac-adaptive-wait-bf9f39b5aa0144eda56a4f56fe917ed7.tar.gz",
+        "owner": "6de49a22-99e8-434f-b011-9e2a2b75b23b",
+        "sha256": "09f0a7f924fdd4b9538ca4ce52f2b53b565f77923b2e479e5937881f98692162",
+        "bytes": 743362
+      },
+      "directory": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/analysis-v1/escalation_org-main-jac-adaptive-wait",
+      "summary": {
+        "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/analysis-v1/escalation_org-main-jac-adaptive-wait/summary.json",
+        "sha256": "759e6987aaa887d7563e01e605d0a57824f6e55fbc24291d958bdecfb2f4bb1d"
+      },
+      "selected": [
+        {
+          "original_path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/escalation_org/main/formal-cell-main-r0-jac-adaptive-wait/latency-probe-2-3906835.connections.jsonl",
+          "member": "latency-probe-2-3906835.connections.jsonl",
+          "sha256": "50ccc4e3070796afe756d5fe6dd94b11b9b7c0a1b6a195a39622bac8450dd110",
+          "bytes": 448
+        },
+        {
+          "original_path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/escalation_org/main/formal-cell-main-r0-jac-adaptive-wait/latency-probe-2-3906835.startup.json",
+          "member": "latency-probe-2-3906835.startup.json",
+          "sha256": "acc1f29a7ddb504e003e4714aeeaa77bb9727199765bba76fac1851de6772ecf",
+          "bytes": 172
+        },
+        {
+          "original_path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/escalation_org/main/formal-cell-main-r0-jac-adaptive-wait/summary.json",
+          "member": "summary.json",
+          "sha256": "759e6987aaa887d7563e01e605d0a57824f6e55fbc24291d958bdecfb2f4bb1d",
+          "bytes": 47746
+        }
+      ],
+      "connections": [
+        {
+          "connection_id": 3025336234512,
+          "peer_ip": "141.212.48.139",
+          "peer_port": 55436,
+          "local_ip": "141.212.48.138"
+        },
+        {
+          "connection_id": 3025358366416,
+          "peer_ip": "141.212.48.139",
+          "peer_port": 55436,
+          "local_ip": "141.212.48.138"
+        },
+        {
+          "connection_id": 3025584632848,
+          "peer_ip": "141.212.48.139",
+          "peer_port": 55436,
+          "local_ip": "141.212.48.138"
+        },
+        {
+          "connection_id": 3025404822480,
+          "peer_ip": "141.212.48.139",
+          "peer_port": 55436,
+          "local_ip": "141.212.48.138"
+        }
+      ]
+    },
+    {
+      "app": "escalation_org",
+      "case_id": "deep/escalation_org/larger",
+      "stage": "main",
+      "arm": "jac-off",
+      "archive": {
+        "remote_path": "/home/baichuan/.local/share/visitweave-deep-direct-20261214-6de49a22/archives/formal-cell-main-r0-jac-off-1d346eeee6a149d5b99e4e2fbce15ca8.tar.gz",
+        "owner": "6de49a22-99e8-434f-b011-9e2a2b75b23b",
+        "sha256": "6d333dfc96282c4f0de13cbef8ab1c0dff502c4d30c91563a3648f62808cdfd9",
+        "bytes": 685354
+      },
+      "directory": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/analysis-v1/escalation_org-main-jac-off",
+      "summary": {
+        "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/analysis-v1/escalation_org-main-jac-off/summary.json",
+        "sha256": "69342f3f0ac0687d0ea31c89b9cbf1b667677c94f07609196a3232070b0c7c97"
+      },
+      "selected": [
+        {
+          "original_path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/escalation_org/main/formal-cell-main-r0-jac-off/latency-probe-2-3907230.connections.jsonl",
+          "member": "latency-probe-2-3907230.connections.jsonl",
+          "sha256": "c9e1c7064ac8b17991fb867230155f7e1f7ae7da0907278e415d5e104b5ba096",
+          "bytes": 336
+        },
+        {
+          "original_path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/escalation_org/main/formal-cell-main-r0-jac-off/latency-probe-2-3907230.startup.json",
+          "member": "latency-probe-2-3907230.startup.json",
+          "sha256": "d7f2ec865e6d629c0d6b4d0399c3b9da054cb7257abf6213d6e9b69015c5672c",
+          "bytes": 172
+        },
+        {
+          "original_path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/escalation_org/main/formal-cell-main-r0-jac-off/summary.json",
+          "member": "summary.json",
+          "sha256": "69342f3f0ac0687d0ea31c89b9cbf1b667677c94f07609196a3232070b0c7c97",
+          "bytes": 28571
+        }
+      ],
+      "connections": [
+        {
+          "connection_id": 2920277307920,
+          "peer_ip": "141.212.48.139",
+          "peer_port": 55436,
+          "local_ip": "141.212.48.138"
+        },
+        {
+          "connection_id": 2920299437264,
+          "peer_ip": "141.212.48.139",
+          "peer_port": 55436,
+          "local_ip": "141.212.48.138"
+        },
+        {
+          "connection_id": 2920494573776,
+          "peer_ip": "141.212.48.139",
+          "peer_port": 55436,
+          "local_ip": "141.212.48.138"
+        }
+      ]
+    },
+    {
+      "app": "escalation_org",
+      "case_id": "deep/escalation_org/larger",
+      "stage": "main",
+      "arm": "jac-base-wait",
+      "archive": {
+        "remote_path": "/home/baichuan/.local/share/visitweave-deep-direct-20261214-6de49a22/archives/formal-cell-main-r0-jac-base-wait-a6cc1d78b3dd463f95599c809d3d80fd.tar.gz",
+        "owner": "6de49a22-99e8-434f-b011-9e2a2b75b23b",
+        "sha256": "cee57d69f752221f5e3863f7adb07c831a14b7700d6a8809bf7add46422edc23",
+        "bytes": 738822
+      },
+      "directory": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/analysis-v1/escalation_org-main-jac-base-wait",
+      "summary": {
+        "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/analysis-v1/escalation_org-main-jac-base-wait/summary.json",
+        "sha256": "d865425226cc252266757bd23a1c949a87349be875f2e485a658f6ecf6f78847"
+      },
+      "selected": [
+        {
+          "original_path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/escalation_org/main/formal-cell-main-r0-jac-base-wait/latency-probe-2-3907777.connections.jsonl",
+          "member": "latency-probe-2-3907777.connections.jsonl",
+          "sha256": "87eb35343b9170e66e40d59902d554b3bbaf430d1f8e4e26a5365f0e132298e1",
+          "bytes": 448
+        },
+        {
+          "original_path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/escalation_org/main/formal-cell-main-r0-jac-base-wait/latency-probe-2-3907777.startup.json",
+          "member": "latency-probe-2-3907777.startup.json",
+          "sha256": "a18285cf5a640817228834461c890a58a0ed8b3233391d95449fe5e932fb493e",
+          "bytes": 172
+        },
+        {
+          "original_path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/escalation_org/main/formal-cell-main-r0-jac-base-wait/summary.json",
+          "member": "summary.json",
+          "sha256": "d865425226cc252266757bd23a1c949a87349be875f2e485a658f6ecf6f78847",
+          "bytes": 47730
+        }
+      ],
+      "connections": [
+        {
+          "connection_id": 5331834335760,
+          "peer_ip": "141.212.48.139",
+          "peer_port": 55436,
+          "local_ip": "141.212.48.138"
+        },
+        {
+          "connection_id": 5331856467664,
+          "peer_ip": "141.212.48.139",
+          "peer_port": 55436,
+          "local_ip": "141.212.48.138"
+        },
+        {
+          "connection_id": 5332089943056,
+          "peer_ip": "141.212.48.139",
+          "peer_port": 55436,
+          "local_ip": "141.212.48.138"
+        },
+        {
+          "connection_id": 5331902923728,
+          "peer_ip": "141.212.48.139",
+          "peer_port": 55436,
+          "local_ip": "141.212.48.138"
+        }
+      ]
+    },
+    {
+      "app": "curriculum_modules",
+      "case_id": "deep/curriculum_modules/larger",
+      "stage": "pilot",
+      "arm": "jac-off",
+      "archive": {
+        "remote_path": "/home/baichuan/.local/share/visitweave-deep-direct-20261214-fe8a42f9/archives/formal-cell-pilot-r0-jac-off-8bff7e8dab0a44d58b9d546d56239359.tar.gz",
+        "owner": "fe8a42f9-5798-42c1-b6ff-8c14cfa0aaa6",
+        "sha256": "7c897942f990370e23450785f6915a40b6c0b6f945b2876ffb51aacd96c30a7d",
+        "bytes": 1999702
+      },
+      "directory": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/analysis-v1/curriculum_modules-pilot-jac-off",
+      "summary": {
+        "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/analysis-v1/curriculum_modules-pilot-jac-off/summary.json",
+        "sha256": "9f6661ed50216b4251aa2b2f7bf84b4188ca2e6e525dbe22d8d5d757c39e917e"
+      },
+      "selected": [
+        {
+          "original_path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/curriculum_modules/pilot/formal-cell-pilot-r0-jac-off/latency-probe-2-3909628.connections.jsonl",
+          "member": "latency-probe-2-3909628.connections.jsonl",
+          "sha256": "1c8cd59972abe707c5d02b482632ba6a2491fbe5340dfaa6376eec7d43a57a96",
+          "bytes": 336
+        },
+        {
+          "original_path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/curriculum_modules/pilot/formal-cell-pilot-r0-jac-off/latency-probe-2-3909628.startup.json",
+          "member": "latency-probe-2-3909628.startup.json",
+          "sha256": "b821a1f3d32523dd67d51b3a0ad5c4b3a92192258a3ad793c0517ad5bd0d71d9",
+          "bytes": 172
+        },
+        {
+          "original_path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/curriculum_modules/pilot/formal-cell-pilot-r0-jac-off/summary.json",
+          "member": "summary.json",
+          "sha256": "9f6661ed50216b4251aa2b2f7bf84b4188ca2e6e525dbe22d8d5d757c39e917e",
+          "bytes": 16065
+        }
+      ],
+      "connections": [
+        {
+          "connection_id": 5706436014608,
+          "peer_ip": "141.212.48.139",
+          "peer_port": 55436,
+          "local_ip": "141.212.48.138"
+        },
+        {
+          "connection_id": 5706458144272,
+          "peer_ip": "141.212.48.139",
+          "peer_port": 55436,
+          "local_ip": "141.212.48.138"
+        },
+        {
+          "connection_id": 5706657106448,
+          "peer_ip": "141.212.48.139",
+          "peer_port": 55436,
+          "local_ip": "141.212.48.138"
+        }
+      ]
+    },
+    {
+      "app": "curriculum_modules",
+      "case_id": "deep/curriculum_modules/larger",
+      "stage": "pilot",
+      "arm": "jac-base-wait",
+      "archive": {
+        "remote_path": "/home/baichuan/.local/share/visitweave-deep-direct-20261214-fe8a42f9/archives/formal-cell-pilot-r0-jac-base-wait-05b3b8b4bf5c4a42ac9ace9d92f97141.tar.gz",
+        "owner": "fe8a42f9-5798-42c1-b6ff-8c14cfa0aaa6",
+        "sha256": "3d496c46b545e8b48c911c92c00c42a22816a070b535df149762083be0030681",
+        "bytes": 2154614
+      },
+      "directory": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/analysis-v1/curriculum_modules-pilot-jac-base-wait",
+      "summary": {
+        "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/analysis-v1/curriculum_modules-pilot-jac-base-wait/summary.json",
+        "sha256": "19a9083403bc1733564e1250e80eca725edfb18d3b87551b37239572f4f768d6"
+      },
+      "selected": [
+        {
+          "original_path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/curriculum_modules/pilot/formal-cell-pilot-r0-jac-base-wait/latency-probe-2-3910228.connections.jsonl",
+          "member": "latency-probe-2-3910228.connections.jsonl",
+          "sha256": "d4a0f1dee8f7231f9113e29246ffdd285788bbb0d31d52d029ed91d986ba6657",
+          "bytes": 448
+        },
+        {
+          "original_path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/curriculum_modules/pilot/formal-cell-pilot-r0-jac-base-wait/latency-probe-2-3910228.startup.json",
+          "member": "latency-probe-2-3910228.startup.json",
+          "sha256": "7d092022ccc6c9c4ab4ea102e20e1f7ad8f57066ff5dc6c4061d550cfd533bd6",
+          "bytes": 172
+        },
+        {
+          "original_path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/curriculum_modules/pilot/formal-cell-pilot-r0-jac-base-wait/summary.json",
+          "member": "summary.json",
+          "sha256": "19a9083403bc1733564e1250e80eca725edfb18d3b87551b37239572f4f768d6",
+          "bytes": 25656
+        }
+      ],
+      "connections": [
+        {
+          "connection_id": 3709444059664,
+          "peer_ip": "141.212.48.139",
+          "peer_port": 55436,
+          "local_ip": "141.212.48.138"
+        },
+        {
+          "connection_id": 3709466126352,
+          "peer_ip": "141.212.48.139",
+          "peer_port": 55436,
+          "local_ip": "141.212.48.138"
+        },
+        {
+          "connection_id": 3709652631888,
+          "peer_ip": "141.212.48.139",
+          "peer_port": 55436,
+          "local_ip": "141.212.48.138"
+        },
+        {
+          "connection_id": 3709512582096,
+          "peer_ip": "141.212.48.139",
+          "peer_port": 55436,
+          "local_ip": "141.212.48.138"
+        }
+      ]
+    },
+    {
+      "app": "curriculum_modules",
+      "case_id": "deep/curriculum_modules/larger",
+      "stage": "pilot",
+      "arm": "jac-adaptive-wait",
+      "archive": {
+        "remote_path": "/home/baichuan/.local/share/visitweave-deep-direct-20261214-fe8a42f9/archives/formal-cell-pilot-r0-jac-adaptive-wait-e6a768b1738b44129bfbea599951612e.tar.gz",
+        "owner": "fe8a42f9-5798-42c1-b6ff-8c14cfa0aaa6",
+        "sha256": "58657b72e80010922cf398eef5dc7d7abd72f53bf25b66e0297a17683e04f985",
+        "bytes": 2160684
+      },
+      "directory": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/analysis-v1/curriculum_modules-pilot-jac-adaptive-wait",
+      "summary": {
+        "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/analysis-v1/curriculum_modules-pilot-jac-adaptive-wait/summary.json",
+        "sha256": "2db65c2d5f7f24bde80b4992744507481205b2714fd31ed6abad5d2299d61c33"
+      },
+      "selected": [
+        {
+          "original_path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/curriculum_modules/pilot/formal-cell-pilot-r0-jac-adaptive-wait/latency-probe-2-3910722.connections.jsonl",
+          "member": "latency-probe-2-3910722.connections.jsonl",
+          "sha256": "dcd0c7569c7e7a90867698e20f5e91301d88ec9a50c7720ac2ecca2ca89ddb3e",
+          "bytes": 448
+        },
+        {
+          "original_path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/curriculum_modules/pilot/formal-cell-pilot-r0-jac-adaptive-wait/latency-probe-2-3910722.startup.json",
+          "member": "latency-probe-2-3910722.startup.json",
+          "sha256": "33ab114fb06af322c537f211b48932285e1b9e2c851070dafc624026f7978998",
+          "bytes": 172
+        },
+        {
+          "original_path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/curriculum_modules/pilot/formal-cell-pilot-r0-jac-adaptive-wait/summary.json",
+          "member": "summary.json",
+          "sha256": "2db65c2d5f7f24bde80b4992744507481205b2714fd31ed6abad5d2299d61c33",
+          "bytes": 25673
+        }
+      ],
+      "connections": [
+        {
+          "connection_id": 5190570242576,
+          "peer_ip": "141.212.48.139",
+          "peer_port": 55436,
+          "local_ip": "141.212.48.138"
+        },
+        {
+          "connection_id": 5190592309264,
+          "peer_ip": "141.212.48.139",
+          "peer_port": 55436,
+          "local_ip": "141.212.48.138"
+        },
+        {
+          "connection_id": 5190777635152,
+          "peer_ip": "141.212.48.139",
+          "peer_port": 55436,
+          "local_ip": "141.212.48.138"
+        },
+        {
+          "connection_id": 5190638765008,
+          "peer_ip": "141.212.48.139",
+          "peer_port": 55436,
+          "local_ip": "141.212.48.138"
+        }
+      ]
+    },
+    {
+      "app": "curriculum_modules",
+      "case_id": "deep/curriculum_modules/larger",
+      "stage": "main",
+      "arm": "jac-off",
+      "archive": {
+        "remote_path": "/home/baichuan/.local/share/visitweave-deep-direct-20261214-fe8a42f9/archives/formal-cell-main-r0-jac-off-6d834d8586e04d23930c80cdbc39166a.tar.gz",
+        "owner": "fe8a42f9-5798-42c1-b6ff-8c14cfa0aaa6",
+        "sha256": "a93d9ed0bcad7b7016fe26ed0ec045588dd495bb70742a4adc8a70fc71087f91",
+        "bytes": 3137720
+      },
+      "directory": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/analysis-v1/curriculum_modules-main-jac-off",
+      "summary": {
+        "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/analysis-v1/curriculum_modules-main-jac-off/summary.json",
+        "sha256": "41ef76e100d2f3eeed29a7fe74c760bb067f01b49a3d1f37523d02b4d0d13559"
+      },
+      "selected": [
+        {
+          "original_path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/curriculum_modules/main/formal-cell-main-r0-jac-off/latency-probe-2-3911404.connections.jsonl",
+          "member": "latency-probe-2-3911404.connections.jsonl",
+          "sha256": "02107a2cf5aa6c4a682d4604656c3435f47fc77f06923b2cfe3a487d7ddb3418",
+          "bytes": 336
+        },
+        {
+          "original_path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/curriculum_modules/main/formal-cell-main-r0-jac-off/latency-probe-2-3911404.startup.json",
+          "member": "latency-probe-2-3911404.startup.json",
+          "sha256": "ef0923b0fcbc1488950706296293c74f9f94deea3b3139fb6464471c07bfcb09",
+          "bytes": 172
+        },
+        {
+          "original_path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/curriculum_modules/main/formal-cell-main-r0-jac-off/summary.json",
+          "member": "summary.json",
+          "sha256": "41ef76e100d2f3eeed29a7fe74c760bb067f01b49a3d1f37523d02b4d0d13559",
+          "bytes": 27133
+        }
+      ],
+      "connections": [
+        {
+          "connection_id": 4241415959056,
+          "peer_ip": "141.212.48.139",
+          "peer_port": 55436,
+          "local_ip": "141.212.48.138"
+        },
+        {
+          "connection_id": 4241438088720,
+          "peer_ip": "141.212.48.139",
+          "peer_port": 55436,
+          "local_ip": "141.212.48.138"
+        },
+        {
+          "connection_id": 4241601725392,
+          "peer_ip": "141.212.48.139",
+          "peer_port": 55436,
+          "local_ip": "141.212.48.138"
+        }
+      ]
+    },
+    {
+      "app": "curriculum_modules",
+      "case_id": "deep/curriculum_modules/larger",
+      "stage": "main",
+      "arm": "jac-base-wait",
+      "archive": {
+        "remote_path": "/home/baichuan/.local/share/visitweave-deep-direct-20261214-fe8a42f9/archives/formal-cell-main-r0-jac-base-wait-380fbf2c63dc4c32ae49dabd3267e30a.tar.gz",
+        "owner": "fe8a42f9-5798-42c1-b6ff-8c14cfa0aaa6",
+        "sha256": "eb961ae86c86d6842383a9278417d14fabcf82da4586bccb39cfc939cd00cafa",
+        "bytes": 3422172
+      },
+      "directory": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/analysis-v1/curriculum_modules-main-jac-base-wait",
+      "summary": {
+        "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/analysis-v1/curriculum_modules-main-jac-base-wait/summary.json",
+        "sha256": "ae3b4786bd0616e07060c4dea88b9fd8141f6792e5476e88a766dadd866abdda"
+      },
+      "selected": [
+        {
+          "original_path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/curriculum_modules/main/formal-cell-main-r0-jac-base-wait/latency-probe-2-3912212.connections.jsonl",
+          "member": "latency-probe-2-3912212.connections.jsonl",
+          "sha256": "f962b62e5d4a9282b82a852be55dbb2ef0abe128c8cd987011dbfa51129d5772",
+          "bytes": 448
+        },
+        {
+          "original_path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/curriculum_modules/main/formal-cell-main-r0-jac-base-wait/latency-probe-2-3912212.startup.json",
+          "member": "latency-probe-2-3912212.startup.json",
+          "sha256": "f20ce37ca8f1e6527bb3b3af50beefe0aa7c5ca649674757a959351e72b25d03",
+          "bytes": 172
+        },
+        {
+          "original_path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/curriculum_modules/main/formal-cell-main-r0-jac-base-wait/summary.json",
+          "member": "summary.json",
+          "sha256": "ae3b4786bd0616e07060c4dea88b9fd8141f6792e5476e88a766dadd866abdda",
+          "bytes": 46314
+        }
+      ],
+      "connections": [
+        {
+          "connection_id": 5494673994256,
+          "peer_ip": "141.212.48.139",
+          "peer_port": 55436,
+          "local_ip": "141.212.48.138"
+        },
+        {
+          "connection_id": 5494696126480,
+          "peer_ip": "141.212.48.139",
+          "peer_port": 55436,
+          "local_ip": "141.212.48.138"
+        },
+        {
+          "connection_id": 5494881845584,
+          "peer_ip": "141.212.48.139",
+          "peer_port": 55436,
+          "local_ip": "141.212.48.138"
+        },
+        {
+          "connection_id": 5494742582224,
+          "peer_ip": "141.212.48.139",
+          "peer_port": 55436,
+          "local_ip": "141.212.48.138"
+        }
+      ]
+    },
+    {
+      "app": "curriculum_modules",
+      "case_id": "deep/curriculum_modules/larger",
+      "stage": "main",
+      "arm": "jac-adaptive-wait",
+      "archive": {
+        "remote_path": "/home/baichuan/.local/share/visitweave-deep-direct-20261214-fe8a42f9/archives/formal-cell-main-r0-jac-adaptive-wait-d10fb40e97b741df9e6ef339fee728b9.tar.gz",
+        "owner": "fe8a42f9-5798-42c1-b6ff-8c14cfa0aaa6",
+        "sha256": "43fa42dac41614778a7e5f3e3979fc1d0200b8ad866b996d643ad0fb0ea1fcc3",
+        "bytes": 3425582
+      },
+      "directory": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/analysis-v1/curriculum_modules-main-jac-adaptive-wait",
+      "summary": {
+        "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/analysis-v1/curriculum_modules-main-jac-adaptive-wait/summary.json",
+        "sha256": "a385a928f300743a029537252fdb93d3b035ca11d7667df56912f51433497767"
+      },
+      "selected": [
+        {
+          "original_path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/curriculum_modules/main/formal-cell-main-r0-jac-adaptive-wait/latency-probe-2-3912854.connections.jsonl",
+          "member": "latency-probe-2-3912854.connections.jsonl",
+          "sha256": "64531b43eb17ba9103eed33951f957280a40e44636645c8869d6b6b3b589ead2",
+          "bytes": 448
+        },
+        {
+          "original_path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/curriculum_modules/main/formal-cell-main-r0-jac-adaptive-wait/latency-probe-2-3912854.startup.json",
+          "member": "latency-probe-2-3912854.startup.json",
+          "sha256": "c19960c8dbfb0f48247d1adb8a2d94e8f67e4eb6a7b5a17bcd3d5d916e8e5ad2",
+          "bytes": 172
+        },
+        {
+          "original_path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/curriculum_modules/main/formal-cell-main-r0-jac-adaptive-wait/summary.json",
+          "member": "summary.json",
+          "sha256": "a385a928f300743a029537252fdb93d3b035ca11d7667df56912f51433497767",
+          "bytes": 46342
+        }
+      ],
+      "connections": [
+        {
+          "connection_id": 3087512662544,
+          "peer_ip": "141.212.48.139",
+          "peer_port": 55436,
+          "local_ip": "141.212.48.138"
+        },
+        {
+          "connection_id": 3087534729232,
+          "peer_ip": "141.212.48.139",
+          "peer_port": 55436,
+          "local_ip": "141.212.48.138"
+        },
+        {
+          "connection_id": 3087720055120,
+          "peer_ip": "141.212.48.139",
+          "peer_port": 55436,
+          "local_ip": "141.212.48.138"
+        },
+        {
+          "connection_id": 3087581184976,
+          "peer_ip": "141.212.48.139",
+          "peer_port": 55436,
+          "local_ip": "141.212.48.138"
+        }
+      ]
+    },
+    {
+      "app": "clinical_rounds",
+      "case_id": "deep/clinical_rounds/larger",
+      "stage": "pilot",
+      "arm": "jac-base-wait",
+      "archive": {
+        "remote_path": "/home/baichuan/.local/share/visitweave-deep-direct-20261214-93cf49a6/archives/formal-cell-pilot-r0-jac-base-wait-351442c3c54e46249985193a0a6328ad.tar.gz",
+        "owner": "93cf49a6-acb9-4bdf-8dba-8a8660b484f3",
+        "sha256": "bf7e34a8a9a590834134cf509653d888be7dde7fea14253609ea4d63419286f0",
+        "bytes": 764235
+      },
+      "directory": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/analysis-v1/clinical_rounds-pilot-jac-base-wait",
+      "summary": {
+        "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/analysis-v1/clinical_rounds-pilot-jac-base-wait/summary.json",
+        "sha256": "cb8729dc5eaa9f85337ba3d4e58ca3da0a3bec33154f59dae007ee1283026abf"
+      },
+      "selected": [
+        {
+          "original_path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/clinical_rounds/pilot/formal-cell-pilot-r0-jac-base-wait/latency-probe-2-3915077.connections.jsonl",
+          "member": "latency-probe-2-3915077.connections.jsonl",
+          "sha256": "536588ee4a281ff00e59e19a1e947f32b125f13a44fc5ed539c1e833cdf8f662",
+          "bytes": 448
+        },
+        {
+          "original_path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/clinical_rounds/pilot/formal-cell-pilot-r0-jac-base-wait/latency-probe-2-3915077.startup.json",
+          "member": "latency-probe-2-3915077.startup.json",
+          "sha256": "d5eb3853d4218fe5434248d4247e321162fe92683e2024a93268a50a34e3f1d1",
+          "bytes": 172
+        },
+        {
+          "original_path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/clinical_rounds/pilot/formal-cell-pilot-r0-jac-base-wait/summary.json",
+          "member": "summary.json",
+          "sha256": "cb8729dc5eaa9f85337ba3d4e58ca3da0a3bec33154f59dae007ee1283026abf",
+          "bytes": 26102
+        }
+      ],
+      "connections": [
+        {
+          "connection_id": 3885973860880,
+          "peer_ip": "141.212.48.139",
+          "peer_port": 55436,
+          "local_ip": "141.212.48.138"
+        },
+        {
+          "connection_id": 3885995993104,
+          "peer_ip": "141.212.48.139",
+          "peer_port": 55436,
+          "local_ip": "141.212.48.138"
+        },
+        {
+          "connection_id": 3886256585040,
+          "peer_ip": "141.212.48.139",
+          "peer_port": 55436,
+          "local_ip": "141.212.48.138"
+        },
+        {
+          "connection_id": 3886042448848,
+          "peer_ip": "141.212.48.139",
+          "peer_port": 55436,
+          "local_ip": "141.212.48.138"
+        }
+      ]
+    },
+    {
+      "app": "clinical_rounds",
+      "case_id": "deep/clinical_rounds/larger",
+      "stage": "pilot",
+      "arm": "jac-adaptive-wait",
+      "archive": {
+        "remote_path": "/home/baichuan/.local/share/visitweave-deep-direct-20261214-93cf49a6/archives/formal-cell-pilot-r0-jac-adaptive-wait-d8227c20f38f4689809172c1a1663856.tar.gz",
+        "owner": "93cf49a6-acb9-4bdf-8dba-8a8660b484f3",
+        "sha256": "8d8b30d206c0abca98926b07f8817e83240d23615a5ea42f94d1d431aad7afc0",
+        "bytes": 765958
+      },
+      "directory": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/analysis-v1/clinical_rounds-pilot-jac-adaptive-wait",
+      "summary": {
+        "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/analysis-v1/clinical_rounds-pilot-jac-adaptive-wait/summary.json",
+        "sha256": "754062d6bb8c925fd51952df5cfa97864cc9b0b892e0b09eaae4da35b655957c"
+      },
+      "selected": [
+        {
+          "original_path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/clinical_rounds/pilot/formal-cell-pilot-r0-jac-adaptive-wait/latency-probe-2-3915488.connections.jsonl",
+          "member": "latency-probe-2-3915488.connections.jsonl",
+          "sha256": "f2a9ece1a5a8df81bace18e381a6b939dbe225f3c01cba2673dc94d81c139695",
+          "bytes": 448
+        },
+        {
+          "original_path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/clinical_rounds/pilot/formal-cell-pilot-r0-jac-adaptive-wait/latency-probe-2-3915488.startup.json",
+          "member": "latency-probe-2-3915488.startup.json",
+          "sha256": "64d3bad6203545244992a83f60c382ffbb1070dc9339afe782a8c348b0828afc",
+          "bytes": 172
+        },
+        {
+          "original_path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/clinical_rounds/pilot/formal-cell-pilot-r0-jac-adaptive-wait/summary.json",
+          "member": "summary.json",
+          "sha256": "754062d6bb8c925fd51952df5cfa97864cc9b0b892e0b09eaae4da35b655957c",
+          "bytes": 26105
+        }
+      ],
+      "connections": [
+        {
+          "connection_id": 3660555252240,
+          "peer_ip": "141.212.48.139",
+          "peer_port": 55436,
+          "local_ip": "141.212.48.138"
+        },
+        {
+          "connection_id": 3660577318928,
+          "peer_ip": "141.212.48.139",
+          "peer_port": 55436,
+          "local_ip": "141.212.48.138"
+        },
+        {
+          "connection_id": 3660837910864,
+          "peer_ip": "141.212.48.139",
+          "peer_port": 55436,
+          "local_ip": "141.212.48.138"
+        },
+        {
+          "connection_id": 3660623774672,
+          "peer_ip": "141.212.48.139",
+          "peer_port": 55436,
+          "local_ip": "141.212.48.138"
+        }
+      ]
+    },
+    {
+      "app": "clinical_rounds",
+      "case_id": "deep/clinical_rounds/larger",
+      "stage": "pilot",
+      "arm": "jac-off",
+      "archive": {
+        "remote_path": "/home/baichuan/.local/share/visitweave-deep-direct-20261214-93cf49a6/archives/formal-cell-pilot-r0-jac-off-55024a2489884202a71ca3157297f215.tar.gz",
+        "owner": "93cf49a6-acb9-4bdf-8dba-8a8660b484f3",
+        "sha256": "9a9d86a8cbd02206078d57225e2eac51171c934e87adddb972cc184bdd8dc141",
+        "bytes": 633229
+      },
+      "directory": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/analysis-v1/clinical_rounds-pilot-jac-off",
+      "summary": {
+        "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/analysis-v1/clinical_rounds-pilot-jac-off/summary.json",
+        "sha256": "a74a9abcdcb0158911cc2bcfc62a8c1434a6abc53317123b9d13f3fc8076be11"
+      },
+      "selected": [
+        {
+          "original_path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/clinical_rounds/pilot/formal-cell-pilot-r0-jac-off/latency-probe-2-3915889.connections.jsonl",
+          "member": "latency-probe-2-3915889.connections.jsonl",
+          "sha256": "238f3f652d3c2f1d91fd956b0a5c21f5098be7712cd981b6b42ad90da02e826c",
+          "bytes": 336
+        },
+        {
+          "original_path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/clinical_rounds/pilot/formal-cell-pilot-r0-jac-off/latency-probe-2-3915889.startup.json",
+          "member": "latency-probe-2-3915889.startup.json",
+          "sha256": "2c254aaab28fe348edcbc0304b84c46c169e0a3816dfb7cb840c2fa9092dcd34",
+          "bytes": 172
+        },
+        {
+          "original_path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/clinical_rounds/pilot/formal-cell-pilot-r0-jac-off/summary.json",
+          "member": "summary.json",
+          "sha256": "a74a9abcdcb0158911cc2bcfc62a8c1434a6abc53317123b9d13f3fc8076be11",
+          "bytes": 16499
+        }
+      ],
+      "connections": [
+        {
+          "connection_id": 4384257176080,
+          "peer_ip": "141.212.48.139",
+          "peer_port": 55436,
+          "local_ip": "141.212.48.138"
+        },
+        {
+          "connection_id": 4384279305744,
+          "peer_ip": "141.212.48.139",
+          "peer_port": 55436,
+          "local_ip": "141.212.48.138"
+        },
+        {
+          "connection_id": 4384513034000,
+          "peer_ip": "141.212.48.139",
+          "peer_port": 55436,
+          "local_ip": "141.212.48.138"
+        }
+      ]
+    },
+    {
+      "app": "clinical_rounds",
+      "case_id": "deep/clinical_rounds/larger",
+      "stage": "main",
+      "arm": "jac-base-wait",
+      "archive": {
+        "remote_path": "/home/baichuan/.local/share/visitweave-deep-direct-20261214-93cf49a6/archives/formal-cell-main-r0-jac-base-wait-ce05f183b4bf444bba466f19097a831c.tar.gz",
+        "owner": "93cf49a6-acb9-4bdf-8dba-8a8660b484f3",
+        "sha256": "a2a21c2bbf02e685816243495dccc3f218556e07f5bf2eb162fb2defde3bacc6",
+        "bytes": 1256511
+      },
+      "directory": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/analysis-v1/clinical_rounds-main-jac-base-wait",
+      "summary": {
+        "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/analysis-v1/clinical_rounds-main-jac-base-wait/summary.json",
+        "sha256": "4a565afdd3e7651829046632b0bfc0e2cb4cabec5b66afe98e29b951aea4c2d6"
+      },
+      "selected": [
+        {
+          "original_path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/clinical_rounds/main/formal-cell-main-r0-jac-base-wait/latency-probe-2-3916388.connections.jsonl",
+          "member": "latency-probe-2-3916388.connections.jsonl",
+          "sha256": "a23fe7d02a8d6ff83740e6e6b6c65b4767b33d55bdf17b55da0fdd57c11ca99e",
+          "bytes": 448
+        },
+        {
+          "original_path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/clinical_rounds/main/formal-cell-main-r0-jac-base-wait/latency-probe-2-3916388.startup.json",
+          "member": "latency-probe-2-3916388.startup.json",
+          "sha256": "1ff48709a93d3e8f34e9eb85f85a3dfe29a1428028a08d8acd45ed1b4d0e370d",
+          "bytes": 172
+        },
+        {
+          "original_path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/clinical_rounds/main/formal-cell-main-r0-jac-base-wait/summary.json",
+          "member": "summary.json",
+          "sha256": "4a565afdd3e7651829046632b0bfc0e2cb4cabec5b66afe98e29b951aea4c2d6",
+          "bytes": 46714
+        }
+      ],
+      "connections": [
+        {
+          "connection_id": 5237009510928,
+          "peer_ip": "141.212.48.139",
+          "peer_port": 55436,
+          "local_ip": "141.212.48.138"
+        },
+        {
+          "connection_id": 5237031643152,
+          "peer_ip": "141.212.48.139",
+          "peer_port": 55436,
+          "local_ip": "141.212.48.138"
+        },
+        {
+          "connection_id": 5237292235088,
+          "peer_ip": "141.212.48.139",
+          "peer_port": 55436,
+          "local_ip": "141.212.48.138"
+        },
+        {
+          "connection_id": 5237078098896,
+          "peer_ip": "141.212.48.139",
+          "peer_port": 55436,
+          "local_ip": "141.212.48.138"
+        }
+      ]
+    },
+    {
+      "app": "clinical_rounds",
+      "case_id": "deep/clinical_rounds/larger",
+      "stage": "main",
+      "arm": "jac-adaptive-wait",
+      "archive": {
+        "remote_path": "/home/baichuan/.local/share/visitweave-deep-direct-20261214-93cf49a6/archives/formal-cell-main-r0-jac-adaptive-wait-5a78cdb3007d483992716fffbf8ddce2.tar.gz",
+        "owner": "93cf49a6-acb9-4bdf-8dba-8a8660b484f3",
+        "sha256": "917bc66480f9859bc6d5384dadae507c6e3131325bca42c814afdd1207ed0656",
+        "bytes": 1258479
+      },
+      "directory": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/analysis-v1/clinical_rounds-main-jac-adaptive-wait",
+      "summary": {
+        "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/analysis-v1/clinical_rounds-main-jac-adaptive-wait/summary.json",
+        "sha256": "24acbbb033e6bd0339e5e5f761b3fbb3e906fc73f1f6c65481ffe86991489ff0"
+      },
+      "selected": [
+        {
+          "original_path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/clinical_rounds/main/formal-cell-main-r0-jac-adaptive-wait/latency-probe-2-3916937.connections.jsonl",
+          "member": "latency-probe-2-3916937.connections.jsonl",
+          "sha256": "4ec3874507218fe15731829e0c9c05cee6fe197d29a874d303574b8f9c124f4c",
+          "bytes": 448
+        },
+        {
+          "original_path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/clinical_rounds/main/formal-cell-main-r0-jac-adaptive-wait/latency-probe-2-3916937.startup.json",
+          "member": "latency-probe-2-3916937.startup.json",
+          "sha256": "a88856f62d80c7e740939c90dc089d60d96e39120628fc0df3e18baefec8d7f1",
+          "bytes": 172
+        },
+        {
+          "original_path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/clinical_rounds/main/formal-cell-main-r0-jac-adaptive-wait/summary.json",
+          "member": "summary.json",
+          "sha256": "24acbbb033e6bd0339e5e5f761b3fbb3e906fc73f1f6c65481ffe86991489ff0",
+          "bytes": 46733
+        }
+      ],
+      "connections": [
+        {
+          "connection_id": 4764965827088,
+          "peer_ip": "141.212.48.139",
+          "peer_port": 55436,
+          "local_ip": "141.212.48.138"
+        },
+        {
+          "connection_id": 4764987893776,
+          "peer_ip": "141.212.48.139",
+          "peer_port": 55436,
+          "local_ip": "141.212.48.138"
+        },
+        {
+          "connection_id": 4765246191952,
+          "peer_ip": "141.212.48.139",
+          "peer_port": 55436,
+          "local_ip": "141.212.48.138"
+        },
+        {
+          "connection_id": 4765034349520,
+          "peer_ip": "141.212.48.139",
+          "peer_port": 55436,
+          "local_ip": "141.212.48.138"
+        }
+      ]
+    },
+    {
+      "app": "clinical_rounds",
+      "case_id": "deep/clinical_rounds/larger",
+      "stage": "main",
+      "arm": "jac-off",
+      "archive": {
+        "remote_path": "/home/baichuan/.local/share/visitweave-deep-direct-20261214-93cf49a6/archives/formal-cell-main-r0-jac-off-8d36688721b341cab6b02bbe71520f94.tar.gz",
+        "owner": "93cf49a6-acb9-4bdf-8dba-8a8660b484f3",
+        "sha256": "2e95d8a3a48f71f121cb3f9697306d0e371a9f19fe6f2a3768a54c2b49090b35",
+        "bytes": 1003590
+      },
+      "directory": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/analysis-v1/clinical_rounds-main-jac-off",
+      "summary": {
+        "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/analysis-v1/clinical_rounds-main-jac-off/summary.json",
+        "sha256": "191b1bbdaf0d0b2d9cf17182843747c59691701821c6ca48ae503121ba0f84ef"
+      },
+      "selected": [
+        {
+          "original_path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/clinical_rounds/main/formal-cell-main-r0-jac-off/latency-probe-2-3917403.connections.jsonl",
+          "member": "latency-probe-2-3917403.connections.jsonl",
+          "sha256": "1eb27118b0e4e261f37e63dc901b2b50c4fc81f24359d2badcebe4ad96db7648",
+          "bytes": 336
+        },
+        {
+          "original_path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/clinical_rounds/main/formal-cell-main-r0-jac-off/latency-probe-2-3917403.startup.json",
+          "member": "latency-probe-2-3917403.startup.json",
+          "sha256": "aab81d8b95f267f28a1cba5fa9ca28ec41246ff458e039217cf047ed7d415852",
+          "bytes": 172
+        },
+        {
+          "original_path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/clinical_rounds/main/formal-cell-main-r0-jac-off/summary.json",
+          "member": "summary.json",
+          "sha256": "191b1bbdaf0d0b2d9cf17182843747c59691701821c6ca48ae503121ba0f84ef",
+          "bytes": 27547
+        }
+      ],
+      "connections": [
+        {
+          "connection_id": 6322161414672,
+          "peer_ip": "141.212.48.139",
+          "peer_port": 55436,
+          "local_ip": "141.212.48.138"
+        },
+        {
+          "connection_id": 6322181971472,
+          "peer_ip": "141.212.48.139",
+          "peer_port": 55436,
+          "local_ip": "141.212.48.138"
+        },
+        {
+          "connection_id": 6322416158480,
+          "peer_ip": "141.212.48.139",
+          "peer_port": 55436,
+          "local_ip": "141.212.48.138"
+        }
+      ]
+    },
+    {
+      "app": "supply_provenance",
+      "case_id": "deep/supply_provenance/larger",
+      "stage": "pilot",
+      "arm": "jac-adaptive-wait",
+      "archive": {
+        "remote_path": "/home/baichuan/.local/share/visitweave-deep-direct-20261214-ec5e0608/archives/formal-cell-pilot-r0-jac-adaptive-wait-3fd315fbf7db449795a52301db30a964.tar.gz",
+        "owner": "ec5e0608-2d26-4156-9733-656afcdc749e",
+        "sha256": "0605e0ae0d2011aef69d518a83c35528bdc91c15b6af25d278f150aee4a12213",
+        "bytes": 1355053
+      },
+      "directory": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/analysis-v1/supply_provenance-pilot-jac-adaptive-wait",
+      "summary": {
+        "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/analysis-v1/supply_provenance-pilot-jac-adaptive-wait/summary.json",
+        "sha256": "16c799afc4e1fd6d7970bd235624d677c8ddf5d9697419d47272a5b4ca31d894"
+      },
+      "selected": [
+        {
+          "original_path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/supply_provenance/pilot/formal-cell-pilot-r0-jac-adaptive-wait/latency-probe-2-3918387.connections.jsonl",
+          "member": "latency-probe-2-3918387.connections.jsonl",
+          "sha256": "2fced8725d8ccef35dce462c8eaa6b3fa7bb4449511734c79489fa27ed19f0e1",
+          "bytes": 448
+        },
+        {
+          "original_path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/supply_provenance/pilot/formal-cell-pilot-r0-jac-adaptive-wait/latency-probe-2-3918387.startup.json",
+          "member": "latency-probe-2-3918387.startup.json",
+          "sha256": "5a9623930a7b270d133b6823bd01845aa8b3ed3e49f423550f7ab3b370dddbb2",
+          "bytes": 172
+        },
+        {
+          "original_path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/supply_provenance/pilot/formal-cell-pilot-r0-jac-adaptive-wait/summary.json",
+          "member": "summary.json",
+          "sha256": "16c799afc4e1fd6d7970bd235624d677c8ddf5d9697419d47272a5b4ca31d894",
+          "bytes": 26316
+        }
+      ],
+      "connections": [
+        {
+          "connection_id": 6569355407888,
+          "peer_ip": "141.212.48.139",
+          "peer_port": 55436,
+          "local_ip": "141.212.48.138"
+        },
+        {
+          "connection_id": 6569377474576,
+          "peer_ip": "141.212.48.139",
+          "peer_port": 55436,
+          "local_ip": "141.212.48.138"
+        },
+        {
+          "connection_id": 6569607737424,
+          "peer_ip": "141.212.48.139",
+          "peer_port": 55436,
+          "local_ip": "141.212.48.138"
+        },
+        {
+          "connection_id": 6569423930320,
+          "peer_ip": "141.212.48.139",
+          "peer_port": 55436,
+          "local_ip": "141.212.48.138"
+        }
+      ]
+    },
+    {
+      "app": "supply_provenance",
+      "case_id": "deep/supply_provenance/larger",
+      "stage": "pilot",
+      "arm": "jac-off",
+      "archive": {
+        "remote_path": "/home/baichuan/.local/share/visitweave-deep-direct-20261214-ec5e0608/archives/formal-cell-pilot-r0-jac-off-8a4ae12949dd4b2eb6d567ac9042b79a.tar.gz",
+        "owner": "ec5e0608-2d26-4156-9733-656afcdc749e",
+        "sha256": "526f1a3b23eb45c7c364ce2b5d04525b004614dd64d236694fdeefe2d7528891",
+        "bytes": 1635895
+      },
+      "directory": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/analysis-v1/supply_provenance-pilot-jac-off",
+      "summary": {
+        "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/analysis-v1/supply_provenance-pilot-jac-off/summary.json",
+        "sha256": "bda919e21c04b30552dd4a8528254aeaeb79cabd415ade1d7d90927ff07fc2e6"
+      },
+      "selected": [
+        {
+          "original_path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/supply_provenance/pilot/formal-cell-pilot-r0-jac-off/latency-probe-2-3919770.connections.jsonl",
+          "member": "latency-probe-2-3919770.connections.jsonl",
+          "sha256": "1d50fc53e604ac03a8bfab4c5f97707b10a3149957b413027f957012a17377af",
+          "bytes": 336
+        },
+        {
+          "original_path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/supply_provenance/pilot/formal-cell-pilot-r0-jac-off/latency-probe-2-3919770.startup.json",
+          "member": "latency-probe-2-3919770.startup.json",
+          "sha256": "47350acc77890b619054010781af625fe07ce81dcdc5175ebaf29d6781ab6619",
+          "bytes": 172
+        },
+        {
+          "original_path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/supply_provenance/pilot/formal-cell-pilot-r0-jac-off/summary.json",
+          "member": "summary.json",
+          "sha256": "bda919e21c04b30552dd4a8528254aeaeb79cabd415ade1d7d90927ff07fc2e6",
+          "bytes": 16724
+        }
+      ],
+      "connections": [
+        {
+          "connection_id": 5110947082768,
+          "peer_ip": "141.212.48.139",
+          "peer_port": 55436,
+          "local_ip": "141.212.48.138"
+        },
+        {
+          "connection_id": 5110967639568,
+          "peer_ip": "141.212.48.139",
+          "peer_port": 55436,
+          "local_ip": "141.212.48.138"
+        },
+        {
+          "connection_id": 5111119914576,
+          "peer_ip": "141.212.48.139",
+          "peer_port": 55436,
+          "local_ip": "141.212.48.138"
+        }
+      ]
+    },
+    {
+      "app": "supply_provenance",
+      "case_id": "deep/supply_provenance/larger",
+      "stage": "pilot",
+      "arm": "jac-base-wait",
+      "archive": {
+        "remote_path": "/home/baichuan/.local/share/visitweave-deep-direct-20261214-ec5e0608/archives/formal-cell-pilot-r0-jac-base-wait-80c3d6a60a7c400c9fd98e895796220b.tar.gz",
+        "owner": "ec5e0608-2d26-4156-9733-656afcdc749e",
+        "sha256": "160187f0f5ce8343856463cefec57df7b0225734d13b23402037d2965bb537d3",
+        "bytes": 1352382
+      },
+      "directory": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/analysis-v1/supply_provenance-pilot-jac-base-wait",
+      "summary": {
+        "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/analysis-v1/supply_provenance-pilot-jac-base-wait/summary.json",
+        "sha256": "ff373af23f7c72c5c7aa4540069ef26d5c26b8d83f437658fe373071967e3f1c"
+      },
+      "selected": [
+        {
+          "original_path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/supply_provenance/pilot/formal-cell-pilot-r0-jac-base-wait/latency-probe-2-3920363.connections.jsonl",
+          "member": "latency-probe-2-3920363.connections.jsonl",
+          "sha256": "f76d12f12be7383b7e88d2574d5211757f9e1ce0fc29062f3ffcd23a81fe8c67",
+          "bytes": 448
+        },
+        {
+          "original_path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/supply_provenance/pilot/formal-cell-pilot-r0-jac-base-wait/latency-probe-2-3920363.startup.json",
+          "member": "latency-probe-2-3920363.startup.json",
+          "sha256": "c5c40f4df23b927e6839d247501d34702c7b57874dba36a2fcb633712a60689a",
+          "bytes": 172
+        },
+        {
+          "original_path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/supply_provenance/pilot/formal-cell-pilot-r0-jac-base-wait/summary.json",
+          "member": "summary.json",
+          "sha256": "ff373af23f7c72c5c7aa4540069ef26d5c26b8d83f437658fe373071967e3f1c",
+          "bytes": 26313
+        }
+      ],
+      "connections": [
+        {
+          "connection_id": 3314038632976,
+          "peer_ip": "141.212.48.139",
+          "peer_port": 55436,
+          "local_ip": "141.212.48.138"
+        },
+        {
+          "connection_id": 3314060699664,
+          "peer_ip": "141.212.48.139",
+          "peer_port": 55436,
+          "local_ip": "141.212.48.138"
+        },
+        {
+          "connection_id": 3314291028048,
+          "peer_ip": "141.212.48.139",
+          "peer_port": 55436,
+          "local_ip": "141.212.48.138"
+        },
+        {
+          "connection_id": 3314107155408,
+          "peer_ip": "141.212.48.139",
+          "peer_port": 55436,
+          "local_ip": "141.212.48.138"
+        }
+      ]
+    },
+    {
+      "app": "supply_provenance",
+      "case_id": "deep/supply_provenance/larger",
+      "stage": "main",
+      "arm": "jac-adaptive-wait",
+      "archive": {
+        "remote_path": "/home/baichuan/.local/share/visitweave-deep-direct-20261214-ec5e0608/archives/formal-cell-main-r0-jac-adaptive-wait-3d0449d46ca1415783ff58f35f1e4c1a.tar.gz",
+        "owner": "ec5e0608-2d26-4156-9733-656afcdc749e",
+        "sha256": "83ace76a113681981dfebc504505dd61879da6c79f6d94ee9dc729acfc201953",
+        "bytes": 2086806
+      },
+      "directory": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/analysis-v1/supply_provenance-main-jac-adaptive-wait",
+      "summary": {
+        "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/analysis-v1/supply_provenance-main-jac-adaptive-wait/summary.json",
+        "sha256": "f13321fb5a9e031a78801199c48b2aa19cde9641d5d64b190834f66981fcdefa"
+      },
+      "selected": [
+        {
+          "original_path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/supply_provenance/main/formal-cell-main-r0-jac-adaptive-wait/latency-probe-2-3920865.connections.jsonl",
+          "member": "latency-probe-2-3920865.connections.jsonl",
+          "sha256": "7fbd89743daccd49f38a475d7a80eadaaf00850cd1617c23f4f79292ec91621c",
+          "bytes": 448
+        },
+        {
+          "original_path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/supply_provenance/main/formal-cell-main-r0-jac-adaptive-wait/latency-probe-2-3920865.startup.json",
+          "member": "latency-probe-2-3920865.startup.json",
+          "sha256": "c9590d1296555e605579adf4eb9ca184ba2c49ef82278ab5d15f5d470bada8d6",
+          "bytes": 172
+        },
+        {
+          "original_path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/supply_provenance/main/formal-cell-main-r0-jac-adaptive-wait/summary.json",
+          "member": "summary.json",
+          "sha256": "f13321fb5a9e031a78801199c48b2aa19cde9641d5d64b190834f66981fcdefa",
+          "bytes": 46956
+        }
+      ],
+      "connections": [
+        {
+          "connection_id": 5082122318352,
+          "peer_ip": "141.212.48.139",
+          "peer_port": 55436,
+          "local_ip": "141.212.48.138"
+        },
+        {
+          "connection_id": 5082144385040,
+          "peer_ip": "141.212.48.139",
+          "peer_port": 55436,
+          "local_ip": "141.212.48.138"
+        },
+        {
+          "connection_id": 5082374647888,
+          "peer_ip": "141.212.48.139",
+          "peer_port": 55436,
+          "local_ip": "141.212.48.138"
+        },
+        {
+          "connection_id": 5082190840784,
+          "peer_ip": "141.212.48.139",
+          "peer_port": 55436,
+          "local_ip": "141.212.48.138"
+        }
+      ]
+    },
+    {
+      "app": "supply_provenance",
+      "case_id": "deep/supply_provenance/larger",
+      "stage": "main",
+      "arm": "jac-off",
+      "archive": {
+        "remote_path": "/home/baichuan/.local/share/visitweave-deep-direct-20261214-ec5e0608/archives/formal-cell-main-r0-jac-off-c603111a486f419dab64ef06059f1fb6.tar.gz",
+        "owner": "ec5e0608-2d26-4156-9733-656afcdc749e",
+        "sha256": "07c35bd14d7d708cbe5affb24c833ca98945e4ad925954f9605d6cfaaf0ae66d",
+        "bytes": 2657903
+      },
+      "directory": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/analysis-v1/supply_provenance-main-jac-off",
+      "summary": {
+        "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/analysis-v1/supply_provenance-main-jac-off/summary.json",
+        "sha256": "81899951d2718dd0a3f88f5cb0d3d6110e67100e197aa50a797b535efbf2b922"
+      },
+      "selected": [
+        {
+          "original_path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/supply_provenance/main/formal-cell-main-r0-jac-off/latency-probe-2-3921472.connections.jsonl",
+          "member": "latency-probe-2-3921472.connections.jsonl",
+          "sha256": "a8b38e490cb886f140bc880118b9a4cc0dd0c51686a23f29d5b15ff3146420ae",
+          "bytes": 336
+        },
+        {
+          "original_path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/supply_provenance/main/formal-cell-main-r0-jac-off/latency-probe-2-3921472.startup.json",
+          "member": "latency-probe-2-3921472.startup.json",
+          "sha256": "5eba03d63e4d49a0feea6f71a3687eba062e9deea6531c3526e927f77a156ca4",
+          "bytes": 172
+        },
+        {
+          "original_path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/supply_provenance/main/formal-cell-main-r0-jac-off/summary.json",
+          "member": "summary.json",
+          "sha256": "81899951d2718dd0a3f88f5cb0d3d6110e67100e197aa50a797b535efbf2b922",
+          "bytes": 27790
+        }
+      ],
+      "connections": [
+        {
+          "connection_id": 5653822665232,
+          "peer_ip": "141.212.48.139",
+          "peer_port": 55436,
+          "local_ip": "141.212.48.138"
+        },
+        {
+          "connection_id": 5653844794896,
+          "peer_ip": "141.212.48.139",
+          "peer_port": 55436,
+          "local_ip": "141.212.48.138"
+        },
+        {
+          "connection_id": 5654034818640,
+          "peer_ip": "141.212.48.139",
+          "peer_port": 55436,
+          "local_ip": "141.212.48.138"
+        }
+      ]
+    },
+    {
+      "app": "supply_provenance",
+      "case_id": "deep/supply_provenance/larger",
+      "stage": "main",
+      "arm": "jac-base-wait",
+      "archive": {
+        "remote_path": "/home/baichuan/.local/share/visitweave-deep-direct-20261214-ec5e0608/archives/formal-cell-main-r0-jac-base-wait-0f6886b775354bdda0e2a3ce79786937.tar.gz",
+        "owner": "ec5e0608-2d26-4156-9733-656afcdc749e",
+        "sha256": "9628a3dfa7d0a564533499d3d42b1aad45238aa9bcb250c0cc45229ccf406115",
+        "bytes": 2081874
+      },
+      "directory": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/analysis-v1/supply_provenance-main-jac-base-wait",
+      "summary": {
+        "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/analysis-v1/supply_provenance-main-jac-base-wait/summary.json",
+        "sha256": "e102b5f75c3c5a7a3f065865a33d98b12395864b18864038b7662d20ce7518b1"
+      },
+      "selected": [
+        {
+          "original_path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/supply_provenance/main/formal-cell-main-r0-jac-base-wait/latency-probe-2-3922875.connections.jsonl",
+          "member": "latency-probe-2-3922875.connections.jsonl",
+          "sha256": "ae977c8be8abfa6ef3a28bb2fc6c7bf44e0909e2031531572b4ede095786e062",
+          "bytes": 448
+        },
+        {
+          "original_path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/supply_provenance/main/formal-cell-main-r0-jac-base-wait/latency-probe-2-3922875.startup.json",
+          "member": "latency-probe-2-3922875.startup.json",
+          "sha256": "cc4acfaaf7921ad83ec7cd70dfc2a0698319e72070fb51d1b233b6efdda78fc3",
+          "bytes": 172
+        },
+        {
+          "original_path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/supply_provenance/main/formal-cell-main-r0-jac-base-wait/summary.json",
+          "member": "summary.json",
+          "sha256": "e102b5f75c3c5a7a3f065865a33d98b12395864b18864038b7662d20ce7518b1",
+          "bytes": 46939
+        }
+      ],
+      "connections": [
+        {
+          "connection_id": 2547756003856,
+          "peer_ip": "141.212.48.139",
+          "peer_port": 55436,
+          "local_ip": "141.212.48.138"
+        },
+        {
+          "connection_id": 2547778136080,
+          "peer_ip": "141.212.48.139",
+          "peer_port": 55436,
+          "local_ip": "141.212.48.138"
+        },
+        {
+          "connection_id": 2548006958096,
+          "peer_ip": "141.212.48.139",
+          "peer_port": 55436,
+          "local_ip": "141.212.48.138"
+        },
+        {
+          "connection_id": 2547824591824,
+          "peer_ip": "141.212.48.139",
+          "peer_port": 55436,
+          "local_ip": "141.212.48.138"
+        }
+      ]
+    },
+    {
+      "app": "network_faults",
+      "case_id": "deep/network_faults/larger",
+      "stage": "pilot",
+      "arm": "jac-off",
+      "archive": {
+        "remote_path": "/home/baichuan/.local/share/visitweave-deep-direct-20261214-a24a9227/archives/formal-cell-pilot-r0-jac-off-d48f5df3a03d4e76a578e3a9d3c357d1.tar.gz",
+        "owner": "a24a9227-f265-4cce-8724-9450d31f235b",
+        "sha256": "174524ee0d361ffa0127a9322a406c86520c7fd3f5006bc6d2b133e8d58a64fe",
+        "bytes": 685352
+      },
+      "directory": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/analysis-v1/network_faults-pilot-jac-off",
+      "summary": {
+        "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/analysis-v1/network_faults-pilot-jac-off/summary.json",
+        "sha256": "cebbc50254b65441e641e764d4b6f56689c0e3faecd9d3f69a3886abde8c3478"
+      },
+      "selected": [
+        {
+          "original_path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/network_faults/pilot/formal-cell-pilot-r0-jac-off/latency-probe-2-3924124.connections.jsonl",
+          "member": "latency-probe-2-3924124.connections.jsonl",
+          "sha256": "4434bced38b1cf906269746f64ebe07cc9238011c94e550b3f13981cf2ba0367",
+          "bytes": 336
+        },
+        {
+          "original_path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/network_faults/pilot/formal-cell-pilot-r0-jac-off/latency-probe-2-3924124.startup.json",
+          "member": "latency-probe-2-3924124.startup.json",
+          "sha256": "807795d1011c9dc9564195260f37dd75bf76cf03bb2a5178f536fa10e423c627",
+          "bytes": 172
+        },
+        {
+          "original_path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/network_faults/pilot/formal-cell-pilot-r0-jac-off/summary.json",
+          "member": "summary.json",
+          "sha256": "cebbc50254b65441e641e764d4b6f56689c0e3faecd9d3f69a3886abde8c3478",
+          "bytes": 19716
+        }
+      ],
+      "connections": [
+        {
+          "connection_id": 5913871806992,
+          "peer_ip": "141.212.48.139",
+          "peer_port": 55436,
+          "local_ip": "141.212.48.138"
+        },
+        {
+          "connection_id": 5913892691472,
+          "peer_ip": "141.212.48.139",
+          "peer_port": 55436,
+          "local_ip": "141.212.48.138"
+        },
+        {
+          "connection_id": 5914076423760,
+          "peer_ip": "141.212.48.139",
+          "peer_port": 55436,
+          "local_ip": "141.212.48.138"
+        }
+      ]
+    },
+    {
+      "app": "network_faults",
+      "case_id": "deep/network_faults/larger",
+      "stage": "pilot",
+      "arm": "jac-base-wait",
+      "archive": {
+        "remote_path": "/home/baichuan/.local/share/visitweave-deep-direct-20261214-a24a9227/archives/formal-cell-pilot-r0-jac-base-wait-23242984f8c2446fba97d3f98e8a9b43.tar.gz",
+        "owner": "a24a9227-f265-4cce-8724-9450d31f235b",
+        "sha256": "7390ee28c6b51cfa95ee210e043e7ec1432e8acbf8b7ec99640451cae911ea55",
+        "bytes": 625729
+      },
+      "directory": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/analysis-v1/network_faults-pilot-jac-base-wait",
+      "summary": {
+        "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/analysis-v1/network_faults-pilot-jac-base-wait/summary.json",
+        "sha256": "f6cac9b9cdcacd96038c8e11e5d6c2c5c6092f74d5cb217c299f4847c94e7942"
+      },
+      "selected": [
+        {
+          "original_path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/network_faults/pilot/formal-cell-pilot-r0-jac-base-wait/latency-probe-2-3924543.connections.jsonl",
+          "member": "latency-probe-2-3924543.connections.jsonl",
+          "sha256": "619cb4aebf5f485b4b98ff5b656d9815689a925e2a1d8ab57fd98935571962fb",
+          "bytes": 448
+        },
+        {
+          "original_path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/network_faults/pilot/formal-cell-pilot-r0-jac-base-wait/latency-probe-2-3924543.startup.json",
+          "member": "latency-probe-2-3924543.startup.json",
+          "sha256": "2358d8cae782b2ab78d8679637f1da9271e43a3470214d30d5c811d1b8450106",
+          "bytes": 172
+        },
+        {
+          "original_path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/network_faults/pilot/formal-cell-pilot-r0-jac-base-wait/summary.json",
+          "member": "summary.json",
+          "sha256": "f6cac9b9cdcacd96038c8e11e5d6c2c5c6092f74d5cb217c299f4847c94e7942",
+          "bytes": 29305
+        }
+      ],
+      "connections": [
+        {
+          "connection_id": 2783274562064,
+          "peer_ip": "141.212.48.139",
+          "peer_port": 55436,
+          "local_ip": "141.212.48.138"
+        },
+        {
+          "connection_id": 2783296694288,
+          "peer_ip": "141.212.48.139",
+          "peer_port": 55436,
+          "local_ip": "141.212.48.138"
+        },
+        {
+          "connection_id": 2783524925520,
+          "peer_ip": "141.212.48.139",
+          "peer_port": 55436,
+          "local_ip": "141.212.48.138"
+        },
+        {
+          "connection_id": 2783343150032,
+          "peer_ip": "141.212.48.139",
+          "peer_port": 55436,
+          "local_ip": "141.212.48.138"
+        }
+      ]
+    },
+    {
+      "app": "network_faults",
+      "case_id": "deep/network_faults/larger",
+      "stage": "pilot",
+      "arm": "jac-adaptive-wait",
+      "archive": {
+        "remote_path": "/home/baichuan/.local/share/visitweave-deep-direct-20261214-a24a9227/archives/formal-cell-pilot-r0-jac-adaptive-wait-d9f1fd0517fc435f8e2115f21761938a.tar.gz",
+        "owner": "a24a9227-f265-4cce-8724-9450d31f235b",
+        "sha256": "5d514b196f8fcd780a578f868d8c3c417f026b95fbac852ebca03406842ba8ea",
+        "bytes": 626285
+      },
+      "directory": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/analysis-v1/network_faults-pilot-jac-adaptive-wait",
+      "summary": {
+        "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/analysis-v1/network_faults-pilot-jac-adaptive-wait/summary.json",
+        "sha256": "9f7f39624a564f5136720b0f379e35abdb6a6fe3d558aef7dd32c2a400f782e8"
+      },
+      "selected": [
+        {
+          "original_path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/network_faults/pilot/formal-cell-pilot-r0-jac-adaptive-wait/latency-probe-2-3925757.connections.jsonl",
+          "member": "latency-probe-2-3925757.connections.jsonl",
+          "sha256": "fe3c91922fb77799ce850b8458027d417fd84cb096d25af1997fef54d998c4e3",
+          "bytes": 448
+        },
+        {
+          "original_path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/network_faults/pilot/formal-cell-pilot-r0-jac-adaptive-wait/latency-probe-2-3925757.startup.json",
+          "member": "latency-probe-2-3925757.startup.json",
+          "sha256": "cecb6f318fae61ab48f0bc3d4a329093251d83456d0bbc480090ca8f801fe837",
+          "bytes": 172
+        },
+        {
+          "original_path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/network_faults/pilot/formal-cell-pilot-r0-jac-adaptive-wait/summary.json",
+          "member": "summary.json",
+          "sha256": "9f7f39624a564f5136720b0f379e35abdb6a6fe3d558aef7dd32c2a400f782e8",
+          "bytes": 29337
+        }
+      ],
+      "connections": [
+        {
+          "connection_id": 3670588027408,
+          "peer_ip": "141.212.48.139",
+          "peer_port": 55436,
+          "local_ip": "141.212.48.138"
+        },
+        {
+          "connection_id": 3670610094096,
+          "peer_ip": "141.212.48.139",
+          "peer_port": 55436,
+          "local_ip": "141.212.48.138"
+        },
+        {
+          "connection_id": 3670838325328,
+          "peer_ip": "141.212.48.139",
+          "peer_port": 55436,
+          "local_ip": "141.212.48.138"
+        },
+        {
+          "connection_id": 3670656549840,
+          "peer_ip": "141.212.48.139",
+          "peer_port": 55436,
+          "local_ip": "141.212.48.138"
+        }
+      ]
+    },
+    {
+      "app": "network_faults",
+      "case_id": "deep/network_faults/larger",
+      "stage": "main",
+      "arm": "jac-off",
+      "archive": {
+        "remote_path": "/home/baichuan/.local/share/visitweave-deep-direct-20261214-a24a9227/archives/formal-cell-main-r0-jac-off-ef137892ad164e08b7a2196b75b7f80b.tar.gz",
+        "owner": "a24a9227-f265-4cce-8724-9450d31f235b",
+        "sha256": "fcbb8691bec4764f69bf254b4f98efc6e258cec0bda12cccaeda81556a2f723a",
+        "bytes": 1154087
+      },
+      "directory": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/analysis-v1/network_faults-main-jac-off",
+      "summary": {
+        "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/analysis-v1/network_faults-main-jac-off/summary.json",
+        "sha256": "c243bbc0d42385a870b4505dc31012eca3c17e6ff3a2077f7a98bafcd7d0b532"
+      },
+      "selected": [
+        {
+          "original_path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/network_faults/main/formal-cell-main-r0-jac-off/latency-probe-2-3926359.connections.jsonl",
+          "member": "latency-probe-2-3926359.connections.jsonl",
+          "sha256": "c4724099296b9d58645a0957458850b25b7273610d576bb7832a2211b3d7ba0a",
+          "bytes": 336
+        },
+        {
+          "original_path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/network_faults/main/formal-cell-main-r0-jac-off/latency-probe-2-3926359.startup.json",
+          "member": "latency-probe-2-3926359.startup.json",
+          "sha256": "69b1576ab9efc6862213e2009cb4f5c23288d097f038021801ab2d03e61e948e",
+          "bytes": 172
+        },
+        {
+          "original_path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/network_faults/main/formal-cell-main-r0-jac-off/summary.json",
+          "member": "summary.json",
+          "sha256": "c243bbc0d42385a870b4505dc31012eca3c17e6ff3a2077f7a98bafcd7d0b532",
+          "bytes": 30757
+        }
+      ],
+      "connections": [
+        {
+          "connection_id": 4524179157520,
+          "peer_ip": "141.212.48.139",
+          "peer_port": 55436,
+          "local_ip": "141.212.48.138"
+        },
+        {
+          "connection_id": 4524201287184,
+          "peer_ip": "141.212.48.139",
+          "peer_port": 55436,
+          "local_ip": "141.212.48.138"
+        },
+        {
+          "connection_id": 4524399176528,
+          "peer_ip": "141.212.48.139",
+          "peer_port": 55436,
+          "local_ip": "141.212.48.138"
+        }
+      ]
+    },
+    {
+      "app": "network_faults",
+      "case_id": "deep/network_faults/larger",
+      "stage": "main",
+      "arm": "jac-base-wait",
+      "archive": {
+        "remote_path": "/home/baichuan/.local/share/visitweave-deep-direct-20261214-a24a9227/archives/formal-cell-main-r0-jac-base-wait-cf3e48044c8c43f99cf2cf2120ebafd7.tar.gz",
+        "owner": "a24a9227-f265-4cce-8724-9450d31f235b",
+        "sha256": "932b7c665c63dbb0babd62678fe79c2f02cb6fa3611514332d51c96eab9c993d",
+        "bytes": 1024334
+      },
+      "directory": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/analysis-v1/network_faults-main-jac-base-wait",
+      "summary": {
+        "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/analysis-v1/network_faults-main-jac-base-wait/summary.json",
+        "sha256": "3efc09249fde9942d829d5c87acdff76f8f58981fee82da461988a5d0e930dfd"
+      },
+      "selected": [
+        {
+          "original_path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/network_faults/main/formal-cell-main-r0-jac-base-wait/latency-probe-2-3927015.connections.jsonl",
+          "member": "latency-probe-2-3927015.connections.jsonl",
+          "sha256": "c2f2802b0bab87d3ed0e395077dbe7ec5c441a19a32bb8056a2ebcca8814d829",
+          "bytes": 448
+        },
+        {
+          "original_path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/network_faults/main/formal-cell-main-r0-jac-base-wait/latency-probe-2-3927015.startup.json",
+          "member": "latency-probe-2-3927015.startup.json",
+          "sha256": "1fc961b19f59229849c3f8f716ab8b06d08e8e34e162ca9f8840f3ce5a1bc92d",
+          "bytes": 172
+        },
+        {
+          "original_path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/network_faults/main/formal-cell-main-r0-jac-base-wait/summary.json",
+          "member": "summary.json",
+          "sha256": "3efc09249fde9942d829d5c87acdff76f8f58981fee82da461988a5d0e930dfd",
+          "bytes": 49929
+        }
+      ],
+      "connections": [
+        {
+          "connection_id": 3649851322896,
+          "peer_ip": "141.212.48.139",
+          "peer_port": 55436,
+          "local_ip": "141.212.48.138"
+        },
+        {
+          "connection_id": 3649873455120,
+          "peer_ip": "141.212.48.139",
+          "peer_port": 55436,
+          "local_ip": "141.212.48.138"
+        },
+        {
+          "connection_id": 3650101686352,
+          "peer_ip": "141.212.48.139",
+          "peer_port": 55436,
+          "local_ip": "141.212.48.138"
+        },
+        {
+          "connection_id": 3649919910864,
+          "peer_ip": "141.212.48.139",
+          "peer_port": 55436,
+          "local_ip": "141.212.48.138"
+        }
+      ]
+    },
+    {
+      "app": "network_faults",
+      "case_id": "deep/network_faults/larger",
+      "stage": "main",
+      "arm": "jac-adaptive-wait",
+      "archive": {
+        "remote_path": "/home/baichuan/.local/share/visitweave-deep-direct-20261214-a24a9227/archives/formal-cell-main-r0-jac-adaptive-wait-527a35982e314e6cb89f797dc252b0da.tar.gz",
+        "owner": "a24a9227-f265-4cce-8724-9450d31f235b",
+        "sha256": "67f4ac6234e3e85c7b349a94d4ccbd9c392fec9ea7682d553e8b9a970e2afb84",
+        "bytes": 1024517
+      },
+      "directory": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/analysis-v1/network_faults-main-jac-adaptive-wait",
+      "summary": {
+        "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/analysis-v1/network_faults-main-jac-adaptive-wait/summary.json",
+        "sha256": "09d5eafb1492a394cc5a81696ee0e9790b420e2c7f4b87063d08cee8e05f7118"
+      },
+      "selected": [
+        {
+          "original_path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/network_faults/main/formal-cell-main-r0-jac-adaptive-wait/latency-probe-2-3927440.connections.jsonl",
+          "member": "latency-probe-2-3927440.connections.jsonl",
+          "sha256": "7277029fa0adc9a697f1e7c8347f4950e66e7c361e0deb54733cc1380f66d31d",
+          "bytes": 448
+        },
+        {
+          "original_path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/network_faults/main/formal-cell-main-r0-jac-adaptive-wait/latency-probe-2-3927440.startup.json",
+          "member": "latency-probe-2-3927440.startup.json",
+          "sha256": "d4298df62ee4e509374b8af5e5e535c33cecd9fdcb71de3ecea56304d9d9a5b7",
+          "bytes": 172
+        },
+        {
+          "original_path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/network_faults/main/formal-cell-main-r0-jac-adaptive-wait/summary.json",
+          "member": "summary.json",
+          "sha256": "09d5eafb1492a394cc5a81696ee0e9790b420e2c7f4b87063d08cee8e05f7118",
+          "bytes": 49929
+        }
+      ],
+      "connections": [
+        {
+          "connection_id": 6069830513168,
+          "peer_ip": "141.212.48.139",
+          "peer_port": 55436,
+          "local_ip": "141.212.48.138"
+        },
+        {
+          "connection_id": 6069852645392,
+          "peer_ip": "141.212.48.139",
+          "peer_port": 55436,
+          "local_ip": "141.212.48.138"
+        },
+        {
+          "connection_id": 6070086971472,
+          "peer_ip": "141.212.48.139",
+          "peer_port": 55436,
+          "local_ip": "141.212.48.138"
+        },
+        {
+          "connection_id": 6069899101136,
+          "peer_ip": "141.212.48.139",
+          "peer_port": 55436,
+          "local_ip": "141.212.48.138"
+        }
+      ]
+    },
+    {
+      "app": "legal_evidence",
+      "case_id": "deep/legal_evidence/larger",
+      "stage": "pilot",
+      "arm": "jac-base-wait",
+      "archive": {
+        "remote_path": "/home/baichuan/.local/share/visitweave-deep-direct-20261214-f3efa30e/archives/formal-cell-pilot-r0-jac-base-wait-1cae6a3ec80449eab0ab8941624d754a.tar.gz",
+        "owner": "f3efa30e-df04-49c0-b632-f786148c59d2",
+        "sha256": "f340a5cfa5990d21a09334a0c8a9815499ebbc8bf9c385a0914d6e315a06587c",
+        "bytes": 1154909
+      },
+      "directory": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/analysis-v1/legal_evidence-pilot-jac-base-wait",
+      "summary": {
+        "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/analysis-v1/legal_evidence-pilot-jac-base-wait/summary.json",
+        "sha256": "9f019c6bbfd8d6e19f8e3cae878dcb2d18a91808830108c66864b98a6c4c8fb7"
+      },
+      "selected": [
+        {
+          "original_path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/legal_evidence/pilot/formal-cell-pilot-r0-jac-base-wait/latency-probe-2-3928396.connections.jsonl",
+          "member": "latency-probe-2-3928396.connections.jsonl",
+          "sha256": "51823a4a48b92b55c537b6385763a2d54c1ad2dcc7ba93bb06e14d1d23e56325",
+          "bytes": 448
+        },
+        {
+          "original_path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/legal_evidence/pilot/formal-cell-pilot-r0-jac-base-wait/latency-probe-2-3928396.startup.json",
+          "member": "latency-probe-2-3928396.startup.json",
+          "sha256": "dc3a0860496a1047a0649520df29d5e709ef4b6892bef7f9969f07d748d582fb",
+          "bytes": 172
+        },
+        {
+          "original_path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/legal_evidence/pilot/formal-cell-pilot-r0-jac-base-wait/summary.json",
+          "member": "summary.json",
+          "sha256": "9f019c6bbfd8d6e19f8e3cae878dcb2d18a91808830108c66864b98a6c4c8fb7",
+          "bytes": 26524
+        }
+      ],
+      "connections": [
+        {
+          "connection_id": 5607215559184,
+          "peer_ip": "141.212.48.139",
+          "peer_port": 55436,
+          "local_ip": "141.212.48.138"
+        },
+        {
+          "connection_id": 5607237691408,
+          "peer_ip": "141.212.48.139",
+          "peer_port": 55436,
+          "local_ip": "141.212.48.138"
+        },
+        {
+          "connection_id": 5607496077840,
+          "peer_ip": "141.212.48.139",
+          "peer_port": 55436,
+          "local_ip": "141.212.48.138"
+        },
+        {
+          "connection_id": 5607284147152,
+          "peer_ip": "141.212.48.139",
+          "peer_port": 55436,
+          "local_ip": "141.212.48.138"
+        }
+      ]
+    },
+    {
+      "app": "legal_evidence",
+      "case_id": "deep/legal_evidence/larger",
+      "stage": "pilot",
+      "arm": "jac-adaptive-wait",
+      "archive": {
+        "remote_path": "/home/baichuan/.local/share/visitweave-deep-direct-20261214-f3efa30e/archives/formal-cell-pilot-r0-jac-adaptive-wait-229b723cbb084aa0b8342d5584dc9547.tar.gz",
+        "owner": "f3efa30e-df04-49c0-b632-f786148c59d2",
+        "sha256": "47360e3a18812ce2b67655f4bf4887f98b0f0b13c990c63b54477df76e6fe132",
+        "bytes": 1156218
+      },
+      "directory": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/analysis-v1/legal_evidence-pilot-jac-adaptive-wait",
+      "summary": {
+        "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/analysis-v1/legal_evidence-pilot-jac-adaptive-wait/summary.json",
+        "sha256": "98b770986b6fef180975bcdd410b362b8ed7ebd4cb303936e5f7d8e820dab0f0"
+      },
+      "selected": [
+        {
+          "original_path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/legal_evidence/pilot/formal-cell-pilot-r0-jac-adaptive-wait/latency-probe-2-3928949.connections.jsonl",
+          "member": "latency-probe-2-3928949.connections.jsonl",
+          "sha256": "c43b44a22a0a9e579f29d7abd6224daffdb1cedbd11c7f12d866e9f9e8c8bfb6",
+          "bytes": 448
+        },
+        {
+          "original_path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/legal_evidence/pilot/formal-cell-pilot-r0-jac-adaptive-wait/latency-probe-2-3928949.startup.json",
+          "member": "latency-probe-2-3928949.startup.json",
+          "sha256": "e56a1be64927a1e30209657e2e316df559f8b7d82603f583131a1d978fd86dbf",
+          "bytes": 172
+        },
+        {
+          "original_path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/legal_evidence/pilot/formal-cell-pilot-r0-jac-adaptive-wait/summary.json",
+          "member": "summary.json",
+          "sha256": "98b770986b6fef180975bcdd410b362b8ed7ebd4cb303936e5f7d8e820dab0f0",
+          "bytes": 26542
+        }
+      ],
+      "connections": [
+        {
+          "connection_id": 4533775790608,
+          "peer_ip": "141.212.48.139",
+          "peer_port": 55436,
+          "local_ip": "141.212.48.138"
+        },
+        {
+          "connection_id": 4533797857296,
+          "peer_ip": "141.212.48.139",
+          "peer_port": 55436,
+          "local_ip": "141.212.48.138"
+        },
+        {
+          "connection_id": 4534056243728,
+          "peer_ip": "141.212.48.139",
+          "peer_port": 55436,
+          "local_ip": "141.212.48.138"
+        },
+        {
+          "connection_id": 4533844313040,
+          "peer_ip": "141.212.48.139",
+          "peer_port": 55436,
+          "local_ip": "141.212.48.138"
+        }
+      ]
+    },
+    {
+      "app": "legal_evidence",
+      "case_id": "deep/legal_evidence/larger",
+      "stage": "pilot",
+      "arm": "jac-off",
+      "archive": {
+        "remote_path": "/home/baichuan/.local/share/visitweave-deep-direct-20261214-f3efa30e/archives/formal-cell-pilot-r0-jac-off-5344fc5b79e746059388d942a51aa49b.tar.gz",
+        "owner": "f3efa30e-df04-49c0-b632-f786148c59d2",
+        "sha256": "a8c0c844f0638777539f5bc74573c0bdee349b83595ecd431cab54dd13c44544",
+        "bytes": 1322048
+      },
+      "directory": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/analysis-v1/legal_evidence-pilot-jac-off",
+      "summary": {
+        "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/analysis-v1/legal_evidence-pilot-jac-off/summary.json",
+        "sha256": "1bc82cfa42931518f6f60ec7a1d3622869f6113884dd16430e00cd6d0dc6a661"
+      },
+      "selected": [
+        {
+          "original_path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/legal_evidence/pilot/formal-cell-pilot-r0-jac-off/latency-probe-2-3929392.connections.jsonl",
+          "member": "latency-probe-2-3929392.connections.jsonl",
+          "sha256": "edea3b96f73f4500ceb7a6688cb134d53b42933c28b19cfb570bec387af71335",
+          "bytes": 336
+        },
+        {
+          "original_path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/legal_evidence/pilot/formal-cell-pilot-r0-jac-off/latency-probe-2-3929392.startup.json",
+          "member": "latency-probe-2-3929392.startup.json",
+          "sha256": "0fb0019277a88aa39d853c59cc10fcc2a9be4e007a673e708fe6f93cb0728e05",
+          "bytes": 172
+        },
+        {
+          "original_path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/legal_evidence/pilot/formal-cell-pilot-r0-jac-off/summary.json",
+          "member": "summary.json",
+          "sha256": "1bc82cfa42931518f6f60ec7a1d3622869f6113884dd16430e00cd6d0dc6a661",
+          "bytes": 16958
+        }
+      ],
+      "connections": [
+        {
+          "connection_id": 3068621451792,
+          "peer_ip": "141.212.48.139",
+          "peer_port": 55436,
+          "local_ip": "141.212.48.138"
+        },
+        {
+          "connection_id": 3068643581456,
+          "peer_ip": "141.212.48.139",
+          "peer_port": 55436,
+          "local_ip": "141.212.48.138"
+        },
+        {
+          "connection_id": 3068866511632,
+          "peer_ip": "141.212.48.139",
+          "peer_port": 55436,
+          "local_ip": "141.212.48.138"
+        }
+      ]
+    },
+    {
+      "app": "legal_evidence",
+      "case_id": "deep/legal_evidence/larger",
+      "stage": "main",
+      "arm": "jac-base-wait",
+      "archive": {
+        "remote_path": "/home/baichuan/.local/share/visitweave-deep-direct-20261214-f3efa30e/archives/formal-cell-main-r0-jac-base-wait-3f0920b9fd214e19bbea452c3b6c4d76.tar.gz",
+        "owner": "f3efa30e-df04-49c0-b632-f786148c59d2",
+        "sha256": "2ea58a6b0473fb7c52c003ed7d1847c8028502c0c344a81567497fec007f97f6",
+        "bytes": 1681554
+      },
+      "directory": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/analysis-v1/legal_evidence-main-jac-base-wait",
+      "summary": {
+        "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/analysis-v1/legal_evidence-main-jac-base-wait/summary.json",
+        "sha256": "1b28da051b81b5261aa839f3d732577a1f670eff73028932d17f556312de405f"
+      },
+      "selected": [
+        {
+          "original_path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/legal_evidence/main/formal-cell-main-r0-jac-base-wait/latency-probe-2-3929981.connections.jsonl",
+          "member": "latency-probe-2-3929981.connections.jsonl",
+          "sha256": "6674d421feee553091a1c7607666f203f502a00871edd1e9f8418e768971bb5c",
+          "bytes": 448
+        },
+        {
+          "original_path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/legal_evidence/main/formal-cell-main-r0-jac-base-wait/latency-probe-2-3929981.startup.json",
+          "member": "latency-probe-2-3929981.startup.json",
+          "sha256": "f96884d9df54cc564a540c35db9d05ea7d59263886caf32397fd58170993472c",
+          "bytes": 172
+        },
+        {
+          "original_path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/legal_evidence/main/formal-cell-main-r0-jac-base-wait/summary.json",
+          "member": "summary.json",
+          "sha256": "1b28da051b81b5261aa839f3d732577a1f670eff73028932d17f556312de405f",
+          "bytes": 47140
+        }
+      ],
+      "connections": [
+        {
+          "connection_id": 2490075935248,
+          "peer_ip": "141.212.48.139",
+          "peer_port": 55436,
+          "local_ip": "141.212.48.138"
+        },
+        {
+          "connection_id": 2490098067472,
+          "peer_ip": "141.212.48.139",
+          "peer_port": 55436,
+          "local_ip": "141.212.48.138"
+        },
+        {
+          "connection_id": 2490356453904,
+          "peer_ip": "141.212.48.139",
+          "peer_port": 55436,
+          "local_ip": "141.212.48.138"
+        },
+        {
+          "connection_id": 2490144523216,
+          "peer_ip": "141.212.48.139",
+          "peer_port": 55436,
+          "local_ip": "141.212.48.138"
+        }
+      ]
+    },
+    {
+      "app": "legal_evidence",
+      "case_id": "deep/legal_evidence/larger",
+      "stage": "main",
+      "arm": "jac-adaptive-wait",
+      "archive": {
+        "remote_path": "/home/baichuan/.local/share/visitweave-deep-direct-20261214-f3efa30e/archives/formal-cell-main-r0-jac-adaptive-wait-92ae5a09b200457c8b75b767d6efd9ca.tar.gz",
+        "owner": "f3efa30e-df04-49c0-b632-f786148c59d2",
+        "sha256": "ec064652792bd584ceb320b2b375e5c53b8959b1f2be6c0ec8a4d11860288bac",
+        "bytes": 1681766
+      },
+      "directory": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/analysis-v1/legal_evidence-main-jac-adaptive-wait",
+      "summary": {
+        "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/analysis-v1/legal_evidence-main-jac-adaptive-wait/summary.json",
+        "sha256": "a0536ccc1f1e2664170013fdb6e68fda23ae6e74101d900eb9659e8e3a4201af"
+      },
+      "selected": [
+        {
+          "original_path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/legal_evidence/main/formal-cell-main-r0-jac-adaptive-wait/latency-probe-2-3931309.connections.jsonl",
+          "member": "latency-probe-2-3931309.connections.jsonl",
+          "sha256": "55e86f8c295c0a8930c99b05acfff8a11068931302c347679be4c028fc292f80",
+          "bytes": 448
+        },
+        {
+          "original_path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/legal_evidence/main/formal-cell-main-r0-jac-adaptive-wait/latency-probe-2-3931309.startup.json",
+          "member": "latency-probe-2-3931309.startup.json",
+          "sha256": "751bdeb74eca3119d930c7fab9d4ba17a29b46fb004ce15b73a1932e7b54fe91",
+          "bytes": 172
+        },
+        {
+          "original_path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/legal_evidence/main/formal-cell-main-r0-jac-adaptive-wait/summary.json",
+          "member": "summary.json",
+          "sha256": "a0536ccc1f1e2664170013fdb6e68fda23ae6e74101d900eb9659e8e3a4201af",
+          "bytes": 47155
+        }
+      ],
+      "connections": [
+        {
+          "connection_id": 3140394381840,
+          "peer_ip": "141.212.48.139",
+          "peer_port": 55436,
+          "local_ip": "141.212.48.138"
+        },
+        {
+          "connection_id": 3140416514064,
+          "peer_ip": "141.212.48.139",
+          "peer_port": 55436,
+          "local_ip": "141.212.48.138"
+        },
+        {
+          "connection_id": 3140674834960,
+          "peer_ip": "141.212.48.139",
+          "peer_port": 55436,
+          "local_ip": "141.212.48.138"
+        },
+        {
+          "connection_id": 3140462969808,
+          "peer_ip": "141.212.48.139",
+          "peer_port": 55436,
+          "local_ip": "141.212.48.138"
+        }
+      ]
+    },
+    {
+      "app": "legal_evidence",
+      "case_id": "deep/legal_evidence/larger",
+      "stage": "main",
+      "arm": "jac-off",
+      "archive": {
+        "remote_path": "/home/baichuan/.local/share/visitweave-deep-direct-20261214-f3efa30e/archives/formal-cell-main-r0-jac-off-8aa0803cc90f4feebcb221eba8a75a78.tar.gz",
+        "owner": "f3efa30e-df04-49c0-b632-f786148c59d2",
+        "sha256": "843d6161bf0059a15be2d4777bc890d46f696baa2f19eb685ff43c008ebc6e10",
+        "bytes": 2021728
+      },
+      "directory": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/analysis-v1/legal_evidence-main-jac-off",
+      "summary": {
+        "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/analysis-v1/legal_evidence-main-jac-off/summary.json",
+        "sha256": "ee950e43ac0e681616268f148cf8b551b8e9db88d30f798bdb2c1b61d04e9097"
+      },
+      "selected": [
+        {
+          "original_path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/legal_evidence/main/formal-cell-main-r0-jac-off/latency-probe-2-3931943.connections.jsonl",
+          "member": "latency-probe-2-3931943.connections.jsonl",
+          "sha256": "0010bf1f93b338f78d4f655d2e8b21c0ada4f29774776e7f73f75f2bd1900496",
+          "bytes": 336
+        },
+        {
+          "original_path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/legal_evidence/main/formal-cell-main-r0-jac-off/latency-probe-2-3931943.startup.json",
+          "member": "latency-probe-2-3931943.startup.json",
+          "sha256": "f12f6e140db5e452d1105eef9417b772d803fdbb6d3477613a133b808a7f2e1e",
+          "bytes": 172
+        },
+        {
+          "original_path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/legal_evidence/main/formal-cell-main-r0-jac-off/summary.json",
+          "member": "summary.json",
+          "sha256": "ee950e43ac0e681616268f148cf8b551b8e9db88d30f798bdb2c1b61d04e9097",
+          "bytes": 27992
+        }
+      ],
+      "connections": [
+        {
+          "connection_id": 3416547357200,
+          "peer_ip": "141.212.48.139",
+          "peer_port": 55436,
+          "local_ip": "141.212.48.138"
+        },
+        {
+          "connection_id": 3416569486864,
+          "peer_ip": "141.212.48.139",
+          "peer_port": 55436,
+          "local_ip": "141.212.48.138"
+        },
+        {
+          "connection_id": 3416792417040,
+          "peer_ip": "141.212.48.139",
+          "peer_port": 55436,
+          "local_ip": "141.212.48.138"
+        }
+      ]
+    },
+    {
+      "app": "energy_distribution",
+      "case_id": "deep/energy_distribution/larger",
+      "stage": "pilot",
+      "arm": "jac-adaptive-wait",
+      "archive": {
+        "remote_path": "/home/baichuan/.local/share/visitweave-deep-direct-20261214-d4f0dbac/archives/formal-cell-pilot-r0-jac-adaptive-wait-2cd8e2925b3a4643909c6ecc745dee34.tar.gz",
+        "owner": "d4f0dbac-586d-48e3-aa0f-0ba958aaae92",
+        "sha256": "e9e5866d8ffe04158856c80dbec62c8891ebf5e08314450618592a57b3d82ca4",
+        "bytes": 1789339
+      },
+      "directory": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/analysis-v1/energy_distribution-pilot-jac-adaptive-wait",
+      "summary": {
+        "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/analysis-v1/energy_distribution-pilot-jac-adaptive-wait/summary.json",
+        "sha256": "7e22177c974e7eeaf5d65bc0e72f90da19d5131437074d140167b95d2fe655fd"
+      },
+      "selected": [
+        {
+          "original_path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/energy_distribution/pilot/formal-cell-pilot-r0-jac-adaptive-wait/latency-probe-2-3933125.connections.jsonl",
+          "member": "latency-probe-2-3933125.connections.jsonl",
+          "sha256": "3a27fd0771d1306b0a29f15e2ace2a824ce10ffd655caffa82b85ef461fef857",
+          "bytes": 448
+        },
+        {
+          "original_path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/energy_distribution/pilot/formal-cell-pilot-r0-jac-adaptive-wait/latency-probe-2-3933125.startup.json",
+          "member": "latency-probe-2-3933125.startup.json",
+          "sha256": "6d5636993ecf73be13eea5823b7aca09b947df7eef16c4fb74942417ed8c788c",
+          "bytes": 172
+        },
+        {
+          "original_path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/energy_distribution/pilot/formal-cell-pilot-r0-jac-adaptive-wait/summary.json",
+          "member": "summary.json",
+          "sha256": "7e22177c974e7eeaf5d65bc0e72f90da19d5131437074d140167b95d2fe655fd",
+          "bytes": 26014
+        }
+      ],
+      "connections": [
+        {
+          "connection_id": 2625971450384,
+          "peer_ip": "141.212.48.139",
+          "peer_port": 55436,
+          "local_ip": "141.212.48.138"
+        },
+        {
+          "connection_id": 2625993517072,
+          "peer_ip": "141.212.48.139",
+          "peer_port": 55436,
+          "local_ip": "141.212.48.138"
+        },
+        {
+          "connection_id": 2626178842960,
+          "peer_ip": "141.212.48.139",
+          "peer_port": 55436,
+          "local_ip": "141.212.48.138"
+        },
+        {
+          "connection_id": 2626039972816,
+          "peer_ip": "141.212.48.139",
+          "peer_port": 55436,
+          "local_ip": "141.212.48.138"
+        }
+      ]
+    },
+    {
+      "app": "energy_distribution",
+      "case_id": "deep/energy_distribution/larger",
+      "stage": "pilot",
+      "arm": "jac-off",
+      "archive": {
+        "remote_path": "/home/baichuan/.local/share/visitweave-deep-direct-20261214-d4f0dbac/archives/formal-cell-pilot-r0-jac-off-50300d1c4cdd4655aaf1ec857ea2fe84.tar.gz",
+        "owner": "d4f0dbac-586d-48e3-aa0f-0ba958aaae92",
+        "sha256": "bcefed755e4cbabd2e71546608d0d00328c073cc87cc11befdb8388e86e303e5",
+        "bytes": 1969891
+      },
+      "directory": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/analysis-v1/energy_distribution-pilot-jac-off",
+      "summary": {
+        "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/analysis-v1/energy_distribution-pilot-jac-off/summary.json",
+        "sha256": "702b772d114f2319278742133f469f53dd8a9c4ab6daa2d548acb969b1efd717"
+      },
+      "selected": [
+        {
+          "original_path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/energy_distribution/pilot/formal-cell-pilot-r0-jac-off/latency-probe-2-3933600.connections.jsonl",
+          "member": "latency-probe-2-3933600.connections.jsonl",
+          "sha256": "d7cbe90f86f3149b61e0476b67e1d04906c0d49867a5d08d3093cf589b4c1d45",
+          "bytes": 336
+        },
+        {
+          "original_path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/energy_distribution/pilot/formal-cell-pilot-r0-jac-off/latency-probe-2-3933600.startup.json",
+          "member": "latency-probe-2-3933600.startup.json",
+          "sha256": "2af4f69e4e71edfa6436f880aa4cd75e6ed9c20fc5154d91952c484dacb7821b",
+          "bytes": 172
+        },
+        {
+          "original_path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/energy_distribution/pilot/formal-cell-pilot-r0-jac-off/summary.json",
+          "member": "summary.json",
+          "sha256": "702b772d114f2319278742133f469f53dd8a9c4ab6daa2d548acb969b1efd717",
+          "bytes": 16464
+        }
+      ],
+      "connections": [
+        {
+          "connection_id": 3475133395472,
+          "peer_ip": "141.212.48.139",
+          "peer_port": 55436,
+          "local_ip": "141.212.48.138"
+        },
+        {
+          "connection_id": 3475155525136,
+          "peer_ip": "141.212.48.139",
+          "peer_port": 55436,
+          "local_ip": "141.212.48.138"
+        },
+        {
+          "connection_id": 3475319161808,
+          "peer_ip": "141.212.48.139",
+          "peer_port": 55436,
+          "local_ip": "141.212.48.138"
+        }
+      ]
+    },
+    {
+      "app": "energy_distribution",
+      "case_id": "deep/energy_distribution/larger",
+      "stage": "pilot",
+      "arm": "jac-base-wait",
+      "archive": {
+        "remote_path": "/home/baichuan/.local/share/visitweave-deep-direct-20261214-d4f0dbac/archives/formal-cell-pilot-r0-jac-base-wait-b6c90f0f6a484240aad054e33769bd64.tar.gz",
+        "owner": "d4f0dbac-586d-48e3-aa0f-0ba958aaae92",
+        "sha256": "20634c9db3d900a4abf37e8a5408689c63f339b5db464c818583a4b78bc74497",
+        "bytes": 1786512
+      },
+      "directory": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/analysis-v1/energy_distribution-pilot-jac-base-wait",
+      "summary": {
+        "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/analysis-v1/energy_distribution-pilot-jac-base-wait/summary.json",
+        "sha256": "a36f19d666dcbf151213986873a5e7b068ccd4209d918b4da1c84043d588ec3e"
+      },
+      "selected": [
+        {
+          "original_path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/energy_distribution/pilot/formal-cell-pilot-r0-jac-base-wait/latency-probe-2-3934360.connections.jsonl",
+          "member": "latency-probe-2-3934360.connections.jsonl",
+          "sha256": "0f053f6955e3ee52d61bab80d93cd6a193ddf3a9802853927573802c9393d034",
+          "bytes": 448
+        },
+        {
+          "original_path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/energy_distribution/pilot/formal-cell-pilot-r0-jac-base-wait/latency-probe-2-3934360.startup.json",
+          "member": "latency-probe-2-3934360.startup.json",
+          "sha256": "0427c4baa01685cf57c2106d93022a428c3e6b9f3d072ed73b68ad27a593199b",
+          "bytes": 172
+        },
+        {
+          "original_path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/energy_distribution/pilot/formal-cell-pilot-r0-jac-base-wait/summary.json",
+          "member": "summary.json",
+          "sha256": "a36f19d666dcbf151213986873a5e7b068ccd4209d918b4da1c84043d588ec3e",
+          "bytes": 26002
+        }
+      ],
+      "connections": [
+        {
+          "connection_id": 3273739760144,
+          "peer_ip": "141.212.48.139",
+          "peer_port": 55436,
+          "local_ip": "141.212.48.138"
+        },
+        {
+          "connection_id": 3273761826832,
+          "peer_ip": "141.212.48.139",
+          "peer_port": 55436,
+          "local_ip": "141.212.48.138"
+        },
+        {
+          "connection_id": 3273948660048,
+          "peer_ip": "141.212.48.139",
+          "peer_port": 55436,
+          "local_ip": "141.212.48.138"
+        },
+        {
+          "connection_id": 3273808282576,
+          "peer_ip": "141.212.48.139",
+          "peer_port": 55436,
+          "local_ip": "141.212.48.138"
+        }
+      ]
+    },
+    {
+      "app": "energy_distribution",
+      "case_id": "deep/energy_distribution/larger",
+      "stage": "main",
+      "arm": "jac-adaptive-wait",
+      "archive": {
+        "remote_path": "/home/baichuan/.local/share/visitweave-deep-direct-20261214-d4f0dbac/archives/formal-cell-main-r0-jac-adaptive-wait-3e4731fe17eb4e4399e3ff7bf10c771a.tar.gz",
+        "owner": "d4f0dbac-586d-48e3-aa0f-0ba958aaae92",
+        "sha256": "97cf8b65ec2b64687bdc0ee16a955ae3387b010c74f2bbb5d1d5bea4d42c620d",
+        "bytes": 2870955
+      },
+      "directory": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/analysis-v1/energy_distribution-main-jac-adaptive-wait",
+      "summary": {
+        "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/analysis-v1/energy_distribution-main-jac-adaptive-wait/summary.json",
+        "sha256": "c66f972c4acc56798b5b7e3bab73bad538be55be76ee79e8905d5d74ee081820"
+      },
+      "selected": [
+        {
+          "original_path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/energy_distribution/main/formal-cell-main-r0-jac-adaptive-wait/latency-probe-2-3934896.connections.jsonl",
+          "member": "latency-probe-2-3934896.connections.jsonl",
+          "sha256": "61c8e82d5144983c64a8495b2141f7c8547e0fc82cce1db6c644dd5fdb269489",
+          "bytes": 448
+        },
+        {
+          "original_path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/energy_distribution/main/formal-cell-main-r0-jac-adaptive-wait/latency-probe-2-3934896.startup.json",
+          "member": "latency-probe-2-3934896.startup.json",
+          "sha256": "0d48da923c2524523e537beabaeed5ea4e9087edcc13c7ca8e516cb5582d0ec4",
+          "bytes": 172
+        },
+        {
+          "original_path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/energy_distribution/main/formal-cell-main-r0-jac-adaptive-wait/summary.json",
+          "member": "summary.json",
+          "sha256": "c66f972c4acc56798b5b7e3bab73bad538be55be76ee79e8905d5d74ee081820",
+          "bytes": 46672
+        }
+      ],
+      "connections": [
+        {
+          "connection_id": 3457987146256,
+          "peer_ip": "141.212.48.139",
+          "peer_port": 55436,
+          "local_ip": "141.212.48.138"
+        },
+        {
+          "connection_id": 3458009212944,
+          "peer_ip": "141.212.48.139",
+          "peer_port": 55436,
+          "local_ip": "141.212.48.138"
+        },
+        {
+          "connection_id": 3458184970576,
+          "peer_ip": "141.212.48.139",
+          "peer_port": 55436,
+          "local_ip": "141.212.48.138"
+        },
+        {
+          "connection_id": 3458055668688,
+          "peer_ip": "141.212.48.139",
+          "peer_port": 55436,
+          "local_ip": "141.212.48.138"
+        }
+      ]
+    },
+    {
+      "app": "energy_distribution",
+      "case_id": "deep/energy_distribution/larger",
+      "stage": "main",
+      "arm": "jac-off",
+      "archive": {
+        "remote_path": "/home/baichuan/.local/share/visitweave-deep-direct-20261214-d4f0dbac/archives/formal-cell-main-r0-jac-off-4d3e368bbd044860aae4da14ae5150b7.tar.gz",
+        "owner": "d4f0dbac-586d-48e3-aa0f-0ba958aaae92",
+        "sha256": "766c00bdf35656da1e9019dbeb9fb7b8b5253ed51ba2b0d5d81ed1338c9cf4b8",
+        "bytes": 3248213
+      },
+      "directory": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/analysis-v1/energy_distribution-main-jac-off",
+      "summary": {
+        "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/analysis-v1/energy_distribution-main-jac-off/summary.json",
+        "sha256": "5d6b606495dde963698f59ceb8b039b15f8a534edce67fc1fa4ed4ad92e857f8"
+      },
+      "selected": [
+        {
+          "original_path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/energy_distribution/main/formal-cell-main-r0-jac-off/latency-probe-2-3936473.connections.jsonl",
+          "member": "latency-probe-2-3936473.connections.jsonl",
+          "sha256": "10ac6344390b8372cac6cb3f3a87dceb48a3893284368b296fbb8720ecb0b45e",
+          "bytes": 336
+        },
+        {
+          "original_path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/energy_distribution/main/formal-cell-main-r0-jac-off/latency-probe-2-3936473.startup.json",
+          "member": "latency-probe-2-3936473.startup.json",
+          "sha256": "396d2a7c9ecd001fdf476ab9a3eb08d13577ec855547a79cff7de621a8b0449c",
+          "bytes": 172
+        },
+        {
+          "original_path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/energy_distribution/main/formal-cell-main-r0-jac-off/summary.json",
+          "member": "summary.json",
+          "sha256": "5d6b606495dde963698f59ceb8b039b15f8a534edce67fc1fa4ed4ad92e857f8",
+          "bytes": 27618
+        }
+      ],
+      "connections": [
+        {
+          "connection_id": 5849682178576,
+          "peer_ip": "141.212.48.139",
+          "peer_port": 55436,
+          "local_ip": "141.212.48.138"
+        },
+        {
+          "connection_id": 5849703063056,
+          "peer_ip": "141.212.48.139",
+          "peer_port": 55436,
+          "local_ip": "141.212.48.138"
+        },
+        {
+          "connection_id": 5849849594832,
+          "peer_ip": "141.212.48.139",
+          "peer_port": 55436,
+          "local_ip": "141.212.48.138"
+        }
+      ]
+    },
+    {
+      "app": "energy_distribution",
+      "case_id": "deep/energy_distribution/larger",
+      "stage": "main",
+      "arm": "jac-base-wait",
+      "archive": {
+        "remote_path": "/home/baichuan/.local/share/visitweave-deep-direct-20261214-d4f0dbac/archives/formal-cell-main-r0-jac-base-wait-f6fe853d5019491cbfc01db7fd49cc0e.tar.gz",
+        "owner": "d4f0dbac-586d-48e3-aa0f-0ba958aaae92",
+        "sha256": "9c4f4594c3e9620a555d1638b822529dda26bc722f6c3107e423e1fc630bc4c9",
+        "bytes": 2867735
+      },
+      "directory": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/analysis-v1/energy_distribution-main-jac-base-wait",
+      "summary": {
+        "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/analysis-v1/energy_distribution-main-jac-base-wait/summary.json",
+        "sha256": "13f1eeb8103309b3c4b61e6f4de63a20c708af799da16ab27dcf9cd1bf0eb3e8"
+      },
+      "selected": [
+        {
+          "original_path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/energy_distribution/main/formal-cell-main-r0-jac-base-wait/latency-probe-2-3937593.connections.jsonl",
+          "member": "latency-probe-2-3937593.connections.jsonl",
+          "sha256": "7a3afb9a6e14d4d2bb55e306fbc6924c1874f7616359a0aabb05600aabbbed77",
+          "bytes": 448
+        },
+        {
+          "original_path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/energy_distribution/main/formal-cell-main-r0-jac-base-wait/latency-probe-2-3937593.startup.json",
+          "member": "latency-probe-2-3937593.startup.json",
+          "sha256": "9d141d0705169f025dd72f7da79201dec8fe184c9bf5c1d66a18312fc44a98ee",
+          "bytes": 172
+        },
+        {
+          "original_path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/energy_distribution/main/formal-cell-main-r0-jac-base-wait/summary.json",
+          "member": "summary.json",
+          "sha256": "13f1eeb8103309b3c4b61e6f4de63a20c708af799da16ab27dcf9cd1bf0eb3e8",
+          "bytes": 46663
+        }
+      ],
+      "connections": [
+        {
+          "connection_id": 3656058958352,
+          "peer_ip": "141.212.48.139",
+          "peer_port": 55436,
+          "local_ip": "141.212.48.138"
+        },
+        {
+          "connection_id": 3656081025040,
+          "peer_ip": "141.212.48.139",
+          "peer_port": 55436,
+          "local_ip": "141.212.48.138"
+        },
+        {
+          "connection_id": 3656266547536,
+          "peer_ip": "141.212.48.139",
+          "peer_port": 55436,
+          "local_ip": "141.212.48.138"
+        },
+        {
+          "connection_id": 3656127480784,
+          "peer_ip": "141.212.48.139",
+          "peer_port": 55436,
+          "local_ip": "141.212.48.138"
+        }
+      ]
+    },
+    {
+      "app": "incident_causality",
+      "case_id": "deep/incident_causality/larger",
+      "stage": "pilot",
+      "arm": "jac-off",
+      "archive": {
+        "remote_path": "/home/baichuan/.local/share/visitweave-deep-direct-20261214-53dbf07e/archives/formal-cell-pilot-r0-jac-off-f63c83138e1246478ddfd5062a4758ac.tar.gz",
+        "owner": "53dbf07e-a6e2-4bb5-8f89-06e5bea5cf40",
+        "sha256": "879809a0d88d3a66f7ffe2cd9bcc90192587840ee420bb1b8c8377871aa5db24",
+        "bytes": 591295
+      },
+      "directory": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/analysis-v1/incident_causality-pilot-jac-off",
+      "summary": {
+        "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/analysis-v1/incident_causality-pilot-jac-off/summary.json",
+        "sha256": "575de31b6679242380dec595702857584e1c58c28222946f9bad32865f4fd77b"
+      },
+      "selected": [
+        {
+          "original_path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/incident_causality/pilot/formal-cell-pilot-r0-jac-off/latency-probe-2-3938767.connections.jsonl",
+          "member": "latency-probe-2-3938767.connections.jsonl",
+          "sha256": "4e39a0cb8deb2bf803d4d24b219a0e06c139f8b031f7cb87984eb7f2f67c1cc2",
+          "bytes": 336
+        },
+        {
+          "original_path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/incident_causality/pilot/formal-cell-pilot-r0-jac-off/latency-probe-2-3938767.startup.json",
+          "member": "latency-probe-2-3938767.startup.json",
+          "sha256": "79dbebbb6f9a4248987979587119d424ea612092c72c034d0a81af3c582cc99a",
+          "bytes": 172
+        },
+        {
+          "original_path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/incident_causality/pilot/formal-cell-pilot-r0-jac-off/summary.json",
+          "member": "summary.json",
+          "sha256": "575de31b6679242380dec595702857584e1c58c28222946f9bad32865f4fd77b",
+          "bytes": 17219
+        }
+      ],
+      "connections": [
+        {
+          "connection_id": 4938509283856,
+          "peer_ip": "141.212.48.139",
+          "peer_port": 55436,
+          "local_ip": "141.212.48.138"
+        },
+        {
+          "connection_id": 4938531413520,
+          "peer_ip": "141.212.48.139",
+          "peer_port": 55436,
+          "local_ip": "141.212.48.138"
+        },
+        {
+          "connection_id": 4938681726288,
+          "peer_ip": "141.212.48.139",
+          "peer_port": 55436,
+          "local_ip": "141.212.48.138"
+        }
+      ]
+    },
+    {
+      "app": "incident_causality",
+      "case_id": "deep/incident_causality/larger",
+      "stage": "pilot",
+      "arm": "jac-base-wait",
+      "archive": {
+        "remote_path": "/home/baichuan/.local/share/visitweave-deep-direct-20261214-53dbf07e/archives/formal-cell-pilot-r0-jac-base-wait-a8db31bb722147f8bfabc6c9ca096dd9.tar.gz",
+        "owner": "53dbf07e-a6e2-4bb5-8f89-06e5bea5cf40",
+        "sha256": "c623638d49860216996764d47667f9ef388b4122c280ed55bc96cc32545424d4",
+        "bytes": 531513
+      },
+      "directory": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/analysis-v1/incident_causality-pilot-jac-base-wait",
+      "summary": {
+        "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/analysis-v1/incident_causality-pilot-jac-base-wait/summary.json",
+        "sha256": "fcf9ddb9c2f4164ab90ac52a897ec70edb89f7e3a2e99f42a85b2ae6968d8b83"
+      },
+      "selected": [
+        {
+          "original_path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/incident_causality/pilot/formal-cell-pilot-r0-jac-base-wait/latency-probe-2-3939171.connections.jsonl",
+          "member": "latency-probe-2-3939171.connections.jsonl",
+          "sha256": "df4e3e565c7d4137afde26140bd0d2f31f4a4accb56a11260782e6998f3fd328",
+          "bytes": 448
+        },
+        {
+          "original_path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/incident_causality/pilot/formal-cell-pilot-r0-jac-base-wait/latency-probe-2-3939171.startup.json",
+          "member": "latency-probe-2-3939171.startup.json",
+          "sha256": "82bb726d2316c15951208763e1c9cbf043c68bd1ccdbc3552ec8227807dd4e3a",
+          "bytes": 172
+        },
+        {
+          "original_path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/incident_causality/pilot/formal-cell-pilot-r0-jac-base-wait/summary.json",
+          "member": "summary.json",
+          "sha256": "fcf9ddb9c2f4164ab90ac52a897ec70edb89f7e3a2e99f42a85b2ae6968d8b83",
+          "bytes": 26807
+        }
+      ],
+      "connections": [
+        {
+          "connection_id": 5437832851984,
+          "peer_ip": "141.212.48.139",
+          "peer_port": 55436,
+          "local_ip": "141.212.48.138"
+        },
+        {
+          "connection_id": 5437854918672,
+          "peer_ip": "141.212.48.139",
+          "peer_port": 55436,
+          "local_ip": "141.212.48.138"
+        },
+        {
+          "connection_id": 5438088860176,
+          "peer_ip": "141.212.48.139",
+          "peer_port": 55436,
+          "local_ip": "141.212.48.138"
+        },
+        {
+          "connection_id": 5437901374416,
+          "peer_ip": "141.212.48.139",
+          "peer_port": 55436,
+          "local_ip": "141.212.48.138"
+        }
+      ]
+    },
+    {
+      "app": "incident_causality",
+      "case_id": "deep/incident_causality/larger",
+      "stage": "pilot",
+      "arm": "jac-adaptive-wait",
+      "archive": {
+        "remote_path": "/home/baichuan/.local/share/visitweave-deep-direct-20261214-53dbf07e/archives/formal-cell-pilot-r0-jac-adaptive-wait-622cf5b80672480c9e81dfa6558e9a47.tar.gz",
+        "owner": "53dbf07e-a6e2-4bb5-8f89-06e5bea5cf40",
+        "sha256": "553f5f13f2b53902f7045a7a38603f93624bdfdc7e7d53c45e91cbf62739ff32",
+        "bytes": 532497
+      },
+      "directory": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/analysis-v1/incident_causality-pilot-jac-adaptive-wait",
+      "summary": {
+        "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/analysis-v1/incident_causality-pilot-jac-adaptive-wait/summary.json",
+        "sha256": "033f67f03049d132f97d2e8230b5d23626a5db9c55519d711832f8f03ecec82f"
+      },
+      "selected": [
+        {
+          "original_path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/incident_causality/pilot/formal-cell-pilot-r0-jac-adaptive-wait/latency-probe-2-3939551.connections.jsonl",
+          "member": "latency-probe-2-3939551.connections.jsonl",
+          "sha256": "cfade6a98efb0765f6f6d1199def946132f409a50304785232f3a53786bd688c",
+          "bytes": 448
+        },
+        {
+          "original_path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/incident_causality/pilot/formal-cell-pilot-r0-jac-adaptive-wait/latency-probe-2-3939551.startup.json",
+          "member": "latency-probe-2-3939551.startup.json",
+          "sha256": "2fd9feb229adc0e07f0e03ca4c6aa1b285115b9142cd4314d32639132ea5c332",
+          "bytes": 172
+        },
+        {
+          "original_path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/incident_causality/pilot/formal-cell-pilot-r0-jac-adaptive-wait/summary.json",
+          "member": "summary.json",
+          "sha256": "033f67f03049d132f97d2e8230b5d23626a5db9c55519d711832f8f03ecec82f",
+          "bytes": 26820
+        }
+      ],
+      "connections": [
+        {
+          "connection_id": 5016087196176,
+          "peer_ip": "141.212.48.139",
+          "peer_port": 55436,
+          "local_ip": "141.212.48.138"
+        },
+        {
+          "connection_id": 5016109262864,
+          "peer_ip": "141.212.48.139",
+          "peer_port": 55436,
+          "local_ip": "141.212.48.138"
+        },
+        {
+          "connection_id": 5016338682384,
+          "peer_ip": "141.212.48.139",
+          "peer_port": 55436,
+          "local_ip": "141.212.48.138"
+        },
+        {
+          "connection_id": 5016155718608,
+          "peer_ip": "141.212.48.139",
+          "peer_port": 55436,
+          "local_ip": "141.212.48.138"
+        }
+      ]
+    },
+    {
+      "app": "incident_causality",
+      "case_id": "deep/incident_causality/larger",
+      "stage": "main",
+      "arm": "jac-off",
+      "archive": {
+        "remote_path": "/home/baichuan/.local/share/visitweave-deep-direct-20261214-53dbf07e/archives/formal-cell-main-r0-jac-off-7e3fe0dc031544219d86e407047082b2.tar.gz",
+        "owner": "53dbf07e-a6e2-4bb5-8f89-06e5bea5cf40",
+        "sha256": "e6fe1a12189b80eb6cf7cf04a545bd8f35e87e85fe4b22df6876be23b9738299",
+        "bytes": 1028289
+      },
+      "directory": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/analysis-v1/incident_causality-main-jac-off",
+      "summary": {
+        "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/analysis-v1/incident_causality-main-jac-off/summary.json",
+        "sha256": "53a96a83e85ef8e56f9f45097966591506f2fd9523639fa7b867cf7c6d1ac203"
+      },
+      "selected": [
+        {
+          "original_path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/incident_causality/main/formal-cell-main-r0-jac-off/latency-probe-2-3939993.connections.jsonl",
+          "member": "latency-probe-2-3939993.connections.jsonl",
+          "sha256": "af80196ec18b52f711af8b5014c0fcbf8561046e7cc2e09fe84d04999dc1905e",
+          "bytes": 336
+        },
+        {
+          "original_path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/incident_causality/main/formal-cell-main-r0-jac-off/latency-probe-2-3939993.startup.json",
+          "member": "latency-probe-2-3939993.startup.json",
+          "sha256": "7568b97f8a27ab98e61741d7144942b1aa8e54517e357e857923c0d6c852d72a",
+          "bytes": 172
+        },
+        {
+          "original_path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/incident_causality/main/formal-cell-main-r0-jac-off/summary.json",
+          "member": "summary.json",
+          "sha256": "53a96a83e85ef8e56f9f45097966591506f2fd9523639fa7b867cf7c6d1ac203",
+          "bytes": 28282
+        }
+      ],
+      "connections": [
+        {
+          "connection_id": 4689602507280,
+          "peer_ip": "141.212.48.139",
+          "peer_port": 55436,
+          "local_ip": "141.212.48.138"
+        },
+        {
+          "connection_id": 4689624636944,
+          "peer_ip": "141.212.48.139",
+          "peer_port": 55436,
+          "local_ip": "141.212.48.138"
+        },
+        {
+          "connection_id": 4689819055440,
+          "peer_ip": "141.212.48.139",
+          "peer_port": 55436,
+          "local_ip": "141.212.48.138"
+        }
+      ]
+    },
+    {
+      "app": "incident_causality",
+      "case_id": "deep/incident_causality/larger",
+      "stage": "main",
+      "arm": "jac-base-wait",
+      "archive": {
+        "remote_path": "/home/baichuan/.local/share/visitweave-deep-direct-20261214-53dbf07e/archives/formal-cell-main-r0-jac-base-wait-1430c2e272d44364b623bb6cc822be02.tar.gz",
+        "owner": "53dbf07e-a6e2-4bb5-8f89-06e5bea5cf40",
+        "sha256": "1b7f420778b204facaf353c6ddb02b730eed69e9f4ee3874762c6378dd4e7694",
+        "bytes": 890511
+      },
+      "directory": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/analysis-v1/incident_causality-main-jac-base-wait",
+      "summary": {
+        "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/analysis-v1/incident_causality-main-jac-base-wait/summary.json",
+        "sha256": "5545f61c33e293e3209f528f5b749b9277cb63686638d5bc373b81164c1f9041"
+      },
+      "selected": [
+        {
+          "original_path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/incident_causality/main/formal-cell-main-r0-jac-base-wait/latency-probe-2-3940500.connections.jsonl",
+          "member": "latency-probe-2-3940500.connections.jsonl",
+          "sha256": "c6c57fa47560fd5bd10450a7cc8e0abc8f568ddbf3ec7e5fe505f17691d32696",
+          "bytes": 448
+        },
+        {
+          "original_path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/incident_causality/main/formal-cell-main-r0-jac-base-wait/latency-probe-2-3940500.startup.json",
+          "member": "latency-probe-2-3940500.startup.json",
+          "sha256": "613e616d3254e567df872c36eb015b1e8bf3c164071ef8acb64adc5bc5ae9680",
+          "bytes": 172
+        },
+        {
+          "original_path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/incident_causality/main/formal-cell-main-r0-jac-base-wait/summary.json",
+          "member": "summary.json",
+          "sha256": "5545f61c33e293e3209f528f5b749b9277cb63686638d5bc373b81164c1f9041",
+          "bytes": 47455
+        }
+      ],
+      "connections": [
+        {
+          "connection_id": 6157843788304,
+          "peer_ip": "141.212.48.139",
+          "peer_port": 55436,
+          "local_ip": "141.212.48.138"
+        },
+        {
+          "connection_id": 6157865920528,
+          "peer_ip": "141.212.48.139",
+          "peer_port": 55436,
+          "local_ip": "141.212.48.138"
+        },
+        {
+          "connection_id": 6158095340048,
+          "peer_ip": "141.212.48.139",
+          "peer_port": 55436,
+          "local_ip": "141.212.48.138"
+        },
+        {
+          "connection_id": 6157912376272,
+          "peer_ip": "141.212.48.139",
+          "peer_port": 55436,
+          "local_ip": "141.212.48.138"
+        }
+      ]
+    },
+    {
+      "app": "incident_causality",
+      "case_id": "deep/incident_causality/larger",
+      "stage": "main",
+      "arm": "jac-adaptive-wait",
+      "archive": {
+        "remote_path": "/home/baichuan/.local/share/visitweave-deep-direct-20261214-53dbf07e/archives/formal-cell-main-r0-jac-adaptive-wait-3c7a8358105543e99da0dd643c06b37f.tar.gz",
+        "owner": "53dbf07e-a6e2-4bb5-8f89-06e5bea5cf40",
+        "sha256": "0c5e6cfdb702de4157dba19cb5972808140178defa4e269006adc03911eda0f7",
+        "bytes": 893691
+      },
+      "directory": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/analysis-v1/incident_causality-main-jac-adaptive-wait",
+      "summary": {
+        "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/analysis-v1/incident_causality-main-jac-adaptive-wait/summary.json",
+        "sha256": "2c07645cc7305508c11e8a94a8f0239f3aa1d536fb1997af99767fc5321a459a"
+      },
+      "selected": [
+        {
+          "original_path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/incident_causality/main/formal-cell-main-r0-jac-adaptive-wait/latency-probe-2-3941851.connections.jsonl",
+          "member": "latency-probe-2-3941851.connections.jsonl",
+          "sha256": "086ff1e1b087bf1c39abed6c0b57d1fd8af0bfe3765f3f873b6acc474a5e2c4b",
+          "bytes": 448
+        },
+        {
+          "original_path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/incident_causality/main/formal-cell-main-r0-jac-adaptive-wait/latency-probe-2-3941851.startup.json",
+          "member": "latency-probe-2-3941851.startup.json",
+          "sha256": "645578c8a8cae2a9a1438257a3c2827c2b2f2d1be748d58c3111a8a82782f86e",
+          "bytes": 172
+        },
+        {
+          "original_path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-deep-direct-20261214/plan-v1/native/incident_causality/main/formal-cell-main-r0-jac-adaptive-wait/summary.json",
+          "member": "summary.json",
+          "sha256": "2c07645cc7305508c11e8a94a8f0239f3aa1d536fb1997af99767fc5321a459a",
+          "bytes": 47470
+        }
+      ],
+      "connections": [
+        {
+          "connection_id": 3801383203344,
+          "peer_ip": "141.212.48.139",
+          "peer_port": 55436,
+          "local_ip": "141.212.48.138"
+        },
+        {
+          "connection_id": 3801405270032,
+          "peer_ip": "141.212.48.139",
+          "peer_port": 55436,
+          "local_ip": "141.212.48.138"
+        },
+        {
+          "connection_id": 3801637442064,
+          "peer_ip": "141.212.48.139",
+          "peer_port": 55436,
+          "local_ip": "141.212.48.138"
+        },
+        {
+          "connection_id": 3801451725776,
+          "peer_ip": "141.212.48.139",
+          "peer_port": 55436,
+          "local_ip": "141.212.48.138"
+        }
+      ]
+    }
+  ]
+}

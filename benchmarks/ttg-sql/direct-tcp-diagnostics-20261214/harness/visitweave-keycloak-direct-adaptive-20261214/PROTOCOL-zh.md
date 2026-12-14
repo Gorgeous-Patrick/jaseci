@@ -1,0 +1,1 @@
+本机clarity3 (141.212.48.138) 直接TCP连接clarity1 (141.212.48.139)新任务专用PG端口55436/37/38之一。监听仅127.0.0.1和clarity1本机IP，pg_hba仅额外允许clarity3/32+SCRAM。SSH只用于生命周期管理和归档，不承载应用SQL。原共享/隔离诊断不覆盖，生产runtime13fdb06dd及SQL/业务/fixture/池预算不变；原socket选项、相同观察器。4短单元60HTTP，C1 per mode main，pilot单列。实际每连接peer IP断言。

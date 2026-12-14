@@ -1,0 +1,96 @@
+{
+  "started": 1797227433.7111962,
+  "plan": "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-direct-adaptive-20261214/plan-v2/plan.json",
+  "planned_cases": [
+    {
+      "app": "keycloak_attribute_inheritance",
+      "case_id": "keycloak_attribute_inheritance/larger",
+      "operations": 5,
+      "adapter_module": "conditional_business_suite.keycloak_attribute_inheritance.prepare",
+      "scale": "larger",
+      "family": "conditional",
+      "builtin_generic_edges": 0
+    }
+  ],
+  "planned_cells": {
+    "pilot": 1,
+    "main": 1
+  },
+  "rows": [
+    {
+      "app": "keycloak_attribute_inheritance",
+      "stage": "prepare",
+      "argv": [
+        "/home/baichuan/.pyenv/versions/3.12.11/bin/python3",
+        "-B",
+        "/home/baichuan/jaseci/reproduction/visitweave-keycloak-direct-adaptive-20261214/experiment.py",
+        "prepare",
+        "--task",
+        "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-direct-adaptive-20261214/plan-v2/native/keycloak_attribute_inheritance",
+        "--study-plan",
+        "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-direct-adaptive-20261214/plan-v2/plan.json",
+        "--case",
+        "keycloak_attribute_inheritance/larger",
+        "--runtime-plan",
+        "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-direct-20261214/runtime-plan.json"
+      ],
+      "started": 1797227434.2951398,
+      "status": "passed",
+      "pid": 3876114,
+      "log": "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-direct-adaptive-20261214/plan-v2/native/keycloak_attribute_inheritance-prepare.log",
+      "exit_code": 0,
+      "finished": 1797227515.9484196
+    },
+    {
+      "app": "keycloak_attribute_inheritance",
+      "stage": "pilot",
+      "argv": [
+        "/home/baichuan/.pyenv/versions/3.12.11/bin/python3",
+        "-B",
+        "/home/baichuan/jaseci/reproduction/visitweave-keycloak-direct-adaptive-20261214/experiment.py",
+        "pilot",
+        "--task",
+        "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-direct-adaptive-20261214/plan-v2/native/keycloak_attribute_inheritance",
+        "--study-plan",
+        "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-direct-adaptive-20261214/plan-v2/plan.json"
+      ],
+      "started": 1797227516.533406,
+      "status": "passed",
+      "pid": 3879075,
+      "log": "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-direct-adaptive-20261214/plan-v2/native/keycloak_attribute_inheritance-pilot.log",
+      "exit_code": 0,
+      "finished": 1797227530.59461,
+      "accepted_index": {
+        "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-direct-adaptive-20261214/plan-v2/native/keycloak_attribute_inheritance/pilot/index.json",
+        "sha256": "2a304621325ab59c0d474580dc374dc16ac05a05cf06e38fa4ecbe1aec12e455"
+      }
+    },
+    {
+      "app": "keycloak_attribute_inheritance",
+      "stage": "main",
+      "argv": [
+        "/home/baichuan/.pyenv/versions/3.12.11/bin/python3",
+        "-B",
+        "/home/baichuan/jaseci/reproduction/visitweave-keycloak-direct-adaptive-20261214/experiment.py",
+        "main",
+        "--task",
+        "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-direct-adaptive-20261214/plan-v2/native/keycloak_attribute_inheritance",
+        "--study-plan",
+        "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-direct-adaptive-20261214/plan-v2/plan.json"
+      ],
+      "started": 1797227531.1830604,
+      "status": "passed",
+      "pid": 3879595,
+      "log": "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-direct-adaptive-20261214/plan-v2/native/keycloak_attribute_inheritance-main.log",
+      "exit_code": 0,
+      "finished": 1797227547.9410918,
+      "accepted_index": {
+        "path": "/home/baichuan/jaseci/project-notes/measurements/visitweave-keycloak-direct-adaptive-20261214/plan-v2/native/keycloak_attribute_inheritance/main/index.json",
+        "sha256": "745a899e93f3a9a763e19e28d08eacb41b69c98770a6f6d2b6d0a80a28a0fe07"
+      }
+    }
+  ],
+  "passed": true,
+  "finished": 1797227547.9419546,
+  "source_after_passed": true
+}
