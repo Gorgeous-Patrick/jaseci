@@ -1727,14 +1727,16 @@ def _background_wait_keys(job):
             add(anchor.id, shape)
         add(anchor.id, job.get('tree_shape'))
         cert = job['tree']
-        if cert.get('edge_handlers'):
-            # Edge lookups intentionally have no compiled node-shape alias.
-            # Join only the exact native SQL+parameters the worker will publish.
+        if cert.get('traversal') == 'visit_dependencies' or cert.get('edge_handlers'):
+            # Visit certificates publish native SQL keys, including node reads.
+            # Bind only this entry source's rules, never descendant origins.
+            # Join candidates do not bypass the worker's completeness checks.
             from jaclang.runtime.ttg_templates import bind_template
             from jaclang.data.query_planner import _query_cache_key
             mode = 'gated' if job['actor'] else 'open'
             for rule in cert['rules']:
-                if not rule.get('edge_visit') or rule['source_type'] != job['source_type']:
+                if rule['source_type'] != job['source_type'] or (
+                        cert.get('traversal') != 'visit_dependencies' and not rule.get('edge_visit')):
                     continue
                 descriptor = cert['native_rules'][mode][str(rule['rule_id'])]
                 values = {'origin': (str(anchor.id),)}
@@ -2191,7 +2193,11 @@ class BackgroundSQLRun:
                                     recursive_calls=recursive is not None,
                                     visit_dependencies=tree is not None and tree.get('traversal') == 'visit_dependencies',
                                     tree_binding=(expected, tree_fields) if tree is not None else None)
-        if self.block_wait and bound_block is not None:
+        if self.block_wait and (bound_block is not None or (
+                tree is not None and tree.get('traversal') == 'visit_dependencies'
+                and tree.get('conditional') is True
+                and tree.get('region_id') is not None
+                and job.get('sql_region_id') == tree['region_id'])):
             self.pending[future]['wait_keys'] = _background_wait_keys(job)
         if self.probability is not None:
             self.probability.submitted(job, profile_records)
