@@ -22,6 +22,8 @@ def compile_visit_templates(certificate):
         slots += [['input_'+k,'text',False] for k in cert['self_inputs']]
         slots += [['module_'+str(i),'text',False] for i,_ in enumerate(cert['primitive_fields'])]
         slots += [['mean_'+str(v['rule_id']),'double precision',False] for v in cert['visits']]
+        if cert.get('depth_profile'):
+            slots.append(['depth_means','text',False])
         if gated:slots += [['actor_uuid','uuid',False],['actor_text','text',False]]
         types = {name:i for i,name in enumerate(cert['primitive_fields'])}
         def param(v):
@@ -61,6 +63,8 @@ def compile_visit_templates(certificate):
             # account for fanout. Empty leaves must not dilute the estimate
             # by dividing a global insertion mean by a local arity.
             mean=f'CAST(:mean_{rid} AS double precision)'
+            if cert.get('depth_profile'):
+                mean=f'COALESCE(CAST(CAST(:depth_means AS jsonb) ->> CAST(w.depth AS integer) AS double precision),{mean})'
             coefficient=f'CASE WHEN {mean}<0 THEN 1.0 ELSE {mean} END'
             expectation=f'LEAST(1e12,f.expected * ({coefficient}))'
             target_types = [rule['hops'][0][1]] if rule['hops'][0][1] else [h['source_type'] for h in cert['handlers']]

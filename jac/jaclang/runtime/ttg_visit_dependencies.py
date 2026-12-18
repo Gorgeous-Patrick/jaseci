@@ -150,11 +150,13 @@ def compile_visit_certificate(arch, diagnostics=None, graph=None):
                             if isinstance(value,tuple) and value[0] in ('node','query'):fail('Node escapes through private mutation')
                     return 'safe'
             fail('Unproved visit expression: '+type(n).__name__)
-        def query(node, source, ability, guarded, guards=()):
+        native_batches = []
+        front_insertions = set()
+        def query(node, source, ability, guarded, guards=(), batch=None):
             chain=node.chain
             if node.is_async:fail('Nonstandard graph query')
             if chain and not isinstance(chain[0],(u.EdgeOpRef,u.FilterCompr)):
-                if _text(chain[0]).strip()!='here':fail('Query origin is not current activation')
+                if batch is None and _text(chain[0]).strip()!='here':fail('Query origin is not current activation')
                 chain=chain[1:]
             hop=None;preds=[]
             for x in chain:
@@ -182,6 +184,17 @@ def compile_visit_certificate(arch, diagnostics=None, graph=None):
                 if hop[0] not in {h['source_type'] for h in edge_handlers}:
                     fail('Edge visit lacks a passive edge handler proof')
             elif not hop[1]:fail('Incomplete typed path')
+            if batch is not None:
+                # The native batch runs once, in place. It is NOT a query on
+                # here and must never publish a single-origin key or feed visit.
+                parent=rules[batch]
+                if (node.edges_only or hop[1]!=source or parent['source_type']!=source
+                        or parent['ability']!=ability or parent['hops']!=[hop]
+                        or parent['predicates']!=preds):
+                    fail('Unproved batch read over a visit frontier')
+                native_batches.append(dict(ability=ability,line=node.loc.first_line,
+                    column=node.loc.col_start,origin_rule=batch))
+                return
             rid=len(rules)
             rules.append(dict(rule_id=rid,source_type=source,ability=ability,hops=[hop],predicates=preds,
                 line=node.loc.first_line,column=node.loc.col_start,conditional=guarded,traversal=False,
@@ -213,9 +226,41 @@ def compile_visit_certificate(arch, diagnostics=None, graph=None):
             fail('Graph or unproved alias write')
         def statements(items,env,source,ability,guarded=False,guards=()):
             nonlocal conditional
+            skip_consumer=False
             for pos,s in enumerate(items):
+                if skip_consumer:
+                    skip_consumer=False
+                    continue
                 if isinstance(s,u.Assignment):
                     if len(s.target)!=1 or s.aug_op is not None or s.value is None:fail('Unsupported assignment')
+                    if isinstance(s.value,u.EdgeRefTrailer) and s.value.chain and isinstance(s.value.chain[0],u.Name):
+                        alias=env.get(s.value.chain[0].value)
+                        if isinstance(alias,tuple) and alias[0]=='query':
+                            # Accept just a scalar projection into a private set.
+                            # Check the whole consumer, then keep both locals
+                            # out of the environment (no graph object escape).
+                            loop=items[pos+1] if pos+1<len(items) else None
+                            if not (isinstance(s.target[0],u.Name) and isinstance(loop,u.InForStmt)
+                                    and isinstance(loop.collection,u.Name) and isinstance(loop.target,u.Name)
+                                    and loop.collection.value==s.target[0].value
+                                    and loop.else_body is None and len(loop.body)==1):
+                                fail('Unproved batch consumer')
+                            names={loop.target.value,loop.collection.value}
+                            if len(names)!=2 or names.intersection(set(env)|{'self','here','root','len','set','list','dict','ValueError'}):
+                                fail('Batch local shadows existing binding')
+                            call=py(loop.body[0])
+                            if not (isinstance(call,ast.Call) and isinstance(call.func,ast.Attribute)
+                                    and call.func.attr=='add' and not call.keywords and len(call.args)==1
+                                    and isinstance(call.func.value,ast.Attribute)
+                                    and isinstance(call.func.value.value,ast.Name) and call.func.value.value.id=='self'
+                                    and own.get(call.func.value.attr)=='set[str]'
+                                    and isinstance(call.args[0],ast.Attribute) and isinstance(call.args[0].value,ast.Name)
+                                    and call.args[0].value.id==loop.target.value and field(source,call.args[0].attr)=='str'):
+                                fail('Unproved batch projection')
+                            query(s.value,source,ability,guarded,guards,batch=alias[1])
+                            safe(call,{**env,loop.target.value:('node',source)},source)
+                            skip_consumer=True
+                            continue
                     value=query(s.value,source,ability,guarded,guards) if isinstance(s.value,u.EdgeRefTrailer) else safe(py(s.value),env,source)
                     assign(py(s.target[0]),value,env,source)
                 elif isinstance(s,u.IfStmt):
@@ -261,7 +306,16 @@ def compile_visit_certificate(arch, diagnostics=None, graph=None):
                         else:env.pop(name,None)
                 elif isinstance(s,u.InForStmt):
                     if not isinstance(s.target,u.Name) or s.else_body is not None:fail('Unproved loop binding')
-                    value=safe(py(s.collection),env,source);inner=dict(env)
+                    collection=py(s.collection)
+                    if (isinstance(collection,ast.Attribute) and isinstance(collection.value,ast.Name)
+                            and collection.value.id=='here' and nodes[source].get(collection.attr)=='list[str]'):
+                        # Only native iteration of an exact built-in list of strings.
+                        # No list value can flow into a predicate or escape to the walker.
+                        required.setdefault(source,{})[collection.attr]='list[str]'
+                        value='safe'
+                    else:
+                        value=safe(collection,env,source)
+                    inner=dict(env)
                     inner[s.target.value]=('node',rules[value[1]]['hops'][0][1]) if isinstance(value,tuple) and value[0]=='query' else 'safe'
                     statements(s.body,inner,source,ability,True,guards)
                     # Zero or multiple loop iterations cannot preserve an
@@ -292,6 +346,8 @@ def compile_visit_certificate(arch, diagnostics=None, graph=None):
                     if target is not None and target not in {h['source_type'] for h in handlers}:fail('Visit leaves dispatch closure')
                     if rules[rid]['traversal']:fail('Repeated visit of the same query needs separate transition proof')
                     rules[rid]['traversal']=True
+                    if s.insert_loc is not None and text(s.insert_loc)=='0':
+                        front_insertions.add(rid)
                     visits.append(dict(rule_id=rid,source=source,target=target,ability=ability,
                         line=s.loc.first_line,column=s.loc.col_start,conditional=guarded))
                     conditional |= guarded
@@ -332,6 +388,8 @@ def compile_visit_certificate(arch, diagnostics=None, graph=None):
                 fail('Edge output is observed by a node handler')
             statements(AccessCompiler.body(a),{'here':('node',h['source_type'])},h['source_type'],h['ability'])
         if not visits or not rules or len(rules)>32:return None
+        if any(not rules[b['origin_rule']]['traversal'] for b in native_batches):
+            fail('Batch origin is not a visit frontier')
         if graph is not None:
             for visit in visits:
                 matches=[e for e in graph.events if e.ability==visit['ability']
@@ -362,6 +420,11 @@ def compile_visit_certificate(arch, diagnostics=None, graph=None):
             dependency_proof='Read-only current-origin paths; query-list aliases and scalar-key sorting preserve membership; native control/queue/cache/effects remain authoritative')
         if edge_handlers:
             result['edge_handlers']=edge_handlers
+        if native_batches:
+            result['native_batches']=native_batches
+            # A single homogeneous front-inserting site yields native preorder.
+            if conditional and len(rules)==len(handlers)==1 and front_insertions=={0}:
+                result['depth_profile']=True
         return result
     except (ValueError,SyntaxError,AttributeError,TypeError,KeyError,IndexError) as exc:
         if diagnostics is not None:diagnostics.append(str(exc))

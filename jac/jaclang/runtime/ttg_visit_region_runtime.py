@@ -32,7 +32,8 @@ def bind_visit(cert, graph, wlk, mem, scope):
         elif typ is None or not _background_safe_node_type(typ) or typ.__setattr__ is not Archetype.__setattr__ or not standard_node_access(typ):raise ValueError('Custom visit node storage/ACL')
         if getattr(typ,'_jac_exit_funcs_',()):raise ValueError('Visit node exit effects')
         for field,kind in fields.items():
-            if not _plain_scalar_field(typ,field,(primitives[kind],kind)):raise ValueError('Visit node field descriptor/type')
+            annotations=(list[str],kind) if kind=='list[str]' else (primitives[kind],kind)
+            if not _plain_scalar_field(typ,field,annotations):raise ValueError('Visit node field descriptor/type')
         types[name]=typ;bindings[name]=dict(module=typ.__module__,fields=fields)
     for h in cert['handlers']+cert.get('edge_handlers',[]):
         effect=TraceEffects();actual=_trace_entry_handlers(graph,types[h['source_type']],effect)
@@ -91,7 +92,31 @@ def validate_cached_visit_sources(mem,source,fields,identities):
         cached=mem.__mem__.get(uid)
         if cached is None or not cached.is_populated():continue
         if type(cached)is not NodeAnchor or type(cached.archetype)is not source or vars(cached.archetype).get('__jac__')is not cached:raise ValueError('Visit cached node identity differs')
-        if any(type(vars(cached.archetype).get(k))is not primitive[t] for k,t in fields.items()):raise ValueError('Visit cached node field type differs')
+        for k,t in fields.items():
+            value=vars(cached.archetype).get(k)
+            if t=='list[str]':
+                if type(value) is not list or any(type(v) is not str for v in value):
+                    raise ValueError('Visit cached string list differs')
+            elif type(value) is not primitive[t]:
+                raise ValueError('Visit cached node field type differs')
+
+
+def _batch_alias(pairs, rid, groups, properties, order_field, budget):
+    """Native unnest orders by origin ordinality, then by edge within origin.
+
+    A missing individual key (even a single pruned leaf) forbids publication.
+    The proposed origin order must also match the exact runtime query key.
+    """
+    origins = list(dict.fromkeys(pair[0] for pair in pairs))
+    if len(origins) < 2 or any((uid, rid) not in groups for uid in origins):
+        return None
+    size = sum(len(groups[uid, rid]) for uid in origins)
+    if size > budget:
+        return None
+    if order_field:
+        origins.sort(key=lambda uid: properties[uid][order_field])
+    raw = tuple((p[0],p[1]) for uid in origins for p in groups[uid,rid])
+    return tuple(map(str, origins)), raw
 
 
 def visit_paths(job,rows):
@@ -99,7 +124,10 @@ def visit_paths(job,rows):
     from jaclang.runtime.ttg_templates import bind_template
     from jaclang.data.query_planner import _query_cache_key
     cert=job['tree'];inputs={k:job['walker'][k] for k in cert['self_inputs']}
-    groups,source_types=validate_visit_rows(cert,rows,job['graph_bindings'],job['origin'],inputs,job['limit'])
+    batches = {b['origin_rule'] for b in cert.get('native_batches',())}
+    props = {} if batches else None
+    budget = job['limit']
+    groups,source_types=validate_visit_rows(cert,rows,job['graph_bindings'],job['origin'],inputs,job['limit'],properties=props)
     puts,ids,seen=[],[],set(job['excluded']);mode='gated' if job['actor'] else 'open'
     for (source,rid),pairs in groups.items():
         rule=cert['rules'][rid];descriptor=cert['native_rules'][mode][str(rid)]
@@ -111,6 +139,13 @@ def visit_paths(job,rows):
             if name not in values:values[name]=job['actor']
         native=bind_template(descriptor,values);key=_query_cache_key('pairs',native.sql,native.params,1)
         raw=tuple((p[0],p[1]) for p in pairs);puts.append((key,(raw,())))
+        if rid in batches:
+            alias = _batch_alias(pairs, rid, groups, props, rule.get('native_sort'), budget)
+            if alias is not None:
+                origins, combined = alias
+                budget -= len(combined)
+                probe = bind_template(descriptor,dict(values,origin=origins))
+                puts.append((_query_cache_key('pairs',probe.sql,probe.params,1),(combined,())))
         for uid,_ in raw:
             if uid not in seen:ids.append(uid);seen.add(uid)
         if rule.get('edge_visit'):
@@ -148,9 +183,37 @@ class VisitRegionTrace:
             self.active_executions[rid]+=1
             if self.active[rid]>4096 or self.active_executions[rid]>4096:self.valid=False
         self.pending=None
+    def _train_depth(self):
+        # A complete preorder over exactly one initial origin. Reject truncated
+        # or inconsistent activation streams before recording any depth sample.
+        stack = [0]
+        samples = []
+        for insertions, executions in zip(self.rows, self.executions):
+            if not stack or 0 not in insertions or len(stack)+insertions[0]>len(self.rows)+1:
+                return
+            depth = stack.pop()
+            if depth < self.cert['max_depth']:
+                samples.append((depth, executions[0]))
+            stack.extend([depth+1] * insertions[0])
+        if not stack:
+            for depth, count in samples:
+                self.model.observe(self.execution_key(0)+':depth:'+str(depth), count)
+
+    def profile(self):
+        means, counts = [], []
+        for depth in range(self.cert['max_depth']):
+            estimate = self.model.estimate(self.execution_key(0)+':depth:'+str(depth))
+            if not estimate.samples:
+                break
+            counts.append(estimate.samples)
+            means.append(estimate.mean if estimate.samples >= self.model.min_samples else -1.0)
+        return means, counts
+
     def finish(self,complete):
         valid=complete and self.valid and self.pending is None
         if valid:
+            if self.cert.get('depth_profile'):
+                self._train_depth()
             for row in self.rows:
                 for rid,count in row.items():self.model.observe(self.key(rid),count)
             for row in self.executions:

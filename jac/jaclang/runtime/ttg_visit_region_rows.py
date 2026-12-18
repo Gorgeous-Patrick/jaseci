@@ -4,7 +4,7 @@ from math import isfinite
 from uuid import UUID
 
 
-def validate_visit_rows(cert, rows, bindings, origin, inputs, max_rows):
+def validate_visit_rows(cert, rows, bindings, origin, inputs, max_rows, *, properties=None):
     from jaclang.runtime.ttg_visit_guards import guard_value
     if not rows or len(rows)>max_rows:raise ValueError('Visit region row bound')
     origin=UUID(str(origin));rules={r['rule_id']:r for r in cert['rules']}
@@ -21,6 +21,10 @@ def validate_visit_rows(cert, rows, bindings, origin, inputs, max_rows):
         if type(p)is not dict or type(p.get('archetype'))is not dict:raise ValueError('Missing visit properties')
         p=p['archetype']
         for field,typ in bindings[name]['fields'].items():
+            if typ=='list[str]':
+                if type(p.get(field)) is not list or any(type(v) is not str for v in p[field]):
+                    raise ValueError('Visit string list differs')
+                continue
             if type(p.get(field))is not primitives.get(typ):raise ValueError('Visit field type differs')
             if typ=='float' and not isfinite(p[field]):raise ValueError('Nonfinite visit field')
         # Compare only the exact proof fields, not arbitrary graph payloads.
@@ -86,4 +90,6 @@ def validate_visit_rows(cert, rows, bindings, origin, inputs, max_rows):
             key=props[field]
             if key in seen and seen[key]!=uid:raise ValueError('Private memo/dedup key is not unique')
             seen[key]=uid
+    if properties is not None:
+        properties.update((uid,entry[2]) for uid,entry in identities.items())
     return {k:tuple(v) for k,v in groups.items()},sources

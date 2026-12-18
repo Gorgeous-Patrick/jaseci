@@ -1280,6 +1280,8 @@ def _background_tree_query(job):
         values.update({'input_' + name: json.dumps(job['walker'][name]) for name in cert['self_inputs']})
         values.update({'module_' + str(i): job['graph_bindings'][name]['module'] for i,name in enumerate(cert['primitive_fields'])})
         values.update({'mean_' + str(rid): mean for rid,mean in job['visit_means'].items()})
+        if cert.get('depth_profile'):
+            values['depth_means'] = json.dumps(job['depth_means'])
         values.update(max_depth=cert['max_depth'], min_expected_visits=cert['min_expected_visits'])
     if cert.get('traversal') == 'access_dependencies':
         values.pop('node_module')
@@ -1469,7 +1471,7 @@ def _background_work_impl(job):
                  worker_thread=get_ident(), isolation=job['isolation'])
     event.update({k:job[k] for k in ('sql_block_id', 'sql_block_instance_id',
                   'sql_block_member_ids', 'sql_block_kind') if k in job})
-    event.update({k:job[k] for k in ('sql_region_id', 'sql_region_instance_id', 'visit_means', 'visit_samples', 'transition_mean', 'transition_samples',
+    event.update({k:job[k] for k in ('sql_region_id', 'sql_region_instance_id', 'visit_means', 'visit_samples', 'depth_means', 'depth_samples', 'transition_mean', 'transition_samples',
                                    'min_expected_visits', 'sqlregion_estimator', 'learned_visit_means',
                                        'learned_transition_mean', 'visit_model_keys', 'transition_model_key',
                                        'prediction_min_samples') if k in job})
@@ -2120,6 +2122,10 @@ class BackgroundSQLRun:
                 means[rid] = (1.0 if self.region_prediction and self.region_estimator == 'constant_one'
                               else learned_means[rid] if estimate is not None and estimate.samples >= min_samples else -1.0)
                 samples[rid] = estimate.samples if estimate is not None else 0
+            if tree.get('depth_profile'):
+                depth_means, depth_samples = visit_trace.profile()
+                job.update(depth_means=[] if self.region_estimator == 'constant_one' else depth_means,
+                           depth_samples=depth_samples)
             job.update(visit_means=means, visit_samples=samples,
                        learned_visit_means=learned_means, visit_model_keys=model_keys,
                        prediction_min_samples=min_samples, sqlregion_estimator=self.region_estimator)
@@ -2174,7 +2180,7 @@ class BackgroundSQLRun:
             snapshot=self.snapshot, owner_thread=self.owner)
         event.update({k:job[k] for k in ('sql_block_id', 'sql_block_instance_id',
                       'sql_block_member_ids', 'sql_block_kind') if k in job})
-        event.update({k:job[k] for k in ('sql_region_id', 'sql_region_instance_id', 'visit_means', 'visit_samples', 'transition_mean', 'transition_samples',
+        event.update({k:job[k] for k in ('sql_region_id', 'sql_region_instance_id', 'visit_means', 'visit_samples', 'depth_means', 'depth_samples', 'transition_mean', 'transition_samples',
                                        'min_expected_visits', 'sqlregion_estimator', 'learned_visit_means',
                                        'learned_transition_mean', 'visit_model_keys', 'transition_model_key',
                                        'prediction_min_samples') if k in job})
