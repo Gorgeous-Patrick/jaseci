@@ -1289,6 +1289,10 @@ def _background_tree_query(job):
     if cert.get('traversal') == 'recursive_calls':
         values.pop('node_module')
         values.update({'input_' + name: json.dumps(job['walker'][name]) for name in cert['self_inputs']})
+        if job.get('call_entry_only') and cert.get('entry_templates', {}).get(mode):
+            if job['actor']:
+                values.update(actor_uuid=UUID(job['actor']), actor_text=job['actor'])
+            return bind_template(cert['entry_templates'][mode], values)
         values.update(adaptive=job['call_adaptive'], transition_mean=job['transition_mean'],
                       min_expected_visits=cert['min_expected_visits'], max_depth=cert['max_depth'])
     if cert.get('traversal') == 'effect_graph':
@@ -1729,7 +1733,19 @@ def _background_wait_keys(job):
             add(anchor.id, shape)
         add(anchor.id, job.get('tree_shape'))
         cert = job['tree']
-        if cert.get('traversal') == 'visit_dependencies' or cert.get('edge_handlers'):
+        if cert.get('traversal') == 'recursive_calls':
+            # Only the first read after the helper guard is unconditional at
+            # this origin. Later rules can depend on rows or a branch.
+            from jaclang.runtime.ttg_recursive_call_runtime import call_query_key
+            first = cert['rules'][0]
+            if (first['rule_id'] == 0 and first['source_type'] == job['source_type']
+                    and first['origin_rule'] is None and not first['conditional_transition']):
+                try:
+                    key = call_query_key(job, anchor.id, 0)
+                except (KeyError, TypeError, ValueError):
+                    return keys  # A failed optional join must not disrupt submission.
+                keys[key] = key
+        elif cert.get('traversal') == 'visit_dependencies' or cert.get('edge_handlers'):
             # Visit certificates publish native SQL keys, including node reads.
             # Bind only this entry source's rules, never descendant origins.
             # Join candidates do not bypass the worker's completeness checks.
@@ -1952,6 +1968,15 @@ class BackgroundSQLRun:
         if (tree or program).get('sql_block_id') and bound_block is None:
             self.counts['native_declines'] += 1
             return  # Registry capacity/invalid catalog cannot silently relabel.
+        if (recursive is not None and self.block_wait and not self.region_prediction
+                and bound_block is not None and len(bound_block.template.members) == 1
+                and len(recursive['rules'][0]['hops']) == 1
+                and all(rule['conditional_transition'] for rule in recursive['rules'][1:])):
+            # The recursive checkpoint immediately precedes the read. With no
+            # region expansion there is neither another read to fuse nor work
+            # to overlap. Keep the activation above, but avoid a worker round trip.
+            self.counts['recursive_singleton_native'] = self.counts.get('recursive_singleton_native', 0) + 1
+            return
         key = identity + (anchor.id,)
         if key in self.covered or any(r['region'] == identity for r in self.pending.values()):
             self.counts['duplicate_skips'] += 1
@@ -2143,7 +2168,9 @@ class BackgroundSQLRun:
                 slots.release()
                 self.counts['native_declines'] += 1
                 return
-            job.update(call_adaptive=self.region_prediction, transition_mean=mean,
+            job.update(call_adaptive=self.region_prediction,
+                       call_entry_only=self.block_wait and not self.region_prediction,
+                       transition_mean=mean,
                        learned_transition_mean=learned_mean, sqlregion_estimator=self.region_estimator,
                        transition_model_key=model_key, prediction_min_samples=default_call_model.min_samples,
                        transition_samples=estimate.samples, min_expected_visits=recursive['min_expected_visits'])

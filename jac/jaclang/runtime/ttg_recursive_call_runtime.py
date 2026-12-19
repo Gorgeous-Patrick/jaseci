@@ -179,8 +179,8 @@ def recursive_checkpoint(wlk, origin, serialized, helper, phase, owner):
             else:
                 raise ValueError('Unknown recursive native phase')
         if phase == 'read':
-            # This invocation is now past its native guard. The first lookup
-            # can race with the worker; no wait or native statement is added.
+            # Past the native guard. The resolver may join the first lookup
+            # when block waiting is enabled; the helper still controls recursion.
             run.enqueue(graph, scope, next(iter(graph.entries.values())),
                         recursive=cert, origin_anchor=anchor)
     except Exception as exc:
@@ -190,28 +190,33 @@ def recursive_checkpoint(wlk, origin, serialized, helper, phase, owner):
         run.counts['recursive_last_decline'] = type(exc).__name__ + ': ' + str(exc)
 
 
-def call_paths(job, rows):
-    from jaclang.runtime.ttg_recursive_call_rows import validate_recursive_rows
+def call_query_key(job, source, rid):
+    """Bind the same native SQL identity for demand joining and publication."""
     from jaclang.runtime.ttg_templates import bind_template
     from jaclang.data.query_planner import _query_cache_key
+    cert = job['tree']
+    mode = 'gated' if job['actor'] else 'open'
+    descriptor = cert['native_rules'][mode][str(rid)]
+    binds = dict(origin=(str(source),))
+    for j, (_, _, value, _) in enumerate(cert['rules'][rid]['predicates']):
+        binds[f'h1np{j}v'] = job['walker'][value[1]] if value[0] == 'input' else value[1]
+    for name, _, _ in descriptor['slots']:
+        if name not in binds:
+            binds[name] = job['actor']
+    native = bind_template(descriptor, binds)
+    return _query_cache_key('pairs', native.sql, native.params, 1)
+
+
+def call_paths(job, rows):
+    from jaclang.runtime.ttg_recursive_call_rows import validate_recursive_rows
     cert = job['tree']
     inputs = {k: job['walker'][k] for k in cert['self_inputs']}
     groups, source_types = validate_recursive_rows(cert, rows, job['graph_bindings'],
         UUID(job['origin']), inputs, job['limit'], job['call_adaptive'])
     puts, ids, seen = [], [], set(job['excluded'])
-    mode = 'gated' if job['actor'] else 'open'
     for (source, rid), typed_pairs in groups.items():
-        rule = cert['rules'][rid]
         pairs = tuple((p[0], p[1]) for p in typed_pairs)
-        descriptor = cert['native_rules'][mode][str(rid)]
-        binds = dict(origin=(str(source),))
-        for j, (field, op, value, kind) in enumerate(rule['predicates']):
-            binds[f'h1np{j}v'] = inputs[value[1]] if value[0] == 'input' else value[1]
-        for name, dtype, nullable in descriptor['slots']:
-            if name not in binds:
-                binds[name] = job['actor']
-        native = bind_template(descriptor, binds)
-        key = _query_cache_key('pairs', native.sql, native.params, 1)
+        key = call_query_key(job, source, rid)
         puts.append((key, (pairs, ())))
         for uid, _ in pairs:
             if uid not in seen:

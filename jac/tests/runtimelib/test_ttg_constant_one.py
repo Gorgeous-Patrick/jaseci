@@ -195,7 +195,14 @@ class EnqueueBindingTests(unittest.TestCase):
             self.assertEqual(job['transition_mean'], effective)
             self.assertEqual(job['learned_transition_mean'], learned)
             self.assertEqual(job['transition_samples'], samples)
-            self.assertEqual(result.query.params['transition_mean'], effective)
+            if family == 'call' and not job['call_adaptive']:
+                # Base still records the estimator in job telemetry. The
+                # entry-only SQL no longer has a recursive branch to gate.
+                self.assertNotIn('transition_mean', result.query.params)
+                self.assertNotIn('WITH RECURSIVE', result.query.sql)
+                self.assertIn('FROM q0 WHERE target_id IS NOT NULL', result.query.sql)
+            else:
+                self.assertEqual(result.query.params['transition_mean'], effective)
 
     def test_cold_immature_zero_and_fractional_actual_sql_bindings(self):
         for family in self.plans:
