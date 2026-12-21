@@ -265,14 +265,15 @@ impl _sql_pairs(
         }
     }
     background = getattr(mem, '_ttg_background_sql', None);
-    if background is not None and bool(getattr(background, 'block_wait', False))
-        and upto == len(q.hops) and emitted_key is not None
-        and (not access_gated() or acl_root is not None) {
+    exact = upto == len(q.hops) and (not access_gated() or acl_root is not None);
+    join = exact and background is not None and bool(getattr(background, 'block_wait', False));
+    # With an empty cache we can still join by shape before compiling SQL.
+    # Otherwise first check BOTH identities, including native batch aliases.
+    early_join = join and emitted_key is not None and not mem._query_cache;
+    if early_join {
         background.wait_for_query(emitted_key);
     }
-    if upto == len(q.hops)
-        and emitted_key is not None
-        and (not access_gated() or acl_root is not None) {
+    if exact and emitted_key is not None {
         emitted = mem.query_cache_get(emitted_key);
         if emitted is not None {
             if observation is not None {
@@ -297,7 +298,24 @@ impl _sql_pairs(
         );
         eff.from_visit = q.from_visit;
     }
-    cq = compile_query(eff, upto, promotions=store?.promotions, acl_root=acl_root);
+    # Only unbounded native single-hop node queries factor by origin.
+    # The same SQL, predicates, actor and transaction must apply to each part.
+    epoch = None;
+    if 1 < len(origin_ids) <= 1024 and upto == 1 and len(q.hops) == 1
+        and not q.edges_only and not q.order and q.slc is None
+        and q.limit is None and not q.offset {
+        import os;
+        import from jaclang.data.store { TxnIsolation }
+        import from jaclang.server.session { _query_cache_enabled }
+        if os.environ.get('JAC_QUERY_CACHE_BY_ORIGIN') == '1' and _query_cache_enabled()
+            and (not access_gated() or acl_root is not None)
+            and len(set(origin_ids)) == len(origin_ids)
+            and store.txn_isolation() in (TxnIsolation.SERIALIZABLE, TxnIsolation.SNAPSHOT_READ_ONLY) {
+            epoch = mem._query_cache;
+        }
+    }
+    cq = compile_query(eff, upto, promotions=store?.promotions, acl_root=acl_root,
+        partition_origins=epoch is not None);
     tail: list[QPred] = [];
     if cq.residual {
         last = upto - 1;
@@ -321,12 +339,24 @@ impl _sql_pairs(
     cache_key: (tuple | None) = None;
     if not cq.residual {
         cache_key = _query_cache_key("pairs", cq.sql, cq.params, upto);
-        if upto == len(q.hops)
-            and background is not None and bool(getattr(background, 'block_wait', False))
-            and (not access_gated() or acl_root is not None) {
-            background.wait_for_query(cache_key);
-        }
         cached = mem.query_cache_get(cache_key);
+        if join and not early_join and emitted_key is not None {
+            import from jaclang.runtime.ttg_access_plan { payloads_resident }
+            if cached is None or not payloads_resident(mem, [p[0] for p in cached[0]]) {
+                background.wait_for_query(emitted_key);
+                emitted = mem.query_cache_get(emitted_key);
+                if emitted is not None {
+                    if observation is not None {
+                        probability[0].hit(observation, emitted_key);
+                    }
+                    return (list(emitted[0]), list(emitted[1]));
+                }
+            }
+        }
+        if join and cached is None {
+            background.wait_for_query(cache_key);
+            cached = mem.query_cache_get(cache_key);
+        }
         if cached is not None {
             if observation is not None {
                 probability[0].hit(observation, cache_key);
@@ -335,12 +365,31 @@ impl _sql_pairs(
         }
     }
     out: list[tuple[(UUID | None), (UUID | None)]] = [];
-    for r in store.rows(cq.sql, cq.params) {
+    split = epoch is not None and cache_key is not None and bool(cq.partition_sql);
+    buckets: list = [[] for _ in origin_ids] if split else [];
+    for r in store.rows(cq.partition_sql if split else cq.sql, cq.params) {
         nid = UUID(str(r[0])) if r[0] is not None else None;
         eid = UUID(str(r[1])) if r[1] is not None else None;
         out.append((nid, eid));
+        if split {
+            # Preserve edge order and multiplicity before native node dedup.
+            pos = int(r[2]);
+            if pos < 1 or pos > len(origin_ids) {
+                raise ValueError('Invalid origin ordinal');
+            }
+            buckets[pos - 1].append(out[-1]);
+        }
     }
-    if cache_key is not None {
+    if split {
+        aliases: dict = {};
+        params = dict(cq.params);
+        for (i, uid) in enumerate(origin_ids) {
+            params['origin'] = [str(uid)];
+            key = _query_cache_key("pairs", cq.sql, params, upto);
+            aliases[key] = (tuple(buckets[i]), ());
+        }
+        mem.query_cache_put_batch(epoch, cache_key, (tuple(out), ()), aliases);
+    } elif cache_key is not None {
         mem.query_cache_put(cache_key, (tuple(out), tuple(tail)));
     }
     return (out, tail);
@@ -385,7 +434,8 @@ def _resolve_pairs(
             and upto == len(q.hops) {
             import from jaclang.runtime.ttg_templates { cache_key as emitted_cache_key }
             actor = _acl_pushdown_root(q, upto, mem);
-            if not access_gated() or actor is not None {
+            import from jaclang.runtime.ttg_access_plan { payloads_resident }
+            if (not access_gated() or actor is not None) and not payloads_resident(mem, topo_ids) {
                 background.wait_for_query(emitted_cache_key(q, sql_ids, actor));
             }
         }

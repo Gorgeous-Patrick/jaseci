@@ -4,7 +4,7 @@ from math import isfinite
 from uuid import UUID
 
 
-def validate_visit_rows(cert, rows, bindings, origin, inputs, max_rows, *, properties=None):
+def validate_visit_rows(cert, rows, bindings, origin, inputs, max_rows, *, properties=None, probe_stop=None):
     from jaclang.runtime.ttg_visit_guards import guard_value
     if not rows or len(rows)>max_rows:raise ValueError('Visit region row bound')
     origin=UUID(str(origin));rules={r['rule_id']:r for r in cert['rules']}
@@ -13,8 +13,13 @@ def validate_visit_rows(cert, rows, bindings, origin, inputs, max_rows, *, prope
     primitives={'str':str,'bool':bool,'int':int,'float':float}
     groups,identities,arities,empty,sources={},{},{},set(),{}
     markers=set()
-    edge_proof=bool(cert.get('edge_handlers'))
+    probes={r['edge_probe']['rule_id']:r['rule_id'] for r in cert['rules'] if 'edge_probe' in r}
+    for rid,parent in probes.items():
+        rules[rid]=rules[parent]['edge_probe']
+    edge_proof=bool(cert.get('edge_handlers') or probes)
     edge_names={h['source_type'] for h in cert.get('edge_handlers',[])}
+    if probes:
+        edge_names.add(cert['probe_edge_type'])
     def identity(uid,name,module,raw):
         if name not in bindings or module!=bindings[name]['module']:raise ValueError('Visit dispatch/module differs')
         p=json.loads(raw) if type(raw)is str else raw
@@ -43,7 +48,9 @@ def validate_visit_rows(cert, rows, bindings, origin, inputs, max_rows, *, prope
         if row[11] not in rules:raise ValueError('Visit row shape/rule')
         uid=UUID(str(row[0]));rid=row[11];rule=rules[rid]
         if row[9]!=rule['source_type']:raise ValueError('Visit source type differs')
-        identity(uid,row[9],row[10],row[7]);sources[uid]=row[9]
+        identity(uid,row[9],row[10],row[7])
+        if rid not in probes:
+            sources[uid]=row[9]
         key=(uid,rid);pairs=groups.setdefault(key,[])
         if row[1] is None:
             if key in arities or key in empty or any(x is not None for x in row[2:7]) or row[8]is not None or any(v is not None for v in row[12:]):raise ValueError('Invalid explicit empty visit path')
@@ -67,10 +74,26 @@ def validate_visit_rows(cert, rows, bindings, origin, inputs, max_rows, *, prope
         if len(pairs)!=arities[key]:raise ValueError('Incomplete visit path')
         if 'exact_arity' in rules[key[1]] and len(pairs)!=rules[key[1]]['exact_arity']:raise ValueError('Native cardinality guard would fail')
     if cert.get('origin_markers') and markers!=set(sources):raise ValueError('Missing visit origin marker')
+    for rid,parent in probes.items():
+        if probe_stop is None:
+            wanted={pair[0] for (_,r),pairs in groups.items() if r==parent for pair in pairs}
+        else:
+            # Mirror the SQL worklist's first-reach depth. An absent probe
+            # at the cutoff must never become a cached negative answer.
+            wanted, visited, frontier = set(), {origin}, {origin}
+            for _ in range(probe_stop):
+                targets = {pair[0] for uid in frontier for pair in groups.get((uid,parent),())}
+                wanted.update(targets)
+                frontier = (targets - visited).intersection(sources)
+                if not frontier:
+                    break
+                visited.update(frontier)
+        if {uid for uid,r in groups if r==rid}!=wanted:
+            raise ValueError('Edge probe origin set differs from complete frontier')
     for uid,name in sources.items():
         selected={rid for rid in expected[name] if all(guard_value(g,identities[uid][2],uid,inputs,groups,identities)
             for g in rules[rid].get('source_guards',()))}
-        if {rid for s,rid in groups if s==uid}!=selected:raise ValueError('Missing or false-guard visit rule branch')
+        if {rid for s,rid in groups if s==uid and rid not in probes}!=selected:raise ValueError('Missing or false-guard visit rule branch')
     edges={uid:[] for uid in sources}
     for (uid,rid),pairs in groups.items():
         if rules[rid]['traversal']:

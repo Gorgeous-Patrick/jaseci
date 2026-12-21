@@ -229,7 +229,8 @@ impl compile_query(
     promotions: (dict | None) = None,
     count_only: bool = False,
     acl_root: (str | None) = None,
-    include_type: bool = False
+    include_type: bool = False,
+    partition_origins: bool = False
 ) -> CompiledQuery {
     out = CompiledQuery();
     params: dict = {};
@@ -336,15 +337,20 @@ impl compile_query(
         tail += f" OFFSET {int(q.offset)}";
     }
     type_column = f", n{n}.arch_type, n{n}.arch_module" if include_type else '';
-    out.sql = (
-        f"SELECT n{n}.id, e{n}.id{type_column} "
-        f"FROM unnest(CAST(:origin AS uuid[])) WITH ORDINALITY AS f0(id, ord) "
+    projection = f"SELECT n{n}.id, e{n}.id{type_column}";
+    body = (
+        f" FROM unnest(CAST(:origin AS uuid[])) WITH ORDINALITY AS f0(id, ord) "
         f"LEFT JOIN anchors s1 ON s1.id = f0.id "
         + ' '.join(joins)
         + ' ORDER BY f0.ord, '
         + ', '.join(order)
         + tail
     );
+    out.sql = projection + body;
+    # Keep the canonical query text unchanged for cache and wait keys.
+    if partition_origins and n == 1 and not tail and not q.order and not out.residual {
+        out.partition_sql = projection + ', f0.ord' + body;
+    }
     out.params = params;
     return out;
 }

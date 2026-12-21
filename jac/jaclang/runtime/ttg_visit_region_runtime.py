@@ -18,9 +18,19 @@ def bind_visit(cert, graph, wlk, mem, scope):
     for name in cert['builtins']:
         inherited=bi.get(name) if type(bi)is dict else getattr(bi,name,None)
         if namespace.get(name,inherited)is not getattr(builtins,name):raise ValueError('Visit builtin shadowed')
+    if cert.get('native_predicates'):
+        from types import FunctionType
+        for name, proof in cert['native_predicates'].items():
+            fn = vars(type(wlk)).get(name)
+            if (name in vars(wlk) or type(fn) is not FunctionType or fn.__globals__ is not namespace
+                    or fn.__name__ != name or fn.__code__.co_firstlineno != proof['line']
+                    or list(fn.__code__.co_varnames[:fn.__code__.co_argcount]) != proof['args']):
+                raise ValueError('Visit predicate binding changed')
     types,bindings={},{}
     primitives={'str':str,'int':int,'bool':bool,'float':float}
     edge_names={h['source_type'] for h in cert.get('edge_handlers',[])}
+    if cert.get('probe_edge_type'):
+        edge_names.add(cert['probe_edge_type'])
     for name,fields in cert['primitive_fields'].items():
         typ=continuation_type(wlk,name)
         if name in edge_names:
@@ -101,14 +111,14 @@ def validate_cached_visit_sources(mem,source,fields,identities):
                 raise ValueError('Visit cached node field type differs')
 
 
-def _batch_alias(pairs, rid, groups, properties, order_field, budget):
+def _batch_alias(pairs, rid, groups, properties, order_field, budget, *, single=False):
     """Native unnest orders by origin ordinality, then by edge within origin.
 
     A missing individual key (even a single pruned leaf) forbids publication.
     The proposed origin order must also match the exact runtime query key.
     """
     origins = list(dict.fromkeys(pair[0] for pair in pairs))
-    if len(origins) < 2 or any((uid, rid) not in groups for uid in origins):
+    if len(origins) < (1 if single else 2) or any((uid, rid) not in groups for uid in origins):
         return None
     size = sum(len(groups[uid, rid]) for uid in origins)
     if size > budget:
@@ -119,17 +129,67 @@ def _batch_alias(pairs, rid, groups, properties, order_field, budget):
     return tuple(map(str, origins)), raw
 
 
+def probe_stop(cert, walker, facts):
+    """Exclusive depth of speculative probes. Never constrain native visits."""
+    unbounded = cert['max_depth'] + 1
+    hint = cert['probe_depth_hint']
+    limit, depths = walker.get(hint['limit']), walker.get(hint['mapping'])
+    key = facts.get(hint['key'])
+    if (type(limit) is not int or limit <= 0 or type(key) is not str
+            or type(depths) is not dict or len(depths) != 1):
+        return unbounded
+    seed, level = next(iter(depths.items()))
+    if type(seed) is not str or seed != key or type(level) is not int or level != 0:
+        return unbounded
+    return min(limit - 1, unbounded)
+
+
+def _filtered_probe_keys(rule, groups, props, descriptor, values, predicates, budget):
+    """Reuse validated complete edge paths for the same single-hop page read.
+
+    A projection can supply a pairs key, never coverage of a visit or its
+    outgoing batch. Both queries use the same actor, snapshot and edge order.
+    Only exact Boolean filters are projected (no SQL coercion or collation).
+    """
+    from jaclang.runtime.ttg_templates import bind_template
+    from jaclang.data.query_planner import _query_cache_key
+    probe = rule['edge_probe']
+    edge, target, direction = rule['hops'][0]
+    if (not predicates or rule.get('source_guards') or rule.get('exact_arity') is not None
+            or probe['hops'] != [[edge, None, direction]] or probe['predicates']
+            or any(op != '==' or type(v) is not bool for _,op,v in predicates)):
+        return
+    for (uid,rid),pairs in groups.items():
+        if rid != probe['rule_id'] or (uid,rule['rule_id']) in groups:
+            continue
+        if any(name != target or any(type(props[t].get(k)) is not bool for k,_,_ in predicates)
+               for t,_,name,_ in pairs):
+            continue
+        filtered = tuple((t,e) for t,e,_,_ in pairs
+                         if all(props[t][k] is v for k,_,v in predicates))
+        if len(filtered) + 1 > budget:
+            break
+        budget -= len(filtered) + 1
+        query = bind_template(descriptor, dict(values,origin=(str(uid),)))
+        yield _query_cache_key('pairs',query.sql,query.params,1), (filtered,())
+
+
 def visit_paths(job,rows):
     from jaclang.runtime.ttg_visit_region_rows import validate_visit_rows
     from jaclang.runtime.ttg_templates import bind_template
     from jaclang.data.query_planner import _query_cache_key
     cert=job['tree'];inputs={k:job['walker'][k] for k in cert['self_inputs']}
     batches = {b['origin_rule'] for b in cert.get('native_batches',())}
-    props = {} if batches else None
+    props = {} if batches or cert.get('probe_edge_type') else None
     budget = job['limit']
-    groups,source_types=validate_visit_rows(cert,rows,job['graph_bindings'],job['origin'],inputs,job['limit'],properties=props)
+    groups,source_types=validate_visit_rows(cert,rows,job['graph_bindings'],job['origin'],inputs,job['limit'],
+        properties=props,probe_stop=job.get('probe_stop'))
     puts,ids,seen=[],[],set(job['excluded']);mode='gated' if job['actor'] else 'open'
     for (source,rid),pairs in groups.items():
+        if rid >= len(cert['rules']):
+            # A probe is published only as a complete, ordered native batch.
+            # Its origins do not establish coverage for any visit activation.
+            continue
         rule=cert['rules'][rid];descriptor=cert['native_rules'][mode][str(rid)]
         values={'origin':(str(source),)};predicates=[]
         for j,(field,op,v,kind) in enumerate(rule['predicates']):
@@ -146,11 +206,30 @@ def visit_paths(job,rows):
                 budget -= len(combined)
                 probe = bind_template(descriptor,dict(values,origin=origins))
                 puts.append((_query_cache_key('pairs',probe.sql,probe.params,1),(combined,())))
+        if pairs and 'edge_probe' in rule:
+            probe_id=rule['edge_probe']['rule_id']
+            alias=_batch_alias(pairs,probe_id,groups,props,rule.get('native_sort'),budget,single=True)
+            if alias is not None:
+                origins,combined=alias
+                budget-=len(combined)
+                desc=cert['native_rules'][mode][str(probe_id)]
+                args={name:job['actor'] for name,_,_ in desc['slots']}
+                args['origin']=origins
+                batch=bind_template(desc,args)
+                puts.append((_query_cache_key('pairs',batch.sql,batch.params,1),(combined,())))
+                for pair in combined:
+                    for uid in pair:
+                        if uid not in seen:ids.append(uid);seen.add(uid)
         for uid,_ in raw:
             if uid not in seen:ids.append(uid);seen.add(uid)
         if rule.get('edge_visit'):
             for _,uid in raw:
                 if uid not in seen:ids.append(uid);seen.add(uid)
+    if cert.get('probe_edge_type') and groups:
+        # The compiler requires exactly one primary rule in this case.
+        primary = cert['rules'][0]
+        if any(r == primary['rule_id'] for _,r in groups):
+            puts.extend(_filtered_probe_keys(primary,groups,props,descriptor,values,predicates,budget))
     if len(ids)>job['limit']:raise ValueError('Visit payload limit')
     return dict(puts=puts,ids=ids,coverage=list(source_types),source_types=source_types,path_count=len(groups),profile_paths=[])
 
@@ -265,8 +344,13 @@ def install_visit_catalog(plan,regions,graph=None):
             blocks=[]
             for r in cert['rules']:
                 bid='visit-block:'+identity[:24]+':'+str(r['rule_id']);blocks.append(bid)
-                plan['sql_blocks'][bid]=dict(block_id=bid,source_key=identity,kind='finite',members=[member(r)],
-                    member_ids=[str(r['rule_id'])],program_keys=[],certificate_key=identity,ability=r['ability'],conditional_entry=True)
+                members=[member(r)]
+                if 'edge_probe' in r:
+                    members.append(dict(member(r['edge_probe']),required=False))
+                plan['sql_blocks'][bid]=dict(block_id=bid,source_key=identity,kind='finite',members=members,
+                    member_ids=[m['member_id'] for m in members],program_keys=[],certificate_key=identity,ability=r['ability'],conditional_entry=True)
+            if cert.get('probe_edge_type'):
+                cert['probe_block_id']=blocks[0]
             transitions=[]
             for v in cert['visits']:
                 for r in cert['rules']:

@@ -187,6 +187,7 @@ obj Session {
     def invalidate_query_cache -> None;
     def query_cache_get(key: any) -> any;
     def query_cache_put(key: any, value: any) -> None;
+    def query_cache_put_batch(epoch: dict, key: tuple, value: tuple, aliases: dict) -> None;
     def invalidate_topology_index -> None;
     def warm_topology_for_nodes(ids: Iterable[UUID]) -> any;
     def warm_topology_for_hop(

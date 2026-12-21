@@ -892,6 +892,29 @@ impl Session.query_cache_put(key: any, value: any) -> None {
 }
 
 
+# Publish only completed foreground batches. Optional aliases must not evict
+# unrelated results, replace a prior answer or survive an epoch transition.
+impl Session.query_cache_put_batch(epoch: dict, key: tuple, value: tuple, aliases: dict) -> None {
+    if not _query_cache_enabled() {
+        return;
+    }
+    with self._query_cache_lock {
+        if self._query_cache is not epoch {
+            return;
+        }
+        if len(epoch) >= 4096 {
+            epoch.clear();
+        }
+        epoch[key] = value;
+        if len(epoch) + len(aliases) < 4096 {
+            for (alias, pairs) in aliases.items() {
+                epoch.setdefault(alias, pairs);
+            }
+        }
+    }
+}
+
+
 impl Session.invalidate_topology_index -> None {
     lock = self?._topology_lock;
     if lock is not None {

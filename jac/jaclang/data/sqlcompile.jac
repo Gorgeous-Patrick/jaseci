@@ -10,7 +10,8 @@ glob logger = logging.getLogger(__name__),
 obj CompiledQuery {
     has sql: str = '',
         params: dict = {},
-        residual: dict[int, list[QPred]] = {};
+        residual: dict[int, list[QPred]] = {},
+        partition_sql: str = '';
 }
 
 
@@ -20,5 +21,6 @@ def compile_query(
     promotions: (dict | None) = None,
     count_only: bool = False,
     acl_root: (str | None) = None,
-    include_type: bool = False
+    include_type: bool = False,
+    partition_origins: bool = False
 ) -> CompiledQuery;

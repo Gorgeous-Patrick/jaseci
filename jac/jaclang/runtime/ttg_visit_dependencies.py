@@ -11,11 +11,64 @@ import json
 import re
 
 
+def _probe_depth_hint(body, rule, own, written, text, py, u):
+    """Recognize a private per-node depth counter and matching lookahead guard.
+
+    This is only a bound on speculation. Revisited nodes can have a different
+    native depth. No omitted origin or probe is evidence of an empty result.
+    """
+    first = body[0]
+    if not (isinstance(first, u.Assignment) and isinstance(first.target[0], u.Name)
+            and not isinstance(first.value, u.EdgeRefTrailer)):
+        return
+    counter = first.target[0].value
+    read = re.fullmatch(r'self\.(\w+)\.pop\(here\.(\w+)\)', ast.unparse(py(first.value)))
+    if not read or own.get(read[1]) != 'dict[str,int]':
+        return
+    mapping, key = read.groups()
+    primary = next((i for i, stmt in enumerate(body)
+                    if isinstance(stmt, u.Assignment) and isinstance(stmt.value, u.EdgeRefTrailer)
+                    and stmt.value.loc.first_line == rule['line']), None)
+    if primary is None or not isinstance(body[primary].target[0], u.Name):
+        return
+    pages = body[primary].target[0].value
+    limit = None
+    for stmt in body[1:primary]:
+        if not isinstance(stmt, u.IfStmt) or ast.unparse(py(stmt.condition)) != f'{counter} > 0':
+            continue
+        for guard in stmt.body:
+            if (isinstance(guard, u.IfStmt) and guard.else_body is None
+                    and len(guard.body) == 1 and text(guard.body[0]) == 'return'):
+                match = re.fullmatch(r'self\.(\w+) and ' + re.escape(counter)
+                                     + r' >= self\.\1', ast.unparse(py(guard.condition)))
+                if match:
+                    limit = match[1]
+    if not limit or limit in written or own.get(limit) != 'int':
+        return
+    guarded = propagated = False
+    for stmt in body[primary+1:]:
+        if (isinstance(stmt, u.IfStmt) and stmt.else_body is None and stmt.body
+                and isinstance(stmt.body[0], u.Assignment)
+                and isinstance(stmt.body[0].value, u.EdgeRefTrailer)
+                and stmt.body[0].value.loc.first_line == rule['edge_probe']['line']):
+            guarded = ast.unparse(py(stmt.condition)) == f'not self.{limit} or {counter} + 1 < self.{limit}'
+        if (isinstance(stmt, u.InForStmt) and text(stmt.collection) == pages
+                and isinstance(stmt.target, u.Name)):
+            for put in stmt.body:
+                if (isinstance(put, u.Assignment)
+                        and ast.unparse(py(put.target[0])) == f'self.{mapping}[{stmt.target.value}.{key}]'
+                        and ast.unparse(py(put.value)) == f'{counter} + 1'):
+                    propagated = True
+    if guarded and propagated and isinstance(body[-1], u.VisitStmt) and text(body[-1].target) == pages:
+        return dict(limit=limit, mapping=mapping, key=key)
+
+
 def compile_visit_certificate(arch, diagnostics=None, graph=None):
     from jaclang.compiler.frontend import unitree as u
     from jaclang.runtime.ttg_output_tree import _text
     from jaclang.runtime.ttg_access_plan import AccessCompiler
     from jaclang.runtime.ttg_visit_guards import parse_guard
+    from jaclang.runtime.ttg_visit_subset import filtered_loop, prove_predicate
     def fail(message):
         raise ValueError(message)
     def text(node):
@@ -37,7 +90,14 @@ def compile_visit_certificate(arch, diagnostics=None, graph=None):
         own = fields(arch)
         methods = list(arch.get_methods())
         handlers, edge_handlers, node_methods, edge_methods = [], [], [], []
+        helpers, predicates, appends = {}, {}, set()
         for a in methods:
+            if isinstance(a.signature, u.FuncSignature):
+                name = a.py_resolve_name()
+                if name in helpers or name in own:
+                    fail('Ambiguous predicate binding')
+                helpers[name] = a
+                continue
             if not isinstance(a.signature, u.EventSignature) or a.signature.event.value != 'entry':
                 fail('Visit dependency grammar requires entry handlers only')
             names = a.event_trigger_type_names() or []
@@ -56,6 +116,8 @@ def compile_visit_certificate(arch, diagnostics=None, graph=None):
             return None
         rules, visits, caches, required, inputs, written, builtins, dedups = [], [], {}, {}, {}, set(), set(), []
         mutations = []
+        borrowed_lists = set()
+        indirect_mutations = []
         conditional = False
         def field(kind, name):
             typ = (nodes | edge_types).get(kind, {}).get(name)
@@ -103,6 +165,20 @@ def compile_visit_certificate(arch, diagnostics=None, graph=None):
                     value = safe(v, env, source)
                     if isinstance(value, tuple) and value[0] in ('node', 'query'): fail('Node escapes into private mapping')
                 return 'safe'
+            if isinstance(n, ast.IfExp):
+                # Native selection between a checked string field and inherited
+                # private state. Never use this selection as an SQL condition.
+                safe(n.test,env,source)
+                base=n.body
+                if isinstance(base,ast.Attribute) and isinstance(base.value,ast.Name):
+                    node=env.get(base.value.id)
+                    if (isinstance(node,tuple) and node[0]=='node'
+                            and nodes[node[1]].get(base.attr)=='list[str]'
+                            and safe(n.orelse,env,source)=='optional_strings'):
+                        borrowed_lists.add((node[1],base.attr))
+                        required.setdefault(node[1],{})[base.attr]='list[str]'
+                        return 'optional_strings'
+                fail('Unproved conditional selection')
             if isinstance(n, ast.BinOp) and isinstance(n.op,(ast.Add,ast.Sub,ast.Mult,ast.Div)):
                 for operand in (n.left,n.right):
                     value=safe(operand,env,source)
@@ -133,6 +209,11 @@ def compile_visit_certificate(arch, diagnostics=None, graph=None):
                         fail('Query membership mutation')
                     if isinstance(base,tuple) and base[0] == 'private':
                         written.add(base[1]); mutations.append((base[1], ast.unparse(n)))
+                    if (n.func.attr in ('append','add','pop')
+                            and not (isinstance(n.func.value, ast.Attribute)
+                                     and isinstance(n.func.value.value, ast.Name)
+                                     and n.func.value.value.id == 'self')):
+                        indirect_mutations.append(n)
                     if n.func.attr == 'sort':
                         if not (isinstance(base,tuple) and base[0]=='query' and not n.args
                                 and len(n.keywords)==1 and n.keywords[0].arg=='key'):
@@ -148,6 +229,9 @@ def compile_visit_certificate(arch, diagnostics=None, graph=None):
                         for arg in n.args:
                             value=safe(arg,env,source)
                             if isinstance(value,tuple) and value[0] in ('node','query'):fail('Node escapes through private mutation')
+                    if (n.func.attr=='pop' and isinstance(base,tuple) and base[0]=='private'
+                            and own[base[1]]=='dict[str,list[str]|None]' and len(n.args)==1):
+                        return 'optional_strings'
                     return 'safe'
             fail('Unproved visit expression: '+type(n).__name__)
         native_batches = []
@@ -180,6 +264,18 @@ def compile_visit_certificate(arch, diagnostics=None, graph=None):
                         preds.append([n.left.id,'==',val,typ])
                 else:fail('Unsupported visit query chain')
             if not hop or hop[2] not in (1,2,3):fail('Incomplete typed path')
+            if batch is not None and node.edges_only:
+                parent = rules[batch]
+                # The probe is a distinct, unfiltered query on the *whole*
+                # preceding frontier. No assumption about whether it executes.
+                if (batch != 0 or len(rules) != 1 or edge_handlers or hop[1] or preds
+                        or parent['ability'] != ability or parent['source_type'] != source
+                        or parent['hops'] != [[hop[0],source,hop[2]]] or 'edge_probe' in parent):
+                    fail('Unproved edge probe frontier')
+                parent['edge_probe'] = dict(rule_id=1,source_type=source,ability=ability,
+                    hops=[hop],predicates=[],line=node.loc.first_line,column=node.loc.col_start,
+                    traversal=False,conditional=True)
+                return hop[0]
             if node.edges_only:
                 if hop[0] not in {h['source_type'] for h in edge_handlers}:
                     fail('Edge visit lacks a passive edge handler proof')
@@ -209,6 +305,7 @@ def compile_visit_certificate(arch, diagnostics=None, graph=None):
                 env[left.id]=value;return
             if isinstance(left,ast.Attribute) and isinstance(left.value,ast.Name) and left.value.id=='self' and left.attr in own:
                 if isinstance(value,tuple) and value[0] in ('node','query'):fail('Node escapes through walker assignment')
+                indirect_mutations.append(left)
                 written.add(left.attr);mutations.append((left.attr,'assignment'));return
             if isinstance(left,ast.Subscript) and isinstance(left.value,ast.Attribute) and isinstance(left.value.value,ast.Name) and left.value.value.id=='self':
                 name=left.value.attr
@@ -228,6 +325,8 @@ def compile_visit_certificate(arch, diagnostics=None, graph=None):
             nonlocal conditional
             skip_consumer=False
             for pos,s in enumerate(items):
+                if id(s) in appends:
+                    continue
                 if skip_consumer:
                     skip_consumer=False
                     continue
@@ -235,7 +334,7 @@ def compile_visit_certificate(arch, diagnostics=None, graph=None):
                     if len(s.target)!=1 or s.aug_op is not None or s.value is None:fail('Unsupported assignment')
                     if isinstance(s.value,u.EdgeRefTrailer) and s.value.chain and isinstance(s.value.chain[0],u.Name):
                         alias=env.get(s.value.chain[0].value)
-                        if isinstance(alias,tuple) and alias[0]=='query':
+                        if isinstance(alias,tuple) and alias[0] in ('query','subset'):
                             # Accept just a scalar projection into a private set.
                             # Check the whole consumer, then keep both locals
                             # out of the environment (no graph object escape).
@@ -248,23 +347,58 @@ def compile_visit_certificate(arch, diagnostics=None, graph=None):
                             names={loop.target.value,loop.collection.value}
                             if len(names)!=2 or names.intersection(set(env)|{'self','here','root','len','set','list','dict','ValueError'}):
                                 fail('Batch local shadows existing binding')
-                            call=py(loop.body[0])
+                            kind=source
+                            body=loop.body[0]
+                            if s.value.edges_only:
+                                if alias[0]!='query' or not isinstance(body,u.IfStmt) or body.else_body is not None or len(body.body)!=1:
+                                    fail('Unproved edge projection')
+                                kind=query(s.value,source,ability,guarded,guards,batch=alias[1])
+                                def scalar_check(expr):
+                                    if isinstance(expr,ast.BoolOp):
+                                        return all(scalar_check(x) for x in expr.values)
+                                    if isinstance(expr,ast.UnaryOp) and isinstance(expr.op,ast.Not):
+                                        return scalar_check(expr.operand)
+                                    return (isinstance(expr,ast.Attribute) and isinstance(expr.value,ast.Name)
+                                            and expr.value.id==loop.target.value and field(kind,expr.attr)=='bool')
+                                if not scalar_check(py(body.condition)):
+                                    fail('Unproved edge guard')
+                                body=body.body[0]
+                            call=py(body)
                             if not (isinstance(call,ast.Call) and isinstance(call.func,ast.Attribute)
                                     and call.func.attr=='add' and not call.keywords and len(call.args)==1
                                     and isinstance(call.func.value,ast.Attribute)
                                     and isinstance(call.func.value.value,ast.Name) and call.func.value.value.id=='self'
                                     and own.get(call.func.value.attr)=='set[str]'
                                     and isinstance(call.args[0],ast.Attribute) and isinstance(call.args[0].value,ast.Name)
-                                    and call.args[0].value.id==loop.target.value and field(source,call.args[0].attr)=='str'):
+                                    and call.args[0].value.id==loop.target.value and field(kind,call.args[0].attr)=='str'):
                                 fail('Unproved batch projection')
-                            query(s.value,source,ability,guarded,guards,batch=alias[1])
-                            safe(call,{**env,loop.target.value:('node',source)},source)
+                            if not s.value.edges_only:
+                                query(s.value,source,ability,guarded,guards,batch=alias[1])
+                            safe(call,{**env,loop.target.value:('node',kind)},source)
                             skip_consumer=True
                             continue
-                    value=query(s.value,source,ability,guarded,guards) if isinstance(s.value,u.EdgeRefTrailer) else safe(py(s.value),env,source)
-                    assign(py(s.target[0]),value,env,source)
+                    local=py(s.target[0])
+                    rhs=None if isinstance(s.value,u.EdgeRefTrailer) else py(s.value)
+                    if (isinstance(local,ast.Name) and env.get(local.id)=='optional_strings'
+                            and isinstance(rhs,ast.Attribute) and isinstance(rhs.value,ast.Name)
+                            and rhs.value.id=='here' and nodes[source].get(rhs.attr)=='list[str]'):
+                        attr=rhs.attr
+                        borrowed_lists.add((source,attr))
+                        required.setdefault(source,{})[attr]='list[str]'
+                        value='optional_strings'
+                    else:
+                        value=query(s.value,source,ability,guarded,guards) if rhs is None else safe(rhs,env,source)
+                    assign(local,value,env,source)
                 elif isinstance(s,u.IfStmt):
-                    condition=py(s.condition);safe(condition,env,source)
+                    condition=py(s.condition)
+                    test=condition.operand if isinstance(condition,ast.UnaryOp) and isinstance(condition.op,ast.Not) else condition
+                    if (isinstance(test,ast.Call) and isinstance(test.func,ast.Attribute)
+                            and isinstance(test.func.value,ast.Name) and test.func.value.id=='self'
+                            and test.func.attr in helpers):
+                        name=test.func.attr
+                        predicates[name]=prove_predicate(helpers[name],test,env,py,text,u,field,own,builtins)
+                    else:
+                        safe(condition,env,source)
                     # A seen-set return is a fetch-dedup certificate, provided
                     # the key is unique in validated rows and entry state empty.
                     is_seen=(isinstance(condition,ast.Compare) and len(condition.ops)==1 and isinstance(condition.ops[0],ast.In)
@@ -315,6 +449,15 @@ def compile_visit_certificate(arch, diagnostics=None, graph=None):
                         value='safe'
                     else:
                         value=safe(collection,env,source)
+                    filtered = None
+                    if not guarded and isinstance(value,tuple) and value[0]=='query':
+                        filtered=filtered_loop(items,pos,env,py,text,u)
+                        if filtered:
+                            dest,append=filtered
+                            if any(isinstance(x,u.Assignment) and any(text(t)==s.target.value for t in x.target)
+                                   for x in s.get_all_sub_nodes(u.Assignment)) or s.get_all_sub_nodes(u.InForStmt):
+                                fail('Filtered frontier iterator may be rebound')
+                            appends.add(id(append))
                     inner=dict(env)
                     inner[s.target.value]=('node',rules[value[1]]['hops'][0][1]) if isinstance(value,tuple) and value[0]=='query' else 'safe'
                     statements(s.body,inner,source,ability,True,guards)
@@ -322,6 +465,10 @@ def compile_visit_certificate(arch, diagnostics=None, graph=None):
                     # outer query alias overwritten by the loop body.
                     for name in list(env):
                         if inner.get(name)!=env[name]:env.pop(name,None)
+                    if filtered:
+                        if dest not in env or inner.get(s.target.value)!=('node',rules[value[1]]['hops'][0][1]):
+                            fail('Filtered frontier lost its provenance')
+                        env[dest]=('subset',value[1])
                     # An exact scalar early-exit scan licenses NOT EXISTS for
                     # subsequent reads. It does not translate arbitrary loops
                     # or execute private output updates in the database.
@@ -341,7 +488,7 @@ def compile_visit_certificate(arch, diagnostics=None, graph=None):
                     if s.else_body is not None:fail('Visit else is unproved')
                     if s.insert_loc is not None and text(s.insert_loc) not in ('0','-1'):fail('Dynamic visit insertion')
                     value=query(s.target,source,ability,guarded,guards) if isinstance(s.target,u.EdgeRefTrailer) else safe(py(s.target),env,source)
-                    if not isinstance(value,tuple) or value[0]!='query':fail('Visit has no unique query provenance')
+                    if not isinstance(value,tuple) or value[0] not in ('query','subset'):fail('Visit has no unique query provenance')
                     rid=value[1];target=rules[rid]['hops'][0][1]
                     if target is not None and target not in {h['source_type'] for h in handlers}:fail('Visit leaves dispatch closure')
                     if rules[rid]['traversal']:fail('Repeated visit of the same query needs separate transition proof')
@@ -350,6 +497,9 @@ def compile_visit_certificate(arch, diagnostics=None, graph=None):
                         front_insertions.add(rid)
                     visits.append(dict(rule_id=rid,source=source,target=target,ability=ability,
                         line=s.loc.first_line,column=s.loc.col_start,conditional=guarded))
+                    if value[0]=='subset':
+                        visits[-1].update(conditional=True,filtered_subset=True)
+                        conditional=True
                     conditional |= guarded
                 else:
                     source_text=text(s)
@@ -387,6 +537,15 @@ def compile_visit_certificate(arch, diagnostics=None, graph=None):
             if any(re.search(r'\bself\s*\.\s*'+re.escape(name)+r'\b',_text(a)) for name in edge_outputs):
                 fail('Edge output is observed by a node handler')
             statements(AccessCompiler.body(a),{'here':('node',h['source_type'])},h['source_type'],h['ability'])
+        # A group inherited from a node can remain referenced by the native
+        # walker. Reject writes through aliases, including after a map lookup.
+        probes=[r for r in rules if 'edge_probe' in r]
+        if probes and (len(rules)!=1 or len(handlers)!=1 or not probes[0]['traversal']
+                       or native_batches or caches or not conditional):
+            fail('Edge probe requires a single conditional traversal')
+        if borrowed_lists and (indirect_mutations or not (appends or probes) or not predicates):
+            fail('Unproved ownership of borrowed node list')
+        if set(helpers)!=set(predicates):fail('Unproved walker helper')
         if not visits or not rules or len(rules)>32:return None
         if any(not rules[b['origin_rule']]['traversal'] for b in native_batches):
             fail('Batch origin is not a visit frontier')
@@ -418,10 +577,19 @@ def compile_visit_certificate(arch, diagnostics=None, graph=None):
             primitive_fields=required,builtins=sorted(builtins),memo_fields=caches,dedup_fields=dedups,
             conditional=conditional,max_depth=64,min_expected_visits=0.2,exit_abilities=[],
             dependency_proof='Read-only current-origin paths; query-list aliases and scalar-key sorting preserve membership; native control/queue/cache/effects remain authoritative')
+        if predicates:
+            result['native_predicates']=predicates
         if edge_handlers:
             result['edge_handlers']=edge_handlers
         if native_batches:
             result['native_batches']=native_batches
+        if probes:
+            result['probe_edge_type']=probes[0]['edge_probe']['hops'][0][0]
+            hint = _probe_depth_hint(AccessCompiler.body(node_methods[0]), probes[0],
+                                     own, written, text, py, u)
+            if hint:
+                result['probe_depth_hint'] = hint
+        if native_batches or probes:
             # A single homogeneous front-inserting site yields native preorder.
             if conditional and len(rules)==len(handlers)==1 and front_insertions=={0}:
                 result['depth_profile']=True

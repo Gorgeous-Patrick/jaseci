@@ -1283,6 +1283,11 @@ def _background_tree_query(job):
         if cert.get('depth_profile'):
             values['depth_means'] = json.dumps(job['depth_means'])
         values.update(max_depth=cert['max_depth'], min_expected_visits=cert['min_expected_visits'])
+        if cert.get('probe_depth_hint'):
+            # A depth-L menu reads pages at source depths 0..L-1 and probes
+            # only at 0..L-2. The Base seed-only cap is independent of L.
+            stop = job.get('probe_stop', cert['max_depth'] + 1)
+            values.update(max_depth=min(cert['max_depth'], stop), probe_stop=stop)
     if cert.get('traversal') == 'access_dependencies':
         values.pop('node_module')
         values.update({'input_' + name: json.dumps(job['walker'][name]) for name in cert['inputs']})
@@ -1710,6 +1715,84 @@ def background_program(program, region_prediction=False):
     return result
 
 
+def payloads_resident(mem, ids):
+    """Owner-side, no-I/O test for the two tiers used by Session.batch_get."""
+    if not ids:
+        return True
+    with mem._raw_lock:
+        loaded = getattr(mem, '__mem__', {})
+        deleted = getattr(mem, '_deleted', ())
+        for uid in ids:
+            if uid is None or uid in deleted:
+                return False
+            anchor = loaded.get(uid)
+            if anchor is not None:
+                if not anchor.is_populated():
+                    return False
+            elif uid not in mem.__raw_mem__:
+                return False
+    return True
+
+
+def _only_unbound_locals(program, origins):
+    """Each such demand would be omitted by _background_batch_demands.
+
+    A local list is not a bound scalar Node. Leave its native batch intact.
+    """
+    return bool(program['demands']) and all(
+        d['path']['origin'] == 'local' and d['path']['local_name'] not in origins
+        for d in program['demands'])
+
+
+def _finite_block_cached(mem, block, program, shapes, actor, root, origins):
+    """Skip a whole finite submission only with current, complete native evidence.
+
+    Check all members, including empty paths. A pending job or a known origin
+    alone proves neither full membership nor payload availability.
+    """
+    if (block.template.kind != 'finite' or block.epoch is not mem._query_cache
+            or not block.epoch or not mem.store.in_txn()
+            or mem._dirty or mem._deleted or mem._txn_changed
+            or program.get('sql_region') or not program.get('demands')):
+        return False
+    from jaclang.data.query_planner import _query_cache_key
+    from jaclang.runtime.ttg_templates import bind_template
+    try:
+        if (block.template.member_ids != tuple(str(d['id']) for d in program['demands'])
+                or block.actor != (UUID(actor) if actor is not None else None)):
+            return False
+        for demand in program['demands']:
+            if (demand['access_kind'] != 'graph_query' or demand.get('guards')
+                    or demand.get('recurrence') or demand.get('linear')):
+                return False
+            spec = demand['path']
+            if spec['origin'] == 'here':
+                uid = block.origin
+            elif spec['origin'] == 'root' and root is not None:
+                uid = root.id
+            elif spec['origin'] == 'local':
+                uid = origins[spec['local_name']]
+            else:
+                return False
+            shape = shapes.get(demand['id'])
+            hit = None
+            if shape:
+                hit = mem.query_cache_get(('ttg_compiled_pairs_v1', (uid,), shape, actor))
+            if hit is None:
+                # Same unbounded descriptor and slot values as worker publication.
+                native = demand['templates']['gated' if actor else 'open']['native']
+                values = {name: actor for name, _, _ in native['slots']}
+                values['origin'] = (str(uid),)
+                query = bind_template(native, values)
+                hit = mem.query_cache_get(_query_cache_key(
+                    'pairs', query.sql, query.params, len(spec['hops'])))
+            if hit is None or hit[1] or not payloads_resident(mem, [p[0] for p in hit[0]]):
+                return False
+    except (KeyError, TypeError, ValueError):
+        return False
+    return block.epoch is mem._query_cache
+
+
 def _background_wait_keys(job):
     """Known entry-origin aliases only; never guess recursive descendants.
 
@@ -1816,7 +1899,8 @@ class BackgroundSQLRun:
                            snapshot_exports=0, native_declines=0, worker_errors=0,
                            tree_proofs=0, tree_publications=0, tree_cache_paths=0,
                            tree_declines=0)
-        self.counts.update(block_wait_enabled=self.block_wait, block_wait_count=0,
+        self.counts.update(finite_cache_skips=0, unbound_origin_skips=0,
+                           block_wait_enabled=self.block_wait, block_wait_count=0,
                            block_wait_ns=0, block_wait_ready=0, block_wait_fallback=0)
         self.state.fusion['background_sql'] = self.counts
         self.counts['sql_blocks'] = self.block_bindings.summary
@@ -1910,12 +1994,18 @@ class BackgroundSQLRun:
             program = dict(trigger=tree['source_type'], demands=[])
         visit_trace = None
         if tree is not None and tree.get('traversal') == 'visit_dependencies':
-            if tree['conditional'] and not self.region_prediction:
+            if tree.get('probe_edge_type') and not self.region_prediction:
+                # Base can fuse the seed's dependent batch, but cannot follow
+                # a conditional visit. Only the seed hook may bind this block.
+                if kind != 'entry' or region is not None or point != tree['entry'] or identity in self.tree_attempts:
+                    return
+                tree = dict(tree, max_depth=0, sql_block_id=tree['probe_block_id'])
+            elif tree['conditional'] and not self.region_prediction:
                 # Base has no conditional-region executor. Preserve native
                 # reads instead of submitting per-Access speculative fallbacks.
                 self.counts['conditional_base_native'] = self.counts.get('conditional_base_native', 0) + 1
                 return
-            if tree['conditional']:
+            if tree['conditional'] and self.region_prediction:
                 from jaclang.runtime.ttg_visit_region_runtime import VisitRegionTrace, context_key
                 from jaclang.runtime.ttg_sqlregion import default_visit_model
                 visit_trace = self.region_traces.get(id(scope))
@@ -2083,6 +2173,17 @@ class BackgroundSQLRun:
             if tree is not None:
                 self.counts['tree_declines'] += 1
             return
+        # Activation has already been bound. Avoid snapshot export, the queue
+        # and the wait only for entirely covered, non-expanding blocks.
+        if (self.block_wait and self.probability is None and tree is None
+                and sql_region is None and bound_block is not None
+                and bound_block.template.kind == 'finite'):
+            if _only_unbound_locals(program, origins):
+                self.counts['unbound_origin_skips'] += 1
+                return
+            if _finite_block_cached(self.mem, bound_block, program, shapes, actor, root, origins):
+                self.counts['finite_cache_skips'] += 1
+                return
         profile_records = []
         if self.probability is not None and sql_region is None:
             try:
@@ -2138,6 +2239,9 @@ class BackgroundSQLRun:
             job.update(graph_bindings=graph_bindings, graph_shapes=graph_shapes)
         if tree is not None and tree.get('traversal') == 'visit_dependencies':
             means, samples, learned_means, model_keys = {}, {}, {}, {}
+            if tree.get('probe_depth_hint'):
+                from jaclang.runtime.ttg_visit_region_runtime import probe_stop
+                job['probe_stop'] = probe_stop(tree, vars(scope.wlk), facts)
             min_samples = visit_trace.model.min_samples if visit_trace is not None else None
             for v in tree['visits']:
                 rid = v['rule_id']
@@ -2148,13 +2252,13 @@ class BackgroundSQLRun:
                               else learned_means[rid] if estimate is not None and estimate.samples >= min_samples else -1.0)
                 samples[rid] = estimate.samples if estimate is not None else 0
             if tree.get('depth_profile'):
-                depth_means, depth_samples = visit_trace.profile()
+                depth_means, depth_samples = visit_trace.profile() if visit_trace is not None else ([], [])
                 job.update(depth_means=[] if self.region_estimator == 'constant_one' else depth_means,
                            depth_samples=depth_samples)
             job.update(visit_means=means, visit_samples=samples,
                        learned_visit_means=learned_means, visit_model_keys=model_keys,
                        prediction_min_samples=min_samples, sqlregion_estimator=self.region_estimator)
-            if tree['conditional']:
+            if tree['conditional'] and self.region_prediction:
                 job.update(sql_region_id=tree['region_id'], sql_region_instance_id=self.state.cache_token+':'+str(id(scope)))
         if recursive is not None:
             from jaclang.runtime.ttg_call_prediction import default_call_model
