@@ -1,3 +1,4 @@
+import from jaclang.access_policy { OWNER_ONLY }
 import fnmatch;
 import html;
 import inspect;

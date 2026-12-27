@@ -1,4 +1,5 @@
 """DB-free static summaries, emitted region SQL and bind contracts."""
+import from jaclang.access_policy { OWNER_ONLY }
 import json;
 import jaclang.sql as q;
 import from uuid { UUID }
@@ -38,8 +39,11 @@ test "Finite fanout composes wildcard root and two multihop visits with one boun
     assert [r['parent'] for r in certificate['rules']] == [-1, 0, 0];
     assert [len(r['hops']) for r in certificate['rules']] == [1, 1, 2];
     desc = certificate['templates']['gated'];
-    assert {s[0] for s in desc['slots']}
-        == {'origin', 'row_limit', 'actor_uuid', 'actor_text'};
+    expected = {'origin', 'row_limit', 'actor_uuid'};
+    if not OWNER_ONLY {
+        expected.add('actor_text');
+    }
+    assert {s[0] for s in desc['slots']} == expected;
     assert 'UNION ALL' in desc['sql'] and 'WITH RECURSIVE' not in desc['sql'];
     shared = region_spec(DagShared);
     prefix = shared['interability_regions']['regions'][str(shared['entries']['run'])];

@@ -1,4 +1,5 @@
 """No custom ACL execution or persisted type census in the standard-only runtime."""
+import from jaclang.access_policy { OWNER_ONLY }
 import from unittest.mock { patch }
 import from types { SimpleNamespace }
 import from uuid { UUID }
@@ -74,7 +75,7 @@ test "Authenticated DAG emits per-hop ACLs without a type-catalog output branch"
     region = spec['interability_regions']['regions'][str(spec['entries']['run'])];
     sql = region['templates']['gated']['sql'];
     assert sql.count('"root_id"') == 4;
-    assert ':actor_uuid' in sql and ':actor_text' in sql;
+    assert ':actor_uuid' in sql and (':actor_text' in sql) == (not OWNER_ONLY);
     assert sql.endswith('LIMIT CAST(:row_limit AS bigint)');
-    assert sql.count('"kind"') == 12;
+    assert sql.count('"kind"') == (8 if OWNER_ONLY else 12);
 }

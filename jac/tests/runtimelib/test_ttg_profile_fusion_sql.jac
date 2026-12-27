@@ -1,4 +1,5 @@
 """DB-free optional survival slots and real finite-pair SQL-plan regressions."""
+import from jaclang.access_policy { OWNER_ONLY }
 import copy;
 import jaclang.sql as q;
 import from uuid { UUID }
@@ -121,11 +122,13 @@ test "Finite pair retains shared ACL slots directions and small independent row 
     assert compiled is not None;
     assert compiled.sql.count('LIMIT 3') == 2;
     assert 'undirected' in compiled.sql;
-    assert '->>' in compiled.sql;
-    assert ' ? ' in compiled.sql;
-    assert {name for (name, dtype) in compiled.slots} == {
-        'pair_origin_0', 'pair_origin_1', 'actor_uuid', 'actor_text'
-    };
+    assert ('->>' in compiled.sql) == (not OWNER_ONLY);
+    assert (' ? ' in compiled.sql) == (not OWNER_ONLY);
+    expected = {'pair_origin_0', 'pair_origin_1', 'actor_uuid'};
+    if not OWNER_ONLY {
+        expected.add('actor_text');
+    }
+    assert {name for (name, dtype) in compiled.slots} == expected;
 }
 
 

@@ -1,4 +1,5 @@
 """Owned PostgreSQL integration: fused SQL, exact native cache and traversal."""
+import from jaclang.access_policy { OWNER_ONLY }
 import from pathlib { Path }
 import from tempfile { mkdtemp }
 import from unittest.mock { patch }
@@ -326,8 +327,13 @@ test "Fused ACL matches native owner public root and group grants with private r
             ctx.mem.put(link);
         }
         docs[1].own_access().all = AccessLevel.READ;
-        JacRuntimeInterface.allow_root(docs[2].archetype, reader.id, AccessLevel.READ);
-        JacRuntimeInterface.allow_group(docs[3].archetype, team.id, AccessLevel.READ);
+        if OWNER_ONLY {
+            docs[2].own_access().roots.anchors[str(reader.id)] = AccessLevel.READ;
+            docs[3].own_access().groups.anchors[str(team.id)] = AccessLevel.READ;
+        } else {
+            JacRuntimeInterface.allow_root(docs[2].archetype, reader.id, AccessLevel.READ);
+            JacRuntimeInterface.allow_group(docs[3].archetype, team.id, AccessLevel.READ);
+        }
         ctx.mem.commit();
         query = GraphQuery(
             [], hops=[QHop(dir=2, `edge=FusedNext, nd=FusedItem)]
@@ -344,7 +350,8 @@ test "Fused ACL matches native owner public root and group grants with private r
         actual = store.rows(compiled.sql, compiled.params);
         projected = [(row[3], row[4], row[5], row[6]) for row in actual];
         assert projected == expected , str((projected, expected));
-        assert {UUID(str(row[0])) for row in projected} == {d.id for d in docs[:4]};
+        visible = docs[:1] if OWNER_ONLY else docs[:4];
+        assert {UUID(str(row[0])) for row in projected} == {d.id for d in visible};
         assert docs[4].id not in {UUID(str(row[0])) for row in projected};
         table = q.table(
             'anchors', [q.field('id', q.uuid_type()), q.field('props', q.json_type())]

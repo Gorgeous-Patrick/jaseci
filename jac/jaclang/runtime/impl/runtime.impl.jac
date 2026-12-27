@@ -57,6 +57,9 @@ impl JacAccessValidation._check_access(
 impl JacAccessValidation.allow_root(
     archetype: Archetype, root_id: UUID, level: (AccessLevel | int | str | None) = None
 ) -> None {
+    if OWNER_ONLY {
+        raise PermissionError("Sharing requires JAC_ACCESS_POLICY=full");
+    }
     if (level is None) {
         level = AccessLevel.READ;
     }
@@ -73,6 +76,9 @@ impl JacAccessValidation.allow_root(
 impl JacAccessValidation.allow_group(
     archetype: Archetype, group_id: UUID, level: (AccessLevel | int | str | None) = None
 ) -> None {
+    if OWNER_ONLY {
+        raise PermissionError("Sharing requires JAC_ACCESS_POLICY=full");
+    }
     if (level is None) {
         level = AccessLevel.READ;
     }
@@ -108,6 +114,9 @@ impl JacAccessValidation.disallow_root(
 impl JacAccessValidation.perm_grant(
     archetype: Archetype, level: (AccessLevel | int | str | None) = None
 ) -> None {
+    if OWNER_ONLY {
+        raise PermissionError("Sharing requires JAC_ACCESS_POLICY=full");
+    }
     if (level is None) {
         level = AccessLevel.READ;
     }
@@ -145,7 +154,7 @@ impl JacAccessValidation.check_write_access(
 
 impl JacAccessValidation.check_access_level(to: Anchor) -> AccessLevel {
     Archetype.require_standard_access(type(to.archetype));
-    if (not to.persistent or (to.hash == 0)) {
+    if not to.persistent or (not OWNER_ONLY and to.hash == 0) {
         return AccessLevel.WRITE;
     }
     jctx = JacRuntimeInterface.get_context();
@@ -156,6 +165,9 @@ impl JacAccessValidation.check_access_level(to: Anchor) -> AccessLevel {
     jroot: NodeAnchor = _jroot;
     if ((jroot == jctx.system_root) or (jroot.id == to.root) or (jroot == to)) {
         return AccessLevel.WRITE;
+    }
+    if OWNER_ONLY {
+        return AccessLevel.NO_ACCESS;
     }
     access_level: AccessLevel = AccessLevel.NO_ACCESS;
 
@@ -2246,6 +2258,9 @@ impl JacRuntime.get_shared_root -> Root {
     resolver = _shared_root_resolver[0];
     if resolver is None {
         return JacRuntimeInterface.get_context().get_root();
+    }
+    if OWNER_ONLY {
+        raise PermissionError("Shared roots require JAC_ACCESS_POLICY=full");
     }
     root_id = _shared_root_resolver[1];
     if not isinstance(root_id, str) {

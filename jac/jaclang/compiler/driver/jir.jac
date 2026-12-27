@@ -278,7 +278,10 @@ def _toolchain_env_fingerprint -> str {
 }
 
 def _project_env_fingerprint(source_path: str) -> str {
+    # Emitted gated SQL and its bind slots depend on the access policy.
+    import from jaclang.access_policy { POLICY }
     h = hashlib.sha256();
+    h.update(POLICY.encode());
     h.update(_module_client_kind(source_path).encode());
     h.update(_module_codespace_mode(source_path).encode());
     import from jaclang.compiler.placement.placement_pins {

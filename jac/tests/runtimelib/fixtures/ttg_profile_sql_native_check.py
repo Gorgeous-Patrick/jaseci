@@ -178,7 +178,10 @@ def run(output):
         actor_slots = dict(uuid=q.slot('actor_uuid', q.uuid_type()),
                            text=q.slot('actor_text', q.text_type()))
         gated = compile_finite_pair(profile_pair_contract(), actor_slots)
-        visible = execute(gated, dict(binds, actor_uuid=actor, actor_text=str(actor)))
+        actor_values = dict(binds, actor_uuid=actor)
+        if jaclang.ACCESS_POLICY == 'full':
+            actor_values['actor_text'] = str(actor)
+        visible = execute(gated, actor_values)
         assert visible[:3] == rows[:3] and len(visible) == 4
         assert visible[-1][0] == 1 and all(v is None for v in visible[-1][2:])
         record('ACL_hides_foreign_target_without_erasing_empty_slot', visible)

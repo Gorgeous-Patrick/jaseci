@@ -348,3 +348,21 @@ test "Emitted type token proof rejects alias spelling before query selection" {
     assert not template_type_matches(None, 'FrontierLeaf');
     assert not template_type_matches(1, 'FrontierLeaf');
 }
+
+test "Gated templates reject stale ACL bind contracts" {
+    import from jaclang.access_policy { OWNER_ONLY }
+    for actor in ['actor_uuid', 'h1amu', 'h12amu'] {
+        txt = 'actor_text' if actor == 'actor_uuid' else actor[:-1] + 't';
+        slots = [[actor, 'uuid', False]];
+        if OWNER_ONLY {
+            slots.append([txt, 'text', False]);
+        }
+        rejected = False;
+        try {
+            hydrate_templates({'sql': 'SELECT 1', 'slots': slots, 'params': {}});
+        } except ValueError as err {
+            rejected = 'ACL template policy mismatch' in str(err);
+        }
+        assert rejected;
+    }
+}

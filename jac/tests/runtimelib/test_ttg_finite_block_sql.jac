@@ -1,4 +1,5 @@
 """Finite SQLBlock compilation: one tagged plan with independent branch proofs."""
+import from jaclang.access_policy { OWNER_ONLY }
 import copy;
 import jaclang.sql as q;
 import from uuid { UUID }
@@ -67,12 +68,14 @@ test "All block branches share ACL values but never merge origin slots" {
              'text': q.slot('actor_text', q.text_type())};
     compiled = compile_finite_block(finite_block_contract(), actor);
     assert compiled is not None;
-    assert {name for (name, dtype) in compiled.slots} == {
-        'actor_uuid', 'actor_text', 'block_origin_0', 'block_origin_1', 'block_origin_2'
-    };
+    expected = {'actor_uuid', 'block_origin_0', 'block_origin_1', 'block_origin_2'};
+    if not OWNER_ONLY {
+        expected.add('actor_text');
+    }
+    assert {name for (name, dtype) in compiled.slots} == expected;
     assert 'undirected' in compiled.sql;
     assert 'graph_types' in compiled.sql;
-    assert '->>' in compiled.sql;
+    assert ('->>' in compiled.sql) == (not OWNER_ONLY);
 }
 
 

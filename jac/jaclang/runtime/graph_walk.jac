@@ -1,3 +1,4 @@
+import from jaclang.access_policy { OWNER_ONLY }
 import from jaclang.runtime.archetype {
     Anchor,
     EdgeAnchor,
@@ -38,7 +39,7 @@ def access_gated -> bool {
 def acl_read_ok(anchor: Anchor) -> bool {
     import from jaclang.runtime.archetype { AccessLevel }
     access = anchor.access;
-    if access is not None and access.all.value > AccessLevel.NO_ACCESS.value {
+    if not OWNER_ONLY and access is not None and access.all.value > AccessLevel.NO_ACCESS.value {
         return True;
     }
     import from jaclang.runtime.runtime { JacRuntimeInterface }

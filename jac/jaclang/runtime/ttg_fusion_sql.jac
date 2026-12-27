@@ -1,3 +1,4 @@
+import from jaclang.access_policy { OWNER_ONLY }
 import jaclang.sql as q;
 import from uuid { UUID }
 import from jaclang.runtime.ttg_sql {
@@ -37,6 +38,9 @@ def _visibility(cols: _BuildColumns, node_source: any, actor: any) -> any {
     actor_uuid = actor['uuid']
         if type(actor) is dict
         else q.param(q.uuid_type(), UUID(actor));
+    if OWNER_ONLY {
+        return _cmp(cols.col(node_source, 'root_id'), actor_uuid);
+    }
     actor_text = actor['text'] if type(actor) is dict else q.text(actor);
     props = cols.col(node_source, 'props');
     access = q.json_get(props, q.text('access'));

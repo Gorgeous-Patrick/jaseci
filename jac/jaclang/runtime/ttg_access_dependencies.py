@@ -9,6 +9,8 @@ import copy
 import json
 from uuid import UUID
 
+from jaclang.access_policy import actor_slots, target_visibility
+
 
 def compile_dependency_certificate(arch, diagnostics=None):
     from jaclang.compiler.frontend import unitree as u
@@ -305,7 +307,7 @@ next context CTE. Nonmatching candidates never cross the worker connection.
         for name in cert['inputs']:
             slots.append(['input_' + name, 'text', False])
         if gated:
-            slots.extend([['actor_uuid', 'uuid', False], ['actor_text', 'text', False]])
+            slots.extend(actor_slots())
 
         def node_object(alias):
             return f"jsonb_build_object('id', {alias}.id::text, 'type', {alias}.arch_type, 'module', {alias}.arch_module, 'props', {alias}.props)"
@@ -346,7 +348,7 @@ next context CTE. Nonmatching candidates never cross the worker connection.
                 p = param(nt)
                 terms.extend(["n.kind = 'NodeAnchor'", f'(n.arch_type = {p} OR n.arch_type IN (SELECT type_name FROM graph_types WHERE ancestor = {p}))'])
                 if gated:
-                    terms.append("(n.root_id = CAST(:actor_uuid AS uuid) OR (n.props->'access'->>'all')::int > -1 OR (n.props->'access'->'roots'->'anchors') ? CAST(:actor_text AS text) OR EXISTS (SELECT 1 FROM anchors ge WHERE ge.kind = 'EdgeAnchor' AND ge.src = CAST(:actor_uuid AS uuid) AND (n.props->'access'->'groups'->'anchors') ? CAST(ge.dst AS text)))")
+                    terms.append(target_visibility())
                 # Match native JSONB equality before ordering/counting. Keep it
                 # INSIDE the lateral join so a reached empty query still emits
                 # its NULL marker; filtering outside would erase that proof.

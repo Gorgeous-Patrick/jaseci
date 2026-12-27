@@ -180,6 +180,9 @@ def _acl_cond(alias: str, root_id: str, params: dict, pfx: str) -> str {
     mu = f"{pfx}mu";
     mt = f"{pfx}mt";
     params[mu] = root_id;
+    if OWNER_ONLY {
+        return f"{alias}.root_id = CAST(:{mu} AS uuid)";
+    }
     params[mt] = root_id;
     return (
         f"({alias}.root_id = CAST(:{mu} AS uuid)"

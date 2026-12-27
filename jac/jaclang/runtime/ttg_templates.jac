@@ -1,4 +1,5 @@
 """Compiler-emitted SQL descriptors. Runtime selection and binding build no SQL AST."""
+import from jaclang.access_policy { OWNER_ONLY, validate_acl_slots }
 import jaclang.sql as q;
 import from uuid { UUID }
 import from time { perf_counter_ns, thread_time_ns }
@@ -45,6 +46,7 @@ def sql_descriptor(compiled: q.CompiledSQL) -> dict {
 
 
 def hydrate_descriptor(descriptor: dict) -> any {
+    validate_acl_slots(descriptor['slots']);
     compiled = q.CompiledSQL(
         sql=descriptor['sql'],
         params=dict(descriptor['params']),
@@ -81,6 +83,12 @@ def bind_template(descriptor: dict, values: dict) -> any {
         compiled = descriptor.get('_compiled');
         if compiled is None {
             compiled = hydrate_descriptor(descriptor);
+        }
+        # Existing callers supply both actor forms. The owner predicate
+        # binds only UUID. Never mutate a caller's reusable argument map.
+        if OWNER_ONLY and 'actor_text' in values and 'actor_uuid' in values {
+            values = dict(values);
+            values.pop('actor_text');
         }
         return compiled.bind(values);
     } finally {

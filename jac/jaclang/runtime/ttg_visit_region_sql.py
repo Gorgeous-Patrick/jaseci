@@ -7,6 +7,8 @@ therefore no cache entries. All business control and sorting stay native.
 import json
 from uuid import UUID
 
+from jaclang.access_policy import actor_slots, target_visibility
+
 
 def compile_visit_templates(certificate):
     from jaclang.runtime.graph_query import GraphQuery, QHop, QPred
@@ -25,7 +27,7 @@ def compile_visit_templates(certificate):
         slots += [['mean_'+str(v['rule_id']),'double precision',False] for v in cert['visits']]
         if cert.get('depth_profile'):
             slots.append(['depth_means','text',False])
-        if gated:slots += [['actor_uuid','uuid',False],['actor_text','text',False]]
+        if gated:slots += actor_slots()
         types = {name:i for i,name in enumerate(cert['primitive_fields'])}
         def param(v):
             key='p'+str(len(params));params[key]=v;return ':'+key
@@ -42,10 +44,7 @@ def compile_visit_templates(certificate):
                 if name is None:continue
                 p=param(name);terms.append(f'({alias}.arch_type={p} OR {alias}.arch_type IN (SELECT type_name FROM graph_types WHERE ancestor={p}))')
             if gated:
-                terms.append("(n.root_id=CAST(:actor_uuid AS uuid) OR (n.props->'access'->>'all')::int > -1 OR "
-                    "(n.props->'access'->'roots'->'anchors') ? CAST(:actor_text AS text) OR "
-                    "EXISTS (SELECT 1 FROM anchors ge WHERE ge.kind='EdgeAnchor' AND ge.src=CAST(:actor_uuid AS uuid) "
-                    "AND (n.props->'access'->'groups'->'anchors') ? CAST(ge.dst AS text)))")
+                terms.append(target_visibility())
             for field,op,val,typ in rule['predicates']:
                 terms.append(f"n.props->'archetype'->{param(field)} = {value(val)}")
             return ("SELECT n.id AS target_id,e.id AS edge_id,n.arch_type,n.arch_module,"

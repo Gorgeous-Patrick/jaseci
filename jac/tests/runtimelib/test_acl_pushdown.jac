@@ -6,7 +6,8 @@ and a bound could not be pushed at all, because `LIMIT` ahead of a filter still
 running in Python changes `[:n]` from "n you may see" to "up to n, some of which
 then vanish".
 
-The standard model compiles: you own it (`root_id`), it is granted to everyone
+Full mode compiles the sharing rules below. Owner-only ignores even persisted grants.
+In full mode: you own it (`root_id`), it is granted to everyone
 (`access.all`), or it is granted to you by name (`access.roots.anchors`). A
 per-root grant does not scale to a large audience, so a grant may also name a
 *group*, and membership is an edge -- one grant, one membership per member,
@@ -17,6 +18,7 @@ uses standard permissions, including untyped intermediate query hops.
 
 """
 
+import from jaclang.access_policy { OWNER_ONLY }
 import from pathlib { Path }
 import from tempfile { TemporaryDirectory }
 import from uuid { UUID }
@@ -105,8 +107,8 @@ test "a gated read does not materialize rows it may not return" {
             ctx2.mem.reset_fetch_count();
             visible = len([x for x in [_as_any(hub).archetype-->[?:Doc]]]);
             fetched = ctx2.mem.get_fetch_count();
-            assert visible == 3 , f"expected the 3 granted docs, got {visible}";
-            assert fetched <= 3 , (
+            assert visible == (0 if OWNER_ONLY else 3) , visible;
+            assert fetched <= visible , (
                 f"a gated read materialized {fetched} anchors to return 3; the "
                 f"permission test belongs in the query"
             );
@@ -147,7 +149,7 @@ test "public read acl does not fetch owner root" {
             d = ctx2.mem.get(UUID(doc_id));
             assert d is not None;
             ctx2.mem.reset_fetch_count();
-            assert acl_read_ok(d);
+            assert acl_read_ok(d) == (not OWNER_ONLY);
             fetched = ctx2.mem.get_fetch_count();
             assert fetched == 0 , (
                 f"public read ACL fetched {fetched} anchors; it should not load "
@@ -186,8 +188,8 @@ test "a bound is pushed even when the request is gated" {
             ctx2.mem.reset_fetch_count();
             head = [_as_any(hub).archetype-->[?:Doc]][:4];
             fetched = ctx2.mem.get_fetch_count();
-            assert len(head) == 4 , len(head);
-            assert fetched <= 4 , (
+            assert len(head) == (0 if OWNER_ONLY else 4) , len(head);
+            assert fetched <= len(head) , (
                 f"a bounded gated read materialized {fetched} anchors for 4 rows"
             );
         } finally {
@@ -233,12 +235,17 @@ test "a grant to a group reaches every member without a per-root entry" {
             d.edges.append(e);
             ctx.mem.put(e);
 
-            JacRuntimeInterface.allow_group(d.archetype, team.id, AccessLevel.READ);
+            if OWNER_ONLY {
+                # Simulate a persisted grant from a full-policy deployment.
+                d.own_access().groups.anchors[str(team.id)] = AccessLevel.READ;
+            } else {
+                JacRuntimeInterface.allow_group(d.archetype, team.id, AccessLevel.READ);
+            }
             ctx.mem.commit();
 
             ctx.set_user_root(str(reader.id));
             seen = [_as_any(x).label for x in [_as_any(reader.archetype)-->[?:Doc]]];
-            assert seen == ["team-doc"] , (
+            assert seen == ([] if OWNER_ONLY else ["team-doc"]) , (
                 f"a group grant must reach a member; got {seen}"
             );
             assert d.access is None or not d.access.roots.anchors , (
@@ -323,7 +330,7 @@ test "Persisted typed and untyped paths cannot traverse a private intermediate n
                     );
                 }
             }
-            # Make only the intermediate node public; the very same path now succeeds.
+            # Make only the intermediate node public; only full mode now permits the path.
             ctx.set_user_root(str(owner.id));
             middle = ctx.mem.get(middle_id);
             assert middle is not None;
@@ -336,11 +343,62 @@ test "Persisted typed and untyped paths cannot traverse a private intermediate n
                     [reader.archetype],
                     hops=[QHop(dir=2, nd=target), QHop(dir=2, nd=target)]
                 );
-                assert [a.id for a in resolve_query(ctx.mem, query)] == [leaf_id];
+                assert [a.id for a in resolve_query(ctx.mem, query)] == ([] if OWNER_ONLY else [leaf_id]);
             }
         } finally {
             ctx.close();
             JacRuntime.exec_ctx = old;
+        }
+    }
+}
+
+test "Owner only rejects sharing and foreign dirty anchors before and after flush" {
+    if OWNER_ONLY {
+        with TemporaryDirectory() as td {
+            old = JacRuntime.exec_ctx;
+            ctx = _ctx(td);
+            JacRuntime.exec_ctx = ctx;
+            try {
+                owner = _mk_root(ctx.mem);
+                reader = _mk_root(ctx.mem);
+                doc = Doc(label="same resident anchor").__jac__;
+                doc.persistent = True;
+                setattr(doc, "root", owner.id);
+                doc.own_access().all = AccessLevel.WRITE;
+                doc.own_access().roots.anchors[str(reader.id)] = AccessLevel.WRITE;
+                ctx.mem.put(doc);
+                for flushed in [False, True] {
+                    if flushed {
+                        ctx.mem.commit();
+                    }
+                    ctx.set_user_root(str(reader.id));
+                    assert not acl_read_ok(doc);
+                    assert not JacRuntimeInterface.check_write_access(doc);
+                    ctx.set_user_root(str(owner.id));
+                    assert acl_read_ok(doc);
+                    assert JacRuntimeInterface.check_write_access(doc);
+                }
+                blocked = 0;
+                try {
+                    JacRuntimeInterface.perm_grant(doc.archetype);
+                } except PermissionError {
+                    blocked += 1;
+                }
+                try {
+                    JacRuntimeInterface.allow_group(doc.archetype, reader.id);
+                } except PermissionError {
+                    blocked += 1;
+                }
+                try {
+                    JacRuntimeInterface.allow_root(doc.archetype, reader.id);
+                } except PermissionError {
+                    blocked += 1;
+                }
+                assert blocked == 3;
+            } finally {
+                JacRuntime.exec_ctx = old;
+                ctx.close();
+            }
         }
     }
 }
