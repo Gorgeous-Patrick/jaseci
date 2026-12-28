@@ -5,6 +5,8 @@ import from jaclang.server.serving.authcrypt {
     jwt_encode
 }
 import logging;
+import os;
+import from uuid { UUID }
 import from datetime { UTC, datetime, timedelta }
 import from jaclang.server.serving.datatypes { Request, Response }
 import from contextvars { ContextVar }
@@ -24,7 +26,8 @@ import from jaclang.scale.identity.identity_storage {
 }
 import from jaclang.compiler.frontend.constant { Constants as Con }
 
-glob _jwt_config = get_scale_config().get_jwt_config(),
+glob BIND_LOGIN_ROOT = os.environ.get('JAC_BIND_LOGIN_ROOT', '1') == '1',
+     _jwt_config = get_scale_config().get_jwt_config(),
      _sso_config = get_scale_config().get_sso_config(),
      JWT_SECRET = _jwt_config['secret'],
      JWT_ALGORITHM = _jwt_config['algorithm'],
@@ -75,7 +78,9 @@ obj JacScaleUserManager(UserManager) {
     ) -> dict[str, any];
 
     def close -> None;
-    def create_jwt_token(user_id: str, include_role: bool = True) -> str;
+    def create_jwt_token(
+        user_id: str, include_role: bool = True, login_root: str | None = None
+    ) -> str;
     def validate_jwt_token(token: str) -> str | None;
     def validate_jwt_token_detail(
         token: str | None, check_existence: bool = True

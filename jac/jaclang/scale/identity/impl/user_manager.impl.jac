@@ -83,7 +83,9 @@ impl JacScaleUserManager.authenticate(
 ) -> dict[str, any] | None {
     result = self._identity_storage.authenticate(identifier, password);
     if result is not None {
-        result['token'] = self.create_jwt_token(result.get('user_id', ''));
+        result['token'] = self.create_jwt_token(
+            result.get('user_id', ''), login_root=result.get('root_id')
+        );
     }
     return result;
 }
@@ -212,8 +214,20 @@ impl JacScaleUserManager.get_username(user_id: str) -> str | None {
     return self._identity_storage.get_username(user_id);
 }
 
+def _eligible_login_root(user_id: str, value: any) -> bool {
+    if not BIND_LOGIN_ROOT or not user_id or user_id == '__system__'
+        or not isinstance(value, str) {
+        return False;
+    }
+    try {
+        return UUID(value) != UUID(Con.SUPER_ROOT_UUID);
+    } except ValueError {
+        return False;
+    }
+}
+
 impl JacScaleUserManager.create_jwt_token(
-    user_id: str, include_role: bool = True
+    user_id: str, include_role: bool = True, login_root: str | None = None
 ) -> str {
     now = datetime.now(UTC);
     payload: dict[(str, any)] = {
@@ -222,6 +236,11 @@ impl JacScaleUserManager.create_jwt_token(
         'exp': (now + timedelta(days=JWT_EXP_DELTA_DAYS)),
         'iat': now.timestamp()
     };
+    # A password login already supplied the root from identity storage.
+    # The measured server may be a fresh process after authentication.
+    if not self._gateway_owned_identity and _eligible_login_root(user_id, login_root) {
+        payload['jac_login_root'] = login_root;
+    }
     username = self.get_username(user_id);
     if username {
         payload['preferred_username'] = username;
@@ -245,6 +264,7 @@ impl JacScaleUserManager.get_jwt_claims(token: str) -> dict | None {
 }
 
 impl JacScaleUserManager.validate_jwt_token(token: str) -> str | None {
+    _root_id_request_cache.set(None);
     user_id = self.validate_jwt_token_detail(token, check_existence=False)['user_id'];
     return str(user_id) if user_id is not None else None;
 }
@@ -313,6 +333,15 @@ impl JacScaleUserManager.validate_jwt_token_detail(
             f"Provisioned a local root for gateway-issued user {user_id} "
             f"on this service"
         );
+    }
+    # Fixed-login research runs keep this mapping stable for the session.
+    # Only consume it after native signature, expiry and token-type checks.
+    login_root = decoded.get('jac_login_root');
+    if not check_existence and not self._gateway_owned_identity
+        and decoded.get('sub') == user_id and decoded.get('user_id') == user_id
+        and decoded.get('exp') is not None
+        and _eligible_login_root(user_id, login_root) {
+        _root_id_request_cache.set({user_id: login_root});
     }
     return {
         'status': 'ok',

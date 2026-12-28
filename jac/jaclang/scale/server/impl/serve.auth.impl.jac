@@ -79,7 +79,10 @@ impl JacAPIServerAuth.register_login_endpoint -> None {
                 meta=Meta(extra={'http_status': 401})
             );
         }
-        result['token'] = self.user_manager.create_jwt_token(user_id);
+        # JacScaleUserManager.authenticate already signed the login root.
+        if not result.get('token') {
+            result['token'] = self.user_manager.create_jwt_token(user_id);
+        }
         return TransportResponse.success(
             data=dict[(str, JsonValue)](result), meta=Meta(extra={'http_status': 200})
         );

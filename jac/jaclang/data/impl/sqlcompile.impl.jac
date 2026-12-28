@@ -233,7 +233,9 @@ impl compile_query(
     count_only: bool = False,
     acl_root: (str | None) = None,
     include_type: bool = False,
-    partition_origins: bool = False
+    partition_origins: bool = False,
+    project: (str | None) = None,
+    set_result: bool = False
 ) -> CompiledQuery {
     out = CompiledQuery();
     params: dict = {};
@@ -341,12 +343,27 @@ impl compile_query(
     }
     type_column = f", n{n}.arch_type, n{n}.arch_module" if include_type else '';
     projection = f"SELECT n{n}.id, e{n}.id{type_column}";
+    if set_result and project is None {
+        raise ValueError('A set result requires a field projection');
+    }
+    if project is not None {
+        if not _ident_ok(project) or project.startswith('_') or q.edges_only
+            or include_type or partition_origins or upto != len(q.hops) {
+            raise ValueError('Invalid terminal projection');
+        }
+        # Preserve node identity for ordered projection. A set of values
+        # observes neither duplicate edges nor duplicate values.
+        value_sql = f"n{n}.props->'archetype'->'{project}'";
+        projection = f"SELECT {value_sql}" if set_result else f"SELECT n{n}.id, {value_sql}";
+    }
+    skip_sort = (q.unordered_result or set_result) and not (
+        tail or q.order or q.slc is not None or q.from_visit or partition_origins
+    );
     body = (
         f" FROM unnest(CAST(:origin AS uuid[])) WITH ORDINALITY AS f0(id, ord) "
         f"LEFT JOIN anchors s1 ON s1.id = f0.id "
         + ' '.join(joins)
-        + ' ORDER BY f0.ord, '
-        + ', '.join(order)
+        + ('' if skip_sort else ' ORDER BY f0.ord, ' + ', '.join(order))
         + tail
     );
     out.sql = projection + body;

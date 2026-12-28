@@ -235,6 +235,7 @@ impl GraphQuery.init(
     self.hops = hops if hops is not None else [];
     self.edges_only = edges_only;
     self.from_visit = False;
+    self.unordered_result = False;
     self.slc = slc;
     self.order = order if order is not None else [];
     self.limit = limit;

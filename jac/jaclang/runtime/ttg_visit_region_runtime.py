@@ -18,6 +18,18 @@ def bind_visit(cert, graph, wlk, mem, scope):
     for name in cert['builtins']:
         inherited=bi.get(name) if type(bi)is dict else getattr(bi,name,None)
         if namespace.get(name,inherited)is not getattr(builtins,name):raise ValueError('Visit builtin shadowed')
+    for batch in cert.get('native_batches', ()):
+        terminal = batch.get('terminal')
+        if terminal is None:
+            continue
+        from jaclang.runtime import graph_query
+        handler = vars(type(wlk)).get(batch['ability'])
+        code = getattr(handler, '__code__', None)
+        if (terminal not in ('field_set', 'project_field', 'unordered')
+                or namespace.get(terminal) is not getattr(graph_query, terminal)
+                or code is None or terminal in code.co_varnames or terminal in code.co_freevars
+                or handler.__globals__ is not namespace or type(vars(wlk).get(batch['sink'])) is not set):
+            raise ValueError('Visit terminal or private set binding changed')
     if cert.get('native_predicates'):
         from types import FunctionType
         for name, proof in cert['native_predicates'].items():

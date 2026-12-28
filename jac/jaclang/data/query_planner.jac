@@ -31,6 +31,9 @@ def _sql_pairs(
 ) -> tuple[list[tuple[(UUID | None), (UUID | None)]], list[QPred]];
 
 
+def try_project(q: GraphQuery, name: str, as_set: bool) -> any;
+
+
 def resolve_query_prefix(mem: Session, q: GraphQuery, upto: int) -> list[UUID];
 
 def resolve_ttg_path(

@@ -301,7 +301,7 @@ impl _sql_pairs(
     # Only unbounded native single-hop node queries factor by origin.
     # The same SQL, predicates, actor and transaction must apply to each part.
     epoch = None;
-    if 1 < len(origin_ids) <= 1024 and upto == 1 and len(q.hops) == 1
+    if not q.unordered_result and 1 < len(origin_ids) <= 1024 and upto == 1 and len(q.hops) == 1
         and not q.edges_only and not q.order and q.slc is None
         and q.limit is None and not q.offset {
         import os;
@@ -1044,4 +1044,93 @@ impl cache_ttg_paths(mem: Session, paths: list) -> bool {
         mem.query_cache_put(key, value);
     }
     return True;
+}
+
+
+impl try_project(q: GraphQuery, name: str, as_set: bool) -> any {
+    # An eager traversal remains the reference path, including worker joins,
+    # partial ACLs, pending edits and non-scalar fields.
+    if len(q.hops) != 1 or not q.origin or q.from_visit or q.edges_only
+        or q.order or q.slc is not None or q.limit is not None or q.offset
+        or not name.isascii() or not name.isidentifier() or name.startswith('_') {
+        return None;
+    }
+    hop = q.hops[0];
+    nd = hop.nd;
+    if type(nd) is not type or hop.only is not None or nd.__subclasses__() {
+        return None;
+    }
+    # Check storage statically. Looking up a field on the class can itself
+    # execute a descriptor, even before a query returns any nodes.
+    import from jaclang.runtime.archetype { NodeArchetype }
+    import from jaclang.runtime.ttg_continuation { _plain_scalar_field }
+    if not issubclass(nd, NodeArchetype)
+        or nd.__getattribute__ is not NodeArchetype.__getattribute__
+        or not _plain_scalar_field(nd, name, (str, int, bool, 'str', 'int', 'bool')) {
+        return None;
+    }
+    import from jaclang.runtime.runtime { JacRuntimeInterface }
+    import from jaclang.data.store { TxnIsolation, PgStore }
+    ctx = JacRuntimeInterface.get_context();
+    mem = ctx.mem;
+    if not isinstance(mem.store, PgStore) or mem._dirty or mem._deleted or mem._txn_changed
+        or mem.store.txn_isolation() not in (TxnIsolation.SERIALIZABLE, TxnIsolation.SNAPSHOT_READ_ONLY)
+        or not _acl_fully_pushed(mem, q) {
+        return None;
+    }
+    # Installing the scheduler does not imply that it has submitted work.
+    # Once a job has been submitted, even a drained mailbox can have published
+    # native pairs. Preserve the normal wait, cache and profiling path there.
+    background = getattr(mem, '_ttg_background_sql', None);
+    if background is not None {
+        import from jaclang.runtime.ttg_access_plan { BackgroundSQLRun }
+        import from threading { get_ident }
+        if type(background) is not BackgroundSQLRun or background.mem is not mem
+            or background.owner != get_ident() or background.closed or background.draining
+            or background.exporting or background.probability is not None
+            or background.pending or background.counts.get('enqueued') != 0 {
+            return None;
+        }
+    }
+    origins = origin_anchors(q);
+    ids = [a.ensure_id() for a in origins];
+    actor = _acl_pushdown_root(q, 1, mem);
+    if actor is None or _topology_node_ids(mem, ids, q, 1) is not None {
+        return None;
+    }
+    cq = compile_query(q, 1, promotions=mem.store.promotions, acl_root=actor,
+        project=name, set_result=as_set);
+    if cq.residual {
+        return None;
+    }
+    ctx.note_traversal_reads(origins);
+    mem.read_barrier();
+    cq.params['origin'] = [str(i) for i in ids];
+    key = _query_cache_key('terminal_values', cq.sql, cq.params, 1);
+    cached = mem.query_cache_get(key);
+    if cached is not None {
+        return set(cached) if as_set else list(cached);
+    }
+    import json;
+    seen: set = set();
+    values: list = [];
+    for row in mem.store.rows(cq.sql, cq.params) {
+        if not as_set {
+            if row[0] in seen {
+                continue;
+            }
+            seen.add(row[0]);
+        }
+        raw = row[-1];
+        if raw is None {
+            return None;
+        }
+        value = json.loads(raw);
+        if type(value) not in (str, int, bool) {
+            return None;
+        }
+        values.append(value);
+    }
+    mem.query_cache_put(key, tuple(values));
+    return set(values) if as_set else values;
 }

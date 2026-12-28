@@ -4422,6 +4422,31 @@ impl JcirGenPass.exit_func_call(nd: FuncCall) -> None {
             return;
         }
     }
+    # Only fuse a direct synchronous traversal and literal arguments. The
+    # runtime checks the function identity (a local name may shadow an import).
+    if isinstance(nd.target, Name)
+        and nd.target.sym_name in ('unordered', 'project_field', 'field_set')
+        and nd.params and isinstance(nd.params[0], EdgeRefTrailer)
+        and not nd.params[0].is_async
+        and ((nd.target.sym_name == 'unordered' and len(nd.params) == 1)
+            or (nd.target.sym_name != 'unordered' and len(nd.params) == 2
+                and isinstance(nd.params[1], (String, MultiString))
+                and self.val(nd.params[1]).cls == 'Constant')) {
+        refs_call = self.val(nd.params[0]);
+        if refs_call.cls == 'Call' and not refs_call.get('keywords')
+            and len(refs_call.get('args')) == 1 {
+            args = [self.val(nd.target), refs_call.get('func'), refs_call.get('args')[0]];
+            if len(nd.params) == 2 {
+                args.append(self.val(nd.params[1]));
+            }
+            self.set_out(nd, [self.nod(
+                'Call', ['func', 'args', 'keywords'],
+                [self._import_ref('jaclang.runtime.graph_query', '_read_terminal', nd), args, []],
+                jac_node=nd
+            )]);
+            return;
+        }
+    }
     if self._fold_sorted_traversal(nd) {
         return;
     }

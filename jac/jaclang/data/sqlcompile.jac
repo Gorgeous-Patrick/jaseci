@@ -23,5 +23,7 @@ def compile_query(
     count_only: bool = False,
     acl_root: (str | None) = None,
     include_type: bool = False,
-    partition_origins: bool = False
+    partition_origins: bool = False,
+    project: (str | None) = None,
+    set_result: bool = False
 ) -> CompiledQuery;

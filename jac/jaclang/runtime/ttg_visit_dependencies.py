@@ -330,10 +330,51 @@ def compile_visit_certificate(arch, diagnostics=None, graph=None):
                 if skip_consumer:
                     skip_consumer=False
                     continue
+                # The batch still executes in the application. Only a direct
+                # projection into a private primitive set can be a terminal.
+                call = s.expr if isinstance(s, u.ExprStmt) else None
+                if (isinstance(call, u.FuncCall) and call.params and len(call.params) == 1
+                        and isinstance(call.params[0], u.FuncCall)
+                        and isinstance(call.params[0].target, u.Name)
+                        and call.params[0].target.value in ('field_set', 'project_field')):
+                    inner = call.params[0]
+                    name = inner.target.value
+                    dest = py(call.target)
+                    if (call.genai_call or inner.genai_call or name in env
+                            or not isinstance(dest, ast.Attribute) or dest.attr != 'update'
+                            or not isinstance(dest.value, ast.Attribute)
+                            or not isinstance(dest.value.value, ast.Name) or dest.value.value.id != 'self'
+                            or own.get(dest.value.attr) != 'set[str]'
+                            or not inner.params or len(inner.params) != 2
+                            or not isinstance(inner.params[0], u.EdgeRefTrailer)):
+                        fail('Unproved private field projection')
+                    read, arg = inner.params
+                    if read.edges_only or not read.chain or not isinstance(read.chain[0], u.Name):
+                        fail('Projection requires a typed node batch')
+                    alias = env.get(read.chain[0].value)
+                    attr = py(arg)
+                    if (not isinstance(alias, tuple) or alias[0] not in ('query', 'subset')
+                            or not isinstance(attr, ast.Constant) or type(attr.value) is not str
+                            or field(source, attr.value) != 'str'):
+                        fail('Unproved batch source or field')
+                    query(read, source, ability, guarded, guards, batch=alias[1])
+                    native_batches[-1].update(terminal=name, sink=dest.value.attr)
+                    written.add(dest.value.attr)
+                    mutations.append((dest.value.attr, 'update'))
+                    continue
                 if isinstance(s,u.Assignment):
                     if len(s.target)!=1 or s.aug_op is not None or s.value is None:fail('Unsupported assignment')
-                    if isinstance(s.value,u.EdgeRefTrailer) and s.value.chain and isinstance(s.value.chain[0],u.Name):
-                        alias=env.get(s.value.chain[0].value)
+                    read = s.value
+                    relaxed = (isinstance(read, u.FuncCall) and isinstance(read.target, u.Name)
+                               and read.target.value == 'unordered' and not read.genai_call
+                               and read.params and len(read.params) == 1
+                               and isinstance(read.params[0], u.EdgeRefTrailer))
+                    if relaxed:
+                        read = read.params[0]
+                        if read.edges_only or 'unordered' in env:
+                            fail('Unproved unordered projection')
+                    if isinstance(read,u.EdgeRefTrailer) and read.chain and isinstance(read.chain[0],u.Name):
+                        alias=env.get(read.chain[0].value)
                         if isinstance(alias,tuple) and alias[0] in ('query','subset'):
                             # Accept just a scalar projection into a private set.
                             # Check the whole consumer, then keep both locals
@@ -349,10 +390,10 @@ def compile_visit_certificate(arch, diagnostics=None, graph=None):
                                 fail('Batch local shadows existing binding')
                             kind=source
                             body=loop.body[0]
-                            if s.value.edges_only:
+                            if read.edges_only:
                                 if alias[0]!='query' or not isinstance(body,u.IfStmt) or body.else_body is not None or len(body.body)!=1:
                                     fail('Unproved edge projection')
-                                kind=query(s.value,source,ability,guarded,guards,batch=alias[1])
+                                kind=query(read,source,ability,guarded,guards,batch=alias[1])
                                 def scalar_check(expr):
                                     if isinstance(expr,ast.BoolOp):
                                         return all(scalar_check(x) for x in expr.values)
@@ -372,8 +413,10 @@ def compile_visit_certificate(arch, diagnostics=None, graph=None):
                                     and isinstance(call.args[0],ast.Attribute) and isinstance(call.args[0].value,ast.Name)
                                     and call.args[0].value.id==loop.target.value and field(kind,call.args[0].attr)=='str'):
                                 fail('Unproved batch projection')
-                            if not s.value.edges_only:
-                                query(s.value,source,ability,guarded,guards,batch=alias[1])
+                            if not read.edges_only:
+                                query(read,source,ability,guarded,guards,batch=alias[1])
+                            if relaxed:
+                                native_batches[-1].update(terminal='unordered', sink=call.func.value.attr)
                             safe(call,{**env,loop.target.value:('node',kind)},source)
                             skip_consumer=True
                             continue
