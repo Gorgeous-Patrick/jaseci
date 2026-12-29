@@ -149,6 +149,53 @@ impl JacConfig._section_map -> dict[
     };
 }
 
+# Expand once at configuration boundaries. Keep the existing runtime fields so
+# walkers, compiler passes and workers do not branch on a second mode selector.
+def _visitweave_run(options: dict[str, any], inherited: str = "") -> dict[str, any] {
+    if not inherited and "visitweave" not in options {
+        return options;
+    }
+    mode = options.get("visitweave", inherited);
+    if mode not in ("off", "base", "adaptive", "assume_one") {
+        raise ValueError("run.visitweave must be off, base, adaptive or assume_one");
+    }
+    enabled = mode != "off";
+    fixed: dict[str, any] = {
+        "prefetching": "ttg_dependency" if enabled else "none",
+        "prefetch_limit": 16384,
+        "prefetch_workers": 1,
+        "async_prefetch": "thread",
+        "ttg_prefetch_model": "always",
+        "ttg_fused_sql": enabled,
+        "ttg_background_sql": enabled,
+        "ttg_block_wait": enabled,
+        "ttg_sqlregion_prediction": mode in ("adaptive", "assume_one"),
+        "ttg_sqlregion_estimator": "constant_one" if mode == "assume_one" else "learned"
+    };
+    for key in options {
+        if key in fixed or key in ("topology_index", "cross_root_resolve") {
+            raise ValueError(f"run.{key} cannot be combined with run.visitweave");
+        }
+    }
+    # These options are process-wide. Never change policy in a running process.
+    import from jaclang { ACCESS_POLICY }
+    if ACCESS_POLICY != "owner_only" {
+        raise ValueError("run.visitweave requires the owner_only access policy");
+    }
+    for (name, expected) in {
+        "JAC_QUERY_CACHE": "1",
+        "JAC_QUERY_CACHE_BY_ORIGIN": "0",
+        "JAC_DB_POOL": "1",
+        "JAC_BIND_LOGIN_ROOT": "1"
+    }.items() {
+        if os.environ.get(name, expected) != expected {
+            raise ValueError(f"run.visitweave requires {name}={expected}");
+        }
+    }
+    fixed.update(options);
+    return fixed;
+}
+
 impl JacConfig.apply_profile(
     profile_name: str, _visited: set[str] | None = None
 ) -> None {
@@ -176,6 +223,9 @@ impl JacConfig.apply_profile(
     for (section, obj) in section_map.items() {
         if section in profile {
             profile_section: dict[str, any] = profile[section];
+            if section == "run" {
+                profile_section = _visitweave_run(profile_section, self.run.visitweave);
+            }
             for (key, value) in profile_section.items() {
                 if hasattr(obj, key) {
                     setattr(obj, key, value);
@@ -276,6 +326,9 @@ impl JacConfig.merge_from_toml_file(toml_path: Path) -> None {
     for (section, obj) in section_map.items() {
         if section in data {
             data_section: dict[str, any] = data[section];
+            if section == "run" {
+                data_section = _visitweave_run(data_section, self.run.visitweave);
+            }
             for (key, value) in data_section.items() {
                 if hasattr(obj, key) {
                     setattr(obj, key, value);
@@ -1129,8 +1182,9 @@ impl _parse_toml_data(
         }
     }
     if "run" in data {
-        run_data = data["run"];
+        run_data = _visitweave_run(data["run"]);
         config.run = RunConfig(
+            visitweave=run_data.get("visitweave", ""),
             session=run_data.get("session", ""),
             main=run_data.get("main", True),
             cache=run_data.get("cache", True),

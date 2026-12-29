@@ -212,6 +212,39 @@ The `diagnostics` setting controls how compilation errors and warnings are repor
 
 The CLI flag `-e` / `--diagnostics` overrides this setting.
 
+#### VisitWeave research modes
+
+Select one mode in `jac.toml`. Start a fresh process when changing modes.
+
+```toml
+[run]
+visitweave = "adaptive"
+```
+
+| Mode | SQL blocks | Conditional regions | Execution-count estimate |
+|---|---|---|---|
+| `off` | No | No | Inactive |
+| `base` | Yes | No | Inactive |
+| `adaptive` | Yes | Yes | Learned |
+| `assume_one` | Yes | Yes | Constant one |
+
+The loader expands the selector once per configuration load or profile merge.
+It sets a limit of 16,384, one worker thread and the always-admit block policy.
+All enabled modes use fused background SQL and wait at demand. The two
+region modes differ only in their estimator. This selector assumes the
+owner-only access policy, native query caching, no origin partitioning,
+connection pooling and default login-root binding. Leave the corresponding
+environment overrides unset. Incompatible settings are rejected.
+
+Use the same selector in named profiles or local files. Do not combine it
+with individual TTG, executor or prefetch-limit settings. Projects without
+`visitweave` keep the existing Jac configuration interface.
+
+The selector controls Jac's run settings. The December 28 evaluation also
+used a pinned runtime and process-level installers for SQL generation and
+transport. Use the evaluation launcher for those components. Changing a
+TOML mode alone does not load external code or start a measurement.
+
 ---
 
 ### [serve]

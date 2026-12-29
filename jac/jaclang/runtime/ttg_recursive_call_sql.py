@@ -64,10 +64,10 @@ def compile_call_templates(certificate):
                 "w.expected * CAST(:transition_mean AS double precision) FROM walk w "
                 "CROSS JOIN LATERAL (SELECT ARRAY(SELECT DISTINCT candidate.target_id "
                 "FROM unnest(w.frontier) f(origin_id) CROSS JOIN LATERAL (" + candidate +
-                ") candidate LIMIT 2049) AS ids) next WHERE CAST(:adaptive AS boolean) "
+                ") candidate LIMIT 16385) AS ids) next WHERE CAST(:adaptive AS boolean) "
                 "AND w.depth < :max_depth AND "
                 "w.expected * CAST(:transition_mean AS double precision) >= :min_expected_visits "
-                "AND cardinality(next.ids)>0 AND cardinality(w.fetched)+cardinality(next.ids)<=2048)",
+                "AND cardinality(next.ids)>0 AND cardinality(w.fetched)+cardinality(next.ids)<=16384)",
                 "reached AS (SELECT f.origin_id,w.expected,w.depth FROM walk w "
                 "CROSS JOIN LATERAL unnest(w.frontier) f(origin_id))"]
         for rule in rules:

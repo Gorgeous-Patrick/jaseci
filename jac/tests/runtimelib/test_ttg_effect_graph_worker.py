@@ -201,9 +201,23 @@ class EffectGraphWorkerTests(unittest.TestCase):
         rows = self.fixture.rows(); rows[2][6] = 2
         self.assert_rejected(rows)
 
-    def test_cycle_discards_all(self):
+    def test_reachable_cycle_preserves_back_edge_and_loads_payload_once(self):
         rows = self.fixture.rows()
         rows[3] = self.fixture.row(self.fixture.child, 'Part', 1, self.fixture.part, 'Part', edge=104)
+        result = self.execute(rows)
+        targets = (self.fixture.part, self.fixture.child, self.fixture.material)
+        self.assertEqual([c for c in self.calls if c[0] == 'load_full'], [('load_full', targets, True)])
+        owner, state, mem = self.drain(result)
+        self.assertEqual(owner.counts['published_paths'], 5)
+        self.assertEqual(state.submitted, set(targets))
+        key = ('ttg_compiled_pairs_v1', (self.fixture.child,), self.shapes[1], None)
+        self.assertEqual(mem._query_cache[key], (((self.fixture.part, UUID(int=104)),), ()))
+
+    def test_disconnected_cycle_discards_all(self):
+        rows = self.fixture.rows()
+        for src, dst in ((UUID(int=8), UUID(int=9)), (UUID(int=9), UUID(int=8))):
+            rows.extend([self.fixture.row(src, 'Part', 1, dst, 'Part'),
+                         self.fixture.row(src, 'Part', 2)])
         self.assert_rejected(rows)
 
     def test_later_native_binding_failure_discards_prepared_puts(self):

@@ -2217,7 +2217,7 @@ class BackgroundSQLRun:
         info = self.mem.store.conninfo
         with self.mem._raw_lock:
             excluded = tuple(set(self.mem.__mem__) | set(self.mem.__raw_mem__) | self.state.submitted)
-        limit = min(2048, self.state.max_length - len(self.state.submitted))
+        limit = min(16384, self.state.max_length - len(self.state.submitted))
         if limit <= 0:
             slots.release()
             return

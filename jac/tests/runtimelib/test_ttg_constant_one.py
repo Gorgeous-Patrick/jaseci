@@ -80,7 +80,7 @@ class EnqueueBindingTests(unittest.TestCase):
             arch = next(a for a in module.get_all_sub_nodes(u.Archetype) if a.name.value == name)
             cls.plans[family] = (name, compile_checkpoint_plan(arch))
 
-    def capture(self, family, mode, history=(), adaptive=True):
+    def capture(self, family, mode, history=(), adaptive=True, *, max_length=2048):
         name, plan = self.plans[family]
         graph = NS(walker_name=name, events=[NS(**e) for e in plan['events']],
                    access_plan=plan['access_plan'], entries=plan['entries'],
@@ -108,7 +108,7 @@ class EnqueueBindingTests(unittest.TestCase):
                                       database='unused', unix_socket_dir='')))
         state = NS(ctx=NS(mem=mem, user_root=None), fusion={}, sqlregion_prediction=adaptive,
                    sqlregion_estimator=mode, block_wait=True, model=None, workers=1,
-                   submitted=set(), max_length=2048, cache_token='test', errors=[])
+                   submitted=set(), max_length=max_length, cache_token='test', errors=[])
         run = access.BackgroundSQLRun(state)
         run.snapshot, run.isolation, run.epoch = '1-1-1', 'serializable', mem._query_cache
         model = VisitCountModel(window=8, min_samples=2)
@@ -178,6 +178,15 @@ class EnqueueBindingTests(unittest.TestCase):
             query = access._background_tree_query(job)
         return NS(job=job, query=query, events=events, run=run, scope=scope,
                   model=model, keys=keys, cert=cert)
+
+    def test_recursive_frontier_uses_the_experiment_limit_and_overflow_sentinel(self):
+        for requested in (64, 16384, 32768):
+            result = self.capture('call', 'learned', max_length=requested)
+            limit = min(requested, 16384)
+            self.assertEqual(result.job['limit'], limit)
+            self.assertEqual(result.query.params['row_limit'], limit + 1)
+            self.assertIn('candidate LIMIT 16385)', result.query.sql)
+            self.assertIn('cardinality(w.fetched)+cardinality(next.ids)<=16384', result.query.sql)
 
     def assert_prediction(self, result, family, effective, learned, samples):
         job = result.job

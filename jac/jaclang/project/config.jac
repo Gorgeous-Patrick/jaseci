@@ -67,7 +67,8 @@ obj RunConfig {
         capre_trace_file: str = "",
         capre_metrics_file: str = "",
         capre_drain_at_exit: bool = True,
-        capre_shutdown_timeout_s: float = 30.0;
+        capre_shutdown_timeout_s: float = 30.0,
+        visitweave: str = "";
 }
 
 obj NativeBuildConfig {
